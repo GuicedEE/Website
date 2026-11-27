@@ -73,6 +73,9 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
                 "Choose Java or Kotlin in the website Application Builder and IntelliJ wizard. Kotlin starters include Maven or Gradle builds, JUnit tests and JPMS descriptors; IntelliJ also includes Kotlin file templates for the framework integrations.", "Developer tools"));
         var v260 = new WaStack<>();
         v260.setGap(PageSize.Medium);
+        var githubPackages = new WaButton<>("Get GuicedEE 2.6.0 on GitHub Packages", Variant.Brand);
+        githubPackages.setAsLink("https://github.com/GuicedEE/Packages/packages/2021039?version=2.6.0", "_blank", null);
+        v260.add(githubPackages);
         v260.add(v260Content);
         var benchmarkContext = bodyText("Benchmark snapshot: 15–16 November 2026. Quarkus is our primary comparison because both frameworks build on Vert.x; Micronaut provides another comparison. " +
                 "Build figures are medians of three clean, offline builds with prepared dependencies and no runtime CPU/memory cap. Persistence uses default JVMs; a CRUD cycle covers three write transactions and one read across four HTTP requests. " +
@@ -90,7 +93,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         benchmarkLinks.add(benchmarkRepository);
         v260.add(benchmarkLinks);
         layout.add(buildSection("v2.6.0", "Performance, native images and modular SDKs",
-                "Release target 2.6.0. Maven Central publication is pending.", true, v260));
+                "GuicedEE 2.6.0 is available on GitHub Packages. Maven Central publication is pending.", true, v260));
 
         var v251Content = releaseHighlights();
         v251Content.add(featureCard("GuicedEE 2.5.1 on Maven Central",
@@ -192,7 +195,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         var currentGrid = new WaGrid<>();
         currentGrid.setMinColumnSize("14rem");
         currentGrid.setGap(PageSize.Small);
-        currentGrid.add(featureCard("Version", "2.6.0", "Publication pending"));
+        currentGrid.add(featureCard("Version", "2.6.0", "Available on GitHub Packages"));
         currentGrid.add(featureCard("Java baseline", "JDK 25+", "Latest LTS target"));
         currentGrid.add(featureCard("MicroProfile Config", "3.1.2", "Actionable source diagnostics"));
         currentGrid.add(featureCard("Vert.x", "5.2.3", "Mutiny 3.3.1"));
@@ -203,7 +206,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         currentGrid.add(featureCard("ClassGraph", "6.0.2", "Java 25+ scanner"));
         currentContent.add(currentGrid);
 
-        layout.add(buildSection("Current release target", "v2.6.0",
+        layout.add(buildSection("Current release", "v2.6.0",
                 "Updated reactive dependencies, official Swagger Core 3 integration and Maven 4 on the Java 25 platform.",
                 true, currentContent));
 

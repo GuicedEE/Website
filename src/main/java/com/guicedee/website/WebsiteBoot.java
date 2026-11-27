@@ -199,7 +199,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         cluster.add(activityBtn);
         cluster.add(createStatusTooltip("product-activity-master", "activity-master-website"));
 
-        // ── Version badge (Central release) ──
+        // ── Release badge ──
         WaBadge<?> versionBadge = new WaBadge<>();
         versionBadge.addClass("version-badge");
         versionBadge.setVariant(Variant.Brand);
@@ -215,31 +215,34 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         versionBadge.setID("version-badge");
         cluster.add(versionBadge);
 
-        // ── Snapshot badge popover with Maven/Gradle repository instructions ──
-        WaPopover<?> snapshotPopover = new WaPopover<>();
-        snapshotPopover.setForElement(versionBadge);
-        snapshotPopover.setPlacement(WaPopoverPlacements.Bottom);
-        snapshotPopover.setMaxWidth("32rem");
-        snapshotPopover.setPopoverBorderColor(Variant.Brand);
-        snapshotPopover.setPopoverBorderWidth(WaBorderToken.WidthS);
-        snapshotPopover.setPopoverBorderRadius(WaBorderToken.RadiusL);
-        snapshotPopover.setArrowColor(Variant.Brand);
+        // ── Release popover with Maven and Gradle repository instructions ──
+        WaPopover<?> releasePopover = new WaPopover<>();
+        releasePopover.setForElement(versionBadge);
+        releasePopover.setPlacement(WaPopoverPlacements.Bottom);
+        releasePopover.setMaxWidth("32rem");
+        releasePopover.setPopoverBorderColor(Variant.Brand);
+        releasePopover.setPopoverBorderWidth(WaBorderToken.WidthS);
+        releasePopover.setPopoverBorderRadius(WaBorderToken.RadiusL);
+        releasePopover.setArrowColor(Variant.Brand);
 
         var popoverContent = new WaDiv<>();
         popoverContent.setPadding(WaSpaceToken.SpaceM);
 
         var popoverTitle = new WaDiv<>().setTag("strong");
-        popoverTitle.setText("Snapshot Repository Setup");
+        popoverTitle.setText("GuicedEE 2.6.0");
         popoverTitle.addStyle("display", "block");
         popoverTitle.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
         popoverTitle.setFontSize(WaTypographyToken.FontSizeM);
         popoverContent.add(popoverTitle);
 
-        var snapshotVersionLabel = new WaDiv<>();
-        snapshotVersionLabel.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
-        snapshotVersionLabel.setFontSize(WaTypographyToken.FontSizeS);
-        snapshotVersionLabel.setText("Release version: <code>2.6.0</code>");
-        popoverContent.add(snapshotVersionLabel);
+        var releaseStatus = new WaDiv<>().setTag("p");
+        releaseStatus.setFontSize(WaTypographyToken.FontSizeS);
+        releaseStatus.setText("The current release is hosted on GitHub Packages. Maven Central publication is pending.");
+        popoverContent.add(releaseStatus);
+
+        var packagesLink = new Link<>("https://github.com/GuicedEE/Packages/packages/2021039?version=2.6.0");
+        packagesLink.setText("View the 2.6.0 BOM on GitHub Packages");
+        popoverContent.add(packagesLink);
 
         var popoverDesc = new WaDiv<>().setTag("p");
         popoverDesc.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
@@ -251,11 +254,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         var mavenMd = new Markdown<>("""
                 ```xml
                 <repository>
-                    <id>guicedee-github</id>
-                    <url>https://maven.pkg.github.com/GuicedEE</url>
-                    <snapshots>
-                        <enabled>true</enabled>
-                    </snapshots>
+                    <id>github</id>
+                    <url>https://maven.pkg.github.com/guicedee/packages</url>
+                    <snapshots><enabled>false</enabled></snapshots>
                 </repository>
                 ```""");
         mavenMd.setClipboard(true);
@@ -269,7 +270,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                 ```groovy
                 repositories {
                     maven {
-                        url = uri("https://maven.pkg.github.com/GuicedEE")
+                        url = uri("https://maven.pkg.github.com/guicedee/packages")
+                        mavenContent { releasesOnly() }
                         credentials {
                             username = project.findProperty("gpr.user")
                                 ?: System.getenv("GITHUB_USER")
@@ -290,11 +292,22 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         authNote.addStyle("margin-block-start", WaSpaceToken.SpaceS.var());
         authNote.setFontSize(WaTypographyToken.FontSize2XS);
         authNote.addStyle("color", "var(--wa-color-neutral-600)");
-        authNote.setText("&#x1F511; GitHub Packages requires authentication — use a personal access token with <code>read:packages</code> scope.");
+        authNote.addAttribute("[innerHTML]", "app.useGradle() ? "
+                + "'Use your GitHub login and a classic personal access token with <code>read:packages</code>.' : "
+                + "'In <code>~/.m2/settings.xml</code>, configure the <code>github</code> server with your GitHub login and a classic personal access token with <code>read:packages</code>.'");
         popoverContent.add(authNote);
 
-        snapshotPopover.add(popoverContent);
-        cluster.add(snapshotPopover);
+        var sponsorship = new WaDiv<>().setTag("p");
+        sponsorship.setFontSize(WaTypographyToken.FontSizeS);
+        sponsorship.setText("I’m looking for sponsors to help fund future GuicedEE releases.");
+        popoverContent.add(sponsorship);
+
+        var sponsorLink = new Link<>("https://www.patreon.com/GedMarc");
+        sponsorLink.setText("Sponsor GuicedEE on Patreon");
+        popoverContent.add(sponsorLink);
+
+        releasePopover.add(popoverContent);
+        cluster.add(releasePopover);
 
 
         primary.add(cluster);
