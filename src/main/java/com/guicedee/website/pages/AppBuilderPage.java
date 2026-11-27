@@ -21,12 +21,10 @@ import com.jwebmp.webawesome.components.WaGrid;
 import com.jwebmp.webawesome.components.WaStack;
 import com.jwebmp.webawesome.components.button.Appearance;
 import com.jwebmp.webawesome.components.button.WaButton;
+import com.jwebmp.webawesome.components.checkbox.WaCheckbox;
 import com.jwebmp.webawesome.components.details.WaDetails;
 import com.jwebmp.webawesome.components.dialog.WaDialog;
 import com.jwebmp.webawesome.components.input.WaInput;
-import com.jwebmp.webawesome.components.tree.WaTree;
-import com.jwebmp.webawesome.components.tree.WaTreeItem;
-import com.jwebmp.webawesome.components.tree.TreeSelectionMode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -118,11 +116,14 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
         m.add(NativeBuilderSupport.methods());
         m.add(KotlinBuilderSupport.methods());
         m.add("""
-                onTreeSelectionChange(event: any) {
-                    const items = event?.detail?.selection || [];
-                    this.selectedModules = items
-                        .map((el: any) => el.textContent?.trim())
-                        .filter((t: string) => t && this.moduleMap[t]);
+                setModuleSelected(module: string, checked: boolean) {
+                    if (checked) {
+                        if (!this.selectedModules.includes(module)) {
+                            this.selectedModules.push(module);
+                        }
+                    } else {
+                        this.selectedModules = this.selectedModules.filter(selected => selected !== module);
+                    }
                 }
                 """);
         m.add("""
@@ -596,104 +597,101 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
         content.addClass("builder-selection");
         content.setGap(PageSize.Medium);
 
-        // ── Left column: Module tree ──
-        var treeColumn = new WaStack<>();
-        treeColumn.addClass("builder-modules");
-        treeColumn.setGap(PageSize.Small);
-        treeColumn.add(headingText("h3", "m", "Modules"));
+        var modulesColumn = new WaStack<>();
+        modulesColumn.addClass("builder-modules");
+        modulesColumn.setGap(PageSize.Small);
+        modulesColumn.add(headingText("h3", "m", "Modules"));
 
-        var tree = new WaTree<>();
-        tree.addClass("builder-module-tree");
-        tree.addAttribute("aria-label", "Available modules");
-        tree.setSelection(TreeSelectionMode.Multiple);
+        var groups = new DivSimple<>();
+        groups.addClass("builder-module-groups");
+        groups.addAttribute("role", "group");
+        groups.addAttribute("aria-label", "Available modules");
 
-        var webReactive = parentItem("Web Reactive", false);
-        webReactive.add(leafItem("REST Services"));
-        webReactive.add(leafItem("REST Client"));
-        webReactive.add(leafItem("WebSockets"));
-        webReactive.add(leafItem("OpenAPI + Swagger UI"));
-        webReactive.add(leafItem("Web Services (SOAP)"));
-        webReactive.add(leafItem("HTTP Proxy"));
-        webReactive.add(leafItem("gRPC"));
-        tree.add(webReactive);
+        var webReactive = moduleGroup("Web Reactive");
+        webReactive.add(moduleCheckbox("REST Services"));
+        webReactive.add(moduleCheckbox("REST Client"));
+        webReactive.add(moduleCheckbox("WebSockets"));
+        webReactive.add(moduleCheckbox("OpenAPI + Swagger UI"));
+        webReactive.add(moduleCheckbox("Web Services (SOAP)"));
+        webReactive.add(moduleCheckbox("HTTP Proxy"));
+        webReactive.add(moduleCheckbox("gRPC"));
+        groups.add(webReactive);
 
-        var database = parentItem("Database", false);
-        database.add(leafItem("Persistence (Hibernate Reactive)"));
-        database.add(leafItem("PostgreSQL"));
-        database.add(leafItem("MySQL"));
-        database.add(leafItem("Oracle"));
-        database.add(leafItem("DB2"));
-        database.add(leafItem("SQL Server"));
-        database.add(leafItem("JDBC (generic)"));
-        database.add(leafItem("MongoDB"));
-        database.add(leafItem("Cassandra"));
-        database.add(leafItem("Redis"));
-        tree.add(database);
+        var database = moduleGroup("Database");
+        database.add(moduleCheckbox("Persistence (Hibernate Reactive)"));
+        database.add(moduleCheckbox("PostgreSQL"));
+        database.add(moduleCheckbox("MySQL"));
+        database.add(moduleCheckbox("Oracle"));
+        database.add(moduleCheckbox("DB2"));
+        database.add(moduleCheckbox("SQL Server"));
+        database.add(moduleCheckbox("JDBC (generic)"));
+        database.add(moduleCheckbox("MongoDB"));
+        database.add(moduleCheckbox("Cassandra"));
+        database.add(moduleCheckbox("Redis"));
+        groups.add(database);
 
-        var messaging = parentItem("Messaging", false);
-        messaging.add(leafItem("RabbitMQ"));
-        messaging.add(leafItem("Kafka"));
-        messaging.add(leafItem("IBM MQ"));
-        tree.add(messaging);
+        var messaging = moduleGroup("Messaging");
+        messaging.add(moduleCheckbox("RabbitMQ"));
+        messaging.add(moduleCheckbox("Kafka"));
+        messaging.add(moduleCheckbox("IBM MQ"));
+        groups.add(messaging);
 
-        var caching = parentItem("Caching", false);
-        caching.add(leafItem("Hazelcast"));
-        caching.add(leafItem("Vert.x clustering (Hazelcast)"));
-        caching.add(leafItem("EhCache"));
-        tree.add(caching);
+        var caching = moduleGroup("Caching");
+        caching.add(moduleCheckbox("Hazelcast"));
+        caching.add(moduleCheckbox("Vert.x clustering (Hazelcast)"));
+        caching.add(moduleCheckbox("EhCache"));
+        groups.add(caching);
 
-        var auth = parentItem("Authentication", false);
-        auth.add(leafItem("OAuth2 / OIDC"));
-        auth.add(leafItem("JWT"));
-        auth.add(leafItem("ABAC"));
-        auth.add(leafItem("OTP / TOTP / HOTP"));
-        auth.add(leafItem("Property File"));
-        auth.add(leafItem("LDAP"));
-        auth.add(leafItem("htpasswd"));
-        auth.add(leafItem("htdigest"));
-        tree.add(auth);
+        var auth = moduleGroup("Authentication");
+        auth.add(moduleCheckbox("OAuth2 / OIDC"));
+        auth.add(moduleCheckbox("JWT"));
+        auth.add(moduleCheckbox("ABAC"));
+        auth.add(moduleCheckbox("OTP / TOTP / HOTP"));
+        auth.add(moduleCheckbox("Property File"));
+        auth.add(moduleCheckbox("LDAP"));
+        auth.add(moduleCheckbox("htpasswd"));
+        auth.add(moduleCheckbox("htdigest"));
+        groups.add(auth);
 
-        var sdks = parentItem("Cloud SDKs", false);
-        sdks.add(leafItem("Firebase Admin"));
-        sdks.add(leafItem("Commercetools SDK"));
+        var sdks = moduleGroup("Cloud SDKs");
+        sdks.add(moduleCheckbox("Firebase Admin"));
+        sdks.add(moduleCheckbox("Commercetools SDK"));
 
-        var serviceDiscovery = parentItem("Service Discovery", false);
-        serviceDiscovery.add(leafItem("Service Registry"));
-        serviceDiscovery.add(leafItem("Service Discovery"));
-        serviceDiscovery.add(leafItem("Consul"));
-        serviceDiscovery.add(leafItem("Consul Service Resolver"));
-        serviceDiscovery.add(leafItem("Runtime Autoconfigure"));
+        var serviceDiscovery = moduleGroup("Service Discovery");
+        serviceDiscovery.add(moduleCheckbox("Service Registry"));
+        serviceDiscovery.add(moduleCheckbox("Service Discovery"));
+        serviceDiscovery.add(moduleCheckbox("Consul"));
+        serviceDiscovery.add(moduleCheckbox("Consul Service Resolver"));
+        serviceDiscovery.add(moduleCheckbox("Runtime Autoconfigure"));
         sdks.add(serviceDiscovery);
-        tree.add(sdks);
+        groups.add(sdks);
 
-        var microProfile = parentItem("MicroProfile", false);
-        microProfile.add(leafItem("Health"));
-        microProfile.add(leafItem("Config"));
-        microProfile.add(leafItem("Metrics"));
-        microProfile.add(leafItem("Telemetry"));
-        microProfile.add(leafItem("Fault Tolerance"));
-        tree.add(microProfile);
+        var microProfile = moduleGroup("MicroProfile");
+        microProfile.add(moduleCheckbox("Health"));
+        microProfile.add(moduleCheckbox("Config"));
+        microProfile.add(moduleCheckbox("Metrics"));
+        microProfile.add(moduleCheckbox("Telemetry"));
+        microProfile.add(moduleCheckbox("Fault Tolerance"));
+        groups.add(microProfile);
 
-        var mail = parentItem("Mail", false);
-        mail.add(leafItem("Mail Client"));
-        tree.add(mail);
+        var mail = moduleGroup("Mail");
+        mail.add(moduleCheckbox("Mail Client"));
+        groups.add(mail);
 
-        var serial = parentItem("Serial", false);
-        serial.add(leafItem("Cerial"));
-        tree.add(serial);
+        var serial = moduleGroup("Serial");
+        serial.add(moduleCheckbox("Cerial"));
+        groups.add(serial);
 
-        var tests = parentItem("Tests", false);
-        tests.add(leafItem("TestContainers"));
-        tree.add(tests);
+        var tests = moduleGroup("Tests");
+        tests.add(moduleCheckbox("TestContainers"));
+        groups.add(tests);
 
-        tree.addAttribute("(wa-selection-change)", "onTreeSelectionChange($event)");
-
-        treeColumn.add(tree);
+        modulesColumn.add(groups);
         var clusteringNote = new NgIf("isClustered()");
         clusteringNote.add(bodyText("Vert.x clustering adds Hazelcast TCP membership and event-bus configuration. " +
                 "The generated project includes two-node and single-instance environment examples.", "s"));
-        treeColumn.add(clusteringNote);
-        content.add(treeColumn);
+        modulesColumn.add(clusteringNote);
+        content.add(modulesColumn);
         return buildSection("Select", "Modules",
                 "Choose the modules for your generated project.",
                 false, content);
@@ -782,23 +780,17 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
     }
 
 
-    // ── Tree helpers ──────────────────────────────────
-
-    private WaTreeItem<?> parentItem(String label, boolean expanded)
+    private WaDetails<?> moduleGroup(String label)
     {
-        var item = new WaTreeItem<>();
-        item.setText(label);
-        if (expanded)
-        {
-            item.setExpanded(true);
-        }
-        return item;
+        return new WaDetails<>().setSummary(label);
     }
 
-    private WaTreeItem<?> leafItem(String label)
+    private WaCheckbox<?> moduleCheckbox(String label)
     {
-        var item = new WaTreeItem<>();
-        item.setText(label);
-        return item;
+        var checkbox = new WaCheckbox<>();
+        checkbox.setText(label);
+        checkbox.addAttribute("[checked]", "selectedModules.includes('" + label + "')");
+        checkbox.addAttribute("(checkedChange)", "setModuleSelected('" + label + "', $event)");
+        return checkbox;
     }
 }

@@ -198,7 +198,7 @@ wa-icon.icon-shrink {
 .builder-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .builder-configuration { min-width: 0; }
 .builder-selection { container: builder-selection / inline-size; }
-.builder-modules, .builder-preview, .builder-module-tree { min-width: 0; }
+.builder-modules, .builder-preview, .builder-module-groups { min-width: 0; }
 .builder-preview { padding: 1.25rem; border: 1px solid var(--wa-color-neutral-border-quiet);
     border-radius: 1rem; background: var(--wa-color-surface-raised); }
 .builder-file-browser { display: grid; grid-template-columns: minmax(13rem, 20rem) minmax(0, 1fr); gap: 1rem; min-width: 0; }
@@ -215,16 +215,15 @@ wa-icon.icon-shrink {
     .builder-file-browser { grid-template-columns: minmax(0, 1fr); }
     .builder-file-tree { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--wa-color-neutral-border-quiet); }
 }
-.builder-module-tree::part(base) {
+.builder-module-groups {
     display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .75rem 1rem;
 }
-.builder-module-tree > wa-tree-item {
-    min-width: 0; padding: .35rem; border: 1px solid var(--wa-color-neutral-border-quiet);
-    border-radius: .75rem; background: var(--wa-color-surface-raised);
-}
-.builder-module-tree wa-tree-item::part(label) { white-space: normal; overflow-wrap: anywhere; }
+.builder-module-groups wa-details { min-width: 0; }
+.builder-module-groups wa-details::part(header) { padding: .65rem .8rem; }
+.builder-module-groups wa-details::part(content) { display: grid; gap: .45rem; padding: 0 .8rem .8rem; }
+.builder-module-groups wa-checkbox::part(label) { white-space: normal; overflow-wrap: anywhere; }
 @container builder-selection (min-width: 42rem) {
-    .builder-module-tree::part(base) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .builder-module-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) {
     wa-page.no-aside:not([view='mobile']):has(guicedee-app-builder) { --aside-width: 23rem; }
