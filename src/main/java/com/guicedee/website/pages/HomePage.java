@@ -1564,8 +1564,8 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         <dependencyManagement>
                             <dependencies>
                                 <dependency>
-                                    <groupId>com.guicedee</groupId>
-                                    <artifactId>guicedee-bom</artifactId>
+                                    <groupId>guiced.net</groupId>
+                                    <artifactId>bom</artifactId>
                                     <version>2.6.0</version>
                                     <type>pom</type>
                                     <scope>import</scope>
@@ -1576,22 +1576,22 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         <!-- Then just add what you need — no versions required -->
                         <dependencies>
                             <dependency>
-                                <groupId>com.guicedee</groupId>
+                                <groupId>guiced.net</groupId>
                                 <artifactId>rest</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>com.guicedee</groupId>
+                                <groupId>guiced.net</groupId>
                                 <artifactId>persistence</artifactId>
                             </dependency>
                         </dependencies>""",
                 """
                         // Import the BOM — all versions aligned
                         dependencies {
-                            implementation platform('com.guicedee:guicedee-bom:2.6.0')
+                            implementation platform('guiced.net:bom:2.6.0')
 
                             // Then just add what you need — no versions required
-                            implementation 'com.guicedee:rest'
-                            implementation 'com.guicedee:persistence'
+                            implementation 'guiced.net:rest'
+                            implementation 'guiced.net:persistence'
                         }"""));
 
         var grid = new WaGrid<>();
@@ -1609,7 +1609,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                 "From 500 MB JRE to 40 MB custom runtime."));
 
         grid.add(featureCardHtml("One BOM, all versions aligned",
-                "Import " + brandCode("guicedee-bom") + " in your " + brandCode("dependencyManagement") + ". " +
+                "Import " + brandCode("bom") + " in your " + brandCode("dependencyManagement") + ". " +
                         "All 20+ modules are version-aligned and tested together.",
                 "No dependency conflicts, ever."));
 

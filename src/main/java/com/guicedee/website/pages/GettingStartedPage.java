@@ -356,8 +356,8 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                             <dependencyManagement>
                                 <dependencies>
                                     <dependency>
-                                        <groupId>com.guicedee</groupId>
-                                        <artifactId>guicedee-bom</artifactId>
+                                        <groupId>guiced.net</groupId>
+                                        <artifactId>bom</artifactId>
                                         <version>${guicedee.version}</version>
                                         <type>pom</type>
                                         <scope>import</scope>
@@ -367,7 +367,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         
                             <dependencies>
                                 <dependency>
-                                    <groupId>com.guicedee</groupId>
+                                    <groupId>guiced.net</groupId>
                                     <artifactId>rest</artifactId>
                                 </dependency>
                             </dependencies>
@@ -392,8 +392,8 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         }
                         
                         dependencies {
-                            implementation(platform("com.guicedee:guicedee-bom:2.6.0"))
-                            implementation("com.guicedee:rest")
+                            implementation(platform("guiced.net:bom:2.6.0"))
+                            implementation("guiced.net:rest")
                         }
 
                         tasks.jar {

@@ -175,8 +175,8 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                         <dependencyManagement>
                             <dependencies>
                                 <dependency>
-                                    <groupId>com.guicedee</groupId>
-                                    <artifactId>guicedee-bom</artifactId>
+                                    <groupId>guiced.net</groupId>
+                                    <artifactId>bom</artifactId>
                                     <version>2.6.0</version>
                                     <type>pom</type>
                                     <scope>import</scope>
@@ -186,35 +186,35 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                         
                         <dependencies>
                             <dependency>
-                                <groupId>com.guicedee</groupId>
+                                <groupId>guiced.net</groupId>
                                 <artifactId>rest</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>com.guicedee</groupId>
+                                <groupId>guiced.net</groupId>
                                 <artifactId>health</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>com.guicedee.microprofile</groupId>
+                                <groupId>guiced.net</groupId>
                                 <artifactId>config</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>com.guicedee</groupId>
+                                <groupId>guiced.net</groupId>
                                 <artifactId>rest-client</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>com.guicedee</groupId>
+                                <groupId>guiced.net</groupId>
                                 <artifactId>persistence</artifactId>
                             </dependency>
                         </dependencies>""",
                 """
                         dependencies {
-                            implementation platform('com.guicedee:guicedee-bom:2.6.0')
+                            implementation platform('guiced.net:bom:2.6.0')
                         
-                            implementation 'com.guicedee:rest'
-                            implementation 'com.guicedee:health'
-                            implementation 'com.guicedee.microprofile:config'
-                            implementation 'com.guicedee:rest-client'
-                            implementation 'com.guicedee:persistence'
+                            implementation 'guiced.net:rest'
+                            implementation 'guiced.net:health'
+                            implementation 'guiced.net:config'
+                            implementation 'guiced.net:rest-client'
+                            implementation 'guiced.net:persistence'
                         }"""));
 
         return buildSection("Project setup", "BOM + only what you need",

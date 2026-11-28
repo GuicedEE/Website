@@ -237,18 +237,18 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
 
         var releaseStatus = new WaDiv<>().setTag("p");
         releaseStatus.setFontSize(WaTypographyToken.FontSizeS);
-        releaseStatus.setText("The current release is hosted on GitHub Packages. Maven Central publication is pending.");
+        releaseStatus.setText("Install guiced.net:bom:2.6.0 from a local DevSuite build to use the coordinates shown in these guides.");
         popoverContent.add(releaseStatus);
 
         var packagesLink = new Link<>("https://github.com/GuicedEE/Packages/packages/2021039?version=2.6.0");
-        packagesLink.setText("View the 2.6.0 BOM on GitHub Packages");
+        packagesLink.setText("View the original 2.6.0 BOM on GitHub Packages");
         popoverContent.add(packagesLink);
 
         var popoverDesc = new WaDiv<>().setTag("p");
         popoverDesc.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
         popoverDesc.setFontSize(WaTypographyToken.FontSizeS);
         popoverDesc.addStyle("color", "var(--wa-color-neutral-700)");
-        popoverDesc.addAttribute("[innerText]", "app.useGradle() ? 'Add to your build.gradle:' : 'Add to your pom.xml:'");
+        popoverDesc.addAttribute("[innerText]", "app.useGradle() ? 'For the original release, add this to build.gradle:' : 'For the original release, add this to pom.xml:'");
         popoverContent.add(popoverDesc);
 
         var mavenMd = new Markdown<>("""
@@ -321,7 +321,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         guiceCoreBanner.addStyle("padding", "0");
         guiceCoreBanner.addStyle("background", "transparent");
 
-        Link<?> guiceCoreLink = new Link<>("https://central.sonatype.com/artifact/com.guicedee.modules.services/guice");
+        Link<?> guiceCoreLink = new Link<>("/reference/components/guiced.net.services.guice.md");
         guiceCoreLink.addAttribute("target", "_blank");
         guiceCoreLink.addClass("wa-justify-content-center");
         guiceCoreLink.addClass("wa-gap-2xs");

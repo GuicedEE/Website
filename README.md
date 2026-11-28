@@ -108,7 +108,7 @@ to the versions they describe. Regenerate the Angular site from its Java sources
 The capabilities page documents explicit cluster activation, lifecycle ownership, separate member/event-bus endpoints,
 owner-local STOMP commands, private replies/storage, broadcast fan-out, bounded socket cleanup and reconnect recovery.
 The environment reference includes the activation gates and Hazelcast member settings. The application builder uses
-`com.guicedee:hazelcast` / `com.guicedee.guicedhazelcast` and `com.guicedee:websockets` / `com.guicedee.vertx.sockets`.
+`guiced.net:hazelcast` / `com.guicedee.guicedhazelcast` and `guiced.net:websockets` / `com.guicedee.vertx.sockets`.
 The release changelog describes the production capabilities shipped with GuicedEE.
 
 The Application Builder offers separate **Hazelcast** (cache-only) and **Vert.x clustering (Hazelcast)**
@@ -118,7 +118,7 @@ Clustering generates explicit TCP membership and advertised event-bus endpoints,
 Load the environment examples explicitly into separate processes; they are not automatically read.
 The generated `Boot` uses `GuiceApplication.run(Runnable)` and enables scanning in its preparation callback.
 Generated Maven projects pin Compiler Plugin 3.15.0 for Java 25 bytecode support. The GuicedEE BOM manages
-the current `com.guicedee:hazelcast` coordinate so clustering selections need no dependency version override.
+the current `guiced.net:hazelcast` coordinate so clustering selections need no dependency version override.
 
 Regenerate from Java and build the production front end locally, without creating a Docker image:
 

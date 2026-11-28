@@ -22,7 +22,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => document.querySelector('wa-select[label="Language"]').value === 'kotlin');
     for (const nativeSdk of [false, true]) {
     if (nativeSdk) {
-      await page.locator('.builder-module-tree > wa-tree-item').filter({hasText:'Cloud SDKs'}).evaluate(el => { el.expanded = true; });
+      await page.locator('wa-details[summary="Cloud SDKs"]').evaluate(el => { el.open = true; });
       await page.getByText('Firebase Admin', {exact:true}).click();
       await page.getByText('Commercetools SDK', {exact:true}).click();
       await page.locator('wa-select[label="Runtime target"]').click();
@@ -40,9 +40,17 @@ server.listen(0, '127.0.0.1', async () => {
       assert(!zip.file('my-service/src/main/java/com/example/myservice/Boot.java'));
       const build = await zip.file('my-service/' + (gradle ? 'build.gradle.kts' : 'pom.xml')).async('string');
       assert(build.includes('2.4.21'));
+      if (gradle) {
+        assert(build.includes('platform("guiced.net:bom:2.6.0")'));
+        assert(build.includes('implementation("guiced.net:inject")'));
+      } else {
+        assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>bom<\/artifactId>/);
+        assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>inject<\/artifactId>/);
+      }
       if (nativeSdk) {
         assert(zip.file('my-service/NativeBuild.java'));
         assert(build.includes('firebase-admin') && build.includes('commercetools'));
+        assert(build.includes(gradle ? 'guiced.net.services:firebase-admin' : '<groupId>guiced.net.services</groupId>'));
         assert((await zip.file('my-service/src/main/kotlin/com/example/myservice/Boot.kt').async('string')).includes('GUICEDEE_DISCOVERY_MODE'));
       }
       const out = path.resolve(__dirname, '../target/kotlin-generated', (gradle ? 'gradle' : 'maven') + (nativeSdk ? '-native-sdk' : ''));

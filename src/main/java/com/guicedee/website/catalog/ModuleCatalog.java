@@ -47,7 +47,9 @@ public final class ModuleCatalog
                 "openapi",
                 "persistence",
                 "rabbitmq",
-                "representations",
+                "excel-representation",
+                "json-representation",
+                "xml-representation",
                 "rest",
                 "rest-client",
                 "runtime-autoconfigure",
@@ -84,15 +86,18 @@ public final class ModuleCatalog
                 default -> String.format("GuicedEE module %s exposed on the public site.", name);
             };
             String bootClass = String.format("com.guicedee.%s.Boot", toPascalCase(id));
-            String groupId = switch (id)
+            boolean representation = id.endsWith("-representation");
+            String groupId = representation ? "guiced.net.representations" : "guiced.net";
+            String artifactId = switch (id)
             {
-                case "jwt", "config" -> "com.guicedee.microprofile";
-                default -> "com.guicedee";
+                case "mailclient" -> "mail-client";
+                case "webservices" -> "web-services";
+                default -> id;
             };
-            String artifactId = id;
             String version = "2.6.0";
-            String readmePath = "GuicedEE/" + id + "/README.md";
-            String rulesPath = "GuicedEE/" + id + "/rules";
+            String modulePath = representation ? "representations/" + id.replace("-representation", "") : id;
+            String readmePath = "GuicedEE/" + modulePath + "/README.md";
+            String rulesPath = "GuicedEE/" + modulePath + "/rules";
             modules.add(new ModuleEntry(id, name, description, bootClass, groupId, artifactId, version, readmePath, rulesPath));
         }
 
@@ -105,7 +110,7 @@ public final class ModuleCatalog
     private static List<ServiceDefinition> buildStaticServices()
     {
         String version = "2.6.0";
-        String groupId = "com.guicedee.modules.services";
+        String groupId = "guiced.net.services";
 
         List<ServiceDefinition> services = new ArrayList<>();
 
@@ -141,6 +146,8 @@ public final class ModuleCatalog
         });
         addServices(services, groupId, version, "Apache/CXF", "Apache CXF (Web Services)", new String[]{
                 "apache-cxf",
+                "apache-cxf-rest",
+                "apache-cxf-rest-openapi",
                 "apache-cxf-rt-security",
                 "apache-cxf-rt-transports-http"
         });
@@ -151,8 +158,7 @@ public final class ModuleCatalog
         addServices(services, groupId, version, "Database", "Database Driver", new String[]{
                 "msal4j",
                 "mssql-jdbc",
-                "postgresql",
-                "vertx-redis-client"
+                "postgresql"
         });
         addServices(services, groupId, version, "Google", "Google", new String[]{
                 "aop",
@@ -179,24 +185,30 @@ public final class ModuleCatalog
         });
         addServices(services, groupId, version, "JNI", "JNI", new String[]{
                 "jna-platform",
+                "jna-platform-bridge",
                 "nrjavaserial"
         });
         addServices(services, groupId, version, "Jakarta", "Jakarta", new String[]{
                 "jakarta-security-jacc"
         });
         addServices(services, groupId, version, "Libraries", "Library", new String[]{
-                "bcrypt",
+                "bson",
+                "bson-record-codec",
                 "cloudevents",
+                "graphql-java",
                 "ibm-mq",
+                "java-dataloader",
                 "jandex",
                 "javassist",
                 "json",
                 "kafka-client",
                 "mapstruct",
-                "microprofile-jwt-auth-api",
+                "mongodb-driver-core",
+                "mongodb-driver-reactivestreams",
                 "openpdf",
                 "rabbitmq-client",
-                "scram",
+                "reactive-streams",
+                "reactor-core",
                 "swagger",
                 "testcontainers",
                 "uadetector-core",
@@ -205,21 +217,17 @@ public final class ModuleCatalog
         addServices(services, groupId, version, "MicroProfile", "MicroProfile", new String[]{
                 "config-core",
                 "jwt-auth-api",
-                "metrics-core"
+                "metrics-core",
+                "fault-tolerance-core",
+                "health-core",
+                "telemetry-core"
         });
         addServices(services, groupId, version, "Vert.x", "Vert.x", new String[]{
                 "vertx-cassandra",
-                "vertx-grpc-server",
-                "vertx-grpc-client",
-                "vertx-http-proxy",
                 "vertx-mutiny",
+                "vertx-hazelcast",
                 "vertx-kafka",
-                "vertx-pg-client",
-                "vertx-rabbitmq",
-                "vertx-service-resolver"
-        });
-        addServices(services, groupId, version, "services", "Misc", new String[]{
-                "untitled"
+                "vertx-rabbitmq"
         });
 
         services.sort((a, b) -> a.getId().compareToIgnoreCase(b.getId()));
@@ -231,10 +239,27 @@ public final class ModuleCatalog
                                     String version,
                                     String modulePath,
                                     String family,
-                                    String[] artifactIds)
+                                    String[] directories)
     {
-        for (String artifactId : artifactIds)
+        for (String directory : directories)
         {
+            String artifactId = switch (directory)
+            {
+                case "aop" -> "aopalliance-core";
+                case "apache-cxf" -> "org.apache.cxf";
+                case "apache-cxf-rest" -> "cxf-rt-frontend-jaxrs";
+                case "apache-cxf-rest-openapi" -> "cxf-rt-rs-service-description-openapi-v3";
+                case "commons-collections" -> "commons-collections4";
+                case "commons-math" -> "commons-math3";
+                case "guice-core" -> "guice";
+                case "hazelcast" -> "hazelcast-all";
+                case "ibm-mq" -> "com.ibm.mq.jakarta.client";
+                case "jakarta-security-jacc" -> "javax.security.jacc";
+                case "jwt-auth-api" -> "microprofile-jwt-auth-api";
+                case "msal4j" -> "azure-identity";
+                case "rabbitmq-client" -> "amqp-client";
+                default -> directory;
+            };
             target.add(new ServiceDefinition(
                     artifactId,
                     groupId,
@@ -242,7 +267,7 @@ public final class ModuleCatalog
                     version,
                     family + " integration service: " + artifactId,
                     modulePath,
-                    modulePath + "/" + artifactId
+                    modulePath + "/" + directory
             ));
         }
     }
@@ -268,7 +293,6 @@ public final class ModuleCatalog
             case "openapi" -> "OpenAPI";
             case "persistence" -> "Persistence (SQL + MongoDB + Cassandra)";
             case "rabbitmq" -> "RabbitMQ";
-            case "representations" -> "Representations";
             case "rest" -> "REST Services";
             case "rest-client" -> "REST Client";
             case "runtime-autoconfigure" -> "Runtime Autoconfigure";

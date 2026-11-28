@@ -30,14 +30,14 @@ public final class KotlinBuilderSupport {
 
                 getKotlinPomDeps(): string {
                     return this.isKotlin() ? `
-                        <dependency><groupId>com.guicedee</groupId><artifactId>kotlin</artifactId><version>2.6.0</version></dependency>
+                        <dependency><groupId>guiced.net</groupId><artifactId>kotlin</artifactId><version>2.6.0</version></dependency>
                         <dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><version>5.24.0</version><scope>test</scope></dependency>
                         <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>6.0.3</version><scope>test</scope></dependency>` : '';
                 }
 
                 getKotlinGradleDeps(): string {
                     return this.isKotlin() ? `
-                    implementation("com.guicedee:kotlin:2.6.0")
+                    implementation("guiced.net:kotlin:2.6.0")
                     testImplementation("org.junit.jupiter:junit-jupiter:6.0.3")
                     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.3")` : '';
                 }

@@ -54,53 +54,53 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
         f.add("private previewAsideCleanup?: () => void;");
         f.add("""
                 moduleMap: Record<string, {groupId: string, artifactId: string, moduleName: string}> = {
-                    'Firebase Admin': {groupId: 'com.guicedee.modules.services', artifactId: 'firebase-admin', moduleName: 'firebase.admin'},
-                    'Commercetools SDK': {groupId: 'com.guicedee.modules.services', artifactId: 'commercetools', moduleName: 'commercetools.sdk.java.api'},
-                    'REST Services': {groupId: 'com.guicedee', artifactId: 'rest', moduleName: 'com.guicedee.rest'},
-                    'REST Client': {groupId: 'com.guicedee', artifactId: 'rest-client', moduleName: 'com.guicedee.rest.client'},
-                    'WebSockets': {groupId: 'com.guicedee', artifactId: 'websockets', moduleName: 'com.guicedee.vertx.sockets'},
-                    'OpenAPI + Swagger UI': {groupId: 'com.guicedee', artifactId: 'openapi', moduleName: 'com.guicedee.openapi'},
-                    'Web Services (SOAP)': {groupId: 'com.guicedee', artifactId: 'webservices', moduleName: 'com.guicedee.webservices'},
-                'HTTP Proxy': {groupId: 'com.guicedee', artifactId: 'vertx', moduleName: 'com.guicedee.vertx'},
-                'gRPC': {groupId: 'com.guicedee', artifactId: 'vertx', moduleName: 'com.guicedee.vertx'},
-                    'Persistence (Hibernate Reactive)': {groupId: 'com.guicedee', artifactId: 'persistence', moduleName: 'com.guicedee.persistence'},
-                    'PostgreSQL': {groupId: 'com.guicedee.services', artifactId: 'postgresql', moduleName: 'com.guicedee.services.postgresql'},
-                    'MySQL': {groupId: 'com.guicedee.services', artifactId: 'mysql-connector', moduleName: 'com.guicedee.services.mysql'},
-                    'Oracle': {groupId: 'com.guicedee.services', artifactId: 'ojdbc', moduleName: 'com.guicedee.services.ojdbc'},
-                    'DB2': {groupId: 'com.guicedee.services', artifactId: 'db2-jcc', moduleName: 'com.guicedee.services.db2'},
-                    'SQL Server': {groupId: 'com.guicedee.services', artifactId: 'mssql-jdbc', moduleName: 'com.guicedee.services.mssql'},
-                    'JDBC (generic)': {groupId: 'com.guicedee.services', artifactId: 'jdbc', moduleName: 'com.guicedee.services.jdbc'},
-                'MongoDB': {groupId: 'com.guicedee', artifactId: 'persistence', moduleName: 'com.guicedee.persistence'},
-                'Cassandra': {groupId: 'com.guicedee', artifactId: 'persistence', moduleName: 'com.guicedee.persistence'},
-                'Redis': {groupId: 'com.guicedee', artifactId: 'vertx', moduleName: 'com.guicedee.vertx'},
-                    'RabbitMQ': {groupId: 'com.guicedee', artifactId: 'rabbitmq', moduleName: 'com.guicedee.rabbitmq'},
-                    'Kafka': {groupId: 'com.guicedee', artifactId: 'kafka', moduleName: 'com.guicedee.kafka'},
-                    'IBM MQ': {groupId: 'com.guicedee', artifactId: 'ibmmq', moduleName: 'com.guicedee.ibmmq'},
-                    'GraphQL': {groupId: 'com.guicedee', artifactId: 'graphql', moduleName: 'com.guicedee.vertx.graphql'},
-                    'Hazelcast': {groupId: 'com.guicedee', artifactId: 'hazelcast', moduleName: 'com.guicedee.guicedhazelcast'},
-                    'Vert.x clustering (Hazelcast)': {groupId: 'com.guicedee', artifactId: 'hazelcast', moduleName: 'com.guicedee.guicedhazelcast'},
-                    'EhCache': {groupId: 'com.guicedee.services', artifactId: 'ehcache', moduleName: 'com.guicedee.services.ehcache'},
-                    'OAuth2 / OIDC': {groupId: 'com.guicedee', artifactId: 'auth', moduleName: 'com.guicedee.auth'},
-                    'JWT': {groupId: 'com.guicedee', artifactId: 'auth', moduleName: 'com.guicedee.auth'},
-                    'ABAC': {groupId: 'com.guicedee', artifactId: 'auth', moduleName: 'com.guicedee.auth'},
-                    'OTP / TOTP / HOTP': {groupId: 'com.guicedee', artifactId: 'auth', moduleName: 'com.guicedee.auth'},
-                    'Property File': {groupId: 'com.guicedee', artifactId: 'auth', moduleName: 'com.guicedee.auth'},
-                    'LDAP': {groupId: 'com.guicedee', artifactId: 'auth', moduleName: 'com.guicedee.auth'},
-                    'htpasswd': {groupId: 'com.guicedee', artifactId: 'auth', moduleName: 'com.guicedee.auth'},
-                    'htdigest': {groupId: 'com.guicedee', artifactId: 'auth', moduleName: 'com.guicedee.auth'},
-                    'Health': {groupId: 'com.guicedee', artifactId: 'health', moduleName: 'com.guicedee.health'},
-                    'Config': {groupId: 'com.guicedee.microprofile', artifactId: 'config', moduleName: 'com.guicedee.microprofile.config'},
-                    'Metrics': {groupId: 'com.guicedee', artifactId: 'metrics', moduleName: 'com.guicedee.metrics'},
-                    'Telemetry': {groupId: 'com.guicedee', artifactId: 'telemetry', moduleName: 'com.guicedee.telemetry'},
-                    'Fault Tolerance': {groupId: 'com.guicedee', artifactId: 'fault-tolerance', moduleName: 'com.guicedee.faulttolerance'},
-                    'Mail Client': {groupId: 'com.guicedee', artifactId: 'mail', moduleName: 'com.guicedee.mail'},
-                    'Cerial': {groupId: 'com.guicedee', artifactId: 'cerial', moduleName: 'com.guicedee.cerial'},
-                    'Service Registry': {groupId: 'com.guicedee', artifactId: 'service-registry', moduleName: 'com.guicedee.service.registry'},
-                    'Service Discovery': {groupId: 'com.guicedee', artifactId: 'service-discovery', moduleName: 'com.guicedee.vertx.servicediscovery'},
-                    'Consul': {groupId: 'com.guicedee', artifactId: 'consul', moduleName: 'com.guicedee.consul'},
-                    'Consul Service Resolver': {groupId: 'com.guicedee', artifactId: 'consul-service-resolver', moduleName: 'com.guicedee.consul.resolver'},
-                    'Runtime Autoconfigure': {groupId: 'com.guicedee', artifactId: 'runtime-autoconfigure', moduleName: 'com.guicedee.runtime.autoconfigure'},
-                    'TestContainers': {groupId: 'com.guicedee.services', artifactId: 'testcontainers', moduleName: 'com.guicedee.services.testcontainers'}
+                    'Firebase Admin': {groupId: 'guiced.net.services', artifactId: 'firebase-admin', moduleName: 'firebase.admin'},
+                    'Commercetools SDK': {groupId: 'guiced.net.services', artifactId: 'commercetools', moduleName: 'commercetools.sdk.java.api'},
+                    'REST Services': {groupId: 'guiced.net', artifactId: 'rest', moduleName: 'com.guicedee.rest'},
+                    'REST Client': {groupId: 'guiced.net', artifactId: 'rest-client', moduleName: 'com.guicedee.rest.client'},
+                    'WebSockets': {groupId: 'guiced.net', artifactId: 'websockets', moduleName: 'com.guicedee.vertx.sockets'},
+                    'OpenAPI + Swagger UI': {groupId: 'guiced.net', artifactId: 'openapi', moduleName: 'com.guicedee.openapi'},
+                    'Web Services (SOAP)': {groupId: 'guiced.net', artifactId: 'web-services', moduleName: 'com.guicedee.webservices'},
+                'HTTP Proxy': {groupId: 'guiced.net', artifactId: 'vertx', moduleName: 'com.guicedee.vertx'},
+                'gRPC': {groupId: 'guiced.net', artifactId: 'vertx', moduleName: 'com.guicedee.vertx'},
+                    'Persistence (Hibernate Reactive)': {groupId: 'guiced.net', artifactId: 'persistence', moduleName: 'com.guicedee.persistence'},
+                    'PostgreSQL': {groupId: 'guiced.net.services', artifactId: 'postgresql', moduleName: 'org.postgresql.jdbc'},
+                    'MySQL': {groupId: 'io.vertx', artifactId: 'vertx-mysql-client', moduleName: 'io.vertx.sql.client.mysql'},
+                    'Oracle': {groupId: 'io.vertx', artifactId: 'vertx-oracle-client', moduleName: 'io.vertx.sql.client.oracle'},
+                    'DB2': {groupId: 'io.vertx', artifactId: 'vertx-db2-client', moduleName: 'io.vertx.sql.client.db2'},
+                    'SQL Server': {groupId: 'guiced.net.services', artifactId: 'mssql-jdbc', moduleName: 'com.microsoft.sqlserver.jdbc'},
+                    'JDBC (generic)': {groupId: 'guiced.net', artifactId: 'persistence', moduleName: 'com.guicedee.persistence'},
+                'MongoDB': {groupId: 'guiced.net', artifactId: 'persistence', moduleName: 'com.guicedee.persistence'},
+                'Cassandra': {groupId: 'guiced.net', artifactId: 'persistence', moduleName: 'com.guicedee.persistence'},
+                'Redis': {groupId: 'guiced.net', artifactId: 'vertx', moduleName: 'com.guicedee.vertx'},
+                    'RabbitMQ': {groupId: 'guiced.net', artifactId: 'rabbitmq', moduleName: 'com.guicedee.rabbit'},
+                    'Kafka': {groupId: 'guiced.net', artifactId: 'kafka', moduleName: 'com.guicedee.kafka'},
+                    'IBM MQ': {groupId: 'guiced.net', artifactId: 'ibmmq', moduleName: 'com.guicedee.ibmmq'},
+                    'GraphQL': {groupId: 'guiced.net', artifactId: 'graphql', moduleName: 'com.guicedee.vertx.graphql'},
+                    'Hazelcast': {groupId: 'guiced.net', artifactId: 'hazelcast', moduleName: 'com.guicedee.guicedhazelcast'},
+                    'Vert.x clustering (Hazelcast)': {groupId: 'guiced.net', artifactId: 'hazelcast', moduleName: 'com.guicedee.guicedhazelcast'},
+                    'EhCache': {groupId: 'guiced.net.services', artifactId: 'ehcache', moduleName: 'com.ehcache'},
+                    'OAuth2 / OIDC': {groupId: 'io.vertx', artifactId: 'vertx-auth-oauth2', moduleName: 'io.vertx.auth.oauth2'},
+                    'JWT': {groupId: 'guiced.net', artifactId: 'jwt', moduleName: 'com.guicedee.microprofile.jwt'},
+                    'ABAC': {groupId: 'io.vertx', artifactId: 'vertx-auth-abac', moduleName: 'io.vertx.auth.abac'},
+                    'OTP / TOTP / HOTP': {groupId: 'io.vertx', artifactId: 'vertx-auth-otp', moduleName: 'io.vertx.auth.otp'},
+                    'Property File': {groupId: 'io.vertx', artifactId: 'vertx-auth-properties', moduleName: 'io.vertx.auth.properties'},
+                    'LDAP': {groupId: 'io.vertx', artifactId: 'vertx-auth-ldap', moduleName: 'io.vertx.auth.ldap'},
+                    'htpasswd': {groupId: 'io.vertx', artifactId: 'vertx-auth-htpasswd', moduleName: 'io.vertx.auth.htpasswd'},
+                    'htdigest': {groupId: 'io.vertx', artifactId: 'vertx-auth-htdigest', moduleName: 'io.vertx.auth.htdigest'},
+                    'Health': {groupId: 'guiced.net', artifactId: 'health', moduleName: 'com.guicedee.health'},
+                    'Config': {groupId: 'guiced.net', artifactId: 'config', moduleName: 'com.guicedee.microprofile.config'},
+                    'Metrics': {groupId: 'guiced.net', artifactId: 'metrics', moduleName: 'com.guicedee.metrics'},
+                    'Telemetry': {groupId: 'guiced.net', artifactId: 'telemetry', moduleName: 'com.guicedee.telemetry'},
+                    'Fault Tolerance': {groupId: 'guiced.net', artifactId: 'fault-tolerance', moduleName: 'com.guicedee.faulttolerance'},
+                    'Mail Client': {groupId: 'guiced.net', artifactId: 'mail-client', moduleName: 'com.guicedee.mailclient'},
+                    'Cerial': {groupId: 'guiced.net', artifactId: 'cerial', moduleName: 'com.guicedee.cerial'},
+                    'Service Registry': {groupId: 'guiced.net', artifactId: 'service-registry', moduleName: 'com.guicedee.service.registry'},
+                    'Service Discovery': {groupId: 'guiced.net', artifactId: 'service-discovery', moduleName: 'com.guicedee.vertx.servicediscovery'},
+                    'Consul': {groupId: 'guiced.net', artifactId: 'consul', moduleName: 'com.guicedee.consul'},
+                    'Consul Service Resolver': {groupId: 'guiced.net', artifactId: 'consul-service-resolver', moduleName: 'com.guicedee.consul.resolver'},
+                    'Runtime Autoconfigure': {groupId: 'guiced.net', artifactId: 'runtime-autoconfigure', moduleName: 'com.guicedee.runtime.autoconfigure'},
+                    'TestContainers': {groupId: 'guiced.net.services', artifactId: 'testcontainers', moduleName: 'org.testcontainers'}
                 };
                 
                 """);
@@ -130,7 +130,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                 getSelectedDeps(): {groupId: string, artifactId: string, moduleName: string}[] {
                     const seen = new Set<string>(['inject']);
                     const deps: {groupId: string, artifactId: string, moduleName: string}[] = [
-                        {groupId: 'com.guicedee', artifactId: 'inject', moduleName: 'com.guicedee.guicedinjection'}
+                        {groupId: 'guiced.net', artifactId: 'inject', moduleName: 'com.guicedee.guicedinjection'}
                     ];
                     for (const name of this.selectedModules) {
                         const dep = this.moduleMap[name];
@@ -186,8 +186,8 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                     <dependencyManagement>
                         <dependencies>
                             <dependency>
-                                <groupId>com.guicedee</groupId>
-                                <artifactId>guicedee-bom</artifactId>
+                                <groupId>guiced.net</groupId>
+                                <artifactId>bom</artifactId>
                                 <version>\\${guicedee.version}</version>
                                 <type>pom</type>
                                 <scope>import</scope>
@@ -236,7 +236,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                 }
 
                 dependencies {
-                    implementation(platform("com.guicedee:guicedee-bom:2.6.0"))
+                    implementation(platform("guiced.net:bom:2.6.0"))
                 ${depLines}${this.getNativeGradleDeps()}${this.getKotlinGradleDeps()}
                 }${this.getNativeGradleTask()}
                 ${this.isKotlin() ? this.kotlinGradleTasks.replaceAll('@MODULE@', this.artifactId.replace(/-/g, '.')) : ''}`;

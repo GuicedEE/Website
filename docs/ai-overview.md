@@ -12,7 +12,7 @@ The linked module documents contain source README instructions, dependencies, mo
 
 Use JDK 25. The [App Builder](https://guicedee.com/builder) and [IntelliJ plugin](https://plugins.jetbrains.com/plugin/31112) generate Java or Kotlin applications with Maven or Gradle, module descriptors, selected integrations, and packaging configuration. Choose JVM, application jlink, or GraalVM Native Image according to the deployment target. The [end-to-end guide](https://guicedee.com/guides/end-to-end.md) and [integration examples](https://github.com/GuicedEE/Examples) show how to wire the modules into an application.
 
-Import `com.guicedee:guicedee-bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, for example `com.guicedee:rest`. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
+Install the `guiced.net` components in a local Maven repository to use this source version. Import `guiced.net:bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, for example `guiced.net:rest`. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
 
 ```java
 import com.guicedee.guicedinjection.GuiceApplication;
@@ -62,11 +62,11 @@ Service Registry manages named services, resolution and health. Service Discover
 
 ## Kotlin
 
-`com.guicedee:kotlin` provides coroutine integration over the normal GuicedEE lifecycle. `GuicedCoroutines.future { ... }` bridges suspending code to Vert.x `Future`; optional Kotlin/Mutiny adapters are separate artifacts. Java and Kotlin share the same Guice injector, REST annotations, JPMS model and integrations. A `suspend` function is not automatically a registered REST endpoint: use the documented adapter boundary. The Kotlin sources list public extension functions and coroutine helpers.
+`guiced.net:kotlin` provides coroutine integration over the normal GuicedEE lifecycle. `GuicedCoroutines.future { ... }` bridges suspending code to Vert.x `Future`; optional Kotlin/Mutiny adapters are separate artifacts. Java and Kotlin share the same Guice injector, REST annotations, JPMS model and integrations. A `suspend` function is not automatically a registered REST endpoint: use the documented adapter boundary. The Kotlin sources list public extension functions and coroutine helpers.
 
 ## Firebase, Commercetools and modular library services
 
-`com.guicedee.modules.services:firebase-admin` exposes `firebase.admin`: Firebase Auth, Messaging and Firestore APIs in a grouped JPMS module. `com.guicedee.modules.services:commercetools` exposes `commercetools.sdk.java.api`: commerce API and GraphQL models, RMF and HTTP integration. Use upstream client APIs with externalized credentials and documented lifecycle cleanup.
+`guiced.net.services:firebase-admin` exposes `firebase.admin`: Firebase Auth, Messaging and Firestore APIs in a grouped JPMS module. `guiced.net.services:commercetools` exposes `commercetools.sdk.java.api`: commerce API and GraphQL models, RMF and HTTP integration. Use upstream client APIs with externalized credentials and documented lifecycle cleanup.
 
 The Commercetools path uses Jackson 3 core/databind; do not add Jackson 2 core/databind to fix resolution. Zstd JNI and Okio services provide corrected modular dependencies. Services also cover Guice extensions, Apache Commons/CXF/POI, database drivers, Hibernate, caching, JNI, Jakarta, security, messaging, MicroProfile, and Vert.x adapters. The library-service inventory lists every selected reactor artifact and its upstream dependencies.
 

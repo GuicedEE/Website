@@ -86,7 +86,7 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
         usageContent.add(codeBlockWithTitle("Using a service module",
                 "<!-- Just add the dependency — version comes from the BOM -->\n" +
                         "<dependency>\n" +
-                        "    <groupId>com.guicedee.modules.services</groupId>\n" +
+                        "    <groupId>guiced.net.services</groupId>\n" +
                         "    <artifactId>postgresql</artifactId>\n" +
                         "</dependency>"));
 
@@ -94,7 +94,7 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
                 "module my.app {\n" +
                         "    requires com.guicedee.guicedinjection;\n" +
                         "    // Service modules export their JPMS packages\n" +
-                        "    requires io.vertx.client.sql.pg;\n" +
+                        "    requires org.postgresql.jdbc;\n" +
                         "}"));
 
         var note = bodyText("Service modules handle the JPMS packaging so you don't have to. " +

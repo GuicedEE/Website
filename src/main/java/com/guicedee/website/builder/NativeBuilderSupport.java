@@ -29,13 +29,13 @@ public final class NativeBuilderSupport {
 
                 getNativePomDeps(): string {
                     return this.isNative() ? `
-                        <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>2.6.0</version></dependency>
+                        <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.6.0</version></dependency>
                         <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>` : '';
                 }
 
                 getNativeGradleDeps(): string {
                     return this.isNative() ? `
-                    implementation("com.guicedee:native-image:2.6.0")
+                    implementation("guiced.net:native-image:2.6.0")
                     compileOnly("org.graalvm.sdk:nativeimage:25.0.4.1")` : '';
                 }
 

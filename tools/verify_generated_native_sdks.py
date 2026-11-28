@@ -132,7 +132,7 @@ def metadata():
         if sha(jar) != entry['sha256']:
             raise RuntimeError('SDK changed after tracing: ' + str(jar))
         artifact = jar.name.removesuffix('-2.6.0.jar')
-        dest = repository / 'com/guicedee/modules/services' / artifact / '2.6.0' / jar.name
+        dest = repository / 'guiced/net/services' / artifact / '2.6.0' / jar.name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(jar, dest)
         with zipfile.ZipFile(jar) as archive:

@@ -23,18 +23,18 @@ BASE = 'https://guicedee.com'
 DEV_SUITE = 'https://github.com/GuicedEE/DevelopmentSuite'
 PROFILES = ('guicedee-boms', 'services', 'guicedee', 'guicedee-native')
 COMPONENT_DESCRIPTIONS = {
-    'com.guicedee.microprofile:jwt': 'Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.',
-    'com.guicedee:cdi': 'Optional Jakarta CDI compatibility bridge for the Guice runtime.',
-    'com.guicedee:runtime-autoconfigure': 'Detects the deployment platform and supplies runtime defaults.',
-    'com.guicedee:service-registry': 'Registers and resolves named services with health-aware selection.',
-    'com.guicedee.modules.services:apache-poi': 'Modular Apache POI APIs for Microsoft Office documents.',
-    'com.guicedee.modules.services:cloudevents': 'JPMS wrapper for the CloudEvents Java SDK.',
-    'com.guicedee.modules.services:ehcache': 'Modular Ehcache provider for JCache.',
-    'com.guicedee.modules.services:guice': 'GuicedEE fork of Google Guice with JPMS support and extension SPIs.',
-    'com.guicedee.modules.services:hazelcast-hibernate': 'Hazelcast integration for Hibernate caching.',
-    'com.guicedee.modules.services:hibernate-core': 'Modular Hibernate ORM with native-image metadata.',
-    'com.guicedee.modules.services:hibernate-jcache': 'Modular Hibernate integration for JCache.',
-    'com.guicedee.modules.services:hibernate-validator': 'Modular Hibernate Validator for Jakarta Bean Validation.',
+    'guiced.net:jwt': 'Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.',
+    'guiced.net:cdi': 'Optional Jakarta CDI compatibility bridge for the Guice runtime.',
+    'guiced.net:runtime-autoconfigure': 'Detects the deployment platform and supplies runtime defaults.',
+    'guiced.net:service-registry': 'Registers and resolves named services with health-aware selection.',
+    'guiced.net.services:apache-poi': 'Modular Apache POI APIs for Microsoft Office documents.',
+    'guiced.net.services:cloudevents': 'JPMS wrapper for the CloudEvents Java SDK.',
+    'guiced.net.services:ehcache': 'Modular Ehcache provider for JCache.',
+    'guiced.net.services:guice': 'GuicedEE fork of Google Guice with JPMS support and extension SPIs.',
+    'guiced.net.services:hazelcast-hibernate': 'Hazelcast integration for Hibernate caching.',
+    'guiced.net.services:hibernate-core': 'Modular Hibernate ORM with native-image metadata.',
+    'guiced.net.services:hibernate-jcache': 'Modular Hibernate integration for JCache.',
+    'guiced.net.services:hibernate-validator': 'Modular Hibernate Validator for Jakarta Bean Validation.',
 }
 
 

@@ -252,7 +252,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         }"""));
 
         return buildSection("Injection & Lifecycle", "The foundation of everything",
-                "com.guicedee:inject — ClassGraph or SPI discovery, Guice DI, and deterministic lifecycle hooks.",
+                "guiced.net:inject — ClassGraph or SPI discovery, Guice DI, and deterministic lifecycle hooks.",
                 true, content);
     }
 
@@ -289,7 +289,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         }"""));
 
         return buildSection("HTTP Server", "Reactive by nature",
-                "com.guicedee:web — Vert.x 5 HTTP/HTTPS server with Router and BodyHandler.", false, content);
+                "guiced.net:web — Vert.x 5 HTTP/HTTPS server with Router and BodyHandler.", false, content);
     }
 
     private WaStack<?> buildHttpProxyCapability()
@@ -325,7 +325,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         }"""));
 
         return buildSection("HTTP Proxy", "Reverse proxy made simple",
-                "com.guicedee:vertx + io.vertx:vertx-http-proxy — Vert.x 5 reverse proxy with interceptors, caching, and WebSocket support.", false, content);
+                "guiced.net:vertx + io.vertx:vertx-http-proxy — Vert.x 5 reverse proxy with interceptors, caching, and WebSocket support.", false, content);
     }
 
     private WaStack<?> buildServiceDiscoveryCapability()
@@ -357,7 +357,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                                 .setServer(serviceAddress));"""));
 
         content.add(headingText("h3", "m", "Resolve a REST client by service name"));
-        content.add(bodyText("For a typed GuicedEE REST client, add com.guicedee:rest-client and com.guicedee:service-registry. Register the service URL, then refer to its name from @Endpoint. This registry lookup is separate from the Vert.x address resolver shown above.", "m"));
+        content.add(bodyText("For a typed GuicedEE REST client, add guiced.net:rest-client and guiced.net:service-registry. Register the service URL, then refer to its name from @Endpoint. This registry lookup is separate from the Vert.x address resolver shown above.", "m"));
         content.add(codeBlockWithTitle("Register the service · package-info.java",
                 """
                         @RegisteredService(name = "inventory-api",
@@ -377,7 +377,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.add(bodyText("The REST client resolves the named URL through the registry. Return or compose the Uni to execute the request. A bare registered name can also be used; full URLs pass through unchanged.", "s"));
 
         return buildSection("Service Discovery", "Client-side service resolution",
-                "com.guicedee:service-discovery — Vert.x Service Resolver with Kubernetes and DNS SRV backends, pluggable providers, and round-robin load balancing.", false, content);
+                "guiced.net:service-discovery — Vert.x Service Resolver with Kubernetes and DNS SRV backends, pluggable providers, and round-robin load balancing.", false, content);
     }
 
     private WaStack<?> buildRuntimeAutoconfigureCapability()
@@ -408,7 +408,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         runtimeInfo.getHostname();    // pod/container hostname"""));
 
         return buildSection("Runtime Autoconfigure", "Cloud-aware from the first request",
-                "com.guicedee:runtime-autoconfigure — zero-config cloud platform detection SPI with providers for Azure, AWS, GCP, DigitalOcean, and Kubernetes.", false, content);
+                "guiced.net:runtime-autoconfigure — zero-config cloud platform detection SPI with providers for Azure, AWS, GCP, DigitalOcean, and Kubernetes.", false, content);
     }
 
     private WaStack<?> buildRedisCapability()
@@ -473,7 +473,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                                 .onSuccess(v -> log.info("value = {}", v));"""));
 
         return buildSection("Redis", "High-performance key-value store",
-                "com.guicedee:vertx + io.vertx:vertx-redis-client — Vert.x 5 Redis client with annotation-driven config, pooling, clustering, TLS, pub/sub, and full environment variable support.", false, content);
+                "guiced.net:vertx + io.vertx:vertx-redis-client — Vert.x 5 Redis client with annotation-driven config, pooling, clustering, TLS, pub/sub, and full environment variable support.", false, content);
     }
 
     private WaStack<?> buildRestCapability()
@@ -526,7 +526,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.add(note);
 
         return buildSection("REST (JAX-RS)", "Standard annotations, zero registration",
-                "com.guicedee:rest — Jakarta REST adapter for Vert.x 5.", true, content);
+                "guiced.net:rest — Jakarta REST adapter for Vert.x 5.", true, content);
     }
 
     private WaStack<?> buildRestClientCapability()
@@ -588,7 +588,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             .send();"""));
 
         return buildSection("REST Client", "Typed, reactive, annotation-driven",
-                "com.guicedee:rest-client — outbound HTTP calls with @Endpoint, @EndpointSecurity, and Uni<R>.",
+                "guiced.net:rest-client — outbound HTTP calls with @Endpoint, @EndpointSecurity, and Uni<R>.",
                 false, content);
     }
 
@@ -701,9 +701,9 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
         content.add(codeBlockWithTitle("Nimbus for modular OAuth2/OIDC and DPoP applications",
                 """
-                        <!-- Import com.guicedee:guicedee-bom:2.6.0 in dependencyManagement -->
+                        <!-- Import guiced.net:bom:2.6.0 in dependencyManagement -->
                         <dependency>
-                            <groupId>com.guicedee.modules.services</groupId>
+                            <groupId>guiced.net.services</groupId>
                             <artifactId>oauth2-oidc-sdk</artifactId>
                         </dependency>
 
@@ -727,7 +727,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.add(codeBlockWithTitle("Compile a modular Keycloak provider against Jackson 3",
                 """
                         <dependency>
-                            <groupId>com.guicedee.modules.services</groupId>
+                            <groupId>guiced.net.services</groupId>
                             <artifactId>keycloak-api</artifactId>
                             <scope>provided</scope>
                         </dependency>
@@ -938,7 +938,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             });"""));
 
         return buildSection("Persistence", "Reactive SQL, document, and wide-column databases",
-                "com.guicedee:persistence — Hibernate Reactive on Vert.x SQL Client + MongoDB + Cassandra.", false, content);
+                "guiced.net:persistence — Hibernate Reactive on Vert.x SQL Client + MongoDB + Cassandra.", false, content);
     }
 
     private WaStack<?> buildWebSocketCapability()
@@ -959,14 +959,14 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.add(grid);
 
         return buildSection("WebSockets", "Real-time communication",
-                "com.guicedee:websockets — RFC 6455 with action-based routing and group management.", true, content);
+                "guiced.net:websockets — RFC 6455 with action-based routing and group management.", true, content);
     }
 
     private WaStack<?> buildClusteringCapability()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
-        content.add(bodyText("Adding com.guicedee:hazelcast alone does not start a member or client. " +
+        content.add(bodyText("Adding guiced.net:hazelcast alone does not start a member or client. " +
                 "Enable the event-bus cluster explicitly with VERTX_CLUSTER_ENABLED=true or intentional server configuration. " +
                 "An explicit false overrides cluster activation; an intentionally requested embedded cache member can still run.", "m"));
         content.add(codeBlockWithTitle("package-info.java — explicit local TCP cluster",
@@ -1003,7 +1003,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         # HAZELCAST_CLIENT_ENABLED=false
                         """));
         content.add(bodyText("Membership ports and event-bus ports are separate. Use reachable bind and advertised addresses " +
-                "when nodes run on different hosts; these loopback values are for local examples. Add com.guicedee:hazelcast " +
+                "when nodes run on different hosts; these loopback values are for local examples. Add guiced.net:hazelcast " +
                 "and requires com.guicedee.guicedhazelcast. Keep one server annotation per assembled application. " +
                 "Cache-only applications use startLocal=true, clustered=false, and joinType=NONE.", "m"));
 
@@ -1174,7 +1174,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.add(ibmmqSection);
 
         return buildSection("Messaging", "Event-driven architecture — RabbitMQ, Kafka, and IBM MQ",
-                "com.guicedee:rabbitmq · com.guicedee:kafka · com.guicedee:ibmmq — three messaging integrations, all annotation-driven.", false, content);
+                "guiced.net:rabbitmq · guiced.net:kafka · guiced.net:ibmmq — three messaging integrations, all annotation-driven.", false, content);
     }
 
     private WaStack<?> buildObservabilityCapability()
@@ -1189,22 +1189,22 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.add(featureCardWithCoordinate("Health — /health",
                 "@Liveness, @Readiness, @Startup checks. Configurable paths. 2-second timeout per check. " +
                         "Kubernetes probe-ready.",
-                "com.guicedee:health"));
+                "guiced.net:health"));
 
         grid.add(featureCardWithCoordinate("Metrics — Prometheus",
                 "@Counted, @Timed, @Gauge annotations. Dropwizard Metrics backend. " +
                         "Prometheus scrape endpoint + Graphite reporting.",
-                "com.guicedee:metrics"));
+                "guiced.net:metrics"));
 
         grid.add(featureCardWithCoordinate("Telemetry — OTLP",
                 "@Trace and @SpanAttribute for distributed tracing. OTLP export to Tempo, Jaeger. " +
                         "Uni-aware span completion. Log4j2 correlation.",
-                "com.guicedee:guiced-telemetry"));
+                "guiced.net:telemetry"));
 
         grid.add(featureCardWithCoordinate("OpenAPI — /openapi.json",
                 "OpenAPI 3.1 spec generated from JAX-RS annotations. " +
                         "Swagger UI at /swagger/ with zero code.",
-                "com.guicedee:openapi"));
+                "guiced.net:openapi"));
 
         content.add(grid);
 
@@ -1325,7 +1325,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.add(note);
 
         return buildSection("Configuration", "Annotations → Env vars → SPI hooks",
-                "com.guicedee.microprofile:config — MicroProfile Config via SmallRye.", false, content);
+                "guiced.net:config — MicroProfile Config via SmallRye.", false, content);
     }
 
     private WaStack<?> buildFaultToleranceCapability()
@@ -1364,7 +1364,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.add(grid);
 
         return buildSection("Fault Tolerance", "Production resilience, zero effort",
-                "com.guicedee:fault-tolerance — MicroProfile Fault Tolerance via Guice AOP.", true, content);
+                "guiced.net:fault-tolerance — MicroProfile Fault Tolerance via Guice AOP.", true, content);
     }
 
     private WaStack<?> buildModularSdkPreview()
@@ -1375,9 +1375,9 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         sdkGrid.setMinColumnSize("16rem");
         sdkGrid.setGap(PageSize.Small);
         sdkGrid.add(featureCard("Firebase Admin",
-                "com.guicedee.modules.services:firebase-admin exposes firebase.admin and groups the Google SDK dependency closure for Auth, Messaging and Firestore. Firebase can be used independently of Commercetools.", "2.6.0"));
+                "guiced.net.services:firebase-admin exposes firebase.admin and groups the Google SDK dependency closure for Auth, Messaging and Firestore. Firebase can be used independently of Commercetools.", "2.6.0"));
         sdkGrid.add(featureCard("Commercetools API and GraphQL client",
-                "com.guicedee.modules.services:commercetools exposes commercetools.sdk.java.api, including GraphQL request/response models, RMF and HTTP integration. This supplies the commerce SDK client, not a GraphQL server.", "2.6.0"));
+                "guiced.net.services:commercetools exposes commercetools.sdk.java.api, including GraphQL request/response models, RMF and HTTP integration. This supplies the commerce SDK client, not a GraphQL server.", "2.6.0"));
         sdkGrid.add(featureCard("Shared dependencies and Jackson 3",
                 "Commercetools uses external modular Netty, SLF4J, Bouncy Castle, Javassist, Commons, Failsafe, Java Money and Reactive Streams. Jackson 3 core/databind and shared annotations are external; its resolved graph contains no Jackson 2 core/databind. Firebase's private dependency closure is separate.", "Modular libraries"));
         sdkGrid.add(featureCard("Zstd and Okio wrappers",

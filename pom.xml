@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
     <modelVersion>4.1.0</modelVersion>
 
-    <groupId>com.guicedee</groupId>
+    <groupId>guiced.net</groupId>
     <artifactId>website</artifactId>
     <version>2.6.0</version>
     <packaging>jar</packaging>
@@ -35,7 +35,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>client</artifactId>
         </dependency>
         <dependency>
@@ -86,40 +86,40 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>client</artifactId>
                 <version>${guicedee.website.build.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>inject</artifactId>
                 <version>${guicedee.website.build.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>vertx</artifactId>
                 <version>${guicedee.website.build.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>web</artifactId>
                 <version>${guicedee.website.build.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.guicedee.modules.representations</groupId>
+                <groupId>guiced.net.representations</groupId>
                 <artifactId>json-representation</artifactId>
                 <version>${guicedee.website.build.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <version>${guicedee.bom.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
@@ -214,12 +214,12 @@
                 </executions>
                 <dependencies>
                     <dependency>
-                        <groupId>com.guicedee</groupId>
+                        <groupId>guiced.net</groupId>
                         <artifactId>inject</artifactId>
                         <version>${guicedee.website.build.version}</version>
                     </dependency>
                     <dependency>
-                        <groupId>com.guicedee</groupId>
+                        <groupId>guiced.net</groupId>
                         <artifactId>client</artifactId>
                         <version>${guicedee.website.build.version}</version>
                     </dependency>
