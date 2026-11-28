@@ -239,15 +239,15 @@ and nginx by image digest. It compiles the GuicedEE runtime and JWebMP generator
 modules from one pinned DevelopmentSuite commit to keep the ClassGraph and JSON
 APIs aligned.
 
-Configure these [repository Actions settings](https://github.com/GuicedEE/Website/settings/secrets/actions)
-before enabling deployment.
+Configure the repository variables and `production` environment secrets in
+[GitHub Actions settings](https://github.com/GuicedEE/Website/settings/secrets/actions).
 
 | Kind | Name | Value |
 | --- | --- | --- |
-| Variable | `MAVEN_PACKAGES_USERNAME` | GitHub account for the package-read token |
-| Secret | `MAVEN_PACKAGES_TOKEN` | Classic PAT with `read:packages` and access to `GuicedEE/Packages` |
-| Variable | `DOCKERHUB_USERNAME` | Docker Hub account with push access to `gedmarc/guicedee-website` |
-| Secret | `DOCKERHUB_PAT` | Docker Hub access token with write permission for that repository |
+| Repository variable | `MAVEN_PACKAGES_USERNAME` | GitHub account for the package-read token |
+| Production secret | `MAVEN_PACKAGES_TOKEN` | Classic PAT with `read:packages` and access to `GuicedEE/Packages` |
+| Repository variable | `DOCKERHUB_USERNAME` | Docker Hub account with push access to `gedmarc/guicedee-website` |
+| Production secret | `DOCKER_HUB_PAT` | Docker Hub access token with write permission for that repository |
 
 Set `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` as variables
 on the GitHub `production` environment and restrict deployments to `master`.

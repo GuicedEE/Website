@@ -25,6 +25,9 @@ jobs:
     if: github.repository == 'GuicedEE/Website' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    environment:
+      name: production
+      deployment: false
     permissions:
       contents: read
     outputs:
@@ -84,7 +87,7 @@ jobs:
           MAVEN_PACKAGES_TOKEN: ${{ secrets.MAVEN_PACKAGES_TOKEN }}
         run: |
           : "${MAVEN_PACKAGES_USERNAME:?Set the MAVEN_PACKAGES_USERNAME repository variable}"
-          : "${MAVEN_PACKAGES_TOKEN:?Set the MAVEN_PACKAGES_TOKEN repository secret}"
+          : "${MAVEN_PACKAGES_TOKEN:?Set the MAVEN_PACKAGES_TOKEN production environment secret}"
           bash tools/install-website-build-dependencies.sh development-suite
           mvn -B -ntp --settings .github/maven-settings.xml \
             -Dwebsite.angular.build=false -Djwebmp.angular.docker=false install
@@ -129,12 +132,12 @@ jobs:
         id: publish
         env:
           DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
-          DOCKERHUB_PAT: ${{ secrets.DOCKERHUB_PAT }}
+          DOCKER_HUB_PAT: ${{ secrets.DOCKER_HUB_PAT }}
           IMAGE_TAG: ${{ steps.image.outputs.tag }}
         run: |
           : "${DOCKERHUB_USERNAME:?Set the DOCKERHUB_USERNAME repository variable}"
-          : "${DOCKERHUB_PAT:?Set the DOCKERHUB_PAT repository secret}"
-          printf '%s' "$DOCKERHUB_PAT" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+          : "${DOCKER_HUB_PAT:?Set the DOCKER_HUB_PAT production environment secret}"
+          printf '%s' "$DOCKER_HUB_PAT" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
           trap 'docker logout >/dev/null' EXIT
           docker push "$IMAGE_TAG" | tee "$RUNNER_TEMP/docker-push.log"
           digest=$(awk '$2 == "digest:" {print $3}' "$RUNNER_TEMP/docker-push.log")
