@@ -235,9 +235,10 @@ revision is ready and that the public homepage and `/releases` serve the built
 JavaScript bundle.
 
 The workflow pins GitHub Actions by commit SHA, Maven by release and checksum,
-and nginx by image digest. It compiles the GuicedEE runtime and JWebMP generator
-modules from one pinned DevelopmentSuite commit to keep the ClassGraph and JSON
-APIs aligned.
+and nginx by image digest. It checks out the website and resolves the GuicedEE
+and JWebMP build dependencies from GitHub Packages.
+The `website-ci` profile pins versions `2.6.0-website.1` and `2.0.3-website.1` from the
+compatible sources recorded in [DevelopmentSuite commit `8dae566`](https://github.com/GuicedEE/DevelopmentSuite/commit/8dae566ebfe2360a1ec67e451c3d5445053960df).
 
 Configure the repository variables and `production` environment secrets in
 [GitHub Actions settings](https://github.com/GuicedEE/Website/settings/secrets/actions).
@@ -245,7 +246,7 @@ Configure the repository variables and `production` environment secrets in
 | Kind | Name | Value |
 | --- | --- | --- |
 | Repository variable | `MAVEN_PACKAGES_USERNAME` | GitHub account for the package-read token |
-| Production secret | `MAVEN_PACKAGES_TOKEN` | Classic PAT with `read:packages` and access to `GuicedEE/Packages` |
+| Production secret | `MAVEN_PACKAGES_TOKEN` | Classic PAT with `read:packages` and access to `GuicedEE/Packages` and `JWebMP/Packages` |
 | Repository variable | `DOCKERHUB_USERNAME` | Docker Hub account with push access to `gedmarc/guicedee-website` |
 | Production secret | `DOCKER_HUB_PAT` | Docker Hub access token with write permission for that repository |
 

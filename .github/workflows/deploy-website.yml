@@ -40,23 +40,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out build dependencies
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: GuicedEE/DevelopmentSuite
-          ref: 8dae566ebfe2360a1ec67e451c3d5445053960df
-          path: development-suite
-          persist-credentials: false
-
-      - name: Fetch pinned build modules
-        working-directory: development-suite
-        run: |
-          git submodule update --init --depth 1 --jobs 4 -- \
-            GuicedEE/{client,inject,representations,vertx,web} \
-            JWebMP/{bom,parent,testlib,client,core,vertx} \
-            JWebMP/plugins/{tsclient,weather-icons,angular,easing,fontawesome,fontawesome-pro,webawesome,webawesome-pro,prism,markdown}
-          git -C GuicedEE/representations submodule update --init --depth 1 -- json
-
       - name: Set up Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -88,8 +71,7 @@ jobs:
         run: |
           : "${MAVEN_PACKAGES_USERNAME:?Set the MAVEN_PACKAGES_USERNAME repository variable}"
           : "${MAVEN_PACKAGES_TOKEN:?Set the MAVEN_PACKAGES_TOKEN production environment secret}"
-          bash tools/install-website-build-dependencies.sh development-suite
-          mvn -B -ntp --settings .github/maven-settings.xml \
+          mvn -B -ntp --settings .github/maven-settings.xml -Pwebsite-ci \
             -Dwebsite.angular.build=false -Djwebmp.angular.docker=false install
 
       - name: Build Angular site
@@ -138,6 +120,7 @@ jobs:
           : "${DOCKERHUB_USERNAME:?Set the DOCKERHUB_USERNAME repository variable}"
           : "${DOCKER_HUB_PAT:?Set the DOCKER_HUB_PAT production environment secret}"
           printf '%s' "$DOCKER_HUB_PAT" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+          unset DOCKER_HUB_PAT
           trap 'docker logout >/dev/null' EXIT
           docker push "$IMAGE_TAG" | tee "$RUNNER_TEMP/docker-push.log"
           digest=$(awk '$2 == "digest:" {print $3}' "$RUNNER_TEMP/docker-push.log")
