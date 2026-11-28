@@ -1,0 +1,198 @@
+name: Deploy GuicedEE website
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: guicedee-website-production
+  cancel-in-progress: false
+
+env:
+  IMAGE: docker.io/gedmarc/guicedee-website
+  SITE_URL: https://guicedee.com
+
+jobs:
+  build:
+    name: Build and publish website image
+    if: github.repository == 'GuicedEE/Website' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment:
+      name: production
+      deployment: false
+    permissions:
+      contents: read
+    outputs:
+      digest: ${{ steps.publish.outputs.digest }}
+      bundle: ${{ steps.image.outputs.bundle }}
+      bundle_sha256: ${{ steps.image.outputs.bundle_sha256 }}
+    steps:
+      - name: Check out website
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out build dependencies
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: GuicedEE/DevelopmentSuite
+          ref: 8dae566ebfe2360a1ec67e451c3d5445053960df
+          path: development-suite
+          persist-credentials: false
+
+      - name: Fetch pinned build modules
+        working-directory: development-suite
+        run: |
+          git submodule update --init --depth 1 --jobs 4 -- \
+            GuicedEE/{client,inject,representations,vertx,web} \
+            JWebMP/{bom,parent,testlib,client,core,vertx} \
+            JWebMP/plugins/{tsclient,weather-icons,angular,easing,fontawesome,fontawesome-pro,webawesome,webawesome-pro,prism,markdown}
+          git -C GuicedEE/representations submodule update --init --depth 1 -- json
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: oracle
+          java-version: '25'
+          overwrite-settings: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Install Maven
+        run: |
+          archive=apache-maven-4.0.0-rc-7-bin.tar.gz
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://archive.apache.org/dist/maven/maven-4/4.0.0-rc-7/binaries/$archive" -o "$archive"
+          printf '%s  %s\n' '17b886c0ffb7ec225e514afa8179b3143d855d196cfbb4607ece6272a9b4f51501a389438ab6841b393a4b1391a1b714f07f450daba1951f53f732b400338184' "$archive" |
+            sha512sum --check
+          tar -xzf "$archive"
+          echo "$RUNNER_TEMP/apache-maven-4.0.0-rc-7/bin" >> "$GITHUB_PATH"
+
+      - name: Generate Angular project
+        env:
+          MAVEN_PACKAGES_USERNAME: ${{ vars.MAVEN_PACKAGES_USERNAME }}
+          MAVEN_PACKAGES_TOKEN: ${{ secrets.MAVEN_PACKAGES_TOKEN }}
+        run: |
+          : "${MAVEN_PACKAGES_USERNAME:?Set the MAVEN_PACKAGES_USERNAME repository variable}"
+          : "${MAVEN_PACKAGES_TOKEN:?Set the MAVEN_PACKAGES_TOKEN production environment secret}"
+          bash tools/install-website-build-dependencies.sh development-suite
+          mvn -B -ntp --settings .github/maven-settings.xml \
+            -Dwebsite.angular.build=false -Djwebmp.angular.docker=false install
+
+      - name: Build Angular site
+        working-directory: target/webroot/guicedee-website
+        run: |
+          npm install
+          npm run build-prod
+
+      - name: Build and smoke-test nginx image
+        id: image
+        run: |
+          dist=target/webroot/guicedee-website/dist/jwebmp/browser
+          bundle=$(sed -nE 's/.*<script src="(main-[A-Za-z0-9_-]+\.js)".*/\1/p' "$dist/index.html")
+          test -n "$bundle"
+          test -s "$dist/$bundle"
+          bundle_sha256=$(sha256sum "$dist/$bundle" | cut -d ' ' -f 1)
+
+          context=$(mktemp -d)
+          cp src/main/nginx/{Dockerfile,site.conf} "$context/"
+          cp -a "$dist" "$context/browser"
+          image_tag="$IMAGE:sha-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "$image_tag" "$context"
+
+          container=$(docker run --rm --detach --publish 127.0.0.1::80 "$image_tag")
+          trap 'docker stop "$container" >/dev/null' EXIT
+          address=$(docker port "$container" 80/tcp)
+          for route in / /releases; do
+            curl -fsS --retry 5 --retry-connrefused --max-time 10 "http://$address$route" |
+              grep -F "src=\"$bundle\"" >/dev/null
+          done
+          served_sha256=$(curl -fsS --max-time 15 "http://$address/$bundle" | sha256sum | cut -d ' ' -f 1)
+          test "$served_sha256" = "$bundle_sha256"
+          test "$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "http://$address/missing-page")" = 404
+
+          echo "tag=$image_tag" >> "$GITHUB_OUTPUT"
+          echo "bundle=$bundle" >> "$GITHUB_OUTPUT"
+          echo "bundle_sha256=$bundle_sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Push tested image
+        id: publish
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKER_HUB_PAT: ${{ secrets.DOCKER_HUB_PAT }}
+          IMAGE_TAG: ${{ steps.image.outputs.tag }}
+        run: |
+          : "${DOCKERHUB_USERNAME:?Set the DOCKERHUB_USERNAME repository variable}"
+          : "${DOCKER_HUB_PAT:?Set the DOCKER_HUB_PAT production environment secret}"
+          printf '%s' "$DOCKER_HUB_PAT" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+          trap 'docker logout >/dev/null' EXIT
+          docker push "$IMAGE_TAG" | tee "$RUNNER_TEMP/docker-push.log"
+          digest=$(awk '$2 == "digest:" {print $3}' "$RUNNER_TEMP/docker-push.log")
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy to Azure Container Apps
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      id-token: write
+    environment:
+      name: production
+      url: https://guicedee.com
+    steps:
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy immutable image and verify revision
+        env:
+          AZURE_CORE_OUTPUT: none
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          DIGEST: ${{ needs.build.outputs.digest }}
+        run: |
+          app=guicedee-website
+          suffix="sha-${GITHUB_SHA:0:7}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          revision="$app--$suffix"
+          app_args=(--subscription "$AZURE_SUBSCRIPTION_ID" --resource-group DevSites --name "$app")
+          az containerapp update "${app_args[@]}" --image "$IMAGE@$DIGEST" --revision-suffix "$suffix"
+          for _ in {1..30}; do
+            ready_revision=$(az containerapp show "${app_args[@]}" --query properties.latestReadyRevisionName -o tsv)
+            if [[ "$ready_revision" == "$revision" ]]; then
+              printf 'Deployed `%s` with `%s@%s`.\n' "$revision" "$IMAGE" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Expected ready revision $revision, got $ready_revision"
+          exit 1
+
+      - name: Verify public routes and bundle
+        env:
+          BUNDLE: ${{ needs.build.outputs.bundle }}
+          BUNDLE_SHA256: ${{ needs.build.outputs.bundle_sha256 }}
+        run: |
+          curl -fsS --retry 6 --retry-all-errors --max-time 20 "$SITE_URL/" -o "$RUNNER_TEMP/home.html"
+          curl -fsS --retry 6 --retry-all-errors --max-time 20 "$SITE_URL/releases" -o "$RUNNER_TEMP/releases.html"
+          for page in home releases; do
+            grep -F "src=\"$BUNDLE\"" "$RUNNER_TEMP/$page.html" >/dev/null
+          done
+          served_sha256=$(curl -fsS --max-time 30 "$SITE_URL/$BUNDLE" | sha256sum | cut -d ' ' -f 1)
+          test "$served_sha256" = "$BUNDLE_SHA256"

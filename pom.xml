@@ -28,6 +28,7 @@
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <website.angular.build>true</website.angular.build>
         <jwebmp.angular.docker>true</jwebmp.angular.docker>
     </properties>
 
@@ -164,8 +165,8 @@
                 <artifactId>angular-maven-plugin</artifactId>
                 <version>${jwebmp.version}</version>
                 <configuration>
-                    <installDependencies>true</installDependencies>
-                    <buildAngular>true</buildAngular>
+                    <installDependencies>${website.angular.build}</installDependencies>
+                    <buildAngular>${website.angular.build}</buildAngular>
                     <buildDockerImage>${jwebmp.angular.docker}</buildDockerImage>
                     <dockerImageName>gedmarc/guicedee-website:2.6.0</dockerImageName>
                     <dockerBaseImage>nginx:alpine</dockerBaseImage>

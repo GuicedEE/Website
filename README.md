@@ -224,6 +224,43 @@ The public site is a **static Angular SPA served by nginx** — the `angular-mav
 
 > Because `minReplicas` is `0`, the app scales to zero when idle — the first request after a quiet period pays a cold start.
 
+### Automated deployment
+
+[Deploy GuicedEE website](.github/workflows/deploy-website.yml) runs on pushes to
+`master` and can be started from **Actions → Deploy GuicedEE website → Run workflow**
+with `master` selected. It generates the Angular project, builds the production
+bundle, smoke-tests the nginx image and pushes an image tag containing the source
+commit SHA. Azure deploys the image by digest. The workflow checks that the new
+revision is ready and that the public homepage and `/releases` serve the built
+JavaScript bundle.
+
+The workflow pins GitHub Actions by commit SHA, Maven by release and checksum,
+and nginx by image digest. It compiles the GuicedEE runtime and JWebMP generator
+modules from one pinned DevelopmentSuite commit to keep the ClassGraph and JSON
+APIs aligned.
+
+Configure the repository variables and `production` environment secrets in
+[GitHub Actions settings](https://github.com/GuicedEE/Website/settings/secrets/actions).
+
+| Kind | Name | Value |
+| --- | --- | --- |
+| Repository variable | `MAVEN_PACKAGES_USERNAME` | GitHub account for the package-read token |
+| Production secret | `MAVEN_PACKAGES_TOKEN` | Classic PAT with `read:packages` and access to `GuicedEE/Packages` |
+| Repository variable | `DOCKERHUB_USERNAME` | Docker Hub account with push access to `gedmarc/guicedee-website` |
+| Production secret | `DOCKER_HUB_PAT` | Docker Hub access token with write permission for that repository |
+
+Set `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` as variables
+on the GitHub `production` environment and restrict deployments to `master`.
+Grant the federated identity **Container Apps Contributor** scoped to the
+`DevSites/guicedee-website` container app. Use these [Azure OIDC settings](https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect)
+for the federated credential.
+
+| Setting | Value |
+| --- | --- |
+| Issuer | `https://token.actions.githubusercontent.com` |
+| Subject | `repo:GuicedEE/Website:environment:production` |
+| Audience | `api://AzureADTokenExchange` |
+
 **Deploying a new version**
 
 Deployment verified on 16 October 2026: revision `guicedee-website--v241-20261016`
