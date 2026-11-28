@@ -1,11 +1,11 @@
 # com.guicedee.modules.services:guice
 
-Guice is a lightweight dependency injection framework for Java 11 and above
+GuicedEE fork of Google Guice with JPMS support and extension SPIs.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.google.guice`.
-- [Source POM](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/pom.xml).
+- [Source POM](https://github.com/GuicedEE/guice-core/blob/master/pom.xml).
 - [Reference guide](https://guicedee.com/reference/overview.md).
 
 ## Direct dependency declarations
@@ -69,7 +69,7 @@ module com.google.guice {
 
 ## Module guide
 
-Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/README.md). Historical version examples retain their original context.
+Source: [README.md](https://github.com/GuicedEE/guice-core/blob/master/README.md). Historical version examples retain their original context.
 
 # Google Guice � GuicedEE Modular Fork
 
@@ -372,7 +372,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 ## AbstractModule
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/AbstractModule.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/AbstractModule.java)
 
 ### AbstractModule
 
@@ -406,93 +406,9 @@ protected void bindListener(Matcher<? super TypeLiteral<?>> typeMatcher, TypeLis
 protected void bindListener(Matcher<? super Binding<?>> bindingMatcher, ProvisionListener... listener);
 ```
 
-## AnnotatedBindingBuilder
-
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/binder/AnnotatedBindingBuilder.java)
-
-### AnnotatedBindingBuilder
-
-```java
-LinkedBindingBuilder<T> annotatedWith(Class<? extends Annotation> annotationType);
-LinkedBindingBuilder<T> annotatedWith(Annotation annotation);
-```
-
-## AnnotatedConstantBindingBuilder
-
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/binder/AnnotatedConstantBindingBuilder.java)
-
-### AnnotatedConstantBindingBuilder
-
-```java
-ConstantBindingBuilder annotatedWith(Class<? extends Annotation> annotationType);
-ConstantBindingBuilder annotatedWith(Annotation annotation);
-```
-
-## AnnotatedElementBuilder
-
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/binder/AnnotatedElementBuilder.java)
-
-### AnnotatedElementBuilder
-
-```java
-void annotatedWith(Class<? extends Annotation> annotationType);
-void annotatedWith(Annotation annotation);
-```
-
-## ConstantBindingBuilder
-
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/binder/ConstantBindingBuilder.java)
-
-### ConstantBindingBuilder
-
-```java
-void to(String value);
-void to(int value);
-void to(long value);
-void to(boolean value);
-void to(double value);
-void to(float value);
-void to(short value);
-void to(char value);
-void to(byte value);
-void to(Class<?> value);
-<E extends Enum<E>> void to(E value);
-```
-
-## LinkedBindingBuilder
-
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/binder/LinkedBindingBuilder.java)
-
-### LinkedBindingBuilder
-
-```java
-ScopedBindingBuilder to(Class<? extends T> implementation);
-ScopedBindingBuilder to(TypeLiteral<? extends T> implementation);
-ScopedBindingBuilder to(Key<? extends T> targetKey);
-void toInstance(T instance);
-ScopedBindingBuilder toProvider(Provider<? extends T> provider);
-ScopedBindingBuilder toProvider(Class<? extends Provider<? extends T>> providerType);
-ScopedBindingBuilder toProvider(TypeLiteral<? extends Provider<? extends T>> providerType);
-ScopedBindingBuilder toProvider(Key<? extends Provider<? extends T>> providerKey);
-<S extends T> ScopedBindingBuilder toConstructor(Constructor<S> constructor);
-<S extends T> ScopedBindingBuilder toConstructor(Constructor<S> constructor, TypeLiteral<? extends S> type);
-```
-
-## ScopedBindingBuilder
-
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/binder/ScopedBindingBuilder.java)
-
-### ScopedBindingBuilder
-
-```java
-void in(Class<? extends Annotation> scopeAnnotation);
-void in(Scope scope);
-void asEagerSingleton();
-```
-
 ## Binder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Binder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Binder.java)
 
 ### Binder
 
@@ -529,9 +445,93 @@ void requireExactBindingAnnotations();
 void scanModulesForAnnotatedMethods(ModuleAnnotatedMethodScanner scanner);
 ```
 
+## AnnotatedBindingBuilder
+
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/binder/AnnotatedBindingBuilder.java)
+
+### AnnotatedBindingBuilder
+
+```java
+LinkedBindingBuilder<T> annotatedWith(Class<? extends Annotation> annotationType);
+LinkedBindingBuilder<T> annotatedWith(Annotation annotation);
+```
+
+## AnnotatedConstantBindingBuilder
+
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/binder/AnnotatedConstantBindingBuilder.java)
+
+### AnnotatedConstantBindingBuilder
+
+```java
+ConstantBindingBuilder annotatedWith(Class<? extends Annotation> annotationType);
+ConstantBindingBuilder annotatedWith(Annotation annotation);
+```
+
+## AnnotatedElementBuilder
+
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/binder/AnnotatedElementBuilder.java)
+
+### AnnotatedElementBuilder
+
+```java
+void annotatedWith(Class<? extends Annotation> annotationType);
+void annotatedWith(Annotation annotation);
+```
+
+## ConstantBindingBuilder
+
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/binder/ConstantBindingBuilder.java)
+
+### ConstantBindingBuilder
+
+```java
+void to(String value);
+void to(int value);
+void to(long value);
+void to(boolean value);
+void to(double value);
+void to(float value);
+void to(short value);
+void to(char value);
+void to(byte value);
+void to(Class<?> value);
+<E extends Enum<E>> void to(E value);
+```
+
+## LinkedBindingBuilder
+
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/binder/LinkedBindingBuilder.java)
+
+### LinkedBindingBuilder
+
+```java
+ScopedBindingBuilder to(Class<? extends T> implementation);
+ScopedBindingBuilder to(TypeLiteral<? extends T> implementation);
+ScopedBindingBuilder to(Key<? extends T> targetKey);
+void toInstance(T instance);
+ScopedBindingBuilder toProvider(Provider<? extends T> provider);
+ScopedBindingBuilder toProvider(Class<? extends Provider<? extends T>> providerType);
+ScopedBindingBuilder toProvider(TypeLiteral<? extends Provider<? extends T>> providerType);
+ScopedBindingBuilder toProvider(Key<? extends Provider<? extends T>> providerKey);
+<S extends T> ScopedBindingBuilder toConstructor(Constructor<S> constructor);
+<S extends T> ScopedBindingBuilder toConstructor(Constructor<S> constructor, TypeLiteral<? extends S> type);
+```
+
+## ScopedBindingBuilder
+
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/binder/ScopedBindingBuilder.java)
+
+### ScopedBindingBuilder
+
+```java
+void in(Class<? extends Annotation> scopeAnnotation);
+void in(Scope scope);
+void asEagerSingleton();
+```
+
 ## Binding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Binding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Binding.java)
 
 ### Binding
 
@@ -544,7 +544,7 @@ Provider<T> getProvider();
 
 ## BindingAnnotation
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/BindingAnnotation.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/BindingAnnotation.java)
 
 ### BindingAnnotation
 
@@ -553,7 +553,7 @@ Provider<T> getProvider();
 
 ## ConfigurationException
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/ConfigurationException.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/ConfigurationException.java)
 
 ### ConfigurationException
 
@@ -567,7 +567,7 @@ public Collection<Message> getErrorMessages();
 
 ## CreationException
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/CreationException.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/CreationException.java)
 
 ### CreationException
 
@@ -579,7 +579,7 @@ public Collection<Message> getErrorMessages();
 
 ## Exposed
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Exposed.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Exposed.java)
 
 ### Exposed
 
@@ -588,7 +588,7 @@ public Collection<Message> getErrorMessages();
 
 ## BindingAnnotationProvider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/gee/BindingAnnotationProvider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/gee/BindingAnnotationProvider.java)
 
 ### BindingAnnotationProvider
 
@@ -599,7 +599,7 @@ static List<Class<? extends Annotation>> getAllBindingAnnotations();
 
 ## BindScopeProvider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/gee/BindScopeProvider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/gee/BindScopeProvider.java)
 
 ### BindScopeProvider
 
@@ -609,7 +609,7 @@ void bindScope(Binder binder);
 
 ## GuicedProvider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/gee/GuicedProvider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/gee/GuicedProvider.java)
 
 ### GuicedProvider
 
@@ -618,7 +618,7 @@ void bindScope(Binder binder);
 
 ## InjectionPoint
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/gee/InjectionPoint.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/gee/InjectionPoint.java)
 
 ### InjectionPoint
 
@@ -646,7 +646,7 @@ public static Annotation[] getAnnotations(Field field);
 
 ## InjectionPointProvider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/gee/InjectionPointProvider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/gee/InjectionPointProvider.java)
 
 ### InjectionPointProvider
 
@@ -656,7 +656,7 @@ Class<? extends Annotation> injectionPoint(AnnotatedElement member);
 
 ## InjectorAnnotationsProvider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/gee/InjectorAnnotationsProvider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/gee/InjectorAnnotationsProvider.java)
 
 ### InjectorAnnotationsProvider
 
@@ -667,7 +667,7 @@ static boolean checkAllInjectorAnnotations(Class<? extends java.lang.annotation.
 
 ## NamedAnnotationProvider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/gee/NamedAnnotationProvider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/gee/NamedAnnotationProvider.java)
 
 ### NamedAnnotationProvider
 
@@ -678,7 +678,7 @@ Named getNamedAnnotation(Class<? extends Annotation> annotationType);
 
 ## ScopeAnnotationProvider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/gee/ScopeAnnotationProvider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/gee/ScopeAnnotationProvider.java)
 
 ### ScopeAnnotationProvider
 
@@ -689,7 +689,7 @@ static List<Class<? extends Annotation>> getAllScopeAnnotations();
 
 ## Guice
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Guice.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Guice.java)
 
 ### Guice
 
@@ -702,7 +702,7 @@ public static Injector createInjector(Stage stage, Iterable<? extends Module> mo
 
 ## ImplementedBy
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/ImplementedBy.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/ImplementedBy.java)
 
 ### ImplementedBy
 
@@ -712,7 +712,7 @@ Class<?> value();
 
 ## Inject
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Inject.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Inject.java)
 
 ### Inject
 
@@ -722,7 +722,7 @@ boolean optional() default false;
 
 ## Injector
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Injector.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Injector.java)
 
 ### Injector
 
@@ -751,7 +751,7 @@ Map<TypeLiteral<?>, List<InjectionPoint>> getAllMembersInjectorInjectionPoints()
 
 ## AbstractBindingBuilder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/AbstractBindingBuilder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/AbstractBindingBuilder.java)
 
 ### AbstractBindingBuilder
 
@@ -778,7 +778,7 @@ protected void checkNotScoped();
 
 ## Annotations
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/Annotations.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/Annotations.java)
 
 ### Annotations
 
@@ -804,7 +804,7 @@ public static String nameOf(Key<?> key);
 
 ## ClassBuilding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/aop/ClassBuilding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/aop/ClassBuilding.java)
 
 ### ClassBuilding
 
@@ -820,7 +820,7 @@ public static Function<String, BiFunction<Object, Object[], Object>> buildFastCl
 
 ## ClassDefining
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/aop/ClassDefining.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/aop/ClassDefining.java)
 
 ### ClassDefining
 
@@ -832,7 +832,7 @@ public static boolean canLoadProxyByName(Class<?> hostClass);
 
 ## BindingBuilder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/BindingBuilder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/BindingBuilder.java)
 
 ### BindingBuilder
 
@@ -855,7 +855,7 @@ public BindingBuilder(Binder binder, List<Element> elements, Object source, Key<
 
 ## BindingImpl
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/BindingImpl.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/BindingImpl.java)
 
 ### BindingImpl
 
@@ -876,7 +876,7 @@ public InjectorImpl getInjector();
 
 ## BytecodeGen
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/BytecodeGen.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/BytecodeGen.java)
 
 ### BytecodeGen
 
@@ -895,7 +895,7 @@ Function<String, BiFunction<Object, Object[], Object>> buildEnhancer(BitSet meth
 
 ## ConstantBindingBuilderImpl
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/ConstantBindingBuilderImpl.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/ConstantBindingBuilderImpl.java)
 
 ### ConstantBindingBuilderImpl
 
@@ -919,7 +919,7 @@ Function<String, BiFunction<Object, Object[], Object>> buildEnhancer(BitSet meth
 
 ## DeclaredMembers
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/DeclaredMembers.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/DeclaredMembers.java)
 
 ### DeclaredMembers
 
@@ -930,7 +930,7 @@ public static Method[] getDeclaredMethods(Class<?> type);
 
 ## ErrorId
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/ErrorId.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/ErrorId.java)
 
 ### ErrorId
 
@@ -999,7 +999,7 @@ public static final ErrorId OTHER;
 
 ## Errors
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/Errors.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/Errors.java)
 
 ### Errors
 
@@ -1081,7 +1081,7 @@ public static void formatSource(Formatter formatter, Object source);
 
 ## ErrorsException
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/ErrorsException.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/ErrorsException.java)
 
 ### ErrorsException
 
@@ -1092,7 +1092,7 @@ public Errors getErrors();
 
 ## ExposureBuilder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/ExposureBuilder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/ExposureBuilder.java)
 
 ### ExposureBuilder
 
@@ -1108,7 +1108,7 @@ public Object getSource();
 
 ## FailableCache
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/FailableCache.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/FailableCache.java)
 
 ### FailableCache
 
@@ -1119,7 +1119,7 @@ public V get(K key, Errors errors) throws ErrorsException;
 
 ## GenericErrorDetail
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/GenericErrorDetail.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/GenericErrorDetail.java)
 
 ### GenericErrorDetail
 
@@ -1131,7 +1131,7 @@ public GenericErrorDetail(ErrorId errorId, String message, List<Object> sources,
 
 ## GuiceInternal
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/GuiceInternal.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/GuiceInternal.java)
 
 ### GuiceInternal
 
@@ -1140,7 +1140,7 @@ public GenericErrorDetail(ErrorId errorId, String message, List<Object> sources,
 
 ## InternalClassesToSkipSources
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/InternalClassesToSkipSources.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/InternalClassesToSkipSources.java)
 
 ### InternalClassesToSkipSources
 
@@ -1150,7 +1150,7 @@ public static ImmutableSet<Class<?>> classesToSkipSources();
 
 ## InternalFlags
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/InternalFlags.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/InternalFlags.java)
 
 ### InternalFlags
 
@@ -1203,7 +1203,7 @@ public static final ColorizeOption OFF;
 
 ## InternalInjectorCreator
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/InternalInjectorCreator.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/InternalInjectorCreator.java)
 
 ### InternalInjectorCreator
 
@@ -1217,7 +1217,7 @@ public Injector build();
 
 ## InternalProvisionException
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/InternalProvisionException.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/InternalProvisionException.java)
 
 ### InternalProvisionException
 
@@ -1238,7 +1238,7 @@ public ProvisionException toProvisionException();
 
 ## KotlinSupport
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/KotlinSupport.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/KotlinSupport.java)
 
 ### KotlinSupport
 
@@ -1248,7 +1248,7 @@ public static KotlinSupportInterface getInstance();
 
 ## KotlinSupportInterface
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/KotlinSupportInterface.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/KotlinSupportInterface.java)
 
 ### KotlinSupportInterface
 
@@ -1263,7 +1263,7 @@ boolean isLocalClass(Class<?> clazz);
 
 ## Messages
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/Messages.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/Messages.java)
 
 ### Messages
 
@@ -1282,7 +1282,7 @@ public static final String faint(String text);
 
 ## MoreTypes
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/MoreTypes.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/MoreTypes.java)
 
 ### MoreTypes
 
@@ -1336,7 +1336,7 @@ public WildcardTypeImpl(Type[] upperBounds, Type[] lowerBounds);
 
 ## Nullability
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/Nullability.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/Nullability.java)
 
 ### Nullability
 
@@ -1346,7 +1346,7 @@ public static boolean hasNullableAnnotation(Annotation[] annotations);
 
 ## PrivateElementsImpl
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/PrivateElementsImpl.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/PrivateElementsImpl.java)
 
 ### PrivateElementsImpl
 
@@ -1367,7 +1367,7 @@ public void addExposureBuilder(ExposureBuilder<?> exposureBuilder);
 
 ## ProviderMethod
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/ProviderMethod.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/ProviderMethod.java)
 
 ### ProviderMethod
 
@@ -1388,7 +1388,7 @@ public void configure(Binder binder);
 
 ## ProviderMethodsModule
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/ProviderMethodsModule.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/ProviderMethodsModule.java)
 
 ### ProviderMethodsModule
 
@@ -1407,7 +1407,7 @@ public ModuleAnnotatedMethodScanner getScanner();
 
 ## RealMapBinder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/RealMapBinder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/RealMapBinder.java)
 
 ### RealMapBinder
 
@@ -1424,7 +1424,7 @@ public LinkedBindingBuilder<V> addBinding(K key);
 
 ## RealMultibinder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/RealMultibinder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/RealMultibinder.java)
 
 ### RealMultibinder
 
@@ -1439,7 +1439,7 @@ public LinkedBindingBuilder<T> addBinding();
 
 ## RealOptionalBinder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/RealOptionalBinder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/RealOptionalBinder.java)
 
 ### RealOptionalBinder
 
@@ -1454,7 +1454,7 @@ public LinkedBindingBuilder<T> setBinding();
 
 ## Scoping
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/Scoping.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/Scoping.java)
 
 ### Scoping
 
@@ -1478,7 +1478,7 @@ public abstract void applyTo(ScopedBindingBuilder scopedBindingBuilder);
 
 ## SingletonScope
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/SingletonScope.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/SingletonScope.java)
 
 ### SingletonScope
 
@@ -1489,7 +1489,7 @@ public abstract void applyTo(ScopedBindingBuilder scopedBindingBuilder);
 
 ## UniqueAnnotations
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/UniqueAnnotations.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/UniqueAnnotations.java)
 
 ### UniqueAnnotations
 
@@ -1499,7 +1499,7 @@ public static Annotation create();
 
 ## Classes
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/util/Classes.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/util/Classes.java)
 
 ### Classes
 
@@ -1512,7 +1512,7 @@ public static Class<? extends Member> memberType(Member member);
 
 ## ContinuousStopwatch
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/util/ContinuousStopwatch.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/util/ContinuousStopwatch.java)
 
 ### ContinuousStopwatch
 
@@ -1524,7 +1524,7 @@ public void resetAndLog(String label);
 
 ## SourceProvider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/util/SourceProvider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/util/SourceProvider.java)
 
 ### SourceProvider
 
@@ -1538,7 +1538,7 @@ public Object getFromClassNames(List<String> moduleClassNames);
 
 ## StackTraceElements
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/internal/util/StackTraceElements.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/internal/util/StackTraceElements.java)
 
 ### StackTraceElements
 
@@ -1560,7 +1560,7 @@ public static StackTraceElement[] convertToStackTraceElement(InMemoryStackTraceE
 
 ## Key
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Key.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Key.java)
 
 ### Key
 
@@ -1594,7 +1594,7 @@ public Key<T> withoutAttributes();
 
 ## AbstractMatcher
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/matcher/AbstractMatcher.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/matcher/AbstractMatcher.java)
 
 ### AbstractMatcher
 
@@ -1606,7 +1606,7 @@ protected AbstractMatcher();
 
 ## Matcher
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/matcher/Matcher.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/matcher/Matcher.java)
 
 ### Matcher
 
@@ -1618,7 +1618,7 @@ default Matcher<T> or(Matcher<? super T> other);
 
 ## Matchers
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/matcher/Matchers.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/matcher/Matchers.java)
 
 ### Matchers
 
@@ -1637,7 +1637,7 @@ public static Matcher<Method> returns(final Matcher<? super Class<?>> returnType
 
 ## MembersInjector
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/MembersInjector.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/MembersInjector.java)
 
 ### MembersInjector
 
@@ -1647,7 +1647,7 @@ void injectMembers(T instance);
 
 ## Module
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Module.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Module.java)
 
 ### Module
 
@@ -1657,7 +1657,7 @@ void configure(Binder binder);
 
 ## ClassMapKey
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/ClassMapKey.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/ClassMapKey.java)
 
 ### ClassMapKey
 
@@ -1667,7 +1667,7 @@ Class<?> value();
 
 ## MapBinder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/MapBinder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/MapBinder.java)
 
 ### MapBinder
 
@@ -1686,7 +1686,7 @@ public LinkedBindingBuilder<V> addBinding(K key);
 
 ## MapBinderBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/MapBinderBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/MapBinderBinding.java)
 
 ### MapBinderBinding
 
@@ -1703,7 +1703,7 @@ boolean containsElement(Element element);
 
 ## MapKey
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/MapKey.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/MapKey.java)
 
 ### MapKey
 
@@ -1713,7 +1713,7 @@ boolean unwrapValue() default true;
 
 ## Multibinder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/Multibinder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/Multibinder.java)
 
 ### Multibinder
 
@@ -1733,7 +1733,7 @@ public LinkedBindingBuilder<T> addBinding();
 
 ## MultibinderBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/MultibinderBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/MultibinderBinding.java)
 
 ### MultibinderBinding
 
@@ -1748,7 +1748,7 @@ boolean containsElement(Element element);
 
 ## MultibindingsScanner
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/MultibindingsScanner.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/MultibindingsScanner.java)
 
 ### MultibindingsScanner
 
@@ -1759,7 +1759,7 @@ boolean containsElement(Element element);
 
 ## MultibindingsTargetVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/MultibindingsTargetVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/MultibindingsTargetVisitor.java)
 
 ### MultibindingsTargetVisitor
 
@@ -1771,7 +1771,7 @@ V visit(OptionalBinderBinding<? extends T> optionalbinding);
 
 ## OptionalBinder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/OptionalBinder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/OptionalBinder.java)
 
 ### OptionalBinder
 
@@ -1787,7 +1787,7 @@ public LinkedBindingBuilder<T> setBinding();
 
 ## OptionalBinderBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/OptionalBinderBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/OptionalBinderBinding.java)
 
 ### OptionalBinderBinding
 
@@ -1801,7 +1801,7 @@ boolean containsElement(Element element);
 
 ## ProvidesIntoMap
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/ProvidesIntoMap.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/ProvidesIntoMap.java)
 
 ### ProvidesIntoMap
 
@@ -1810,7 +1810,7 @@ boolean containsElement(Element element);
 
 ## ProvidesIntoOptional
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/ProvidesIntoOptional.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/ProvidesIntoOptional.java)
 
 ### ProvidesIntoOptional
 
@@ -1827,7 +1827,7 @@ public static final Type DEFAULT;
 
 ## ProvidesIntoSet
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/ProvidesIntoSet.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/ProvidesIntoSet.java)
 
 ### ProvidesIntoSet
 
@@ -1836,7 +1836,7 @@ public static final Type DEFAULT;
 
 ## StringMapKey
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/multibindings/StringMapKey.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/multibindings/StringMapKey.java)
 
 ### StringMapKey
 
@@ -1846,7 +1846,7 @@ String value();
 
 ## Named
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/name/Named.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/name/Named.java)
 
 ### Named
 
@@ -1856,7 +1856,7 @@ String value();
 
 ## Names
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/name/Names.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/name/Names.java)
 
 ### Names
 
@@ -1868,7 +1868,7 @@ public static void bindProperties(Binder binder, Properties properties);
 
 ## OutOfScopeException
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/OutOfScopeException.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/OutOfScopeException.java)
 
 ### OutOfScopeException
 
@@ -1880,7 +1880,7 @@ public OutOfScopeException(Throwable cause);
 
 ## PrivateBinder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/PrivateBinder.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/PrivateBinder.java)
 
 ### PrivateBinder
 
@@ -1894,7 +1894,7 @@ AnnotatedElementBuilder expose(TypeLiteral<?> type);
 
 ## PrivateModule
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/PrivateModule.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/PrivateModule.java)
 
 ### PrivateModule
 
@@ -1931,7 +1931,7 @@ protected void bindListener(Matcher<? super Binding<?>> bindingMatcher, Provisio
 
 ## ProvidedBy
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/ProvidedBy.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/ProvidedBy.java)
 
 ### ProvidedBy
 
@@ -1941,7 +1941,7 @@ Class<? extends Provider<?>> value();
 
 ## Provider
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Provider.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Provider.java)
 
 ### Provider
 
@@ -1951,7 +1951,7 @@ T get();
 
 ## Provides
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Provides.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Provides.java)
 
 ### Provides
 
@@ -1960,7 +1960,7 @@ T get();
 
 ## ProvisionException
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/ProvisionException.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/ProvisionException.java)
 
 ### ProvisionException
 
@@ -1974,7 +1974,7 @@ public Collection<Message> getErrorMessages();
 
 ## RestrictedBindingSource
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/RestrictedBindingSource.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/RestrictedBindingSource.java)
 
 ### RestrictedBindingSource
 
@@ -1999,7 +1999,7 @@ public static final RestrictionLevel ERROR;
 
 ## Scope
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Scope.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Scope.java)
 
 ### Scope
 
@@ -2010,7 +2010,7 @@ public <T> Provider<T> scope(Key<T> key, Provider<T> unscoped);
 
 ## ScopeAnnotation
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/ScopeAnnotation.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/ScopeAnnotation.java)
 
 ### ScopeAnnotation
 
@@ -2019,7 +2019,7 @@ public <T> Provider<T> scope(Key<T> key, Provider<T> unscoped);
 
 ## Scopes
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Scopes.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Scopes.java)
 
 ### Scopes
 
@@ -2033,7 +2033,7 @@ public static boolean isCircularProxy(Object object);
 
 ## Singleton
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Singleton.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Singleton.java)
 
 ### Singleton
 
@@ -2042,7 +2042,7 @@ public static boolean isCircularProxy(Object object);
 
 ## BindingScopingVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/BindingScopingVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/BindingScopingVisitor.java)
 
 ### BindingScopingVisitor
 
@@ -2055,7 +2055,7 @@ V visitNoScoping();
 
 ## BindingSourceRestriction
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/BindingSourceRestriction.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/BindingSourceRestriction.java)
 
 ### BindingSourceRestriction
 
@@ -2066,7 +2066,7 @@ public static ImmutableList<Message> check(GuiceInternal guiceInternal, List<Ele
 
 ## BindingTargetVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/BindingTargetVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/BindingTargetVisitor.java)
 
 ### BindingTargetVisitor
 
@@ -2084,7 +2084,7 @@ V visit(ProviderBinding<? extends T> binding);
 
 ## ConstructorBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ConstructorBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ConstructorBinding.java)
 
 ### ConstructorBinding
 
@@ -2096,7 +2096,7 @@ Map<Method, List<MethodInterceptor>> getMethodInterceptors();
 
 ## ConvertedConstantBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ConvertedConstantBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ConvertedConstantBinding.java)
 
 ### ConvertedConstantBinding
 
@@ -2109,7 +2109,7 @@ Key<String> getSourceKey();
 
 ## DefaultBindingScopingVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/DefaultBindingScopingVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/DefaultBindingScopingVisitor.java)
 
 ### DefaultBindingScopingVisitor
 
@@ -2123,7 +2123,7 @@ protected V visitOther();
 
 ## DefaultBindingTargetVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/DefaultBindingTargetVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/DefaultBindingTargetVisitor.java)
 
 ### DefaultBindingTargetVisitor
 
@@ -2142,7 +2142,7 @@ protected V visitOther(Binding<? extends T> binding);
 
 ## DefaultElementVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/DefaultElementVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/DefaultElementVisitor.java)
 
 ### DefaultElementVisitor
 
@@ -2169,7 +2169,7 @@ protected V visitOther(Element element);
 
 ## Dependency
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/Dependency.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/Dependency.java)
 
 ### Dependency
 
@@ -2188,7 +2188,7 @@ public int getParameterIndex();
 
 ## DisableCircularProxiesOption
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/DisableCircularProxiesOption.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/DisableCircularProxiesOption.java)
 
 ### DisableCircularProxiesOption
 
@@ -2200,7 +2200,7 @@ public int getParameterIndex();
 
 ## Element
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/Element.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/Element.java)
 
 ### Element
 
@@ -2212,7 +2212,7 @@ void applyTo(Binder binder);
 
 ## Elements
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/Elements.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/Elements.java)
 
 ### Elements
 
@@ -2227,7 +2227,7 @@ public static Module getModule(final Iterable<? extends Element> elements);
 
 ## ElementSource
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ElementSource.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ElementSource.java)
 
 ### ElementSource
 
@@ -2240,7 +2240,7 @@ public List<String> getModuleClassNames();
 
 ## ElementVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ElementVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ElementVisitor.java)
 
 ### ElementVisitor
 
@@ -2266,7 +2266,7 @@ V visit(ModuleAnnotatedMethodScannerBinding binding);
 
 ## ErrorDetail
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ErrorDetail.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ErrorDetail.java)
 
 ### ErrorDetail
 
@@ -2287,7 +2287,7 @@ public abstract SelfT withSources(List<Object> newSources);
 
 ## ExposedBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ExposedBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ExposedBinding.java)
 
 ### ExposedBinding
 
@@ -2298,7 +2298,7 @@ PrivateElements getPrivateElements();
 
 ## HasDependencies
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/HasDependencies.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/HasDependencies.java)
 
 ### HasDependencies
 
@@ -2308,7 +2308,7 @@ Set<Dependency<?>> getDependencies();
 
 ## InjectionListener
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/InjectionListener.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/InjectionListener.java)
 
 ### InjectionListener
 
@@ -2318,7 +2318,7 @@ void afterInjection(I injectee);
 
 ## InjectionRequest
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/InjectionRequest.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/InjectionRequest.java)
 
 ### InjectionRequest
 
@@ -2336,7 +2336,7 @@ public Set<com.google.inject.gee.InjectionPoint> getInjectionPoints() throws Con
 
 ## InstanceBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/InstanceBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/InstanceBinding.java)
 
 ### InstanceBinding
 
@@ -2347,7 +2347,7 @@ Set<InjectionPoint> getInjectionPoints();
 
 ## InterceptorBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/InterceptorBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/InterceptorBinding.java)
 
 ### InterceptorBinding
 
@@ -2362,7 +2362,7 @@ public List<MethodInterceptor> getInterceptors();
 
 ## LinkedKeyBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/LinkedKeyBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/LinkedKeyBinding.java)
 
 ### LinkedKeyBinding
 
@@ -2372,7 +2372,7 @@ Key<? extends T> getLinkedKey();
 
 ## MembersInjectorLookup
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/MembersInjectorLookup.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/MembersInjectorLookup.java)
 
 ### MembersInjectorLookup
 
@@ -2392,7 +2392,7 @@ public MembersInjector<T> getMembersInjector();
 
 ## Message
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/Message.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/Message.java)
 
 ### Message
 
@@ -2418,7 +2418,7 @@ public Message withSource(List<Object> newSources);
 
 ## ModuleAnnotatedMethodScanner
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ModuleAnnotatedMethodScanner.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ModuleAnnotatedMethodScanner.java)
 
 ### ModuleAnnotatedMethodScanner
 
@@ -2429,7 +2429,7 @@ public abstract <T> Key<T> prepareMethod(Binder binder, Annotation annotation, K
 
 ## ModuleAnnotatedMethodScannerBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ModuleAnnotatedMethodScannerBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ModuleAnnotatedMethodScannerBinding.java)
 
 ### ModuleAnnotatedMethodScannerBinding
 
@@ -2444,7 +2444,7 @@ public ModuleAnnotatedMethodScanner getScanner();
 
 ## PrivateElements
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/PrivateElements.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/PrivateElements.java)
 
 ### PrivateElements
 
@@ -2457,7 +2457,7 @@ Object getExposedSource(Key<?> key);
 
 ## ProviderBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProviderBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProviderBinding.java)
 
 ### ProviderBinding
 
@@ -2467,7 +2467,7 @@ Key<?> getProvidedKey();
 
 ## ProviderInstanceBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProviderInstanceBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProviderInstanceBinding.java)
 
 ### ProviderInstanceBinding
 
@@ -2479,7 +2479,7 @@ Set<InjectionPoint> getInjectionPoints();
 
 ## ProviderKeyBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProviderKeyBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProviderKeyBinding.java)
 
 ### ProviderKeyBinding
 
@@ -2489,7 +2489,7 @@ Key<? extends Provider<? extends T>> getProviderKey();
 
 ## ProviderLookup
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProviderLookup.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProviderLookup.java)
 
 ### ProviderLookup
 
@@ -2511,7 +2511,7 @@ public Provider<T> getProvider();
 
 ## ProviderWithDependencies
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProviderWithDependencies.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProviderWithDependencies.java)
 
 ### ProviderWithDependencies
 
@@ -2520,7 +2520,7 @@ public Provider<T> getProvider();
 
 ## ProviderWithExtensionVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProviderWithExtensionVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProviderWithExtensionVisitor.java)
 
 ### ProviderWithExtensionVisitor
 
@@ -2530,7 +2530,7 @@ public Provider<T> getProvider();
 
 ## ProvidesMethodBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProvidesMethodBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProvidesMethodBinding.java)
 
 ### ProvidesMethodBinding
 
@@ -2543,7 +2543,7 @@ Annotation getAnnotation();
 
 ## ProvidesMethodTargetVisitor
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProvidesMethodTargetVisitor.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProvidesMethodTargetVisitor.java)
 
 ### ProvidesMethodTargetVisitor
 
@@ -2553,7 +2553,7 @@ V visit(ProvidesMethodBinding<? extends T> providesMethodBinding);
 
 ## ProvisionListener
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProvisionListener.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProvisionListener.java)
 
 ### ProvisionListener
 
@@ -2570,7 +2570,7 @@ public abstract T provision();
 
 ## ProvisionListenerBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ProvisionListenerBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ProvisionListenerBinding.java)
 
 ### ProvisionListenerBinding
 
@@ -2584,7 +2584,7 @@ public Matcher<? super Binding<?>> getBindingMatcher();
 
 ## RequireAtInjectOnConstructorsOption
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/RequireAtInjectOnConstructorsOption.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/RequireAtInjectOnConstructorsOption.java)
 
 ### RequireAtInjectOnConstructorsOption
 
@@ -2596,7 +2596,7 @@ public Matcher<? super Binding<?>> getBindingMatcher();
 
 ## RequireExactBindingAnnotationsOption
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/RequireExactBindingAnnotationsOption.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/RequireExactBindingAnnotationsOption.java)
 
 ### RequireExactBindingAnnotationsOption
 
@@ -2608,7 +2608,7 @@ public Matcher<? super Binding<?>> getBindingMatcher();
 
 ## RequireExplicitBindingsOption
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/RequireExplicitBindingsOption.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/RequireExplicitBindingsOption.java)
 
 ### RequireExplicitBindingsOption
 
@@ -2620,7 +2620,7 @@ public Matcher<? super Binding<?>> getBindingMatcher();
 
 ## ScopeBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/ScopeBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/ScopeBinding.java)
 
 ### ScopeBinding
 
@@ -2635,7 +2635,7 @@ public Scope getScope();
 
 ## StaticInjectionRequest
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/StaticInjectionRequest.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/StaticInjectionRequest.java)
 
 ### StaticInjectionRequest
 
@@ -2651,7 +2651,7 @@ public Set<com.google.inject.gee.InjectionPoint> getInjectionPoints() throws Con
 
 ## Toolable
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/Toolable.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/Toolable.java)
 
 ### Toolable
 
@@ -2660,7 +2660,7 @@ public Set<com.google.inject.gee.InjectionPoint> getInjectionPoints() throws Con
 
 ## TypeConverter
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/TypeConverter.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/TypeConverter.java)
 
 ### TypeConverter
 
@@ -2670,7 +2670,7 @@ Object convert(String value, TypeLiteral<?> toType);
 
 ## TypeConverterBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/TypeConverterBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/TypeConverterBinding.java)
 
 ### TypeConverterBinding
 
@@ -2686,7 +2686,7 @@ public TypeConverter getTypeConverter();
 
 ## TypeEncounter
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/TypeEncounter.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/TypeEncounter.java)
 
 ### TypeEncounter
 
@@ -2705,7 +2705,7 @@ void bindInterceptor(Matcher<? super Method> methodMatcher, MethodInterceptor...
 
 ## TypeListener
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/TypeListener.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/TypeListener.java)
 
 ### TypeListener
 
@@ -2715,7 +2715,7 @@ void bindInterceptor(Matcher<? super Method> methodMatcher, MethodInterceptor...
 
 ## TypeListenerBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/TypeListenerBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/TypeListenerBinding.java)
 
 ### TypeListenerBinding
 
@@ -2729,7 +2729,7 @@ public Matcher<? super TypeLiteral<?>> getTypeMatcher();
 
 ## UntargettedBinding
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/spi/UntargettedBinding.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/spi/UntargettedBinding.java)
 
 ### UntargettedBinding
 
@@ -2738,7 +2738,7 @@ public Matcher<? super TypeLiteral<?>> getTypeMatcher();
 
 ## Stage
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/Stage.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/Stage.java)
 
 ### Stage
 
@@ -2750,7 +2750,7 @@ public static final Stage PRODUCTION;
 
 ## TypeLiteral
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/TypeLiteral.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/TypeLiteral.java)
 
 ### TypeLiteral
 
@@ -2772,7 +2772,7 @@ public TypeLiteral<?> getReturnType(Method method);
 
 ## Enhanced
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/util/Enhanced.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/util/Enhanced.java)
 
 ### Enhanced
 
@@ -2783,7 +2783,7 @@ public static <T> Optional<Class<? super T>> unenhancedClass(Class<T> clazz);
 
 ## Modules
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/util/Modules.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/util/Modules.java)
 
 ### Modules
 
@@ -2812,7 +2812,7 @@ Module with(Iterable<? extends Module> overrides);
 
 ## Providers
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/util/Providers.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/util/Providers.java)
 
 ### Providers
 
@@ -2824,7 +2824,7 @@ public static <T> Provider<T> guicify(jakarta.inject.Provider<T> provider);
 
 ## Types
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Google/guice-core/src/main/java/com/google/inject/util/Types.java)
+[Java source](https://github.com/GuicedEE/guice-core/blob/master/src/main/java/com/google/inject/util/Types.java)
 
 ### Types
 

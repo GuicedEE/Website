@@ -297,7 +297,7 @@ The legacy conversion path remains available with `openAPI31(false).convertToOpe
 Direct 3.1 uses Swagger's implicit-object semantics: an opaque type with no discovered
 properties can render as `{}` where the legacy conversion rendered `{"type":"object"}`.
 Consumers that depend on the previous document shape can select the legacy conversion
-through the SPI. The [benchmark and compatibility report](https://github.com/GuicedEE/OpenAPI/benchmarks/OPENAPI_OPTIMIZATION.md)
+through the SPI. The [benchmark and compatibility report](https://github.com/GuicedEE/benchmarks/blob/master/OPENAPI_OPTIMIZATION.md)
 records the observed differences and timing evidence.
 
 ## 🔍 Resource Scanning

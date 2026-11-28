@@ -922,6 +922,7 @@ public <T> JtaPersistModule addFinder(Class<T> iface);
 public JtaPersistService(String persistenceUnitName, Map<?, ?> persistenceProperties);
 public JtaPersistService(String persistenceUnitName, Map<?, ?> persistenceProperties, PersistenceUnitDescriptor descriptor);
 @Override public Uni<Void> start();
+public static EntityManagerFactory openAdditionalReactiveFactory(String persistenceUnitName, Map<?, ?> properties, PersistenceUnitDescriptor descriptor);
 protected EntityManagerFactory createFactory();
 @Override public synchronized Uni<Void> stop();
 ```
@@ -1134,6 +1135,7 @@ public static ConnectionBaseInfo createConnectionBaseInfoFromJdbcUrl(String jdbc
 
 ```java
 public static void resetDescriptors();
+public static EntityManagerFactory openAdditionalReactiveFactory(String unitName, Map<?, ?> properties);
 public DatabaseModule();
 @Override public List<Uni<Boolean>> postLoad();
 @Override public void onDestroy();

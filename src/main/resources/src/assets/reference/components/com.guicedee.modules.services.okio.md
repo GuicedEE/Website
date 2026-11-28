@@ -31,7 +31,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/o
 
 # Okio JPMS wrapper
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/Services/blob/RELEASE-2.6.0.md) for validation and publication status.
+Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/RELEASE-2.6.0.md) for validation and publication status.
 
 `com.guicedee.modules.services:okio` retains module name `okio`, exports the
 upstream packages and requires external `kotlin.stdlib`. Upstream `okio-jvm`

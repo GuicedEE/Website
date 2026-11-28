@@ -7,7 +7,6 @@ outputs are never copied. Java APIs are parsed by the JDK compiler, not regex.
 """
 import argparse
 import base64
-import configparser
 import hashlib
 import json
 import re
@@ -15,13 +14,28 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urlsplit, urlunsplit
 
 SITE = Path(__file__).resolve().parents[1]
 ROOT = SITE.parents[1]
 PUBLIC = SITE / 'src/main/resources/src/assets'
 BASE = 'https://guicedee.com'
+DEV_SUITE = 'https://github.com/GuicedEE/DevelopmentSuite'
 PROFILES = ('guicedee-boms', 'services', 'guicedee', 'guicedee-native')
+COMPONENT_DESCRIPTIONS = {
+    'com.guicedee.microprofile:jwt': 'Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.',
+    'com.guicedee:cdi': 'Optional Jakarta CDI compatibility bridge for the Guice runtime.',
+    'com.guicedee:runtime-autoconfigure': 'Detects the deployment platform and supplies runtime defaults.',
+    'com.guicedee:service-registry': 'Registers and resolves named services with health-aware selection.',
+    'com.guicedee.modules.services:apache-poi': 'Modular Apache POI APIs for Microsoft Office documents.',
+    'com.guicedee.modules.services:cloudevents': 'JPMS wrapper for the CloudEvents Java SDK.',
+    'com.guicedee.modules.services:ehcache': 'Modular Ehcache provider for JCache.',
+    'com.guicedee.modules.services:guice': 'GuicedEE fork of Google Guice with JPMS support and extension SPIs.',
+    'com.guicedee.modules.services:hazelcast-hibernate': 'Hazelcast integration for Hibernate caching.',
+    'com.guicedee.modules.services:hibernate-core': 'Modular Hibernate ORM with native-image metadata.',
+    'com.guicedee.modules.services:hibernate-jcache': 'Modular Hibernate integration for JCache.',
+    'com.guicedee.modules.services:hibernate-validator': 'Modular Hibernate Validator for Jakarta Bean Validation.',
+}
 
 
 def pom(path):
@@ -49,30 +63,73 @@ def modules():
     return paths
 
 
+def tracked_files(path):
+    result = subprocess.check_output(
+        ['git', 'ls-files', '-z', '--', 'README.md', 'README.MD', 'src/main/java', 'src/main/kotlin', 'src/moditect'],
+        cwd=path, text=True, encoding='utf-8')
+    return {path / name for name in result.split('\0') if name and (path / name).is_file()}
+
+
+def source_order(path):
+    # Path comparison is case-insensitive on Windows and case-sensitive on Linux.
+    name = path.relative_to(ROOT).as_posix()
+    return name.casefold(), name
+
+
+def source_repositories(directory, paths, read):
+    config = directory / '.gitmodules'
+    if not config.is_file():
+        return []
+    read(config)
+    result = subprocess.check_output(
+        ['git', 'config', '--file', str(config), '--null', '--list'], text=True, encoding='utf-8')
+    modules = {}
+    for record in result.split('\0'):
+        key, _, value = record.partition('\n')
+        if not key.startswith('submodule.'):
+            continue
+        name, field = key.rsplit('.', 1)
+        modules.setdefault(name, {})[field] = value
+    repos = []
+    for entry in modules.values():
+        module_dir = directory / entry['path']
+        repos.append((module_dir, entry['url'].removesuffix('.git'), entry.get('branch', 'master')))
+        if any(path.is_relative_to(module_dir) for path in paths):
+            repos.extend(source_repositories(module_dir, paths, read))
+    return repos
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    config = configparser.ConfigParser()
-    config.read(ROOT / '.gitmodules')
-    repos = sorted([(ROOT / config[s]['path'], config[s]['url'].removesuffix('.git'), config[s].get('branch', 'master')) for s in config.sections()], key=lambda x: -len(x[0].parts))
     def source_url(file):
+        kind = 'tree' if file.is_dir() else 'blob'
         for directory, url, branch in repos:
             if file.is_relative_to(directory):
-                return f'{url}/blob/{branch}/{file.relative_to(directory).as_posix()}'
-        return 'https://github.com/GuicedEE'
+                return url if file == directory else f'{url}/{kind}/{branch}/{file.relative_to(directory).as_posix()}'
+        return f'{DEV_SUITE}/{kind}/master/{file.relative_to(ROOT).as_posix()}'
 
     inputs = {}
     def read(path):
         data = path.read_bytes()
         text = data.decode('utf-16' if data.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig')
-        inputs[path.relative_to(ROOT).as_posix()] = hashlib.sha256(data).hexdigest()
+        text = text.replace('\r\n', '\n').replace('\r', '\n')
+        inputs[path.relative_to(ROOT).as_posix()] = hashlib.sha256(text.encode('utf-8')).hexdigest()
         return text
 
     read(ROOT / 'pom.xml')
-    read(ROOT / '.gitmodules')
+    source_line = pom(ROOT / 'GuicedEE/bom/pom.xml').findtext('version')
+    if not source_line:
+        raise SystemExit('The GuicedEE BOM must declare its source version')
     paths = modules()
-    java_files = sorted(f for path in paths for f in (path / 'src/main/java').rglob('*.java') if f.name not in ('module-info.java', 'package-info.java'))
+    repos = sorted(source_repositories(ROOT, paths, read), key=lambda repo: -len(repo[0].parts))
+    tracked = {path: tracked_files(path) for path in paths}
+    java_sources = {
+        path: sorted((f for f in files if f.is_relative_to(path / 'src/main/java') and f.suffix == '.java'), key=source_order)
+        for path, files in tracked.items()
+    }
+    java_files = [f for files in java_sources.values() for f in files if f.name not in ('module-info.java', 'package-info.java')]
     apis = {}
     if java_files:
         with tempfile.TemporaryDirectory(prefix='guicedee-docs-') as tmp:
@@ -98,11 +155,13 @@ def main():
         section = 'Modular library services' if 'services' in path.relative_to(ROOT).parts else 'BOMs and build parents' if packaging == 'pom' else 'Application modules and Kotlin'
         slug = f'{group}.{artifact}'
         doc_path = f'reference/components/{slug}.md'
-        description = ' '.join((model.findtext('description') or model.findtext('name') or artifact).split())
+        description = COMPONENT_DESCRIPTIONS.get(f'{group}:{artifact}')
+        if description is None:
+            description = ' '.join((model.findtext('description') or model.findtext('name') or artifact).split())
         descriptor = path / 'src/main/java/module-info.java'
-        if not descriptor.exists():
+        if descriptor not in tracked[path]:
             descriptor = path / 'src/moditect/module-info.java'
-        descriptor_text = read(descriptor) if descriptor.exists() else ''
+        descriptor_text = read(descriptor) if descriptor in tracked[path] else ''
         if not descriptor_text:
             descriptor_text = model.findtext('.//moduleInfo') or ''
         match = re.search(r'\b(?:open\s+)?module\s+([\w.]+)\s*\{', descriptor_text)
@@ -121,28 +180,31 @@ def main():
             doc += '\n'
         if descriptor_text:
             doc += '## JPMS descriptor\n\n```java\n' + descriptor_text.strip() + '\n```\n\n'
-        readme = path / 'README.md'
-        if not readme.exists() and path.parent in paths:
-            readme = path.parent / 'README.md'
-        if readme.exists():
+        readme = next((directory / name for directory in (path, path.parent) for name in ('README.md', 'README.MD')
+                       if directory / name in tracked.get(directory, ())), None)
+        if readme is not None:
             contents = read(readme)
             # Resolve repository-relative documentation links; retain absolute URLs/fragments.
             def resolve_link(m):
                 label, target = m.groups()
                 if not re.match(r'^(?:[a-z][a-z0-9+.-]*:|#|/)', target, re.I):
-                    target = urljoin(source_url(readme), target)
+                    relative = urlsplit(target)
+                    destination = (readme.parent / relative.path).resolve()
+                    if destination.is_relative_to(ROOT):
+                        absolute = urlsplit(source_url(destination))
+                        target = urlunsplit(absolute._replace(query=relative.query, fragment=relative.fragment))
                 return f'[{label}]({target})'
             contents = re.sub(r'\[([^\]\n]*)\]\(([^\s)]+)\)', resolve_link, contents)
             doc += f'## Module guide\n\nSource: [{readme.name}]({source_url(readme)}). Historical version examples retain their original context.\n\n' + contents.strip() + '\n\n'
         else:
             doc += '## Usage\n\n' + ('Import this POM in dependency management, or use it as a parent only when its documentation specifies that role. It provides build/version alignment rather than runtime functions.' if packaging == 'pom' else 'This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new GuicedEE facade. Consult the source POM for shading, relocations, service merging and native resources.') + '\n\n'
         module_apis = []
-        for file in sorted((path / 'src/main/java').rglob('*.java')):
+        for file in java_sources[path]:
             read(file)
             body = apis.get(file, '')
             if body.strip():
                 module_apis.append(f'## {file.stem}\n\n[Java source]({source_url(file)})\n' + body)
-        for file in sorted((path / 'src/main/kotlin').rglob('*.kt')):
+        for file in sorted((f for f in tracked[path] if f.is_relative_to(path / 'src/main/kotlin') and f.suffix == '.kt'), key=source_order):
             contents = read(file)
             # Small handwritten adapters: keep full source so receivers, defaults,
             # suspend boundaries and extension-function implementations stay intact.
@@ -151,19 +213,55 @@ def main():
             doc += '## Declared API reference\n\nJava public/protected declarations and public interface methods are parsed with the JDK compiler. This includes implementation types; package exports determine JPMS accessibility. Inherited and generated members are not expanded. Kotlin adapters retain their source and comments.\n\n' + '\n'.join(module_apis)
         output[doc_path] = doc
         all_docs.append(doc)
-    index = '# GuicedEE\n\n> Guice-first, JPMS modular Java and Kotlin services on Vert.x, with reactive persistence, HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and Native-Image support.\n\nThis index covers the 2.6.0 source line. Verify artifact publication before choosing a dependency version. Each component document supplies actual Maven coordinates, direct dependencies, JPMS metadata, available usage guides and declared APIs. Library wrappers expose upstream APIs.\n\n## Start here\n\n'
-    index += f'- [Developer reference]({BASE}/reference/overview.md): architecture, bootstrap, integration choices, Kotlin, packaging and API usage.\n- [Complete reference]({BASE}/llms-full.txt): all component documents in one Markdown file.\n- [Machine-readable inventory]({BASE}/reference/inventory.json): all {len(inventory)} reactor components, coordinates, modules and source provenance.\n'
+    index = (
+        '# GuicedEE\n\n'
+        '> GuicedEE is a Guice-first platform for modular Java 25 and Kotlin applications on Vert.x, with reactive persistence, '
+        'HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and GraalVM Native Image support.\n\n'
+        f'The {source_line} source reference covers all {len(inventory)} components in the GuicedEE release reactor. '
+        'Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, '
+        'and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.\n\n'
+        '## Start here\n\n'
+        f'- [Developer reference]({BASE}/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.\n'
+        f'- [Getting started]({BASE}/getting-started.md): Build and run a modular application with Maven or Gradle.\n'
+        f'- [End-to-end guide]({BASE}/guides/end-to-end.md): Walk through a complete application.\n'
+        f'- [Release notes]({BASE}/releases.md): Versions, package availability and migration details.\n'
+        f'- [Machine-readable inventory]({BASE}/reference/inventory.json): Coordinates, JPMS names and source provenance for every release component.\n'
+    )
     index += '\n## Website documentation\n\n'
-    for route, title in [('home','Overview and benchmarks'),('getting-started','Getting started'),('guides/end-to-end','End-to-end guide'),('capabilities','Capabilities and annotations'),('modules','Module catalog'),('services','Library services'),('environment-variables','Environment variables'),('cloud','Cloud deployment'),('builder','Application builder'),('releases','Release notes')]:
-        index += f'- [{title}]({BASE}/{route}.md): text from the website documentation.\n'
+    for route, title, description in [
+        ('home', 'Overview and benchmarks', 'Platform overview and performance context.'),
+        ('capabilities', 'Capabilities and annotations', 'Integration behavior and annotation examples.'),
+        ('modules', 'Module catalog', 'GuicedEE runtime modules and integrations.'),
+        ('services', 'Library services', 'JPMS wrappers and upstream library integrations.'),
+        ('environment-variables', 'Environment variables', 'Runtime configuration keys and defaults.'),
+        ('cloud', 'Cloud deployment', 'Container and platform deployment guidance.'),
+        ('builder', 'Application builder', 'Project templates, build options and module selection.'),
+    ]:
+        index += f'- [{title}]({BASE}/{route}.md): {description}\n'
     for title, links in sections.items():
         index += '\n## ' + title + '\n\n' + '\n'.join(sorted(links)) + '\n'
-    index += '\n## Tools and related projects\n\n- [IntelliJ plugin](https://github.com/GuicedEE/GuicedEEIntelliJPlugin): project generation, Java/Kotlin templates and build configuration.\n- [MCP server](https://github.com/GuicedEE/mcp): GuicedEE integration with Model Context Protocol tooling; see its own version and setup requirements.\n- [Benchmarks](https://github.com/GuicedEE/benchmarks): reproducible methodology, runtime, build, CDI and persistence results.\n- [GuicedEE organization](https://github.com/GuicedEE): source repositories and issue trackers.\n- [JWebMP](https://jwebmp.com): Java-authored web interfaces and Angular generation.\n- [EntityAssist](https://entityassist.com): related persistence entity and query utilities.\n'
+    index += (
+        '\n## Examples and project tooling\n\n'
+        '- [Examples](https://github.com/GuicedEE/Examples): Runnable JVM and jlink examples for individual integrations.\n'
+        '- [IntelliJ plugin](https://github.com/GuicedEE/GuicedEEIntelliJPlugin): Project generation, Java and Kotlin templates, and build configuration.\n'
+        '- [MCP server](https://github.com/GuicedEE/mcp): Model Context Protocol tooling with its own setup and version requirements.\n'
+        '- [Benchmarks](https://github.com/GuicedEE/benchmarks): Reproducible runtime, build, CDI and persistence measurements.\n'
+        '- [MicroProfile and Jakarta TCKs](https://github.com/GuicedEE/MicroProfile-TCK): Compatibility harness, supported test suites and reports.\n'
+        '- [Shared workflows](https://github.com/GuicedEE/Workflows): Build and release automation.\n'
+        '- [Website frontend](https://github.com/GuicedEE/Website): Source for the public site, guides and application builder UI.\n'
+        '- [Website backend](https://github.com/GuicedEE/WebsiteBackend): Backend supporting the website and its build services.\n'
+        f'- [DevelopmentSuite]({DEV_SUITE}): Source checkout and coordinated Maven reactor.\n'
+        '\n## Optional\n\n'
+        f'- [Complete reference]({BASE}/llms-full.txt): All release component documents and website guides in one Markdown file.\n'
+        '- [GuicedEE organization](https://github.com/GuicedEE): Source repositories and issue trackers.\n'
+        '- [JWebMP](https://jwebmp.com): Java-authored web interfaces and Angular generation.\n'
+        '- [EntityAssist](https://github.com/Entity-Assist/EntityAssistReactive): Reactive persistence entities and query utilities.\n'
+    )
     output['llms.txt'] = index
     output['llms-full.txt'] = '# GuicedEE complete reference\n\n' + overview + '\n\n' + '\n\n---\n\n'.join(all_docs)
     for file in (SITE / 'tools/sync-crawler-docs.py', SITE / 'tools/ExtractApi.java'):
         read(file)
-    output['reference/inventory.json'] = json.dumps({'schemaVersion': 1, 'sourceLine': '2.6.0', 'components': inventory, 'inputs': dict(sorted(inputs.items()))}, indent=2, ensure_ascii=False) + '\n'
+    output['reference/inventory.json'] = json.dumps({'schemaVersion': 2, 'sourceLine': source_line, 'components': inventory, 'inputs': dict(sorted(inputs.items()))}, indent=2, ensure_ascii=False) + '\n'
     changed = []
     for name, contents in output.items():
         file = PUBLIC / name

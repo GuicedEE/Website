@@ -1,6 +1,6 @@
 # com.guicedee.modules.services:ehcache
 
-Kubernetes Service Discovery for Hazelcast Discovery SPI
+Modular Ehcache provider for JCache.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.

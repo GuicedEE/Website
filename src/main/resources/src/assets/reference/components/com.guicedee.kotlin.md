@@ -95,7 +95,7 @@ class HelloResource @Inject constructor(private val coroutines: GuicedCoroutines
 
 Use upstream `io.vertx.kotlin.coroutines.coAwait` to await a Vert.x Future. The returned
 Future preserves the normal GuicedEE response, failure, and event-bus reply paths.
-The [complete example](https://github.com/GuicedEE/Kotlin/blob/master/examples/basic) includes HTTP and event-bus consumers.
+The [complete example](https://github.com/GuicedEE/Kotlin/tree/master/examples/basic) includes HTTP and event-bus consumers.
 
 ## Execution and ownership
 

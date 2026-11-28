@@ -5,7 +5,7 @@ Optional build-time Guice interception and reflection registration for native im
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.nativeimage`.
-- [Source POM](https://github.com/GuicedEE).
+- [Source POM](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/pom.xml).
 - [Reference guide](https://guicedee.com/reference/overview.md).
 
 ## Direct dependency declarations
@@ -31,7 +31,7 @@ module com.guicedee.nativeimage {
 
 ## Module guide
 
-Source: [README.md](https://github.com/GuicedEE). Historical version examples retain their original context.
+Source: [README.md](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/README.md). Historical version examples retain their original context.
 
 # Optional native-image support
 
@@ -73,7 +73,7 @@ with an SPI-mode check. This removes the unreachable scanning implementation fro
 and gives an explicit error if a native application's environment requests scanning. It does
 not change JVM discovery, freeze environment settings, or add a core dependency to this library.
 
-The separate [benchmark project](https://github.com/benchmarks/guicedee-native/pom.xml) retains the original
+The separate [benchmark project](https://github.com/GuicedEE/benchmarks/blob/master/guicedee-native/pom.xml) retains the original
 application JAR, its descriptor and its workload. Its SDK reachability metadata is workload-specific;
 passing that workload does not imply support for every Firebase product or every GuicedEE integration.
 
@@ -83,7 +83,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 ## GuiceNativeConfiguration
 
-[Java source](https://github.com/GuicedEE)
+[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeConfiguration.java)
 
 ### GuiceNativeConfiguration
 
@@ -93,7 +93,7 @@ void configure(GuiceNativeRegistration registration);
 
 ## GuiceNativeFeature
 
-[Java source](https://github.com/GuicedEE)
+[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeFeature.java)
 
 ### GuiceNativeFeature
 
@@ -103,7 +103,7 @@ void configure(GuiceNativeRegistration registration);
 
 ## GuiceNativeRegistration
 
-[Java source](https://github.com/GuicedEE)
+[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeRegistration.java)
 
 ### GuiceNativeRegistration
 

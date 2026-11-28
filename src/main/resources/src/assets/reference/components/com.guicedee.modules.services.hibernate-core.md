@@ -1,6 +1,6 @@
 # com.guicedee.modules.services:hibernate-core
 
-JPMS Module-Info's for a few of the Jakarta Libraries just until they add them in themselves
+Modular Hibernate ORM with native-image metadata.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
@@ -12,6 +12,7 @@ JPMS Module-Info's for a few of the Jakarta Libraries just until they add them i
 
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
+- `org.hibernate.models:hibernate-models`; scope `compile`; optional.
 - `com.guicedee:client`; scope `compile`.
 - `jakarta.persistence:jakarta.persistence-api`; scope `compile`.
 - `jakarta.xml.bind:jakarta.xml.bind-api`; scope `compile`.
@@ -661,6 +662,33 @@ public HbmMetadataSourceProcessorImpl(Collection<Binding<? extends JaxbBindableM
 @Override public void postProcessEntityHierarchies();
 @Override public void processResultSetMappings();
 @Override public void finishUp();
+```
+
+## ClassLoaderServiceLoading
+
+[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-core/src/main/java/org/hibernate/boot/models/internal/shade/ClassLoaderServiceLoading.java)
+
+### ClassLoaderServiceLoading
+
+```java
+public ClassLoaderServiceLoading(ClassLoaderService classLoaderService);
+@Override public <T> Class<T> classForName(String name);
+@Override public <T> Class<T> findClassForName(String name);
+@Override public URL locateResource(String resourceName);
+@Override public <S> Collection<S> loadJavaServices(Class<S> serviceType);
+```
+
+## AggregatedClassLoader
+
+[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-core/src/main/java/org/hibernate/boot/registry/classloading/internal/shade/AggregatedClassLoader.java)
+
+### AggregatedClassLoader
+
+```java
+public AggregatedClassLoader(LinkedHashSet<ClassLoader> orderedClassLoaderSet, TcclLookupPrecedence precedence);
+@Override public Enumeration<URL> getResources(String name) throws IOException;
+@Override protected URL findResource(String name);
+@Override protected Class<?> findClass(String name) throws ClassNotFoundException;
 ```
 
 ## EntityInstantiatorPojoOptimized

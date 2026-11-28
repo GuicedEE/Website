@@ -79,6 +79,8 @@ InterceptorType getInterceptorType();
 ### CachePutInterceptor
 
 ```java
+public CachePutInterceptor();
+public CachePutInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource);
 @Inject public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource);
 @Override public InterceptorType getInterceptorType();
 @Override public Object invoke(MethodInvocation invocation) throws Throwable;
@@ -92,6 +94,8 @@ InterceptorType getInterceptorType();
 ### CacheRemoveAllInterceptor
 
 ```java
+public CacheRemoveAllInterceptor();
+public CacheRemoveAllInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource);
 @Inject public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource);
 @Override public InterceptorType getInterceptorType();
 @Override public Object invoke(MethodInvocation invocation) throws Throwable;
@@ -105,6 +109,8 @@ InterceptorType getInterceptorType();
 ### CacheRemoveEntryInterceptor
 
 ```java
+public CacheRemoveEntryInterceptor();
+public CacheRemoveEntryInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource);
 @Inject public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource);
 @Override public InterceptorType getInterceptorType();
 @Override public Object invoke(MethodInvocation invocation) throws Throwable;
@@ -118,6 +124,8 @@ InterceptorType getInterceptorType();
 ### CacheResultInterceptor
 
 ```java
+public CacheResultInterceptor();
+public CacheResultInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource);
 @Inject public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource);
 @Override public InterceptorType getInterceptorType();
 @Override public Object invoke(MethodInvocation invocation) throws Throwable;

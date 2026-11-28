@@ -61,7 +61,7 @@ Source: [README.md](https://github.com/GuicedEE/ConsulServiceResolver/blob/maste
 
 Bridges **Consul health/catalog lookups** into the GuicedEE service-discovery module via the `IServiceResolverProvider` SPI. Provides a Consul-backed `AddressResolver` for Vert.x HTTP clients with automatic healthy-instance load balancing.
 
-Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.io/docs/vertx-consul-client/java/) · [GuicedEE Consul](https://github.com/GuicedEE/ConsulServiceResolver/blob/consul) · [GuicedEE Service Discovery](https://github.com/GuicedEE/ConsulServiceResolver/blob/service-discovery) · JPMS module `com.guicedee.consul.resolver` · Java 25+
+Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.io/docs/vertx-consul-client/java/) · [GuicedEE Consul](https://github.com/GuicedEE/Consul) · [GuicedEE Service Discovery](https://github.com/GuicedEE/ServiceDiscovery) · JPMS module `com.guicedee.consul.resolver` · Java 25+
 
 ## 📦 Installation
 

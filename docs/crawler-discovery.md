@@ -7,6 +7,8 @@ individual documents under `/reference/components/`. The inventory covers all
 JARs with verified JPMS names. It includes library services, application modules,
 Kotlin adapters, representations, native-image support, BOMs and build parents.
 Tooling and related projects are linked separately with their own version scope.
+The index also points to the examples, compatibility suites, benchmarks,
+IntelliJ plugin, MCP server, workflows and website repositories.
 
 Each component document includes actual coordinates, direct dependency
 declarations, its JPMS descriptor, available README instructions and an index of
@@ -26,9 +28,13 @@ the Markdown resources require no JavaScript.
 
 `tools/sync-crawler-docs.py` enumerates the `guicedee-boms`, `services`, `guicedee`
 and `guicedee-native` profiles in DevSuite's root POM, recursively expanding child
-modules. Examples, tests and build outputs are excluded. `ExtractApi.java` uses
+modules. The source version comes from the GuicedEE BOM. The snapshot uses
+Git-tracked module guides and production sources from the checkout. Examples,
+tests and build outputs are excluded. `ExtractApi.java` uses
 the JDK compiler parser without resolving dependencies or running application
-code. The inventory records source-file SHA-256 hashes. Committed resource
+code. Inventory schema version 2 records SHA-256 hashes of source text
+normalized to UTF-8 and LF so different checkout line endings produce the
+same hashes. Committed resource
 snapshots allow a website checkout to build without fetching sibling repositories
 or contacting GitHub at build/runtime.
 
@@ -56,7 +62,8 @@ sources, not files under `target`. `docs/ai-overview.md` is the curated overview
 allows the plugin to refresh the copied configuration on subsequent builds.
 
 The verifier starts a disposable nginx container bound only to localhost, checks
-every local index link, sitemap routes, GET/HEAD, MIME types, cache policies,
+every local index link, sitemap routes, the contents of both references, GET/HEAD
+header parity, MIME types, cache policies,
 canonical links, forwarding/host redirects and 404s, then checks metadata during
 browser navigation. It requires Docker and Python Playwright with Chromium.
 
@@ -67,7 +74,8 @@ browser navigation. It requires Docker and Python Playwright with Chromium.
 - The sitemap contains the ten primary HTTPS routes, without query strings,
   fragments, named aside outlets, or fabricated modification dates.
 - nginx supplies route-specific canonical and Markdown alternate links before
-  JavaScript runs. Angular updates them, the title and Open Graph URL on client
+  JavaScript runs. HTML responses also advertise the index and Markdown alternate
+  in the HTTP `Link` header. Angular updates the HTML links, title and Open Graph URL on client
   navigation. Unknown URLs receive HTTP 404 rather than a successful app shell.
 - Descriptions, language, Open Graph metadata, Twitter summary metadata, WebSite
   structured data, favicon and a valid browser-mode web manifest are included.

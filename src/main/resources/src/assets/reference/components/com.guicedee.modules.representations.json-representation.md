@@ -5,7 +5,7 @@ JSON Representation
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.jsonrepresentation`.
-- [Source POM](https://github.com/GuicedEE/Representations/blob/master/json/pom.xml).
+- [Source POM](https://github.com/GuicedEE/JsonRepresentation/blob/master/pom.xml).
 - [Reference guide](https://guicedee.com/reference/overview.md).
 
 ## Direct dependency declarations
@@ -54,7 +54,7 @@ module com.guicedee.jsonrepresentation {
 
 ## Module guide
 
-Source: [README.md](https://github.com/GuicedEE/Representations/blob/master/json/README.md). Historical version examples retain their original context.
+Source: [README.md](https://github.com/GuicedEE/JsonRepresentation/blob/master/README.md). Historical version examples retain their original context.
 
 # GuicedEE JSON Representation
 
@@ -74,7 +74,7 @@ Built on [Jackson Databind](https://github.com/FasterXML/jackson-databind) · JP
 
 ## 📦 Installation
 
-This library is opt-in. GuicedEE core does not depend on Jackson. Adding the library activates its client `IJsonCodec`, Guice mapper bindings and Vert.x `JsonFactory` providers through SPI on both the module path and classpath. No scanning or enable flag is needed. See [activation, alternative providers and migration](https://github.com/GuicedEE/Representations/blob/client/JSON_OPT_IN.md).
+This library is opt-in. GuicedEE core does not depend on Jackson. Adding the library activates its client `IJsonCodec`, Guice mapper bindings and Vert.x `JsonFactory` providers through SPI on both the module path and classpath. No scanning or enable flag is needed. See [activation, alternative providers and migration](https://github.com/GuicedEE/Client/blob/master/JSON_OPT_IN.md).
 
 ```xml
 <dependency>
@@ -286,7 +286,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 ## IJsonRepresentation
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/IJsonRepresentation.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/IJsonRepresentation.java)
 
 ### IJsonRepresentation
 
@@ -315,7 +315,7 @@ static <T> List<T> fromToList(String content, Class<T> clazz) throws IOException
 
 ## JacksonJsonCodec
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/implementations/JacksonJsonCodec.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/implementations/JacksonJsonCodec.java)
 
 ### JacksonJsonCodec
 
@@ -329,7 +329,7 @@ public <T> T copy(T value, Type type);
 
 ## ObjectMapperBinder
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/implementations/ObjectMapperBinder.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/implementations/ObjectMapperBinder.java)
 
 ### ObjectMapperBinder
 
@@ -341,7 +341,7 @@ public static synchronized void registerModule(tools.jackson.databind.JacksonMod
 
 ## CoreJsonMixins
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/CoreJsonMixins.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/CoreJsonMixins.java)
 
 ### CoreJsonMixins
 
@@ -351,7 +351,7 @@ public static void configure(MapperBuilder<?, ?> builder);
 
 ## DurationToInteger
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/DurationToInteger.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/DurationToInteger.java)
 
 ### DurationToInteger
 
@@ -362,7 +362,7 @@ public Integer convert(Duration value);
 
 ## DurationToString
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/DurationToString.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/DurationToString.java)
 
 ### DurationToString
 
@@ -373,7 +373,7 @@ public String convert(Duration value);
 
 ## InstantDeserializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/InstantDeserializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/InstantDeserializer.java)
 
 ### InstantDeserializer
 
@@ -384,7 +384,7 @@ public Instant convert(String value);
 
 ## InstantSerializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/InstantSerializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/InstantSerializer.java)
 
 ### InstantSerializer
 
@@ -395,7 +395,7 @@ public InstantSerializer();
 
 ## LaxJsonModule
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LaxJsonModule.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LaxJsonModule.java)
 
 ### LaxJsonModule
 
@@ -405,7 +405,7 @@ public LaxJsonModule();
 
 ## LocalDateDeserializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalDateDeserializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalDateDeserializer.java)
 
 ### LocalDateDeserializer
 
@@ -416,7 +416,7 @@ public LocalDate convert(String value);
 
 ## LocalDateSerializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalDateSerializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalDateSerializer.java)
 
 ### LocalDateSerializer
 
@@ -429,7 +429,7 @@ public String convert(LocalDate value);
 
 ## LocalDateTimeDeserializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalDateTimeDeserializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalDateTimeDeserializer.java)
 
 ### LocalDateTimeDeserializer
 
@@ -441,7 +441,7 @@ public LocalDateTime convert(String value);
 
 ## LocalDateTimeSerializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalDateTimeSerializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalDateTimeSerializer.java)
 
 ### LocalDateTimeSerializer
 
@@ -454,7 +454,7 @@ public String convert(LocalDateTime value);
 
 ## LocalTimeDeserializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalTimeDeserializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalTimeDeserializer.java)
 
 ### LocalTimeDeserializer
 
@@ -465,7 +465,7 @@ public LocalTime convert(String value);
 
 ## LocalTimeSerializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalTimeSerializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/LocalTimeSerializer.java)
 
 ### LocalTimeSerializer
 
@@ -478,7 +478,7 @@ public String convert(LocalTime value);
 
 ## LocalDateDeserializerKey
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/mapkeys/LocalDateDeserializerKey.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/mapkeys/LocalDateDeserializerKey.java)
 
 ### LocalDateDeserializerKey
 
@@ -488,7 +488,7 @@ public String convert(LocalTime value);
 
 ## LocalDateTimeDeserializerKey
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/mapkeys/LocalDateTimeDeserializerKey.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/mapkeys/LocalDateTimeDeserializerKey.java)
 
 ### LocalDateTimeDeserializerKey
 
@@ -498,7 +498,7 @@ public String convert(LocalTime value);
 
 ## OffsetDateTimeDeserializerKey
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/mapkeys/OffsetDateTimeDeserializerKey.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/mapkeys/OffsetDateTimeDeserializerKey.java)
 
 ### OffsetDateTimeDeserializerKey
 
@@ -508,7 +508,7 @@ public String convert(LocalTime value);
 
 ## OffsetDateTimeDeserializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/OffsetDateTimeDeserializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/OffsetDateTimeDeserializer.java)
 
 ### OffsetDateTimeDeserializer
 
@@ -519,7 +519,7 @@ public OffsetDateTime convert(String value);
 
 ## OffsetDateTimeSerializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/OffsetDateTimeSerializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/OffsetDateTimeSerializer.java)
 
 ### OffsetDateTimeSerializer
 
@@ -531,7 +531,7 @@ public String convert(OffsetDateTime value);
 
 ## OffsetTimeDeserializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/OffsetTimeDeserializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/OffsetTimeDeserializer.java)
 
 ### OffsetTimeDeserializer
 
@@ -542,7 +542,7 @@ public OffsetTime convert(String value);
 
 ## OffsetTimeSerializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/OffsetTimeSerializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/OffsetTimeSerializer.java)
 
 ### OffsetTimeSerializer
 
@@ -553,7 +553,7 @@ public OffsetTimeSerializer();
 
 ## StaticStrings
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StaticStrings.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StaticStrings.java)
 
 ### StaticStrings
 
@@ -669,7 +669,7 @@ public static void setDefaultChartset(Charset charset);
 
 ## StringToBool
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToBool.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToBool.java)
 
 ### StringToBool
 
@@ -680,7 +680,7 @@ public boolean convert(String value);
 
 ## StringToBoolean
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToBoolean.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToBoolean.java)
 
 ### StringToBoolean
 
@@ -692,7 +692,7 @@ public Boolean convert(String value);
 
 ## StringToCharacterSet
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToCharacterSet.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToCharacterSet.java)
 
 ### StringToCharacterSet
 
@@ -702,7 +702,7 @@ public Boolean convert(String value);
 
 ## StringToDurationTime
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToDurationTime.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToDurationTime.java)
 
 ### StringToDurationTime
 
@@ -713,7 +713,7 @@ public Duration convert(String value);
 
 ## StringToDurationTimeSeconds
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToDurationTimeSeconds.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToDurationTimeSeconds.java)
 
 ### StringToDurationTimeSeconds
 
@@ -724,7 +724,7 @@ public Duration convert(String value);
 
 ## StringToIntegerRelaxed
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToIntegerRelaxed.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToIntegerRelaxed.java)
 
 ### StringToIntegerRelaxed
 
@@ -735,7 +735,7 @@ public Integer convert(String value);
 
 ## StringToIntRelaxed
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToIntRelaxed.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/StringToIntRelaxed.java)
 
 ### StringToIntRelaxed
 
@@ -746,7 +746,7 @@ public int convert(String value);
 
 ## ZonedDateTimeDeserializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/ZonedDateTimeDeserializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/ZonedDateTimeDeserializer.java)
 
 ### ZonedDateTimeDeserializer
 
@@ -757,7 +757,7 @@ public ZonedDateTime convert(String value);
 
 ## ZonedDateTimeSerializer
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/ZonedDateTimeSerializer.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/json/ZonedDateTimeSerializer.java)
 
 ### ZonedDateTimeSerializer
 
@@ -768,7 +768,7 @@ public ZonedDateTimeSerializer();
 
 ## JsonRenderException
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/JsonRenderException.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/JsonRenderException.java)
 
 ### JsonRenderException
 
@@ -782,7 +782,7 @@ public JsonRenderException(String message, Throwable cause, boolean enableSuppre
 
 ## ObjectBinderKeys
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/modules/services/jsonrepresentation/ObjectBinderKeys.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/modules/services/jsonrepresentation/ObjectBinderKeys.java)
 
 ### ObjectBinderKeys
 
@@ -799,7 +799,7 @@ public static final Key<ObjectReader> JavaScriptObjectReader;
 
 ## GuicedVertxJsonCodec
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/vertx/spi/json/GuicedVertxJsonCodec.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/vertx/spi/json/GuicedVertxJsonCodec.java)
 
 ### GuicedVertxJsonCodec
 
@@ -813,7 +813,7 @@ public static final Key<ObjectReader> JavaScriptObjectReader;
 
 ## GuicedVertxJsonFactory
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/vertx/spi/json/GuicedVertxJsonFactory.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/vertx/spi/json/GuicedVertxJsonFactory.java)
 
 ### GuicedVertxJsonFactory
 
@@ -825,7 +825,7 @@ public GuicedVertxJsonFactory();
 
 ## GuicedVertxJsonModule
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/json/src/main/java/com/guicedee/vertx/spi/json/GuicedVertxJsonModule.java)
+[Java source](https://github.com/GuicedEE/JsonRepresentation/blob/master/src/main/java/com/guicedee/vertx/spi/json/GuicedVertxJsonModule.java)
 
 ### GuicedVertxJsonModule
 

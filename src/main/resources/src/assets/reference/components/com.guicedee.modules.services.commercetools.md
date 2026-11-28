@@ -304,7 +304,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/c
 
 # Commercetools grouped JPMS module
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/Services/blob/RELEASE-2.6.0.md) for validation and publication status.
+Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/RELEASE-2.6.0.md) for validation and publication status.
 
 Coordinates: `com.guicedee.modules.services:commercetools`.
 Module: `commercetools.sdk.java.api` (the upstream API module name).

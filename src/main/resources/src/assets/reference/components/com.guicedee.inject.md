@@ -100,7 +100,7 @@ This is the library you add to your application — it wires together the [Clien
 
 Built on [Google Guice](https://github.com/google/guice) · JPMS module `com.guicedee.guicedinjection` · Java 25+
 
-JSON is opt-in: core has no Jackson runtime dependency. Add `com.guicedee.modules.representations:json-representation` to activate its providers through SPI. See [activation and migration](https://github.com/GuicedEE/GuicedInjection/blob/client/JSON_OPT_IN.md), including the relocated `ObjectBinderKeys` API.
+JSON is opt-in: core has no Jackson runtime dependency. Add `com.guicedee.modules.representations:json-representation` to activate its providers through SPI. See [activation and migration](https://github.com/GuicedEE/Client/blob/master/JSON_OPT_IN.md), including the relocated `ObjectBinderKeys` API.
 
 ## 📦 Installation
 

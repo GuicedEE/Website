@@ -5,7 +5,7 @@ XML Representation
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.xmlrepresentation`.
-- [Source POM](https://github.com/GuicedEE/Representations/blob/master/xml/pom.xml).
+- [Source POM](https://github.com/GuicedEE/XMLRepresentation/blob/master/pom.xml).
 - [Reference guide](https://guicedee.com/reference/overview.md).
 
 ## Direct dependency declarations
@@ -38,10 +38,23 @@ module com.guicedee.xmlrepresentation {
 
 ## Module guide
 
-Source: [README.md](https://github.com/GuicedEE/Representations/blob/master/xml/README.md). Historical version examples retain their original context.
+Source: [README.md](https://github.com/GuicedEE/XMLRepresentation/blob/master/README.md). Historical version examples retain their original context.
 
 # XMLRepresentation
-Represents objects as XML using JAXB
+
+Represents objects as XML using JAXB.
+
+## Native Image
+
+This module depends on GlassFish JAXB Runtime and Core **4.0.9**, as pinned by
+the GuicedEE Jakarta BOM. Its JAR contains the reachability metadata under
+`META-INF/native-image/com.guicedee.modules.representations/xml-representation/`.
+The JAXB JARs retain their upstream JPMS descriptors and service providers.
+
+The navigator entry matches the [GraalVM metadata tested against JAXB 4.0.9](https://github.com/oracle/graalvm-reachability-metadata/blob/master/metadata/org.glassfish.jaxb/jaxb-runtime/3.0.2/reachability-metadata.json).
+The registrations here cover the observed JAXB method and constructor lookups
+and model diagnostics. JAXB 4.0.9 constructs its property implementations directly.
+The Hibernate Core wrapper owns metadata for its persistence XML model.
 
 ## Declared API reference
 
@@ -49,7 +62,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 ## IXmlRepresentation
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/xml/src/main/java/com/guicedee/services/xmlrepresentation/IXmlRepresentation.java)
+[Java source](https://github.com/GuicedEE/XMLRepresentation/blob/master/src/main/java/com/guicedee/services/xmlrepresentation/IXmlRepresentation.java)
 
 ### IXmlRepresentation
 
@@ -64,7 +77,7 @@ default boolean isFragment();
 
 ## XmlRenderException
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/xml/src/main/java/com/guicedee/services/xmlrepresentation/XmlRenderException.java)
+[Java source](https://github.com/GuicedEE/XMLRepresentation/blob/master/src/main/java/com/guicedee/services/xmlrepresentation/XmlRenderException.java)
 
 ### XmlRenderException
 

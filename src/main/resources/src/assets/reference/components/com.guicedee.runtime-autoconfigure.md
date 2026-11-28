@@ -1,6 +1,6 @@
 # com.guicedee:runtime-autoconfigure
 
-Cloud runtime detection SPI â€” detects the platform and provides environment defaults
+Detects the deployment platform and supplies runtime defaults.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.

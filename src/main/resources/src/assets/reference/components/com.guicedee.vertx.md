@@ -149,7 +149,7 @@ Guice-first integration layer for **Vert.x 5**. Bootstraps Vert.x from the [Guic
 - **Vert.x lifecycle managed by GuicedEE** — `Vertx` is injected everywhere via `VertXModule`
 - **Annotation-driven consumers** — `@VertxEventDefinition` + `@VertxEventOptions` with worker threads, instance counts, local-only, and backpressure hints
 - **Injectable publishers** — `@Named` or `@VertxEventDefinition`, returning Vert.x `Future` or Mutiny `Uni`
-- **Optional JSON mapping** — add `json-representation` for SPI-registered Jackson codecs; see [activation and migration](https://github.com/GuicedEE/Guiced-Vert.x/blob/client/JSON_OPT_IN.md)
+- **Optional JSON mapping** — add `json-representation` for SPI-registered Jackson codecs; see [activation and migration](https://github.com/GuicedEE/Client/blob/master/JSON_OPT_IN.md)
 - **Per-address consumer verticles** — each consumer runs in its own dedicated verticle
 - **Publisher-side throttling** — FIFO queuing with configurable rate, no message loss
 - **Runtime configuration** — annotations (`@VertX`, `@EventBusOptions`, `@FileSystemOptions`, `@MetricsOptions`) plus SPI hooks (`VertxConfigurator`, `ClusterVertxConfigurator`, `VerticleStartup`)
@@ -251,7 +251,7 @@ public class GreetingPublisher {
 
 ### Configuration contract
 
-The [Vert.x 5.2.3 reference](https://github.com/GuicedEE/Guiced-Vert.x/blob/website/docs/configuration/README.md) records
+The [Vert.x 5.2.3 reference](https://github.com/GuicedEE/Website/blob/master/docs/configuration/README.md) records
 annotation attributes, environment keys, units, defaults and activation requirements.
 Publisher throttling environment keys are not implemented. Event ordering, batch and
 resume options are reserved metadata and do not implement those behaviors.
@@ -1331,6 +1331,7 @@ String clientAuth() default "NONE";
 ```java
 public EventConsumerVerticle(String address, VertxEventDefinition definition, Method targetMethod, Class<?> targetClass);
 @Override public void start(Promise<Void> startPromise);
+@Override public void stop(Promise<Void> stopPromise);
 ```
 
 ## SampleClusterConfigurator

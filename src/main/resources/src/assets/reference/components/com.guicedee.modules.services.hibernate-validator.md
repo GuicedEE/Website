@@ -1,6 +1,6 @@
 # com.guicedee.modules.services:hibernate-validator
 
-JPMS Module-Info's for a few of the Jakarta Libraries. These will be removed as time goes by
+Modular Hibernate Validator for Jakarta Bean Validation.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
