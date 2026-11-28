@@ -1,6 +1,6 @@
 # com.guicedee.modules.services:hazelcast-hibernate
 
-Kubernetes Service Discovery for Hazelcast Discovery SPI
+Hazelcast integration for Hibernate caching.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.

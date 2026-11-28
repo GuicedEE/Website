@@ -21,6 +21,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 DIST = SITE / 'target/webroot/guicedee-website/dist/jwebmp/browser'
 CONF = SITE / 'src/main/nginx/site.conf'
+ASSETS = SITE / 'src/main/resources/src/assets'
 
 
 class Head(HTMLParser):
@@ -95,6 +96,8 @@ def main():
             assert any(x.get('rel') == 'alternate' and x.get('href') == expected + '.md' for x in head.links)
             assert any(x.get('name') == 'description' and len(x.get('content', '')) > 60 for x in head.meta)
             assert any(x.get('rel') == 'describedby' and x.get('href') == '/llms.txt' for x in head.links)
+            assert '</llms.txt>; rel="describedby"' in headers['Link']
+            assert f'<{route}.md>; rel="alternate"; type="text/markdown"' in headers['Link']
             assert any(x.get('type') == 'application/ld+json' for x in head.scripts)
             assert 'no-store' in headers['Cache-Control']
             text, headers = fetch(route + '.md')
@@ -116,20 +119,38 @@ def main():
         manifest = json.loads(text)
         assert headers.get_content_type() == 'application/manifest+json'
         fetch(manifest['icons'][0]['src'])
-        index, headers = fetch('/llms.txt')
+        documents = {}
+        for name in ('llms.txt', 'llms-full.txt'):
+            body, headers = fetch('/' + name)
+            assert body.encode('utf-8') == (DIST / name).read_bytes(), name
+            assert headers.get_content_type() == 'text/plain'
+            assert headers.get_content_charset() == 'utf-8'
+            assert 'immutable' not in headers['Cache-Control'] and 'max-age=300' in headers['Cache-Control']
+            assert '</llms.txt>; rel="describedby"' in headers['Link']
+            assert headers['X-Content-Type-Options'] == 'nosniff'
+            head_body, head_headers = fetch('/' + name, method='HEAD')
+            assert head_body == ''
+            for header in ('Content-Type', 'Content-Length', 'Cache-Control', 'ETag', 'Link'):
+                assert headers[header] and head_headers[header] == headers[header], (name, header)
+            documents[name] = body
+        index = documents['llms.txt']
+        full = documents['llms-full.txt']
         assert index.startswith('# GuicedEE\n\n> ')
-        assert headers.get_content_type() == 'text/plain'
-        assert 'immutable' not in headers['Cache-Control'] and 'max-age=300' in headers['Cache-Control']
-        assert 'describedby' in headers['Link']
-        fetch('/llms.txt', method='HEAD')
-        full, headers = fetch('/llms-full.txt')
-        assert len(full) > 500_000 and '# Website documentation' in full
-        paths = sorted(set(urllib.parse.urlsplit(url).path for url in re.findall(r'\]\((https://guicedee.com/[^)]+)\)', index)))
-        for path in paths:
-            if path in ('/llms-full.txt',): continue
-            fetch(path)
+        assert index.encode('utf-8') == (ASSETS / 'llms.txt').read_bytes()
+        snapshot = (ASSETS / 'llms-full.txt').read_text(encoding='utf-8')
+        assert full.startswith(snapshot) and '# Website documentation' in full[len(snapshot):]
+        paths = {urllib.parse.urlsplit(url).path for url in re.findall(r'\]\((https://guicedee.com/[^)]+)\)', index)}
+        assert {route + '.md' for route in routes} <= paths
+        for path in sorted(paths - {'/llms-full.txt', '/reference/inventory.json'}):
+            markdown, headers = fetch(path)
+            assert headers.get_content_type() == 'text/markdown', path
+            assert markdown.startswith('# ') and markdown.strip() in full, path
         inventory = json.loads(fetch('/reference/inventory.json')[0])
-        assert len(inventory['components']) >= 127
+        expected_documents = {urllib.parse.urlsplit(item['document']).path for item in inventory['components']}
+        indexed_documents = {path for path in paths if path.startswith('/reference/components/')}
+        assert expected_documents == indexed_documents
+        assert len(expected_documents) == len(inventory['components']) >= 127
+        assert f"The {inventory['sourceLine']} source reference" in index
         for item in inventory['components']:
             assert item['document'] in index
             if item['packaging'] == 'jar': assert item['jpmsModule'], item

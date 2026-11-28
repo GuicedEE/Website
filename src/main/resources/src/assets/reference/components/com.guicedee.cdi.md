@@ -1,6 +1,6 @@
 # com.guicedee:cdi
 
-GuicedEE CDI provides a lightweight bridge that integrates Google Guice modules with Jakarta CDI runtimes.
+Optional Jakarta CDI compatibility bridge for the Guice runtime.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.

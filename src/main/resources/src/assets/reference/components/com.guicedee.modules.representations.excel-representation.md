@@ -5,7 +5,7 @@ Excel Representation
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.excelrepresentation`.
-- [Source POM](https://github.com/GuicedEE/Representations/blob/master/excel/pom.xml).
+- [Source POM](https://github.com/GuicedEE/ExcelRepresentation/blob/master/pom.xml).
 - [Reference guide](https://guicedee.com/reference/overview.md).
 
 ## Direct dependency declarations
@@ -38,7 +38,7 @@ module com.guicedee.excelrepresentation {
 
 ## Module guide
 
-Source: [README.md](https://github.com/GuicedEE/Representations/blob/master/excel/README.md). Historical version examples retain their original context.
+Source: [README.md](https://github.com/GuicedEE/ExcelRepresentation/blob/master/README.md). Historical version examples retain their original context.
 
 # ExcelRepresentation
 Represents objects as Excel files
@@ -49,7 +49,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 ## ExcelReader
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/excel/src/main/java/com/guicedee/services/excelrepresentation/ExcelReader.java)
+[Java source](https://github.com/GuicedEE/ExcelRepresentation/blob/master/src/main/java/com/guicedee/services/excelrepresentation/ExcelReader.java)
 
 ### ExcelReader
 
@@ -72,7 +72,7 @@ public <T> List<T> getRecords(String sheetName, Class<T> type);
 
 ## ExcelRenderingException
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/excel/src/main/java/com/guicedee/services/excelrepresentation/ExcelRenderingException.java)
+[Java source](https://github.com/GuicedEE/ExcelRepresentation/blob/master/src/main/java/com/guicedee/services/excelrepresentation/ExcelRenderingException.java)
 
 ### ExcelRenderingException
 
@@ -86,7 +86,7 @@ public ExcelRenderingException(String message, Throwable cause, boolean enableSu
 
 ## IExcelRepresentation
 
-[Java source](https://github.com/GuicedEE/Representations/blob/master/excel/src/main/java/com/guicedee/services/excelrepresentation/IExcelRepresentation.java)
+[Java source](https://github.com/GuicedEE/ExcelRepresentation/blob/master/src/main/java/com/guicedee/services/excelrepresentation/IExcelRepresentation.java)
 
 ### IExcelRepresentation
 

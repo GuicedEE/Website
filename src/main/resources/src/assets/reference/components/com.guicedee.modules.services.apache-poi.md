@@ -1,6 +1,6 @@
 # com.guicedee.modules.services:apache-poi
 
-SparseBitSet, Math, Codec and Collections still need module-info files. Can't use POI Modularity as it is right now
+Modular Apache POI APIs for Microsoft Office documents.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.

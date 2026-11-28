@@ -29,7 +29,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/z
 
 # Zstd JNI modular wrapper
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/Services/blob/RELEASE-2.6.0.md) for validation and publication status.
+Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/RELEASE-2.6.0.md) for validation and publication status.
 
 Preserves module name `com.github.luben.zstd_jni`, package names and native library
 resources. Versioner/StandaloneBOM manages upstream `com.github.luben:zstd-jni`.

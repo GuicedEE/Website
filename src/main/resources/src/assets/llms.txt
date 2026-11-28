@@ -1,38 +1,37 @@
 # GuicedEE
 
-> Guice-first, JPMS modular Java and Kotlin services on Vert.x, with reactive persistence, HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and Native-Image support.
+> GuicedEE is a Guice-first platform for modular Java 25 and Kotlin applications on Vert.x, with reactive persistence, HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and GraalVM Native Image support.
 
-This index covers the 2.6.0 source line. Verify artifact publication before choosing a dependency version. Each component document supplies actual Maven coordinates, direct dependencies, JPMS metadata, available usage guides and declared APIs. Library wrappers expose upstream APIs.
+The 2.6.0 source reference covers all 127 components in the GuicedEE release reactor. Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.
 
 ## Start here
 
-- [Developer reference](https://guicedee.com/reference/overview.md): architecture, bootstrap, integration choices, Kotlin, packaging and API usage.
-- [Complete reference](https://guicedee.com/llms-full.txt): all component documents in one Markdown file.
-- [Machine-readable inventory](https://guicedee.com/reference/inventory.json): all 127 reactor components, coordinates, modules and source provenance.
+- [Developer reference](https://guicedee.com/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.
+- [Getting started](https://guicedee.com/getting-started.md): Build and run a modular application with Maven or Gradle.
+- [End-to-end guide](https://guicedee.com/guides/end-to-end.md): Walk through a complete application.
+- [Release notes](https://guicedee.com/releases.md): Versions, package availability and migration details.
+- [Machine-readable inventory](https://guicedee.com/reference/inventory.json): Coordinates, JPMS names and source provenance for every release component.
 
 ## Website documentation
 
-- [Overview and benchmarks](https://guicedee.com/home.md): text from the website documentation.
-- [Getting started](https://guicedee.com/getting-started.md): text from the website documentation.
-- [End-to-end guide](https://guicedee.com/guides/end-to-end.md): text from the website documentation.
-- [Capabilities and annotations](https://guicedee.com/capabilities.md): text from the website documentation.
-- [Module catalog](https://guicedee.com/modules.md): text from the website documentation.
-- [Library services](https://guicedee.com/services.md): text from the website documentation.
-- [Environment variables](https://guicedee.com/environment-variables.md): text from the website documentation.
-- [Cloud deployment](https://guicedee.com/cloud.md): text from the website documentation.
-- [Application builder](https://guicedee.com/builder.md): text from the website documentation.
-- [Release notes](https://guicedee.com/releases.md): text from the website documentation.
+- [Overview and benchmarks](https://guicedee.com/home.md): Platform overview and performance context.
+- [Capabilities and annotations](https://guicedee.com/capabilities.md): Integration behavior and annotation examples.
+- [Module catalog](https://guicedee.com/modules.md): GuicedEE runtime modules and integrations.
+- [Library services](https://guicedee.com/services.md): JPMS wrappers and upstream library integrations.
+- [Environment variables](https://guicedee.com/environment-variables.md): Runtime configuration keys and defaults.
+- [Cloud deployment](https://guicedee.com/cloud.md): Container and platform deployment guidance.
+- [Application builder](https://guicedee.com/builder.md): Project templates, build options and module selection.
 
 ## Application modules and Kotlin
 
 - [com.guicedee.microprofile:config](https://guicedee.com/reference/components/com.guicedee.microprofile.config.md): MicroProfile Config implementation for GuicedEE
-- [com.guicedee.microprofile:jwt](https://guicedee.com/reference/components/com.guicedee.microprofile.jwt.md): MicroProfile JWT Auth bridge for GuicedEE â€” maps MP JWT claims and JsonWebToken to Vert.x JWT Auth
+- [com.guicedee.microprofile:jwt](https://guicedee.com/reference/components/com.guicedee.microprofile.jwt.md): Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.
 - [com.guicedee.modules.representations:excel-representation](https://guicedee.com/reference/components/com.guicedee.modules.representations.excel-representation.md): Excel Representation
 - [com.guicedee.modules.representations:json-representation](https://guicedee.com/reference/components/com.guicedee.modules.representations.json-representation.md): JSON Representation
 - [com.guicedee.modules.representations:xml-representation](https://guicedee.com/reference/components/com.guicedee.modules.representations.xml-representation.md): XML Representation
 - [com.guicedee.modules.services:mutiny-kotlin](https://guicedee.com/reference/components/com.guicedee.modules.services.mutiny-kotlin.md): Unrelocated upstream coroutine adapters, excluding split-package convenience functions and their dependent builder.
 - [com.guicedee.modules.services:vertx-lang-kotlin-coroutines](https://guicedee.com/reference/components/com.guicedee.modules.services.vertx-lang-kotlin-coroutines.md): Unrelocated Vert.x Kotlin coroutine classes with an explicit JPMS descriptor.
-- [com.guicedee:cdi](https://guicedee.com/reference/components/com.guicedee.cdi.md): GuicedEE CDI provides a lightweight bridge that integrates Google Guice modules with Jakarta CDI runtimes.
+- [com.guicedee:cdi](https://guicedee.com/reference/components/com.guicedee.cdi.md): Optional Jakarta CDI compatibility bridge for the Guice runtime.
 - [com.guicedee:cerial](https://guicedee.com/reference/components/com.guicedee.cerial.md): GuicedEE serial-port utility exposing CRTP-fluent CerialPortConnection APIs on top of jSerialComm.
 - [com.guicedee:client](https://guicedee.com/reference/components/com.guicedee.client.md): GuicedEE Client
 - [com.guicedee:consul-service-resolver](https://guicedee.com/reference/components/com.guicedee.consul-service-resolver.md): Consul health/catalog-based AddressResolver for Vert.x service discovery
@@ -55,9 +54,9 @@ This index covers the 2.6.0 source line. Verify artifact publication before choo
 - [com.guicedee:rabbitmq](https://guicedee.com/reference/components/com.guicedee.rabbitmq.md): Provides a convenient means to use RabbitMQ
 - [com.guicedee:rest-client](https://guicedee.com/reference/components/com.guicedee.rest-client.md): An integration library for Rest Clients
 - [com.guicedee:rest](https://guicedee.com/reference/components/com.guicedee.rest.md): An integration library for Rest services on vertx
-- [com.guicedee:runtime-autoconfigure](https://guicedee.com/reference/components/com.guicedee.runtime-autoconfigure.md): Cloud runtime detection SPI â€” detects the platform and provides environment defaults
+- [com.guicedee:runtime-autoconfigure](https://guicedee.com/reference/components/com.guicedee.runtime-autoconfigure.md): Detects the deployment platform and supplies runtime defaults.
 - [com.guicedee:service-discovery](https://guicedee.com/reference/components/com.guicedee.service-discovery.md): Integrates Vert.x Service Resolver for service discovery via Kubernetes or DNS SRV
-- [com.guicedee:service-registry](https://guicedee.com/reference/components/com.guicedee.service-registry.md): Named service registry with health-aware resolution â€” register, discover, and resolve services by simple name
+- [com.guicedee:service-registry](https://guicedee.com/reference/components/com.guicedee.service-registry.md): Registers and resolves named services with health-aware selection.
 - [com.guicedee:swagger-ui](https://guicedee.com/reference/components/com.guicedee.swagger-ui.md): Installs a Swagger-UI endpoint into GuicedEE
 - [com.guicedee:vertx](https://guicedee.com/reference/components/com.guicedee.vertx.md): Guice-first integration layer for Vert.x 5: bootstraps Vert.x from GuicedEE, wires verticles and event bus publishers/consumers, and supplies codecs plus Mutiny helpers.
 - [com.guicedee:web-services](https://guicedee.com/reference/components/com.guicedee.web-services.md): An integration library for Apache CXF SOAP web services on Vert.x inside the GuicedEE framework
@@ -71,14 +70,14 @@ This index covers the 2.6.0 source line. Verify artifact publication before choo
 - [com.guicedee.modules.services:apache-cxf-rt-security](https://guicedee.com/reference/components/com.guicedee.modules.services.apache-cxf-rt-security.md): Apache CXF Runtime Security functionality
 - [com.guicedee.modules.services:apache-cxf-rt-transports-http](https://guicedee.com/reference/components/com.guicedee.modules.services.apache-cxf-rt-transports-http.md): Apache CXF Runtime HTTP Transport
 - [com.guicedee.modules.services:apache-poi-ooxml](https://guicedee.com/reference/components/com.guicedee.modules.services.apache-poi-ooxml.md): Apache POI OOXML
-- [com.guicedee.modules.services:apache-poi](https://guicedee.com/reference/components/com.guicedee.modules.services.apache-poi.md): SparseBitSet, Math, Codec and Collections still need module-info files. Can't use POI Modularity as it is right now
+- [com.guicedee.modules.services:apache-poi](https://guicedee.com/reference/components/com.guicedee.modules.services.apache-poi.md): Modular Apache POI APIs for Microsoft Office documents.
 - [com.guicedee.modules.services:azure-identity](https://guicedee.com/reference/components/com.guicedee.modules.services.azure-identity.md): azure-identity
 - [com.guicedee.modules.services:bson-record-codec](https://guicedee.com/reference/components/com.guicedee.modules.services.bson-record-codec.md): JPMS modularized shade of org.mongodb:bson-record-codec exposing the org.mongodb.bson.record.codec module. This is the artifact jlink reported first: "automatic module cannot be used with jlink: org.mongodb.bson.record.codec".
 - [com.guicedee.modules.services:bson](https://guicedee.com/reference/components/com.guicedee.modules.services.bson.md): JPMS modularized shade of org.mongodb:bson exposing the org.mongodb.bson module. Upstream ships only an Automatic-Module-Name, which jlink refuses: "automatic module cannot be used with jlink". The whole MongoDB driver chain (bson -> bson-record-codec -> mongodb-driver-core -> mongodb-driver-reactivestreams) arrives transitively through io.vertx:vertx-mongo-client, so each link needs a real module descriptor for a clean runtime image.
 - [com.guicedee.modules.services:cache-annotations-ri-common](https://guicedee.com/reference/components/com.guicedee.modules.services.cache-annotations-ri-common.md): javax.cache.commons
 - [com.guicedee.modules.services:cache-annotations-ri-guice](https://guicedee.com/reference/components/com.guicedee.modules.services.cache-annotations-ri-guice.md): javax.cache.guice
 - [com.guicedee.modules.services:cache-api](https://guicedee.com/reference/components/com.guicedee.modules.services.cache-api.md): https://github.com/jsr107/jsr107spec
-- [com.guicedee.modules.services:cloudevents](https://guicedee.com/reference/components/com.guicedee.modules.services.cloudevents.md): A modularized test containers implementation
+- [com.guicedee.modules.services:cloudevents](https://guicedee.com/reference/components/com.guicedee.modules.services.cloudevents.md): JPMS wrapper for the CloudEvents Java SDK.
 - [com.guicedee.modules.services:com.ibm.mq.jakarta.client](https://guicedee.com/reference/components/com.guicedee.modules.services.com.ibm.mq.jakarta.client.md): com.ibm.mq.jakarta.client
 - [com.guicedee.modules.services:commercetools](https://guicedee.com/reference/components/com.guicedee.modules.services.commercetools.md): Grouped Commercetools Java SDK, GraphQL models and HTTP client JPMS module.
 - [com.guicedee.modules.services:commons-beanutils](https://guicedee.com/reference/components/com.guicedee.modules.services.commons-beanutils.md): Apache Commons BeanUtils provides an easy-to-use but flexible wrapper around reflection and introspection.
@@ -89,7 +88,7 @@ This index covers the 2.6.0 source line. Verify artifact publication before choo
 - [com.guicedee.modules.services:config-core](https://guicedee.com/reference/components/com.guicedee.modules.services.config-core.md): config-core
 - [com.guicedee.modules.services:cxf-rt-frontend-jaxrs](https://guicedee.com/reference/components/com.guicedee.modules.services.cxf-rt-frontend-jaxrs.md): Apache CXF Runtime JAX-RS Frontend
 - [com.guicedee.modules.services:cxf-rt-rs-service-description-openapi-v3](https://guicedee.com/reference/components/com.guicedee.modules.services.cxf-rt-rs-service-description-openapi-v3.md): Apache CXF JAX-RS Service Description OpenAPI v3
-- [com.guicedee.modules.services:ehcache](https://guicedee.com/reference/components/com.guicedee.modules.services.ehcache.md): Kubernetes Service Discovery for Hazelcast Discovery SPI
+- [com.guicedee.modules.services:ehcache](https://guicedee.com/reference/components/com.guicedee.modules.services.ehcache.md): Modular Ehcache provider for JCache.
 - [com.guicedee.modules.services:fault-tolerance-core](https://guicedee.com/reference/components/com.guicedee.modules.services.fault-tolerance-core.md): fault-tolerance
 - [com.guicedee.modules.services:firebase-admin](https://guicedee.com/reference/components/com.guicedee.modules.services.firebase-admin.md): Grouped Firebase Admin and Google SDK JPMS module.
 - [com.guicedee.modules.services:graphql-java](https://guicedee.com/reference/components/com.guicedee.modules.services.graphql-java.md): A JPMS modularized shade of GraphQL-Java (com.graphql-java:graphql-java) exposing the com.graphqljava module for a clean GuicedEE / jlink pipeline. ANTLR remains relocated internally by GraphQL-Java under the graphql.org.antlr.* namespace. The stale Guava copy that GraphQL-Java bundles under graphql.com.google.common.* is stripped out of this shade and its references are rewritten back to com.google.common.* so the module reuses the canonical com.google.guava:guava (module com.google.common) already shipped by GuicedEE. This avoids duplicating Guava and removes the security risk of an out-of-date, embedded copy.
@@ -97,14 +96,14 @@ This index covers the 2.6.0 source line. Verify artifact publication before choo
 - [com.guicedee.modules.services:guice-grapher](https://guicedee.com/reference/components/com.guicedee.modules.services.guice-grapher.md): Guice Grapher
 - [com.guicedee.modules.services:guice-jmx](https://guicedee.com/reference/components/com.guicedee.modules.services.guice-jmx.md): Guice JMX
 - [com.guicedee.modules.services:guice-jndi](https://guicedee.com/reference/components/com.guicedee.modules.services.guice-jndi.md): Guice JNDI
-- [com.guicedee.modules.services:guice](https://guicedee.com/reference/components/com.guicedee.modules.services.guice.md): Guice is a lightweight dependency injection framework for Java 11 and above
+- [com.guicedee.modules.services:guice](https://guicedee.com/reference/components/com.guicedee.modules.services.guice.md): GuicedEE fork of Google Guice with JPMS support and extension SPIs.
 - [com.guicedee.modules.services:hazelcast-all](https://guicedee.com/reference/components/com.guicedee.modules.services.hazelcast-all.md): JPMS Hazelcast with shared Jackson 3 and no bundled Jackson 2 runtime
-- [com.guicedee.modules.services:hazelcast-hibernate](https://guicedee.com/reference/components/com.guicedee.modules.services.hazelcast-hibernate.md): Kubernetes Service Discovery for Hazelcast Discovery SPI
+- [com.guicedee.modules.services:hazelcast-hibernate](https://guicedee.com/reference/components/com.guicedee.modules.services.hazelcast-hibernate.md): Hazelcast integration for Hibernate caching.
 - [com.guicedee.modules.services:health-core](https://guicedee.com/reference/components/com.guicedee.modules.services.health-core.md): health
-- [com.guicedee.modules.services:hibernate-core](https://guicedee.com/reference/components/com.guicedee.modules.services.hibernate-core.md): JPMS Module-Info's for a few of the Jakarta Libraries just until they add them in themselves
-- [com.guicedee.modules.services:hibernate-jcache](https://guicedee.com/reference/components/com.guicedee.modules.services.hibernate-jcache.md): JPMS Module-Info's for a few of the Jakarta Libraries. These will be removed as time goes by
+- [com.guicedee.modules.services:hibernate-core](https://guicedee.com/reference/components/com.guicedee.modules.services.hibernate-core.md): Modular Hibernate ORM with native-image metadata.
+- [com.guicedee.modules.services:hibernate-jcache](https://guicedee.com/reference/components/com.guicedee.modules.services.hibernate-jcache.md): Modular Hibernate integration for JCache.
 - [com.guicedee.modules.services:hibernate-reactive](https://guicedee.com/reference/components/com.guicedee.modules.services.hibernate-reactive.md): JPMS Module-Info's for Hibernate Reactive
-- [com.guicedee.modules.services:hibernate-validator](https://guicedee.com/reference/components/com.guicedee.modules.services.hibernate-validator.md): JPMS Module-Info's for a few of the Jakarta Libraries. These will be removed as time goes by
+- [com.guicedee.modules.services:hibernate-validator](https://guicedee.com/reference/components/com.guicedee.modules.services.hibernate-validator.md): Modular Hibernate Validator for Jakarta Bean Validation.
 - [com.guicedee.modules.services:jandex](https://guicedee.com/reference/components/com.guicedee.modules.services.jandex.md): jandex
 - [com.guicedee.modules.services:java-dataloader](https://guicedee.com/reference/components/com.guicedee.modules.services.java-dataloader.md): A JPMS modularized shade of java-dataloader (com.graphql-java:java-dataloader) exposing the org.dataloader module for a clean GuicedEE / jlink pipeline.
 - [com.guicedee.modules.services:javassist](https://guicedee.com/reference/components/com.guicedee.modules.services.javassist.md): Javassist (JAVA programming ASSISTant) makes Java bytecode manipulation simple. It is a class library for editing bytecodes in Java.
@@ -159,11 +158,21 @@ This index covers the 2.6.0 source line. Verify artifact publication before choo
 - [com.guicedee:versioner](https://guicedee.com/reference/components/com.guicedee.versioner.md): Supplies the version numbers for all the dependencies in a single location
 - [com.guicedee:vertx-bom](https://guicedee.com/reference/components/com.guicedee.vertx-bom.md): The BOM for Vert.x and Mutiny Artefacts
 
-## Tools and related projects
+## Examples and project tooling
 
-- [IntelliJ plugin](https://github.com/GuicedEE/GuicedEEIntelliJPlugin): project generation, Java/Kotlin templates and build configuration.
-- [MCP server](https://github.com/GuicedEE/mcp): GuicedEE integration with Model Context Protocol tooling; see its own version and setup requirements.
-- [Benchmarks](https://github.com/GuicedEE/benchmarks): reproducible methodology, runtime, build, CDI and persistence results.
-- [GuicedEE organization](https://github.com/GuicedEE): source repositories and issue trackers.
+- [Examples](https://github.com/GuicedEE/Examples): Runnable JVM and jlink examples for individual integrations.
+- [IntelliJ plugin](https://github.com/GuicedEE/GuicedEEIntelliJPlugin): Project generation, Java and Kotlin templates, and build configuration.
+- [MCP server](https://github.com/GuicedEE/mcp): Model Context Protocol tooling with its own setup and version requirements.
+- [Benchmarks](https://github.com/GuicedEE/benchmarks): Reproducible runtime, build, CDI and persistence measurements.
+- [MicroProfile and Jakarta TCKs](https://github.com/GuicedEE/MicroProfile-TCK): Compatibility harness, supported test suites and reports.
+- [Shared workflows](https://github.com/GuicedEE/Workflows): Build and release automation.
+- [Website frontend](https://github.com/GuicedEE/Website): Source for the public site, guides and application builder UI.
+- [Website backend](https://github.com/GuicedEE/WebsiteBackend): Backend supporting the website and its build services.
+- [DevelopmentSuite](https://github.com/GuicedEE/DevelopmentSuite): Source checkout and coordinated Maven reactor.
+
+## Optional
+
+- [Complete reference](https://guicedee.com/llms-full.txt): All release component documents and website guides in one Markdown file.
+- [GuicedEE organization](https://github.com/GuicedEE): Source repositories and issue trackers.
 - [JWebMP](https://jwebmp.com): Java-authored web interfaces and Angular generation.
-- [EntityAssist](https://entityassist.com): related persistence entity and query utilities.
+- [EntityAssist](https://github.com/Entity-Assist/EntityAssistReactive): Reactive persistence entities and query utilities.

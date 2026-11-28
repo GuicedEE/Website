@@ -5,8 +5,7 @@ Provides annotation-driven SMTP mail client integration for GuicedEE using Vert.
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.mailclient`.
-- [Source POM](https://github.com/GuicedEE/MailClient.git
-branch = master/blob/master/pom.xml).
+- [Source POM](https://github.com/GuicedEE/MailClient/blob/master/pom.xml).
 - [Reference guide](https://guicedee.com/reference/overview.md).
 
 ## Direct dependency declarations
@@ -55,8 +54,7 @@ module com.guicedee.mailclient {
 
 ## Module guide
 
-Source: [README.md](https://github.com/GuicedEE/MailClient.git
-branch = master/blob/master/README.md). Historical version examples retain their original context.
+Source: [README.md](https://github.com/GuicedEE/MailClient/blob/master/README.md). Historical version examples retain their original context.
 
 # GuicedEE Mail Client
 
@@ -436,8 +434,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 ## MailClientModule
 
-[Java source](https://github.com/GuicedEE/MailClient.git
-branch = master/blob/master/src/main/java/com/guicedee/mailclient/implementations/MailClientModule.java)
+[Java source](https://github.com/GuicedEE/MailClient/blob/master/src/main/java/com/guicedee/mailclient/implementations/MailClientModule.java)
 
 ### MailClientModule
 
@@ -448,8 +445,7 @@ public static MailConfig toMailConfig(MailConnectionOptions options);
 
 ## MailClientPostStartup
 
-[Java source](https://github.com/GuicedEE/MailClient.git
-branch = master/blob/master/src/main/java/com/guicedee/mailclient/implementations/MailClientPostStartup.java)
+[Java source](https://github.com/GuicedEE/MailClient/blob/master/src/main/java/com/guicedee/mailclient/implementations/MailClientPostStartup.java)
 
 ### MailClientPostStartup
 
@@ -460,8 +456,7 @@ branch = master/blob/master/src/main/java/com/guicedee/mailclient/implementation
 
 ## MailClientPreDestroy
 
-[Java source](https://github.com/GuicedEE/MailClient.git
-branch = master/blob/master/src/main/java/com/guicedee/mailclient/implementations/MailClientPreDestroy.java)
+[Java source](https://github.com/GuicedEE/MailClient/blob/master/src/main/java/com/guicedee/mailclient/implementations/MailClientPreDestroy.java)
 
 ### MailClientPreDestroy
 
@@ -472,8 +467,7 @@ branch = master/blob/master/src/main/java/com/guicedee/mailclient/implementation
 
 ## MailClientPreStartup
 
-[Java source](https://github.com/GuicedEE/MailClient.git
-branch = master/blob/master/src/main/java/com/guicedee/mailclient/implementations/MailClientPreStartup.java)
+[Java source](https://github.com/GuicedEE/MailClient/blob/master/src/main/java/com/guicedee/mailclient/implementations/MailClientPreStartup.java)
 
 ### MailClientPreStartup
 
@@ -484,8 +478,7 @@ branch = master/blob/master/src/main/java/com/guicedee/mailclient/implementation
 
 ## MailConnectionOptions
 
-[Java source](https://github.com/GuicedEE/MailClient.git
-branch = master/blob/master/src/main/java/com/guicedee/mailclient/MailConnectionOptions.java)
+[Java source](https://github.com/GuicedEE/MailClient/blob/master/src/main/java/com/guicedee/mailclient/MailConnectionOptions.java)
 
 ### MailConnectionOptions
 
@@ -531,8 +524,7 @@ public static final LoginMode REQUIRED;
 
 ## MailService
 
-[Java source](https://github.com/GuicedEE/MailClient.git
-branch = master/blob/master/src/main/java/com/guicedee/mailclient/MailService.java)
+[Java source](https://github.com/GuicedEE/MailClient/blob/master/src/main/java/com/guicedee/mailclient/MailService.java)
 
 ### MailService
 

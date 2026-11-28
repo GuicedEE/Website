@@ -4,29 +4,27 @@
 
 ## Scope and versions
 
-This reference describes the 2.6.0 source line. A documentation version is not proof of Maven Central publication. Check the [release page](https://guicedee.com/releases) and the repository before selecting a version. Use one consistent GuicedEE BOM version across an application. The component inventory records actual Maven coordinates and JPMS names; marketing names are not dependency coordinates.
+The [component inventory](https://guicedee.com/reference/inventory.json) records the source version, Maven coordinates and JPMS names. Use one GuicedEE BOM version across an application. Check the [release notes](https://guicedee.com/releases.md) for repository availability and migration guidance before choosing a version.
 
 The linked module documents contain source README instructions, dependencies, module descriptors, and declared API signatures. Source READMEs can include historical examples and validation notes: use the inventory for coordinates, and check the particular version's source for behavior. The API index covers source declarations, not inherited or Lombok-generated members. SDK wrappers expose upstream APIs; their POMs identify the upstream artifacts instead of inventing GuicedEE facade functions.
 
 ## Start an application
 
-Use JDK 25 for this source line. The [App Builder](https://guicedee.com/builder) and [IntelliJ plugin](https://plugins.jetbrains.com/plugin/31112) generate Java or Kotlin applications with Maven or Gradle, module descriptors, selected integrations, and packaging configuration. Choose JVM, application jlink, or Native-Image according to the deployment target.
+Use JDK 25. The [App Builder](https://guicedee.com/builder) and [IntelliJ plugin](https://plugins.jetbrains.com/plugin/31112) generate Java or Kotlin applications with Maven or Gradle, module descriptors, selected integrations, and packaging configuration. Choose JVM, application jlink, or GraalVM Native Image according to the deployment target. The [end-to-end guide](https://guicedee.com/guides/end-to-end.md) and [integration examples](https://github.com/GuicedEE/Examples) show how to wire the modules into an application.
 
 Import `com.guicedee:guicedee-bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, for example `com.guicedee:rest`. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
 
 ```java
-import com.guicedee.client.IGuiceContext;
 import com.guicedee.guicedinjection.GuiceApplication;
 
 public final class Boot {
     public static void main(String[] args) {
-        GuiceApplication.run(() ->
-            IGuiceContext.registerModule("example.app"));
+        GuiceApplication.run(Boot.class);
     }
 }
 ```
 
-The registered name must match the application's JPMS module. `GuiceApplication.run(Runnable)` waits for asynchronous startup and handles unsuccessful startup cleanup. Use `IGuiceContext.get(Class)` or `get(Key)` for explicit lookup; prefer constructor injection in application services.
+The class-based runner reads application annotation defaults, registers the JPMS module containing `Boot`, waits for asynchronous startup and handles cleanup on failure. Use `GuiceApplication.run(Boot.class, preparation)` to add setup before injection. Prefer constructor injection in application services. Use `IGuiceContext.get(Class)` or `get(Key)` for explicit lookup.
 
 ## Dependency injection and lifecycle
 

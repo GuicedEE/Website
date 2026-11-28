@@ -1,6 +1,6 @@
 # com.guicedee:service-registry
 
-Named service registry with health-aware resolution â€” register, discover, and resolve services by simple name
+Registers and resolves named services with health-aware selection.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.

@@ -1058,6 +1058,7 @@ public static void addConsoleLogger();
 public static void addConsoleLogger(Level level);
 public static void addHighlightedConsoleLogger();
 public static void addHighlightedConsoleLogger(Level level);
+public static synchronized void registerManagedConsole(Configuration config, Appender stdout, Appender stderr);
 public static void addFileRollingLogger(String name, String baseLogFolder);
 public static void addMinimalFileRollingLogger(String name);
 public static Logger getSpecificRollingLogger(String name, String baseLogFolder, String pattern, boolean logToRoot);

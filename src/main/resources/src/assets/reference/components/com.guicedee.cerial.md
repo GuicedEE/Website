@@ -120,7 +120,7 @@ implementation("com.guicedee:cerial:2.4.1")
 - **Message-delimited reads** — `DataSerialPortMessageListener` uses jSerialComm's `SerialPortMessageListener` for delimiter-based framing (default: `\n`)
 - **Byte-level reads** — `DataSerialPortBytesListener` for raw byte-array reception
 - **Per-port logging** — each connection gets its own Log4j2 rolling file logger under `cerial/`
-- **Health check** — `CerialHealthCheck` implements `@Liveness`, `@Readiness`, `@Startup` and reports status of all active connections via the [health](https://github.com/GuicedEE/Cerial/blob/health) module
+- **Health check** — `CerialHealthCheck` implements `@Liveness`, `@Readiness`, `@Startup` and reports status of all active connections via the [health](https://github.com/GuicedEE/Health) module
 - **Connection registry** — `CerialConnectionRegistry` tracks all active connections for health and lifecycle management
 - **OpenTelemetry tracing** — optional `@Trace` spans on `connect()`, `disconnect()`, read, and write with `serial.port`, `serial.bytes_read`, and `serial.bytes_written` metrics (requires `guiced-telemetry`)
 - **Cross-platform** — COM ports on Windows (`COM1`), USB serial on Linux (`/dev/ttyUSB0`)

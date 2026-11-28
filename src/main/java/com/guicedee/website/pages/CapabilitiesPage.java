@@ -73,24 +73,25 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         status.add(buildTag("Experimental", Variant.Neutral));
         status.add(buildTag("WASI · server & edge", Variant.Neutral));
         content.add(status);
-        content.add(bodyText("We're exploring a focused WebAssembly profile for Java services: inject your application logic, call an API, process the response and eventually render with JWebMP.", "l"));
+        content.add(bodyText("The experimental WebAssembly profile runs Java application logic on standalone WASI hosts. A Guice-injected client fetches typed data and passes it to JWebMP for rendering.", "l"));
 
         var progress = grid(2);
-        progress.add(contentCard("Verified in standalone WASI", "Real Guice providers, singletons and custom scopes pass lifecycle and failure checks. A separate Java-compiled HTTP component makes real GET/POST requests and handles errors, deadlines and resource cleanup.",
-                "These are independent, locally verified probes.", Appearance.Outlined, "m", "m"));
-        progress.add(contentCard("The next application workflow", "Qualify Jackson 3 DTOs and an injected, typed REST client. Then validate Java processing and actual JWebMP HTML/CSS rendering against the same JVM workload.",
-                "Typed REST-client integration and JWebMP rendering in Wasm are still planned.", Appearance.Outlined, "m", "m"));
+        progress.add(contentCard("Injection and typed HTTP", "Guice providers, singletons and custom scopes pass lifecycle and failure checks. An experimental synchronous client sends GET and POST requests through WASI HTTP and maps selected responses with Jackson 3.",
+                "The typed HTTP workload covered 150 requests, including deadlines, decode failures and recovery.", Appearance.Outlined, "m", "m"));
+        progress.add(contentCard("JWebMP rendering and Angular generation", "JWebMP produces matching HTML and CSS on the JVM and in WASI. Its Angular component generator also produces byte-identical TypeScript, HTML and SCSS.",
+                "A two-component project with one route and a public asset also matches byte for byte. The host builds it and Chromium exercises the route.", Appearance.Outlined, "m", "m"));
         content.add(progress);
         content.add(bodyText("The initial profile focuses on outbound APIs and Java application logic. GuicedEE's existing HTTP servers, WebSockets and other Vert.x integrations remain on the JVM.", "m"));
-        content.add(bodyText("This is an experimental research preview, not a production-supported GuicedEE WebAssembly runtime. Browser Wasm and full framework compatibility have not been qualified.", "m"));
+        content.add(bodyText("The preview covers selected workloads. Production REST-client compatibility, full GuicedEE startup and browser Wasm remain separate research milestones.", "m"));
 
         var validation = new WaDetails<>();
-        validation.setSummary("Validation snapshot · 16 November 2026");
+        validation.setSummary("Validation snapshot · 28 November 2026");
         var evidence = new WaStack<>();
         evidence.setGap(PageSize.Small);
         evidence.add(bodyText("The HTTP probe completed 129 calls, including nine deliberate connection refusals. A local server independently verified 120 received requests. Checks cover UTF-8 POST bodies, empty responses, 404/500 errors, header/body deadlines, truncated and oversized responses, and successful requests after every handled failure.", "m"));
         evidence.add(bodyText("Cleanup passed under a 64-resource limit. Two leak comparisons exhausted the runtime limit as expected. The Guice probe separately verifies providers, scoped identity, cleanup and failure recovery.", "m"));
-        evidence.add(bodyText("The HTTP transport is a bounded, synchronous probe. HTTPS, JSON parsing and reactive client integration remain separate validation steps.", "s"));
+        evidence.add(bodyText("On Linux, the Guice 2.6.0 wrapper passed all five scope checks. The Angular component probe matched all 12 outputs against the JVM, including after malformed JSON.", "s"));
+        evidence.add(bodyText("The Angular project probe wrote nine files under a WASI preopen. Both generated projects built with Angular AOT and produced identical browser bundles.", "s"));
         validation.add(evidence);
         content.add(validation);
         return buildSection("WebAssembly", "Portable Java, one proven step at a time.",
@@ -165,12 +166,12 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         wasm.addAttribute("aria-label", "Experimental WebAssembly architecture: application logic, Guice and WASI host");
         wasm.addStyle("width:100%;margin:0;box-sizing:border-box");
         wasm.add(headingText("h3", "m", "WebAssembly · experimental"));
-        wasm.add(architectureLayer("Java application logic", "Portable application workloads · typed clients and rendering are planned", false));
+        wasm.add(architectureLayer("Java application logic", "Selected Jackson 3 DTOs feed JWebMP rendering and Angular generation", false));
         wasm.add(architectureConnector());
         wasm.add(architectureLayer("Guice injection", "Providers, singletons and custom scopes verified in a standalone WASI probe", false));
         wasm.add(architectureConnector());
-        wasm.add(architectureLayer("WASI host", "A separate HTTP probe verifies outbound requests; integrated runtime is still in research", true));
-        var wasmCaption = bodyText("Independent probes · integration and browser support not yet qualified", "s");
+        wasm.add(architectureLayer("WASI host", "Outbound HTTP, deadlines and guest resource cleanup", true));
+        var wasmCaption = bodyText("Experimental standalone WASI workloads", "s");
         wasmCaption.setTag("figcaption");
         wasmCaption.setWaColorText("quiet");
         wasmCaption.addStyle("text-align:center;padding-top:var(--wa-spacing-small)");

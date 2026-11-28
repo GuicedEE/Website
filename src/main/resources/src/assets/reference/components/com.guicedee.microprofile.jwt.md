@@ -1,12 +1,11 @@
 # com.guicedee.microprofile:jwt
 
-MicroProfile JWT Auth bridge for GuicedEE â€” maps MP JWT claims and JsonWebToken to Vert.x JWT Auth
+Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.microprofile.jwt`.
-- [Source POM](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/pom.xml).
+- [Source POM](https://github.com/GuicedEE/microprofile-jwt/blob/master/pom.xml).
 - [Reference guide](https://guicedee.com/reference/overview.md).
 
 ## Direct dependency declarations
@@ -59,8 +58,7 @@ module com.guicedee.microprofile.jwt {
 
 ## Module guide
 
-Source: [README.md](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/README.md). Historical version examples retain their original context.
+Source: [README.md](https://github.com/GuicedEE/microprofile-jwt/blob/master/README.md). Historical version examples retain their original context.
 
 # GuicedEE MicroProfile JWT
 
@@ -334,8 +332,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 ## ClaimLiteral
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/ClaimLiteral.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/ClaimLiteral.java)
 
 ### ClaimLiteral
 
@@ -348,8 +345,7 @@ public ClaimLiteral(String value);
 
 ## ClaimValueProvider
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/ClaimValueProvider.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/ClaimValueProvider.java)
 
 ### ClaimValueProvider
 
@@ -360,8 +356,7 @@ public ClaimValueProvider(Provider<JsonWebToken> jwtProvider, String claimName);
 
 ## ClaimBindingAnnotationProvider
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/ClaimBindingAnnotationProvider.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/ClaimBindingAnnotationProvider.java)
 
 ### ClaimBindingAnnotationProvider
 
@@ -371,8 +366,7 @@ branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implemen
 
 ## ClaimInjectionPointProvider
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/ClaimInjectionPointProvider.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/ClaimInjectionPointProvider.java)
 
 ### ClaimInjectionPointProvider
 
@@ -382,8 +376,7 @@ branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implemen
 
 ## ClaimNamedAnnotationProvider
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/ClaimNamedAnnotationProvider.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/ClaimNamedAnnotationProvider.java)
 
 ### ClaimNamedAnnotationProvider
 
@@ -394,8 +387,7 @@ branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implemen
 
 ## MicroProfileJwtModule
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/MicroProfileJwtModule.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/MicroProfileJwtModule.java)
 
 ### MicroProfileJwtModule
 
@@ -406,8 +398,7 @@ branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implemen
 
 ## MicroProfileJwtPreStartup
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/MicroProfileJwtPreStartup.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/implementations/MicroProfileJwtPreStartup.java)
 
 ### MicroProfileJwtPreStartup
 
@@ -419,8 +410,7 @@ public static void setCurrentUser(User user);
 
 ## MicroProfileJwtContext
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/MicroProfileJwtContext.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/MicroProfileJwtContext.java)
 
 ### MicroProfileJwtContext
 
@@ -432,8 +422,7 @@ public static void clear();
 
 ## VertxJsonWebToken
 
-[Java source](https://github.com/GuicedEE/microprofile-jwt.git
-branch = master/blob/master/src/main/java/com/guicedee/microprofile/jwt/VertxJsonWebToken.java)
+[Java source](https://github.com/GuicedEE/microprofile-jwt/blob/master/src/main/java/com/guicedee/microprofile/jwt/VertxJsonWebToken.java)
 
 ### VertxJsonWebToken
 

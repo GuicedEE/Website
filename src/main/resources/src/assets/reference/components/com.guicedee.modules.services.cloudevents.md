@@ -1,6 +1,6 @@
 # com.guicedee.modules.services:cloudevents
 
-A modularized test containers implementation
+JPMS wrapper for the CloudEvents Java SDK.
 
 - Version line: `2.6.0` (verify publication separately).
 - Packaging: `jar`.

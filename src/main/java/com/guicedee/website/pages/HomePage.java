@@ -313,8 +313,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         status.add(buildTag("Experimental", Variant.Neutral));
         copy.add(status);
         copy.add(headingText("h2", "xl", "Guice meets WebAssembly."));
-        copy.add(bodyText("Guice injection and outbound HTTP are running in standalone WASI probes. We're exploring portable Java workloads for server and edge runtimes.", "l"));
-        copy.add(bodyText("Next: typed REST clients and JWebMP rendering. A small, useful profile is taking shape.", "m"));
+        copy.add(bodyText("Experimental WASI probes fetch typed data with a Guice-injected client and render it with JWebMP. The Angular component generator produces the same source files on the JVM and in WASI.", "l"));
         var explore = buildCta("Explore the WebAssembly preview →", "capabilities", Variant.Brand, Appearance.Outlined);
         explore.addAttribute("fragment", "find-portable-java-one-proven-step-at-a-time");
         copy.add(explore);
@@ -323,12 +322,11 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var progress = new WaStack<>();
         progress.addClass("benchmark-visual wasm-progress");
         progress.add(captionText("RUNNING TODAY").addClass("hero-eyebrow"));
-        progress.add(headingText("h3", "m", "Two working foundations."));
+        progress.add(headingText("h3", "m", "Verified in WASI"));
         progress.add(contentCard("Guice injection", "Providers, singletons and custom scopes — including cleanup and failure recovery.",
                 null, Appearance.Outlined, "m", "m"));
-        progress.add(contentCard("Outbound HTTP", "Real GET/POST requests, deadlines and resource cleanup through standard WASI HTTP.",
+        progress.add(contentCard("Typed HTTP and rendering", "Selected Jackson 3 DTOs, JWebMP HTML and CSS, and Angular component source generation.",
                 null, Appearance.Outlined, "m", "m"));
-        progress.add(captionText("Independent probes today. Connecting the application workflow is next."));
         panel.add(progress);
         slide.add(showcaseScroller(panel, "Experimental WebAssembly preview"));
         return slide;
