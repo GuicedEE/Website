@@ -46,8 +46,6 @@ repositories {
 }
 ```
 
-The generated projects also support `https://maven.pkg.github.com/guicedee/packages` as an authenticated fallback. For Maven, configure server `github` with a package-read token. For Gradle, set `gpr.user` and `gpr.key`, or `GITHUB_ACTOR` and `GITHUB_TOKEN`. Builds that inherit `guiced.net:parent` can use the GitHub Packages plugin repository for `guiced.net.maven:flatten-maven-plugin`.
-
 ## Start an application
 
 Use JDK 25. The [App Builder](https://guicedee.com/builder) and [IntelliJ plugin](https://plugins.jetbrains.com/plugin/31112) generate Java or Kotlin applications with Maven or Gradle, module descriptors, selected integrations, and packaging configuration. Choose JVM, application jlink, or GraalVM Native Image according to the deployment target. The [end-to-end guide](https://guicedee.com/guides/end-to-end.md) and [integration examples](https://github.com/GuicedEE/Examples) show how to wire the modules into an application.

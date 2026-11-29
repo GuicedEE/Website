@@ -89,9 +89,6 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
                 "Developer tools"));
         var v260 = new WaStack<>();
         v260.setGap(PageSize.Medium);
-        var githubPackages = new WaButton<>("Get Guiced 2.6.0 on GitHub Packages", Variant.Brand);
-        githubPackages.setAsLink("https://github.com/GuicedEE/Packages/packages/2021039?version=2.6.0", "_blank", null);
-        v260.add(githubPackages);
         v260.add(v260Content);
         var benchmarkContext = bodyText(
                 "Benchmark snapshot: 15–16 November 2026. Quarkus is our primary comparison because both frameworks build on Vert.x; Micronaut provides another comparison. "
@@ -116,7 +113,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         layout.add(buildSection(
                 "v2.6.0",
                 "Performance, native images and modular SDKs",
-                "Guiced 2.6.0 is available on GitHub Packages. Maven Central publication is pending.",
+                "JVM and native-image benchmarks, plus modular Firebase and Commercetools SDKs.",
                 true,
                 v260));
 
@@ -298,7 +295,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         var currentGrid = new WaGrid<>();
         currentGrid.setMinColumnSize("14rem");
         currentGrid.setGap(PageSize.Small);
-        currentGrid.add(featureCard("Version", "2.7.0-SNAPSHOT", "Development line for GitHub Packages"));
+        currentGrid.add(featureCard("Version", "2.7.0-SNAPSHOT", "Public Guiced snapshot repository"));
         currentGrid.add(featureCard("Java baseline", "JDK 25+", "Latest LTS target"));
         currentGrid.add(featureCard("MicroProfile Config", "3.1.2", "Actionable source diagnostics"));
         currentGrid.add(featureCard("Vert.x", "5.2.3", "Mutiny 3.3.1"));

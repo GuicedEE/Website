@@ -2,11 +2,6 @@
 <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
     <servers>
         <server>
-            <id>github</id>
-            <username>${env.MAVEN_PACKAGES_USERNAME}</username>
-            <password>${env.MAVEN_PACKAGES_TOKEN}</password>
-        </server>
-        <server>
             <id>github-jwebmp</id>
             <username>${env.MAVEN_PACKAGES_USERNAME}</username>
             <password>${env.MAVEN_PACKAGES_TOKEN}</password>
@@ -35,11 +30,6 @@
                     <snapshots><enabled>true</enabled></snapshots>
                 </repository>
                 <repository>
-                    <id>github</id>
-                    <url>https://maven.pkg.github.com/guicedee/packages</url>
-                    <snapshots><enabled>true</enabled></snapshots>
-                </repository>
-                <repository>
                     <id>github-jwebmp</id>
                     <url>https://maven.pkg.github.com/jwebmp/packages</url>
                     <snapshots><enabled>true</enabled></snapshots>
@@ -62,11 +52,6 @@
                     <id>guicednet-snapshots</id>
                     <url>https://maven.guiced.net/snapshots/</url>
                     <releases><enabled>false</enabled></releases>
-                    <snapshots><enabled>true</enabled></snapshots>
-                </pluginRepository>
-                <pluginRepository>
-                    <id>github</id>
-                    <url>https://maven.pkg.github.com/guicedee/packages</url>
                     <snapshots><enabled>true</enabled></snapshots>
                 </pluginRepository>
                 <pluginRepository>

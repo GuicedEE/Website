@@ -269,17 +269,6 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         gradleIf.add(gradleMd);
         popoverContent.add(gradleIf);
 
-        var authNote = new WaDiv<>().setTag("p");
-        authNote.addStyle("margin-block-start", WaSpaceToken.SpaceS.var());
-        authNote.setFontSize(WaTypographyToken.FontSize2XS);
-        authNote.addStyle("color", "var(--wa-color-neutral-600)");
-        authNote.addAttribute(
-                "[innerHTML]",
-                "app.useGradle() ? "
-                        + "'For GitHub Packages fallback, supply your login and a classic token with <code>read:packages</code>.' : "
-                        + "'For GitHub Packages fallback, configure the <code>github</code> server in <code>~/.m2/settings.xml</code> with your login and a classic token with <code>read:packages</code>.'");
-        popoverContent.add(authNote);
-
         var sponsorship = new WaDiv<>().setTag("p");
         sponsorship.setFontSize(WaTypographyToken.FontSizeS);
         sponsorship.setText("I’m looking for sponsors to help fund future Guiced releases.");

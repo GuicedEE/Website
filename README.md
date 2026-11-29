@@ -236,9 +236,11 @@ revision is ready and that the public homepage and `/releases` serve the built
 JavaScript bundle.
 
 The workflow pins GitHub Actions by commit SHA, Maven by release and checksum,
-and nginx by image digest. It checks out the website and resolves the Guiced
-and JWebMP build dependencies from GitHub Packages.
-The build resolves `guiced.net:bom:2.7.0-SNAPSHOT` and JWebMP `2.0.3-SNAPSHOT` from the snapshot-enabled repositories in `.github/maven-settings.xml`. The website and App Builder show `https://maven.guiced.net/releases/` for releases and `https://maven.guiced.net/snapshots/` for snapshots, with authenticated GitHub Packages as a fallback. Publish both snapshot sets before starting the production workflow.
+and nginx by image digest. It resolves Guiced build dependencies and plugins from
+`maven.guiced.net` and resolves JWebMP from GitHub Packages. The snapshot-enabled
+repositories are defined in `.github/maven-settings.xml`. Publish the Guiced
+`2.7.0-SNAPSHOT` and JWebMP `2.0.3-SNAPSHOT` dependencies before starting the
+production workflow.
 
 Configure the repository variables and `production` environment secrets in
 [GitHub Actions settings](https://github.com/GuicedEE/Website/settings/secrets/actions).
@@ -246,7 +248,7 @@ Configure the repository variables and `production` environment secrets in
 | Kind | Name | Value |
 | --- | --- | --- |
 | Repository variable | `MAVEN_PACKAGES_USERNAME` | GitHub account for the package-read token |
-| Production secret | `MAVEN_PACKAGES_TOKEN` | Classic PAT with `read:packages` and access to `GuicedEE/Packages` and `JWebMP/Packages` |
+| Production secret | `MAVEN_PACKAGES_TOKEN` | Classic PAT with `read:packages` and access to `JWebMP/Packages` |
 | Repository variable | `DOCKERHUB_USERNAME` | Docker Hub account with push access to `gedmarc/guicedee-website` |
 | Production secret | `DOCKER_HUB_PAT` | Docker Hub access token with write permission for that repository |
 

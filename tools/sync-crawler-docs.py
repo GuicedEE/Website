@@ -225,7 +225,7 @@ def main():
         'Use current module names such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client`, and `guiced.net:web-services`.\n\n'
         '- [Guiced releases](https://maven.guiced.net/releases/): Public Maven repository for release versions.\n'
         '- [Guiced snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.\n'
-        f'- [Maven and Gradle setup]({BASE}/reference/overview.md#artifact-repositories): Repository filters, BOM import, and authenticated GitHub Packages fallback.\n\n'
+        f'- [Maven and Gradle setup]({BASE}/reference/overview.md#artifact-repositories): Public repository filters and BOM import.\n\n'
         '## Start here\n\n'
         f'- [Developer reference]({BASE}/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.\n'
         f'- [Getting started]({BASE}/getting-started.md): Build and run a modular application with Maven or Gradle.\n'

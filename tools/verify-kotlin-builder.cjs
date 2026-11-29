@@ -53,13 +53,13 @@ server.listen(0, '127.0.0.1', async () => {
       assert(!zip.file('my-service/src/main/java/com/example/myservice/Boot.java'));
       const build = await zip.file('my-service/' + (gradle ? 'build.gradle.kts' : 'pom.xml')).async('string');
       assert(build.includes('2.4.21'));
-      assert(build.includes('https://maven.pkg.github.com/guicedee/packages'));
+      assert(!build.includes('https://maven.pkg.github.com/guicedee/packages'));
       assert(build.includes('https://maven.guiced.net/releases/'));
       assert(build.includes('https://maven.guiced.net/snapshots/'));
       if (gradle) {
         assert(build.includes('platform("guiced.net:bom:2.7.0-SNAPSHOT")'));
         assert(build.includes('implementation("guiced.net:inject")'));
-        assert(build.includes('environmentVariable("GITHUB_TOKEN")'));
+        assert(!build.includes('environmentVariable("GITHUB_TOKEN")'));
         assert(build.includes('releasesOnly()') && build.includes('snapshotsOnly()'));
       } else {
         assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>bom<\/artifactId>/);
