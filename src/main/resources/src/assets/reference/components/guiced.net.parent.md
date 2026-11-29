@@ -32,7 +32,7 @@ The Guiced Parent POM centralizes plugin management, encoding, Java toolchain, a
 <parent>
   <groupId>guiced.net</groupId>
   <artifactId>parent</artifactId>
-  <version>${guicedee.version}</version>
+  <version>${guiced.version}</version>
 </parent>
 ```
 

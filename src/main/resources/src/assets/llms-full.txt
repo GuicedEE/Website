@@ -172,7 +172,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -408,7 +408,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -417,7 +417,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -476,7 +476,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -712,7 +712,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -721,7 +721,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -780,7 +780,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1016,7 +1016,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1025,7 +1025,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1084,7 +1084,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1320,7 +1320,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1329,7 +1329,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1388,7 +1388,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1624,7 +1624,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1633,7 +1633,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1692,7 +1692,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1928,7 +1928,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1937,7 +1937,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -1996,7 +1996,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2232,7 +2232,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2241,7 +2241,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2300,7 +2300,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2536,7 +2536,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2545,7 +2545,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2604,7 +2604,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2840,7 +2840,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2849,7 +2849,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -2908,7 +2908,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3144,7 +3144,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3153,7 +3153,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3212,7 +3212,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3448,7 +3448,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3457,7 +3457,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3516,7 +3516,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3752,7 +3752,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3761,7 +3761,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -3820,7 +3820,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -4056,7 +4056,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -4065,7 +4065,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -4124,7 +4124,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -4360,7 +4360,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -4369,7 +4369,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -4423,7 +4423,7 @@ The Guiced Parent POM centralizes plugin management, encoding, Java toolchain, a
 <parent>
   <groupId>guiced.net</groupId>
   <artifactId>parent</artifactId>
-  <version>${guicedee.version}</version>
+  <version>${guiced.version}</version>
 </parent>
 ```
 

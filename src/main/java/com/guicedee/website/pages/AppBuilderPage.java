@@ -181,7 +181,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
 
                     <properties>
                         <maven.compiler.release>25</maven.compiler.release>
-                        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+                        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
                     </properties>
 
                 @MAVEN_REPOSITORIES@
@@ -191,7 +191,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                             <dependency>
                                 <groupId>guiced.net</groupId>
                                 <artifactId>bom</artifactId>
-                                <version>\\${guicedee.version}</version>
+                                <version>\\${guiced.version}</version>
                                 <type>pom</type>
                                 <scope>import</scope>
                             </dependency>

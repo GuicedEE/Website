@@ -18,9 +18,9 @@
         <ignore.moditect>true</ignore.moditect>
         <flatten.pom>false</flatten.pom>
         <jwebmp.version>2.0.3-SNAPSHOT</jwebmp.version>
-        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
         <guicedee.bom.version>2.7.0-SNAPSHOT</guicedee.bom.version>
-        <guicedee.website.build.version>${guicedee.version}</guicedee.website.build.version>
+        <guicedee.website.build.version>${guiced.version}</guicedee.website.build.version>
 
         <maven.compiler.release>25</maven.compiler.release>
         <lombok.version>1.18.48</lombok.version>
@@ -121,7 +121,7 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

@@ -63,6 +63,8 @@ server.listen(0, '127.0.0.1', async () => {
         assert(build.includes('releasesOnly()') && build.includes('snapshotsOnly()'));
       } else {
         assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>bom<\/artifactId>/);
+        assert(build.includes('<guiced.version>2.7.0-SNAPSHOT</guiced.version>'));
+        assert.match(build, /<artifactId>bom<\/artifactId>\s*<version>\$\{guiced\.version\}<\/version>/);
         assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>inject<\/artifactId>/);
         assert.match(build, /guiced\.net\/releases\/<\/url>\s*<snapshots><enabled>false<\/enabled><\/snapshots>/);
         assert.match(build, /guiced\.net\/snapshots\/<\/url>\s*<releases><enabled>false<\/enabled><\/releases>\s*<snapshots><enabled>true<\/enabled><\/snapshots>/);

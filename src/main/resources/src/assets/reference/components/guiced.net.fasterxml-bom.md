@@ -37,7 +37,7 @@ Built on [Maven BOM](https://maven.apache.org/guides/introduction/introduction-t
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -273,7 +273,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>guiced.net</groupId>
       <artifactId>bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -282,7 +282,7 @@ For full-stack projects, import these BOMs alongside the Guiced BOM:
     <dependency>
       <groupId>com.jwebmp</groupId>
       <artifactId>jwebmp-bom</artifactId>
-      <version>${guicedee.version}</version>
+      <version>${guiced.version}</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
