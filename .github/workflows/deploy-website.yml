@@ -179,3 +179,11 @@ jobs:
           done
           served_sha256=$(curl -fsS --max-time 30 "$SITE_URL/$BUNDLE" | sha256sum | cut -d ' ' -f 1)
           test "$served_sha256" = "$BUNDLE_SHA256"
+          for alias in guiced.net www.guiced.net; do
+            curl -fsS --retry 6 --retry-all-errors --max-time 20 "https://$alias/" -o "$RUNNER_TEMP/$alias.html"
+            grep -F "src=\"$BUNDLE\"" "$RUNNER_TEMP/$alias.html" >/dev/null
+            alias_sha256=$(curl -fsS --max-time 30 "https://$alias/$BUNDLE" | sha256sum | cut -d ' ' -f 1)
+            test "$alias_sha256" = "$BUNDLE_SHA256"
+          done
+          redirect=$(curl -sS -o /dev/null --max-time 20 -w '%{redirect_url}' https://guiced.net/snapshots/guiced/net/bom/maven-metadata.xml)
+          test "$redirect" = "https://maven.guiced.net/snapshots/guiced/net/bom/maven-metadata.xml"
