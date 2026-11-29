@@ -2,7 +2,7 @@
 
 Integrates Vert.x Service Resolver for service discovery via Kubernetes or DNS SRV
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx.servicediscovery`.
 - [Source POM](https://github.com/GuicedEE/ServiceDiscovery/blob/master/pom.xml).
@@ -87,7 +87,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Vert.x Service Resolver](https://vert
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:service-discovery:2.6.0")
+implementation("guiced.net:service-discovery:2.7.0-SNAPSHOT")
 ```
 </details>
 

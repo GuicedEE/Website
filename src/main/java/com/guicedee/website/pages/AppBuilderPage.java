@@ -1,5 +1,6 @@
 package com.guicedee.website.pages;
 
+import com.guicedee.website.builder.ProjectRepositories;
 import com.guicedee.website.App;
 import com.guicedee.website.builder.NativeBuilderSupport;
 import com.guicedee.website.builder.KotlinBuilderSupport;
@@ -180,8 +181,10 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
 
                     <properties>
                         <maven.compiler.release>25</maven.compiler.release>
-                        <guicedee.version>2.6.0</guicedee.version>
+                        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
                     </properties>
+
+                @MAVEN_REPOSITORIES@
 
                     <dependencyManagement>
                         <dependencies>
@@ -210,7 +213,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                     </build>
                 </project>`;
                 }
-                """);
+                """.replace("@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.indent(4).stripTrailing()));
         m.add("""
                 getRawGradle(): string {
                     const deps = this.getSelectedDeps();
@@ -225,9 +228,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                 group = "${this.groupId}"
                 version = "${this.version}"
 
-                repositories {
-                    mavenCentral()
-                }
+                @GRADLE_REPOSITORIES@
 
                 java {
                     toolchain {
@@ -236,12 +237,12 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                 }
 
                 dependencies {
-                    implementation(platform("guiced.net:bom:2.6.0"))
+                    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
                 ${depLines}${this.getNativeGradleDeps()}${this.getKotlinGradleDeps()}
                 }${this.getNativeGradleTask()}
                 ${this.isKotlin() ? this.kotlinGradleTasks.replaceAll('@MODULE@', this.artifactId.replace(/-/g, '.')) : ''}`;
                 }
-                """);
+                """.replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()));
         m.add("""
                 getRawModuleInfo(): string {
                     const deps = this.getSelectedDeps();
@@ -766,8 +767,29 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
         nativeDialog.setScrolling(true);
         nativeDialog.addAttribute("[open]", "nativeInfoOpen");
         nativeDialog.addAttribute("(wa-after-hide)", "nativeInfoOpen = false");
-        nativeDialog.addStyle("--width", "min(90vw, 60rem)");
-        nativeDialog.add(Markdown.fromData("getNativeGuide()"));
+        nativeDialog.addClass("builder-native-dialog");
+        nativeDialog.addStyle("--width", "min(94vw, 52rem)");
+
+        var nativeContent = new WaStack<>();
+        nativeContent.setGap(PageSize.Medium);
+        nativeContent.addClass("builder-native-content");
+        var nativeIntro = new WaStack<>();
+        nativeIntro.setGap(PageSize.Small);
+        nativeIntro.addClass("builder-native-intro");
+        nativeIntro.add(headingText("h3", "m", "GraalVM for JDK 25"));
+        nativeIntro.add(bodyText("Build and run the native executable from your generated project.", "s"));
+        nativeContent.add(nativeIntro);
+
+        var nativeGuide = Markdown.fromData("getNativeDialogGuide()");
+        nativeGuide.setClipboard(true);
+        nativeGuide.addClass("builder-native-guide");
+        nativeContent.add(nativeGuide);
+        nativeDialog.add(nativeContent);
+
+        var nativeDone = new WaButton<>("Done", Variant.Brand);
+        nativeDone.addAttribute("slot", "footer");
+        nativeDone.addAttribute("(click)", "nativeInfoOpen = false");
+        nativeDialog.add(nativeDone);
         add(nativeDialog);
 
         // Download button

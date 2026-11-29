@@ -2,7 +2,7 @@
 
 JPMS modularized shade of org.mongodb:bson exposing the org.mongodb.bson module. Upstream ships only an Automatic-Module-Name, which jlink refuses: "automatic module cannot be used with jlink". The whole MongoDB driver chain (bson -> bson-record-codec -> mongodb-driver-core -> mongodb-driver-reactivestreams) arrives transitively through io.vertx:vertx-mongo-client, so each link needs a real module descriptor for a clean runtime image.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.mongodb.bson`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/bson/pom.xml).

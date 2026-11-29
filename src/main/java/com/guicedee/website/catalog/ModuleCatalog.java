@@ -94,7 +94,7 @@ public final class ModuleCatalog
                 case "webservices" -> "web-services";
                 default -> id;
             };
-            String version = "2.6.0";
+            String version = "2.7.0-SNAPSHOT";
             String modulePath = representation ? "representations/" + id.replace("-representation", "") : id;
             String readmePath = "GuicedEE/" + modulePath + "/README.md";
             String rulesPath = "GuicedEE/" + modulePath + "/rules";
@@ -109,7 +109,7 @@ public final class ModuleCatalog
     // Static list of GuicedEE services; avoids IO-based discovery as per requirements
     private static List<ServiceDefinition> buildStaticServices()
     {
-        String version = "2.6.0";
+        String version = "2.7.0-SNAPSHOT";
         String groupId = "guiced.net.services";
 
         List<ServiceDefinition> services = new ArrayList<>();

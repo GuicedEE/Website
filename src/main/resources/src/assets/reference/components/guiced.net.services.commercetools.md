@@ -2,7 +2,7 @@
 
 Grouped Commercetools Java SDK, GraphQL models and HTTP client JPMS module.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `commercetools.sdk.java.api`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/commercetools/pom.xml).

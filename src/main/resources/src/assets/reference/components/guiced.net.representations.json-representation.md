@@ -2,7 +2,7 @@
 
 JSON Representation
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.jsonrepresentation`.
 - [Source POM](https://github.com/GuicedEE/JsonRepresentation/blob/master/pom.xml).
@@ -87,7 +87,7 @@ This library is opt-in. GuicedEE core does not depend on Jackson. Adding the lib
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net.representations:json-representation:2.6.0")
+implementation("guiced.net.representations:json-representation:2.7.0-SNAPSHOT")
 ```
 </details>
 

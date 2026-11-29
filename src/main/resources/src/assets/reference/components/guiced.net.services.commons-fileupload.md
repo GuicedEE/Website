@@ -2,7 +2,7 @@
 
 The Apache Commons FileUpload component provides a simple yet flexible means of adding support for multipart file upload functionality to servlets and web applications.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.fileupload`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-fileupload/pom.xml).

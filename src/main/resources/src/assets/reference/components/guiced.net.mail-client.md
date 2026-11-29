@@ -2,7 +2,7 @@
 
 Provides annotation-driven SMTP mail client integration for GuicedEE using Vert.x Mail Client
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.mailclient`.
 - [Source POM](https://github.com/GuicedEE/MailClient/blob/master/pom.xml).
@@ -84,7 +84,7 @@ Built on [Vert.x Mail Client](https://vertx.io/docs/vertx-mail-client/java/) · 
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:mail-client:2.6.0")
+implementation("guiced.net:mail-client:2.7.0-SNAPSHOT")
 ```
 </details>
 

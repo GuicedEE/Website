@@ -2,7 +2,7 @@
 
 Vert.x Mutiny
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.vertx.mutiny`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Vert.x/vertx-mutiny/pom.xml).

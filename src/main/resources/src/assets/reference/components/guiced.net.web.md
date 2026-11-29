@@ -2,7 +2,7 @@
 
 Integrates Vert.x Web
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx.web`.
 - [Source POM](https://github.com/GuicedEE/GuicedVertxWeb/blob/master/pom.xml).
@@ -79,7 +79,7 @@ Built on [Vert.x Web](https://vertx.io/docs/vertx-web/java/) · [GuicedEE](https
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:web:2.6.0")
+implementation("guiced.net:web:2.7.0-SNAPSHOT")
 ```
 </details>
 

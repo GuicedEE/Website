@@ -1,5 +1,6 @@
 package com.guicedee.website;
 
+import com.guicedee.website.builder.ProjectRepositories;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportProvider;
 import com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference;
@@ -200,24 +201,17 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         cluster.add(createStatusTooltip("product-activity-master", "activity-master-website"));
 
         // ── Release badge ──
-        WaBadge<?> versionBadge = new WaBadge<>();
-        versionBadge.addClass("version-badge");
-        versionBadge.setVariant(Variant.Brand);
-        versionBadge.setPill(true);
-        versionBadge.setFontSize(WaTypographyToken.FontSize2XS);
-        versionBadge.setOnColour(Variant.Brand);
-        versionBadge.setFillColour(Variant.Brand);
-        versionBadge.addStyle("border", "2px solid var(--wa-color-brand-light)");
-        versionBadge.addStyle("box-shadow", "0 0 6px color-mix(in srgb, var(--wa-color-brand-normal) 40%, transparent)");
-        versionBadge.addStyle("cursor", "pointer");
-        versionBadge.addStyle("margin-inline-start", "var(--wa-space-m)");
-        versionBadge.setText("2.6.0");
-        versionBadge.setID("version-badge");
-        cluster.add(versionBadge);
+        var versionButton = new WaButton<>("2.7.0-SNAPSHOT", Variant.Brand);
+        versionButton.addClass("version-badge");
+        versionButton.setSize(com.jwebmp.webawesome.components.Size.Small);
+        versionButton.setAppearance(Appearance.Outlined);
+        versionButton.addAttribute("aria-label", "GuicedEE 2.7.0-SNAPSHOT details");
+        versionButton.setID("version-badge");
+        cluster.add(versionButton);
 
         // ── Release popover with Maven and Gradle repository instructions ──
         WaPopover<?> releasePopover = new WaPopover<>();
-        releasePopover.setForElement(versionBadge);
+        releasePopover.setForElement(versionButton);
         releasePopover.setPlacement(WaPopoverPlacements.Bottom);
         releasePopover.setMaxWidth("32rem");
         releasePopover.setPopoverBorderColor(Variant.Brand);
@@ -229,7 +223,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         popoverContent.setPadding(WaSpaceToken.SpaceM);
 
         var popoverTitle = new WaDiv<>().setTag("strong");
-        popoverTitle.setText("GuicedEE 2.6.0");
+        popoverTitle.setText("GuicedEE 2.7.0-SNAPSHOT");
         popoverTitle.addStyle("display", "block");
         popoverTitle.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
         popoverTitle.setFontSize(WaTypographyToken.FontSizeM);
@@ -237,28 +231,22 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
 
         var releaseStatus = new WaDiv<>().setTag("p");
         releaseStatus.setFontSize(WaTypographyToken.FontSizeS);
-        releaseStatus.setText("Install guiced.net:bom:2.6.0 from a local DevSuite build to use the coordinates shown in these guides.");
+        releaseStatus.setText("Development snapshot for JDK 25. Import guiced.net:bom:2.7.0-SNAPSHOT and add modules such as guiced.net:inject and guiced.net:telemetry.");
         popoverContent.add(releaseStatus);
 
-        var packagesLink = new Link<>("https://github.com/GuicedEE/Packages/packages/2021039?version=2.6.0");
-        packagesLink.setText("View the original 2.6.0 BOM on GitHub Packages");
-        popoverContent.add(packagesLink);
+        var snapshotLink = new WaButton<>("Browse 2.7.0-SNAPSHOT", Variant.Brand);
+        snapshotLink.setSize(com.jwebmp.webawesome.components.Size.Small);
+        snapshotLink.setAsLink("https://maven.guiced.net/snapshots/guiced/net/bom/2.7.0-SNAPSHOT/", null, null);
+        popoverContent.add(snapshotLink);
 
         var popoverDesc = new WaDiv<>().setTag("p");
         popoverDesc.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
         popoverDesc.setFontSize(WaTypographyToken.FontSizeS);
         popoverDesc.addStyle("color", "var(--wa-color-neutral-700)");
-        popoverDesc.addAttribute("[innerText]", "app.useGradle() ? 'For the original release, add this to build.gradle:' : 'For the original release, add this to pom.xml:'");
+        popoverDesc.addAttribute("[innerText]", "app.useGradle() ? 'Repository setup for build.gradle.kts' : 'Repository setup for pom.xml'");
         popoverContent.add(popoverDesc);
 
-        var mavenMd = new Markdown<>("""
-                ```xml
-                <repository>
-                    <id>github</id>
-                    <url>https://maven.pkg.github.com/guicedee/packages</url>
-                    <snapshots><enabled>false</enabled></snapshots>
-                </repository>
-                ```""");
+        var mavenMd = new Markdown<>("```xml\n" + ProjectRepositories.MAVEN + "```");
         mavenMd.setClipboard(true);
         mavenMd.addClass("aside-snippet-code");
         mavenMd.addClass("wa-body-xs");
@@ -266,21 +254,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         mavenIf.add(mavenMd);
         popoverContent.add(mavenIf);
 
-        var gradleMd = new Markdown<>("""
-                ```groovy
-                repositories {
-                    maven {
-                        url = uri("https://maven.pkg.github.com/guicedee/packages")
-                        mavenContent { releasesOnly() }
-                        credentials {
-                            username = project.findProperty("gpr.user")
-                                ?: System.getenv("GITHUB_USER")
-                            password = project.findProperty("gpr.token")
-                                ?: System.getenv("GITHUB_TOKEN")
-                        }
-                    }
-                }
-                ```""");
+        var gradleMd = new Markdown<>("```kotlin\n" + ProjectRepositories.GRADLE + "```");
         gradleMd.setClipboard(true);
         gradleMd.addClass("aside-snippet-code");
         gradleMd.addClass("wa-body-xs");
@@ -293,8 +267,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         authNote.setFontSize(WaTypographyToken.FontSize2XS);
         authNote.addStyle("color", "var(--wa-color-neutral-600)");
         authNote.addAttribute("[innerHTML]", "app.useGradle() ? "
-                + "'Use your GitHub login and a classic personal access token with <code>read:packages</code>.' : "
-                + "'In <code>~/.m2/settings.xml</code>, configure the <code>github</code> server with your GitHub login and a classic personal access token with <code>read:packages</code>.'");
+                + "'For GitHub Packages fallback, supply your login and a classic token with <code>read:packages</code>.' : "
+                + "'For GitHub Packages fallback, configure the <code>github</code> server in <code>~/.m2/settings.xml</code> with your login and a classic token with <code>read:packages</code>.'");
         popoverContent.add(authNote);
 
         var sponsorship = new WaDiv<>().setTag("p");

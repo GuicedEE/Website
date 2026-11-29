@@ -2,7 +2,7 @@
 
 JPMS wrapper for the CloudEvents Java SDK.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.cloudevents`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/cloudevents/pom.xml).

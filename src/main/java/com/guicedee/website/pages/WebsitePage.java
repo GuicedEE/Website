@@ -623,6 +623,11 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
      */
     protected DivSimple<?> mavenGradleCodeBlock(String title, String mavenCode, String gradleCode)
     {
+        return mavenGradleCodeBlock(title, mavenCode, gradleCode, "groovy");
+    }
+
+    protected DivSimple<?> mavenGradleCodeBlock(String title, String mavenCode, String gradleCode, String gradleLanguage)
+    {
         var details = new WaDetails<>();
         details.setSummary(title);
         details.addClass("code-details");
@@ -635,7 +640,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         mavenIf.add(mavenMd);
         details.add(mavenIf);
 
-        var gradleMd = new Markdown<>("```groovy\n" + gradleCode + "\n```");
+        var gradleMd = new Markdown<>("```" + gradleLanguage + "\n" + gradleCode + "\n```");
         gradleMd.setClipboard(true);
         gradleMd.addClass("code-block");
         gradleMd.addClass("wa-body-s");

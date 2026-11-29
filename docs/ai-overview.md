@@ -8,11 +8,51 @@ The [component inventory](https://guicedee.com/reference/inventory.json) records
 
 The linked module documents contain source README instructions, dependencies, module descriptors, and declared API signatures. Source READMEs can include historical examples and validation notes: use the inventory for coordinates, and check the particular version's source for behavior. The API index covers source declarations, not inherited or Lombok-generated members. SDK wrappers expose upstream APIs; their POMs identify the upstream artifacts instead of inventing GuicedEE facade functions.
 
+## Artifact repositories
+
+Use `https://maven.guiced.net/releases/` for release versions and `https://maven.guiced.net/snapshots/` for versions ending in `-SNAPSHOT`. Both endpoints are public. Use the version listed in the component inventory for the development checkout and confirm package availability before targeting a remote build.
+
+Add these entries to the Maven project's `<repositories>`:
+
+```xml
+<repository>
+    <id>guicednet-releases</id>
+    <url>https://maven.guiced.net/releases/</url>
+    <snapshots><enabled>false</enabled></snapshots>
+</repository>
+<repository>
+    <id>guicednet-snapshots</id>
+    <url>https://maven.guiced.net/snapshots/</url>
+    <releases><enabled>false</enabled></releases>
+    <snapshots><enabled>true</enabled></snapshots>
+</repository>
+```
+
+In Gradle Kotlin DSL, keep Maven Central for upstream dependencies and add both public repositories for `guiced.net` groups:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven {
+        url = uri("https://maven.guiced.net/releases/")
+        mavenContent { releasesOnly() }
+        content { includeGroupByRegex("guiced[.]net([.].*)?") }
+    }
+    maven {
+        url = uri("https://maven.guiced.net/snapshots/")
+        mavenContent { snapshotsOnly() }
+        content { includeGroupByRegex("guiced[.]net([.].*)?") }
+    }
+}
+```
+
+The generated projects also support `https://maven.pkg.github.com/guicedee/packages` as an authenticated fallback. For Maven, configure server `github` with a package-read token. For Gradle, set `gpr.user` and `gpr.key`, or `GITHUB_ACTOR` and `GITHUB_TOKEN`. Builds that inherit `guiced.net:parent` can use the GitHub Packages plugin repository for `guiced.net.maven:flatten-maven-plugin`.
+
 ## Start an application
 
 Use JDK 25. The [App Builder](https://guicedee.com/builder) and [IntelliJ plugin](https://plugins.jetbrains.com/plugin/31112) generate Java or Kotlin applications with Maven or Gradle, module descriptors, selected integrations, and packaging configuration. Choose JVM, application jlink, or GraalVM Native Image according to the deployment target. The [end-to-end guide](https://guicedee.com/guides/end-to-end.md) and [integration examples](https://github.com/GuicedEE/Examples) show how to wire the modules into an application.
 
-Install the `guiced.net` components in a local Maven repository to use this source version. Import `guiced.net:bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, for example `guiced.net:rest`. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
+Import `guiced.net:bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client` or `guiced.net:web-services`. An unpublished checkout can also be installed into a local Maven repository. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
 
 ```java
 import com.guicedee.guicedinjection.GuiceApplication;

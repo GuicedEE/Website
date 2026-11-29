@@ -2,7 +2,7 @@
 
 An integration library for Rest Clients
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.rest.client`.
 - [Source POM](https://github.com/GuicedEE/Rest-Client/blob/master/pom.xml).
@@ -101,7 +101,7 @@ Built on [Vert.x Web Client](https://vertx.io/docs/vertx-web-client/java/) · [G
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:rest-client:2.6.0")
+implementation("guiced.net:rest-client:2.7.0-SNAPSHOT")
 ```
 </details>
 

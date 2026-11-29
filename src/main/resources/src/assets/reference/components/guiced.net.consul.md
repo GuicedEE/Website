@@ -2,7 +2,7 @@
 
 Integrates Vert.x Consul Client for service registration, health checks, and KV access
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.consul`.
 - [Source POM](https://github.com/GuicedEE/Consul/blob/master/pom.xml).
@@ -81,7 +81,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.i
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:consul:2.6.0")
+implementation("guiced.net:consul:2.7.0-SNAPSHOT")
 ```
 </details>
 

@@ -2,7 +2,7 @@
 
 com.ibm.mq.jakarta.client
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.ibm.mq.jakarta`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/ibm-mq/pom.xml).

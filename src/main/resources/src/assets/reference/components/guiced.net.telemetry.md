@@ -2,7 +2,7 @@
 
 Provides a convenient means to use Telemetry
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.telemetry`.
 - [Source POM](https://github.com/GuicedEE/GuicedTelemetry/blob/master/pom.xml).
@@ -100,7 +100,7 @@ Built on [OpenTelemetry SDK](https://opentelemetry.io/docs/languages/java/) · [
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:telemetry:2.6.0")
+implementation("guiced.net:telemetry:2.7.0-SNAPSHOT")
 ```
 </details>
 

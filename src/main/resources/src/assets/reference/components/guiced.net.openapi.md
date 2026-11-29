@@ -2,7 +2,7 @@
 
 Loads OpenAPI
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.openapi`.
 - [Source POM](https://github.com/GuicedEE/OpenAPI/blob/master/pom.xml).
@@ -103,7 +103,7 @@ evidence and existing limitations.
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:openapi:2.6.0")
+implementation("guiced.net:openapi:2.7.0-SNAPSHOT")
 ```
 </details>
 

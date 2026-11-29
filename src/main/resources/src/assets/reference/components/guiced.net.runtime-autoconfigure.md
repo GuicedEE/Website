@@ -2,7 +2,7 @@
 
 Detects the deployment platform and supplies runtime defaults.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.runtime.autoconfigure`.
 - [Source POM](https://github.com/GuicedEE/RuntimeAutoconfigure/blob/master/pom.xml).

@@ -2,7 +2,7 @@
 
 Installs a Swagger-UI endpoint into GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.swaggerui`.
 - [Source POM](https://github.com/GuicedEE/SwaggerUI/blob/master/pom.xml).
@@ -67,7 +67,7 @@ Built on [Swagger UI](https://swagger.io/tools/swagger-ui/)   [Vert.x](https://
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:swagger-ui:2.6.0")
+implementation("guiced.net:swagger-ui:2.7.0-SNAPSHOT")
 ```
 </details>
 

@@ -2,7 +2,7 @@
 
 JPMS modularized shade of org.mongodb:bson-record-codec exposing the org.mongodb.bson.record.codec module. This is the artifact jlink reported first: "automatic module cannot be used with jlink: org.mongodb.bson.record.codec".
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.mongodb.bson.record.codec`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/bson-record-codec/pom.xml).

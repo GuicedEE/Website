@@ -2,7 +2,7 @@
 
 An integration library for Apache CXF SOAP web services on Vert.x inside the GuicedEE framework
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.webservices`.
 - [Source POM](https://github.com/GuicedEE/WebServices/blob/master/pom.xml).

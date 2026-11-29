@@ -1,5 +1,6 @@
 package com.guicedee.website.pages;
 
+import com.guicedee.website.builder.ProjectRepositories;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.routing.NgRoutable;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
@@ -1561,12 +1562,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         content.add(mavenGradleCodeBlock("The BOM — one import, everything aligned",
                 """
+                        @MAVEN_REPOSITORIES@
+
                         <dependencyManagement>
                             <dependencies>
                                 <dependency>
                                     <groupId>guiced.net</groupId>
                                     <artifactId>bom</artifactId>
-                                    <version>2.6.0</version>
+                                    <version>2.7.0-SNAPSHOT</version>
                                     <type>pom</type>
                                     <scope>import</scope>
                                 </dependency>
@@ -1583,16 +1586,18 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                                 <groupId>guiced.net</groupId>
                                 <artifactId>persistence</artifactId>
                             </dependency>
-                        </dependencies>""",
+                        </dependencies>""".replace("@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.stripTrailing()),
                 """
+                        @GRADLE_REPOSITORIES@
+
                         // Import the BOM — all versions aligned
                         dependencies {
-                            implementation platform('guiced.net:bom:2.6.0')
+                            implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
                             // Then just add what you need — no versions required
-                            implementation 'guiced.net:rest'
-                            implementation 'guiced.net:persistence'
-                        }"""));
+                            implementation("guiced.net:rest")
+                            implementation("guiced.net:persistence")
+                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()), "kotlin"));
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("15rem");

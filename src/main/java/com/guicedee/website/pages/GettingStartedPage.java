@@ -1,5 +1,6 @@
 package com.guicedee.website.pages;
 
+import com.guicedee.website.builder.ProjectRepositories;
 import com.guicedee.website.App;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.references.NgComponentReference;
@@ -330,8 +331,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Create a new Maven project with the GuicedEE BOM and two dependencies: " +
-                "the core injection engine and the REST module. That's all you need for Hello World.", "m");
+        var desc = bodyText("Start with the GuicedEE BOM and REST module. The build file includes the public GuicedEE repositories.", "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
@@ -350,9 +350,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         
                             <properties>
                                 <maven.compiler.release>25</maven.compiler.release>
-                                <guicedee.version>2.6.0</guicedee.version>
+                                <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
                             </properties>
-                        
+
+                        @MAVEN_REPOSITORIES@
+
                             <dependencyManagement>
                                 <dependencies>
                                     <dependency>
@@ -371,7 +373,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                                     <artifactId>rest</artifactId>
                                 </dependency>
                             </dependencies>
-                        </project>""",
+                        </project>""".replace("@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.indent(4).stripTrailing()),
                 """
                         // build.gradle.kts
                         plugins {
@@ -381,10 +383,8 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         group = "com.example"
                         version = "1.0.0-SNAPSHOT"
 
-                        repositories {
-                            mavenCentral()
-                        }
-                        
+                        @GRADLE_REPOSITORIES@
+
                         java {
                             toolchain {
                                 languageVersion.set(JavaLanguageVersion.of(25))
@@ -392,7 +392,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         }
                         
                         dependencies {
-                            implementation(platform("guiced.net:bom:2.6.0"))
+                            implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
                             implementation("guiced.net:rest")
                         }
 
@@ -403,7 +403,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         tasks.register<Copy>("copyRuntimeDependencies") {
                             from(configurations.runtimeClasspath)
                             into(layout.buildDirectory.dir("runtime-libs"))
-                        }"""));
+                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()), "kotlin"));
 
         var tip = new WaDetails<>();
         tip.setSummary("Why just one dependency?");

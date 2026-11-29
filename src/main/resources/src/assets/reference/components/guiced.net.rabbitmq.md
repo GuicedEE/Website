@@ -2,7 +2,7 @@
 
 Provides a convenient means to use RabbitMQ
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.rabbit`.
 - [Source POM](https://github.com/GuicedEE/GuicedRabbit/blob/master/pom.xml).
@@ -89,7 +89,7 @@ Built on [Vert.x RabbitMQ Client](https://vertx.io/docs/vertx-rabbitmq-client/ja
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:rabbitmq:2.6.0")
+implementation("guiced.net:rabbitmq:2.7.0-SNAPSHOT")
 ```
 </details>
 

@@ -2,7 +2,7 @@
 
 An integration library for Reactive Websockets in Guice
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx.sockets`.
 - [Source POM](https://github.com/GuicedEE/GuicedVertxSockets/blob/master/pom.xml).
@@ -95,7 +95,7 @@ Built on [Vert.x](https://vertx.io/) · [Google Guice](https://github.com/google
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:websockets:2.6.0")
+implementation("guiced.net:websockets:2.7.0-SNAPSHOT")
 ```
 </details>
 

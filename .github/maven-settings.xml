@@ -24,12 +24,25 @@
                     </snapshots>
                 </repository>
                 <repository>
+                    <id>guicednet-releases</id>
+                    <url>https://maven.guiced.net/releases/</url>
+                    <snapshots><enabled>false</enabled></snapshots>
+                </repository>
+                <repository>
+                    <id>guicednet-snapshots</id>
+                    <url>https://maven.guiced.net/snapshots/</url>
+                    <releases><enabled>false</enabled></releases>
+                    <snapshots><enabled>true</enabled></snapshots>
+                </repository>
+                <repository>
                     <id>github</id>
-                    <url>https://maven.pkg.github.com/guicedee/Packages</url>
+                    <url>https://maven.pkg.github.com/guicedee/packages</url>
+                    <snapshots><enabled>true</enabled></snapshots>
                 </repository>
                 <repository>
                     <id>github-jwebmp</id>
-                    <url>https://maven.pkg.github.com/jwebmp/Packages</url>
+                    <url>https://maven.pkg.github.com/jwebmp/packages</url>
+                    <snapshots><enabled>true</enabled></snapshots>
                 </repository>
             </repositories>
             <pluginRepositories>
@@ -42,11 +55,13 @@
                 </pluginRepository>
                 <pluginRepository>
                     <id>github</id>
-                    <url>https://maven.pkg.github.com/guicedee/Packages</url>
+                    <url>https://maven.pkg.github.com/guicedee/packages</url>
+                    <snapshots><enabled>true</enabled></snapshots>
                 </pluginRepository>
                 <pluginRepository>
                     <id>github-jwebmp</id>
-                    <url>https://maven.pkg.github.com/jwebmp/Packages</url>
+                    <url>https://maven.pkg.github.com/jwebmp/packages</url>
+                    <snapshots><enabled>true</enabled></snapshots>
                 </pluginRepository>
             </pluginRepositories>
         </profile>

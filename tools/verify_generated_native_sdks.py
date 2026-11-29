@@ -132,7 +132,7 @@ def metadata():
         if sha(jar) != entry['sha256']:
             raise RuntimeError('SDK changed after tracing: ' + str(jar))
         artifact = jar.name.removesuffix('-2.6.0.jar')
-        dest = repository / 'guiced/net/services' / artifact / '2.6.0' / jar.name
+        dest = repository / 'guiced/net/services' / artifact / '2.7.0-SNAPSHOT' / jar.name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(jar, dest)
         with zipfile.ZipFile(jar) as archive:
@@ -153,7 +153,7 @@ def metadata():
         (base / name / 'reachability-metadata.json').write_text(json.dumps(data, indent=2))
     # Redirect only output paths; the benchmark checkout and its traces stay untouched.
     prepare_native_metadata.ROOT = staging
-    prepare_native_metadata.prepare(repository, '2.6.0')
+    prepare_native_metadata.prepare(repository, '2.7.0-SNAPSHOT')
     target = PROJECT / 'src/main/resources/META-INF/native-image/dev.guicedee.benchmarks'
     shutil.copytree(base, target)
     for path in target.glob('*/sdk-services/reflect-config.json'):

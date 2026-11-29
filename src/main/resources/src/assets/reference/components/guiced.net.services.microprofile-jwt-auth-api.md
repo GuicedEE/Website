@@ -2,7 +2,7 @@
 
 A modularized MicroProfile JWT Auth API for JPMS. Wraps org.eclipse.microprofile.jwt:microprofile-jwt-auth-api with a proper module-info.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `microprofile.jwt.auth.api`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/MicroProfile/jwt-auth-api/pom.xml).

@@ -2,7 +2,7 @@
 
 A JPMS modularized shade of Reactive Streams (org.reactivestreams:reactive-streams) exposing the org.reactivestreams module for a clean GuicedEE / jlink pipeline. The upstream artifact ships only an Automatic-Module-Name which cannot be used with jlink; this shade adds an explicit module-info.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.reactivestreams`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/reactive-streams/pom.xml).

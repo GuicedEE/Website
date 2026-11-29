@@ -1,5 +1,6 @@
 package com.guicedee.website.pages;
 
+import com.guicedee.website.builder.ProjectRepositories;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.routing.NgRoutable;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
@@ -172,12 +173,14 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
 
         content.add(mavenGradleCodeBlock("BOM + dependencies",
                 """
+                        @MAVEN_REPOSITORIES@
+
                         <dependencyManagement>
                             <dependencies>
                                 <dependency>
                                     <groupId>guiced.net</groupId>
                                     <artifactId>bom</artifactId>
-                                    <version>2.6.0</version>
+                                    <version>2.7.0-SNAPSHOT</version>
                                     <type>pom</type>
                                     <scope>import</scope>
                                 </dependency>
@@ -205,17 +208,19 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                 <groupId>guiced.net</groupId>
                                 <artifactId>persistence</artifactId>
                             </dependency>
-                        </dependencies>""",
+                        </dependencies>""".replace("@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.stripTrailing()),
                 """
+                        @GRADLE_REPOSITORIES@
+
                         dependencies {
-                            implementation platform('guiced.net:bom:2.6.0')
+                            implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
                         
-                            implementation 'guiced.net:rest'
-                            implementation 'guiced.net:health'
-                            implementation 'guiced.net:config'
-                            implementation 'guiced.net:rest-client'
-                            implementation 'guiced.net:persistence'
-                        }"""));
+                            implementation("guiced.net:rest")
+                            implementation("guiced.net:health")
+                            implementation("guiced.net:config")
+                            implementation("guiced.net:rest-client")
+                            implementation("guiced.net:persistence")
+                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()), "kotlin"));
 
         return buildSection("Project setup", "BOM + only what you need",
                 "Five dependencies for full-featured microservices and moduliths. No version numbers required.", true, content);

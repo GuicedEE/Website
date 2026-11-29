@@ -378,7 +378,7 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 </dependency>
                 """,
                 """
-                implementation("guiced.net:service-registry:2.6.0")
+                implementation("guiced.net:service-registry:2.7.0-SNAPSHOT")
                 """));
 
         installContent.add(codeBlock("""

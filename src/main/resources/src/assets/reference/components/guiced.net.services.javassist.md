@@ -2,7 +2,7 @@
 
 Javassist (JAVA programming ASSISTant) makes Java bytecode manipulation simple. It is a class library for editing bytecodes in Java.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `javassist`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/javassist/pom.xml).

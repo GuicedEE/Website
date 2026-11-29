@@ -2,7 +2,7 @@
 
 GuicedEE serial-port utility exposing CRTP-fluent CerialPortConnection APIs on top of jSerialComm.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.cerial`.
 - [Source POM](https://github.com/GuicedEE/Cerial/blob/master/pom.xml).
@@ -106,7 +106,7 @@ Built on [jSerialComm](https://fazecast.github.io/jSerialComm/) · [Vert.x](http
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:cerial:2.6.0")
+implementation("guiced.net:cerial:2.7.0-SNAPSHOT")
 ```
 </details>
 

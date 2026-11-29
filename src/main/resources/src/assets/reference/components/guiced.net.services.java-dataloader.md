@@ -2,7 +2,7 @@
 
 A JPMS modularized shade of java-dataloader (com.graphql-java:java-dataloader) exposing the org.dataloader module for a clean GuicedEE / jlink pipeline.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.dataloader`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/java-dataloader/pom.xml).

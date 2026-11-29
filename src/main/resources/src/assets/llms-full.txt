@@ -1,5 +1,7 @@
 # GuicedEE complete reference
 
+This source reference uses `guiced.net:bom:2.7.0-SNAPSHOT`.
+
 # GuicedEE developer reference
 
 > GuicedEE is a Guice-first, JPMS modular platform for reactive Java and Kotlin services on Vert.x. Select the integrations your application needs; the runtime discovers their lifecycle hooks and bindings.
@@ -10,11 +12,51 @@ The [component inventory](https://guicedee.com/reference/inventory.json) records
 
 The linked module documents contain source README instructions, dependencies, module descriptors, and declared API signatures. Source READMEs can include historical examples and validation notes: use the inventory for coordinates, and check the particular version's source for behavior. The API index covers source declarations, not inherited or Lombok-generated members. SDK wrappers expose upstream APIs; their POMs identify the upstream artifacts instead of inventing GuicedEE facade functions.
 
+## Artifact repositories
+
+Use `https://maven.guiced.net/releases/` for release versions and `https://maven.guiced.net/snapshots/` for versions ending in `-SNAPSHOT`. Both endpoints are public. Use the version listed in the component inventory for the development checkout and confirm package availability before targeting a remote build.
+
+Add these entries to the Maven project's `<repositories>`:
+
+```xml
+<repository>
+    <id>guicednet-releases</id>
+    <url>https://maven.guiced.net/releases/</url>
+    <snapshots><enabled>false</enabled></snapshots>
+</repository>
+<repository>
+    <id>guicednet-snapshots</id>
+    <url>https://maven.guiced.net/snapshots/</url>
+    <releases><enabled>false</enabled></releases>
+    <snapshots><enabled>true</enabled></snapshots>
+</repository>
+```
+
+In Gradle Kotlin DSL, keep Maven Central for upstream dependencies and add both public repositories for `guiced.net` groups:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven {
+        url = uri("https://maven.guiced.net/releases/")
+        mavenContent { releasesOnly() }
+        content { includeGroupByRegex("guiced[.]net([.].*)?") }
+    }
+    maven {
+        url = uri("https://maven.guiced.net/snapshots/")
+        mavenContent { snapshotsOnly() }
+        content { includeGroupByRegex("guiced[.]net([.].*)?") }
+    }
+}
+```
+
+The generated projects also support `https://maven.pkg.github.com/guicedee/packages` as an authenticated fallback. For Maven, configure server `github` with a package-read token. For Gradle, set `gpr.user` and `gpr.key`, or `GITHUB_ACTOR` and `GITHUB_TOKEN`. Builds that inherit `guiced.net:parent` can use the GitHub Packages plugin repository for `guiced.net.maven:flatten-maven-plugin`.
+
 ## Start an application
 
 Use JDK 25. The [App Builder](https://guicedee.com/builder) and [IntelliJ plugin](https://plugins.jetbrains.com/plugin/31112) generate Java or Kotlin applications with Maven or Gradle, module descriptors, selected integrations, and packaging configuration. Choose JVM, application jlink, or GraalVM Native Image according to the deployment target. The [end-to-end guide](https://guicedee.com/guides/end-to-end.md) and [integration examples](https://github.com/GuicedEE/Examples) show how to wire the modules into an application.
 
-Install the `guiced.net` components in a local Maven repository to use this source version. Import `guiced.net:bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, for example `guiced.net:rest`. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
+Import `guiced.net:bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client` or `guiced.net:web-services`. An unpublished checkout can also be installed into a local Maven repository. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
 
 ```java
 import com.guicedee.guicedinjection.GuiceApplication;
@@ -95,7 +137,7 @@ Start with the module README and its declared API index. The generated inventory
 
 Supplies the version numbers for all the dependencies in a single location
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/Versioner/pom.xml).
@@ -152,7 +194,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -399,7 +441,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Guiced EE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/pom.xml).
@@ -456,7 +498,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -703,7 +745,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Standalone Artefacts
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/StandaloneBOM/pom.xml).
@@ -760,7 +802,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -1007,7 +1049,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Tests
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/TestLayoutBOM/pom.xml).
@@ -1064,7 +1106,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -1311,7 +1353,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Swagger
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/SwaggerBOM/pom.xml).
@@ -1368,7 +1410,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -1615,7 +1657,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for JBoss Artefacts
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/JBossBOM/pom.xml).
@@ -1672,7 +1714,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -1919,7 +1961,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Jakarta EE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/JakartaBOM/pom.xml).
@@ -1976,7 +2018,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -2223,7 +2265,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Hibernate
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/HibernateBOM/pom.xml).
@@ -2280,7 +2322,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -2527,7 +2569,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Google Libraries
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/GoogleBOM/pom.xml).
@@ -2584,7 +2626,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -2831,7 +2873,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for FasterXML Artefacts
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/FasterXMLBOM/pom.xml).
@@ -2888,7 +2930,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -3135,7 +3177,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Apache
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/ApacheBOM/pom.xml).
@@ -3192,7 +3234,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -3439,7 +3481,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for CXF
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/ApacheCXFBOM/pom.xml).
@@ -3496,7 +3538,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -3743,7 +3785,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for SmallRye Artefacts
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/SmallRyeBOM/pom.xml).
@@ -3800,7 +3842,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -4047,7 +4089,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The BOM for Vert.x and Mutiny Artefacts
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/VertxBOM/pom.xml).
@@ -4104,7 +4146,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform
@@ -4351,7 +4393,7 @@ Issues and pull requests are welcome — keep docs aligned with BOM changes when
 
 The parent POM file for Guiced EE Builds
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/Parent/blob/master/pom.xml).
@@ -4403,7 +4445,7 @@ The GuicedEE Parent POM centralizes plugin management, encoding, Java toolchain,
 
 Apache Commons BeanUtils provides an easy-to-use but flexible wrapper around reflection and introspection.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.beanutils`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-beanutils/pom.xml).
@@ -4449,7 +4491,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Types that extend and augment the Java Collections Framework.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.collections4`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-collections/pom.xml).
@@ -4641,7 +4683,7 @@ public Collection values();
 
 The Apache Commons CSV library provides a simple interface for reading and writing CSV files of various types.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.csv`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-csv/pom.xml).
@@ -4677,7 +4719,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 The Apache Commons FileUpload component provides a simple yet flexible means of adding support for multipart file upload functionality to servlets and web applications.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.fileupload`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-fileupload/pom.xml).
@@ -4719,7 +4761,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 The Apache Commons Math project is a library of lightweight, self-contained mathematics and statistics components addressing the most common practical problems not immediately available in the Java programming language or commons-lang.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.math3`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-math/pom.xml).
@@ -4912,7 +4954,7 @@ Additional Resources
 
 Apache CXF is an open-source services framework that aids in the development of services using front-end programming APIs, like JAX-WS and JAX-RS.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.cxf`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/CXF/apache-cxf/pom.xml).
@@ -5352,7 +5394,7 @@ public static String getCompleteVersionString();
 
 Apache CXF Runtime JAX-RS Frontend
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.cxf.rest`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/CXF/apache-cxf-rest/pom.xml).
@@ -5431,7 +5473,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Apache CXF JAX-RS Service Description OpenAPI v3
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.cxf.rest.openapi`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/CXF/apache-cxf-rest-openapi/pom.xml).
@@ -5480,7 +5522,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Apache CXF Runtime Security functionality
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.cxf.rt.security`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/CXF/apache-cxf-rt-security/pom.xml).
@@ -5525,7 +5567,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Apache CXF Runtime HTTP Transport
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.cxf.rt.transports.http`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/CXF/apache-cxf-rt-transports-http/pom.xml).
@@ -5591,7 +5633,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Modular Apache POI APIs for Microsoft Office documents.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.poi.poi`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/POI/apache-poi/pom.xml).
@@ -5715,7 +5757,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Apache POI OOXML
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.poi.ooxml`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/POI/apache-poi-ooxml/pom.xml).
@@ -5865,7 +5907,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 azure-identity
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.azure.identity`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Database/msal4j/pom.xml).
@@ -5951,7 +5993,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Microsoft JDBC Driver for SQL Server.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.microsoft.sqlserver.jdbc`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Database/mssql-jdbc/pom.xml).
@@ -6240,7 +6282,7 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
 
 The Postgres SQL Driver
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.postgresql.jdbc`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Database/postgresql/pom.xml).
@@ -6392,7 +6434,7 @@ Additional Resources
 
 AOP Alliance
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `aopalliance`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Google/aop/pom.xml).
@@ -6544,7 +6586,7 @@ Method getMethod();
 
 Guice Assisted Inject
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.google.guice.extensions.assistedinject`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Google/guice-assistedinject/pom.xml).
@@ -6582,7 +6624,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Google/guic
 
 GuicedEE fork of Google Guice with JPMS support and extension SPIs.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.google.guice`.
 - [Source POM](https://github.com/GuicedEE/guice-core/blob/master/pom.xml).
@@ -9429,7 +9471,7 @@ public static Type jakartaProviderOf(Type type);
 
 Guice Grapher
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.google.guice.extensions.grapher`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Google/guice-grapher/pom.xml).
@@ -9468,7 +9510,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Google/guic
 
 Guice JMX
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.google.guice.extensions.jmx`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Google/guice-jmx/pom.xml).
@@ -9508,7 +9550,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Google/guic
 
 Guice JNDI
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.google.guice.extensions.jndi`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Google/guice-jndi/pom.xml).
@@ -9550,7 +9592,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Google/guic
 
 Modular Hibernate ORM with native-image metadata.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.hibernate.orm.core`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-core/pom.xml).
@@ -10286,7 +10328,7 @@ protected static Constructor<?> resolveConstructor(Class<?> mappedPojoClass);
 
 Modular Hibernate integration for JCache.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.hibernate.orm.jcache`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-jcache/pom.xml).
@@ -10331,7 +10373,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Modular Hibernate Validator for Jakarta Bean Validation.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.hibernate.validator`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-validator/pom.xml).
@@ -10432,7 +10474,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 JPMS Module-Info's for Hibernate Reactive
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.hibernate.reactive`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-reactive/pom.xml).
@@ -10668,7 +10710,7 @@ public ReactiveEntityManagerFactoryBuilder(PersistenceUnitDescriptor persistence
 
 JSR-000115 Java(TM) Authorization Contract for Containers API
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `jakarta.security.jacc.api`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Jakarta/jakarta-security-jacc/pom.xml).
@@ -10713,7 +10755,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 javax.cache.commons
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `cache.annotations.ri.common`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JCache/cache-annotations-ri-common/pom.xml).
@@ -11132,7 +11174,7 @@ CacheResolver getExceptionCacheResolver();
 
 javax.cache.guice
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `cache.annotations.ri.guice`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JCache/cache-annotations-ri-guice/pom.xml).
@@ -11322,7 +11364,7 @@ public GuiceInternalCacheKeyInvocationContext(StaticCacheKeyInvocationContext<A>
 
 https://github.com/jsr107/jsr107spec
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `cache.api`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JCache/cache-api/pom.xml).
@@ -12390,7 +12432,7 @@ boolean isSupported(OptionalFeature optionalFeature);
 
 Modular Ehcache provider for JCache.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.ehcache`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JCache/ehcache/pom.xml).
@@ -12483,7 +12525,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 JPMS Hazelcast with shared Jackson 3 and no bundled Jackson 2 runtime
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.hazelcast.all`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JCache/hazelcast/pom.xml).
@@ -12758,7 +12800,7 @@ inventory in `logs/jackson2-runtime-dependencies.log` in the DevSuite workspace.
 
 Hazelcast integration for Hibernate caching.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.hazelcast.hibernate`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JCache/hazelcast-hibernate/pom.xml).
@@ -12828,7 +12870,7 @@ public Dummy();
 
 jna-platform
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.sun.jna`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JNI/jna-platform/pom.xml).
@@ -12886,7 +12928,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Provides the JPMS name required by Azure Identity while using GuicedEE's shaded JNA implementation.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.sun.jna.platform`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JNI/jna-platform-bridge/pom.xml).
@@ -12923,7 +12965,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 nrjavaserial
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.neuronrobotics.nrjavaserial`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JNI/nrjavaserial/pom.xml).
@@ -13027,7 +13069,7 @@ public void Report(String arg);
 
 jandex
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `jandex`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/jandex/pom.xml).
@@ -13335,7 +13377,7 @@ The above code prints the following output:
 
 JPMS wrapper for the CloudEvents Java SDK.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.cloudevents`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/cloudevents/pom.xml).
@@ -13407,7 +13449,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Javassist (JAVA programming ASSISTant) makes Java bytecode manipulation simple. It is a class library for editing bytecodes in Java.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `javassist`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/javassist/pom.xml).
@@ -13505,7 +13547,7 @@ The top page of the Javassist API document.
 
 JSON is a light-weight, language independent, data interchange format. See http://www.JSON.org/ The files in this package implement JSON encoders/decoders in Java. It also includes the capability to convert between JSON and XML, HTTP headers, Cookies, and CDL. This is a reference implementation. There is a large number of JSON packages in Java. Perhaps someday the Java community will standardize on one. Until then, choose carefully. The license includes this restriction: "The software shall be used for good, not evil." If your conscience cannot live with that, then choose a different package.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.json`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/json/pom.xml).
@@ -13551,7 +13593,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 Grouped Firebase Admin and Google SDK JPMS module.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `firebase.admin`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/firebase-admin/pom.xml).
@@ -13944,7 +13986,7 @@ Javadoc failures remain fatal; no skip flag is required.
 
 Explicit JPMS wrapper for Okio JVM.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `okio`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/okio/pom.xml).
@@ -13988,7 +14030,7 @@ Versions are managed by Versioner and StandaloneBOM. No relocation is applied.
 
 Grouped Commercetools Java SDK, GraphQL models and HTTP client JPMS module.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `commercetools.sdk.java.api`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/commercetools/pom.xml).
@@ -14431,7 +14473,7 @@ public SubTypeModule(final String prefix);
 
 Zstd JNI with a corrected JPMS descriptor; native names and binaries are preserved.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.github.luben.zstd_jni`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/zstd-jni/pom.xml).
@@ -14475,7 +14517,7 @@ multi-release behavior and byte-identical native resources. Consumers use
 
 com.ibm.mq.jakarta.client
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.ibm.mq.jakarta`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/ibm-mq/pom.xml).
@@ -14688,7 +14730,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 kafka-client
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.kafka.client`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/kafka-client/pom.xml).
@@ -14760,7 +14802,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 A JPMS modularized shade of Reactive Streams (org.reactivestreams:reactive-streams) exposing the org.reactivestreams module for a clean GuicedEE / jlink pipeline. The upstream artifact ships only an Automatic-Module-Name which cannot be used with jlink; this shade adds an explicit module-info.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.reactivestreams`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/reactive-streams/pom.xml).
@@ -14792,7 +14834,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 JPMS modularized shade of io.projectreactor:reactor-core exposing the reactor.core module. Reactor ships no module descriptor at all (not even an Automatic-Module-Name - the name reactor.core is derived from the file name), so jlink rejects it. It is a non-optional runtime dependency of org.mongodb:mongodb-driver-reactivestreams, which io.vertx:vertx-mongo-client depends on, so it cannot be avoided while the Mongo client is in use.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `reactor.core`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/reactor-core/pom.xml).
@@ -14850,7 +14892,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 JPMS modularized shade of org.mongodb:bson exposing the org.mongodb.bson module. Upstream ships only an Automatic-Module-Name, which jlink refuses: "automatic module cannot be used with jlink". The whole MongoDB driver chain (bson -> bson-record-codec -> mongodb-driver-core -> mongodb-driver-reactivestreams) arrives transitively through io.vertx:vertx-mongo-client, so each link needs a real module descriptor for a clean runtime image.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.mongodb.bson`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/bson/pom.xml).
@@ -14905,7 +14947,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 JPMS modularized shade of org.mongodb:bson-record-codec exposing the org.mongodb.bson.record.codec module. This is the artifact jlink reported first: "automatic module cannot be used with jlink: org.mongodb.bson.record.codec".
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.mongodb.bson.record.codec`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/bson-record-codec/pom.xml).
@@ -14942,7 +14984,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 JPMS modularized shade of org.mongodb:mongodb-driver-core exposing the org.mongodb.driver.core module.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.mongodb.driver.core`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/mongodb-driver-core/pom.xml).
@@ -15069,7 +15111,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 JPMS modularized shade of org.mongodb:mongodb-driver-reactivestreams exposing the org.mongodb.driver.reactivestreams module. This is the driver io.vertx:vertx-mongo-client depends on, which is how the whole MongoDB chain reaches GuicedEE consumers.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.mongodb.driver.reactivestreams`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/mongodb-driver-reactivestreams/pom.xml).
@@ -15124,7 +15166,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 A JPMS modularized shade of java-dataloader (com.graphql-java:java-dataloader) exposing the org.dataloader module for a clean GuicedEE / jlink pipeline.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.dataloader`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/java-dataloader/pom.xml).
@@ -15170,7 +15212,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 A JPMS modularized shade of GraphQL-Java (com.graphql-java:graphql-java) exposing the com.graphqljava module for a clean GuicedEE / jlink pipeline. ANTLR remains relocated internally by GraphQL-Java under the graphql.org.antlr.* namespace. The stale Guava copy that GraphQL-Java bundles under graphql.com.google.common.* is stripped out of this shade and its references are rewritten back to com.google.common.* so the module reuses the canonical com.google.guava:guava (module com.google.common) already shipped by GuicedEE. This avoids duplicating Guava and removes the security risk of an out-of-date, embedded copy.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.graphqljava`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/graphql-java/pom.xml).
@@ -15269,7 +15311,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 A JPMS modularized shade of oauth2-oidc-sdk (com.nimbusds:oauth2-oidc-sdk) exposing the oauth2.oidc.sdk module for GuicedEE and jlink. Includes content-type, lang-tag, JSON Smart and Accessors Smart; reuses the native Nimbus JOSE/JWT and ASM modules.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `oauth2.oidc.sdk`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/oauth2-oidc-sdk/pom.xml).
@@ -15362,8 +15404,8 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/o
 
 # Nimbus OAuth2/OIDC JPMS service
 
-`guiced.net.services:oauth2-oidc-sdk:2.6.0` supplies the explicit
-`oauth2.oidc.sdk` module for jlink. Import `guiced.net:bom:2.6.0`
+`guiced.net.services:oauth2-oidc-sdk:2.7.0-SNAPSHOT` supplies the explicit
+`oauth2.oidc.sdk` module for jlink. Import `guiced.net:bom:2.7.0-SNAPSHOT`
 in Maven dependency management, then use:
 
 ```xml
@@ -15449,7 +15491,7 @@ service is published; this change does not create a remote repository or release
 
 Keycloak compile-only JPMS API
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.keycloak.api`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/keycloak/pom.xml).
@@ -15686,7 +15728,7 @@ public static ObjectNode createObjectNode();
 
 mapstruct
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.mapstruct`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/mapstruct/pom.xml).
@@ -15735,7 +15777,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 OpenPDF
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.github.librepdf.openpdf`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/openpdf/pom.xml).
@@ -15807,7 +15849,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 RabbitMQ AMQP Client
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.rabbitmq.client`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/rabbitmq-client/pom.xml).
@@ -16136,7 +16178,7 @@ The above code prints the following output:
 
 swagger
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.modules.services.openapi`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/swagger/pom.xml).
@@ -16276,7 +16318,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 The UADetector core library includes the API and implementation to read the detection information and the functions to identify User-Agents, but not the database (also known as UAS data). The UAS data can be found in the resources module.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `net.sf.uadetector.core`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/uadetector-core/pom.xml).
@@ -18829,7 +18871,7 @@ OutputStream outputStream) throws ParserConfigurationException, TransformerExcep
 
 This package contains a verified version of the data file from http://user-agent-string.info. During the verification process the data are checked for ability to run against the current implementation. The goal is to provide frequently updated resources for detection of user agents without having to release a new implementation.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `net.sf.uadetector.resources`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/uadetector-resources/pom.xml).
@@ -18911,7 +18953,7 @@ protected CustomFallbackXmlDataStore(URL dataUrl, URL versionUrl);
 
 A modularized test containers implementation
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.testcontainers`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/testcontainers/pom.xml).
@@ -19046,7 +19088,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 config-core
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.smallrye.config.core`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/MicroProfile/config-core/pom.xml).
@@ -19146,7 +19188,7 @@ protected List<ConfigSource> tryJrtResource(final URI uri, final int ordinal);
 
 A modularized MicroProfile JWT Auth API for JPMS. Wraps org.eclipse.microprofile.jwt:microprofile-jwt-auth-api with a proper module-info.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `microprofile.jwt.auth.api`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/MicroProfile/jwt-auth-api/pom.xml).
@@ -19185,7 +19227,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 metrics-core
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.codahale.metrics`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/MicroProfile/metrics-core/pom.xml).
@@ -19536,7 +19578,7 @@ The above code prints the following output:
 
 fault-tolerance
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.modules.services.faulttolerance`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/MicroProfile/fault-tolerance-core/pom.xml).
@@ -19570,7 +19612,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 health
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.modules.services.health`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/MicroProfile/health-core/pom.xml).
@@ -19610,7 +19652,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 telemetry-core
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.modules.services.opentelemetry`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/MicroProfile/telemetry-core/pom.xml).
@@ -19864,7 +19906,7 @@ Java public/protected declarations and public interface methods are parsed with 
 
 Vert.x RabbitMQ
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.vertx.rabbitmq`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Vert.x/vertx-rabbitmq/pom.xml).
@@ -19908,7 +19950,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Vert.x Mutiny
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.vertx.mutiny`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Vert.x/vertx-mutiny/pom.xml).
@@ -20404,7 +20446,7 @@ public static Vertx newInstance(io.vertx.core.Vertx arg);
 
 Vert.x Kafka
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.vertx.client.kafka`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Vert.x/vertx-kafka/pom.xml).
@@ -20460,7 +20502,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Vert.x Cassandra
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.vertx.cassandra.client`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Vert.x/vertx-cassandra/pom.xml).
@@ -20507,7 +20549,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 Vert.x Hazelcast
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `io.vertx.clustermanager.hazelcast`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Vert.x/vertx-hazelcast/pom.xml).
@@ -20555,7 +20597,7 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 GuicedEE Client
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.client`.
 - [Source POM](https://github.com/GuicedEE/Client/blob/master/pom.xml).
@@ -20691,7 +20733,7 @@ This library is the **client SPI** — it defines the contracts that all GuicedE
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:client:2.6.0")
+implementation("guiced.net:client:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -21666,7 +21708,7 @@ public static <K, V> Pair<K, V> of(K key, V value);
 
 GuicedEE Inject is an open-source Guice integration library that discovers binders/modules across JARs via SPI and classpath scanning, bootstraps logging, job services, and JRT URL handling, and keeps optional adapters (e.g., Vert.x) isolated. Requires Java 25 LTS.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.guicedinjection`.
 - [Source POM](https://github.com/GuicedEE/GuicedInjection/blob/master/pom.xml).
@@ -21779,7 +21821,7 @@ JSON is opt-in: core has no Jackson runtime dependency. Add `guiced.net.represen
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:inject:2.6.0")
+implementation("guiced.net:inject:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -22351,7 +22393,7 @@ protected JrtUrlConnection(URL url);
 
 JSON Representation
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.jsonrepresentation`.
 - [Source POM](https://github.com/GuicedEE/JsonRepresentation/blob/master/pom.xml).
@@ -22436,7 +22478,7 @@ This library is opt-in. GuicedEE core does not depend on Jackson. Adding the lib
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net.representations:json-representation:2.6.0")
+implementation("guiced.net.representations:json-representation:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -23189,7 +23231,7 @@ public GuicedVertxJsonFactory();
 
 Excel Representation
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.excelrepresentation`.
 - [Source POM](https://github.com/GuicedEE/ExcelRepresentation/blob/master/pom.xml).
@@ -23289,7 +23331,7 @@ default String toExcel();
 
 XML Representation
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.xmlrepresentation`.
 - [Source POM](https://github.com/GuicedEE/XMLRepresentation/blob/master/pom.xml).
@@ -23383,7 +23425,7 @@ public XmlRenderException(String message, Throwable cause, boolean enableSuppres
 
 An integration library for Rest services on vertx
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.rest`.
 - [Source POM](https://github.com/GuicedEE/RestServices/blob/master/pom.xml).
@@ -23493,7 +23535,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Jakarta REST](https://jakarta.ee/spec
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:rest:2.6.0")
+implementation("guiced.net:rest:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -24213,7 +24255,7 @@ Future<Boolean> onEnd();
 
 An integration library for Rest Clients
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.rest.client`.
 - [Source POM](https://github.com/GuicedEE/Rest-Client/blob/master/pom.xml).
@@ -24312,7 +24354,7 @@ Built on [Vert.x Web Client](https://vertx.io/docs/vertx-web-client/java/) · [G
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:rest-client:2.6.0")
+implementation("guiced.net:rest-client:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -25155,7 +25197,7 @@ public Options(int timeoutMillis, String accept, String contentType, boolean for
 
 An integration library for Reactive Websockets in Guice
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx.sockets`.
 - [Source POM](https://github.com/GuicedEE/GuicedVertxSockets/blob/master/pom.xml).
@@ -25248,7 +25290,7 @@ Built on [Vert.x](https://vertx.io/) · [Google Guice](https://github.com/google
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:websockets:2.6.0")
+implementation("guiced.net:websockets:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -25736,7 +25778,7 @@ public void validate() throws IllegalArgumentException;
 
 Integrates Vert.x Persistence
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.persistence`.
 - [Source POM](https://github.com/GuicedEE/GuicedVertxPersistence/blob/master/pom.xml).
@@ -25901,7 +25943,7 @@ Built on [Hibernate Reactive](https://hibernate.org/reactive/) · [Vert.x SQL Cl
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:persistence:2.6.0")
+implementation("guiced.net:persistence:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -27333,7 +27375,7 @@ public VertxConnectionBaseInfo(boolean xa);
 
 Guice-first integration layer for Vert.x 5: bootstraps Vert.x from GuicedEE, wires verticles and event bus publishers/consumers, and supplies codecs plus Mutiny helpers.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx`.
 - [Source POM](https://github.com/GuicedEE/Guiced-Vert.x/blob/master/pom.xml).
@@ -27499,7 +27541,7 @@ Guice-first integration layer for **Vert.x 5**. Bootstraps Vert.x from the [Guic
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:vertx:2.6.0")
+implementation("guiced.net:vertx:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -28942,7 +28984,7 @@ public static Future<Void> close(ServerWebSocket socket, HttpConnection upgradeC
 
 Kotlin integration over Vert.x coroutines using GuicedEE Future boundaries.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/Kotlin/blob/master/pom.xml).
@@ -28958,7 +29000,7 @@ Thin Kotlin/JVM integration over Vert.x's `vertx-lang-kotlin-coroutines`. Guice 
 GuicedEE owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
 Vert.x `Future<T>` type. Suspending services can run inside those boundaries.
 
-This is initial development against **GuicedEE 2.6.0**. These new artifacts have not been
+This is initial development against **GuicedEE 2.7.0-SNAPSHOT**. These new artifacts have not been
 published to Maven Central. The current platform baseline must be installed locally until
 its release is available; cloning this repository alone does not supply that baseline.
 
@@ -28968,7 +29010,7 @@ its release is available; cloning this repository alone does not supply that bas
 <dependency>
     <groupId>guiced.net</groupId>
     <artifactId>kotlin</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -29036,7 +29078,7 @@ shutdown cancels all remaining owned work.
 
 ## Optional Mutiny support
 
-Use `guiced.net:kotlin-mutiny:2.6.0` in place of the core `kotlin` dependency and
+Use `guiced.net:kotlin-mutiny:2.7.0-SNAPSHOT` in place of the core `kotlin` dependency and
 `requires com.guicedee.kotlin.mutiny;` in your application descriptor. This opt-in module
 combines the managed runtime with the upstream Mutiny coroutine adapters:
 
@@ -29090,7 +29132,7 @@ Do not add the upstream JAR alongside the wrapper: they contain the same package
 
 ## Build and verify
 
-Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.6.0 platform artifacts.
+Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.7.0-SNAPSHOT platform artifacts.
 The wrapper pins Maven 4.0.0-rc-7. Kotlin compiler/stdlib/reflection are aligned at 2.4.21;
 coroutines use 1.11.0. Vert.x follows the GuicedEE BOM (5.2.3 in the initial baseline).
 Existing official Maven plugin versions are inherited.
@@ -29142,7 +29184,7 @@ Licensed under Apache-2.0. The wrappers retain upstream Vert.x and SmallRye code
 
 Unrelocated Vert.x Kotlin coroutine classes with an explicit JPMS descriptor.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `vertx.lang.kotlin.coroutines`.
 - [Source POM](https://github.com/GuicedEE/Kotlin/blob/master/vertx-lang-kotlin-coroutines/pom.xml).
@@ -29180,7 +29222,7 @@ Thin Kotlin/JVM integration over Vert.x's `vertx-lang-kotlin-coroutines`. Guice 
 GuicedEE owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
 Vert.x `Future<T>` type. Suspending services can run inside those boundaries.
 
-This is initial development against **GuicedEE 2.6.0**. These new artifacts have not been
+This is initial development against **GuicedEE 2.7.0-SNAPSHOT**. These new artifacts have not been
 published to Maven Central. The current platform baseline must be installed locally until
 its release is available; cloning this repository alone does not supply that baseline.
 
@@ -29190,7 +29232,7 @@ its release is available; cloning this repository alone does not supply that bas
 <dependency>
     <groupId>guiced.net</groupId>
     <artifactId>kotlin</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -29258,7 +29300,7 @@ shutdown cancels all remaining owned work.
 
 ## Optional Mutiny support
 
-Use `guiced.net:kotlin-mutiny:2.6.0` in place of the core `kotlin` dependency and
+Use `guiced.net:kotlin-mutiny:2.7.0-SNAPSHOT` in place of the core `kotlin` dependency and
 `requires com.guicedee.kotlin.mutiny;` in your application descriptor. This opt-in module
 combines the managed runtime with the upstream Mutiny coroutine adapters:
 
@@ -29312,7 +29354,7 @@ Do not add the upstream JAR alongside the wrapper: they contain the same package
 
 ## Build and verify
 
-Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.6.0 platform artifacts.
+Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.7.0-SNAPSHOT platform artifacts.
 The wrapper pins Maven 4.0.0-rc-7. Kotlin compiler/stdlib/reflection are aligned at 2.4.21;
 coroutines use 1.11.0. Vert.x follows the GuicedEE BOM (5.2.3 in the initial baseline).
 Existing official Maven plugin versions are inherited.
@@ -29364,7 +29406,7 @@ Licensed under Apache-2.0. The wrappers retain upstream Vert.x and SmallRye code
 
 GuicedEE Kotlin runtime
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.kotlin`.
 - [Source POM](https://github.com/GuicedEE/Kotlin/blob/master/runtime/pom.xml).
@@ -29414,7 +29456,7 @@ Thin Kotlin/JVM integration over Vert.x's `vertx-lang-kotlin-coroutines`. Guice 
 GuicedEE owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
 Vert.x `Future<T>` type. Suspending services can run inside those boundaries.
 
-This is initial development against **GuicedEE 2.6.0**. These new artifacts have not been
+This is initial development against **GuicedEE 2.7.0-SNAPSHOT**. These new artifacts have not been
 published to Maven Central. The current platform baseline must be installed locally until
 its release is available; cloning this repository alone does not supply that baseline.
 
@@ -29424,7 +29466,7 @@ its release is available; cloning this repository alone does not supply that bas
 <dependency>
     <groupId>guiced.net</groupId>
     <artifactId>kotlin</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -29492,7 +29534,7 @@ shutdown cancels all remaining owned work.
 
 ## Optional Mutiny support
 
-Use `guiced.net:kotlin-mutiny:2.6.0` in place of the core `kotlin` dependency and
+Use `guiced.net:kotlin-mutiny:2.7.0-SNAPSHOT` in place of the core `kotlin` dependency and
 `requires com.guicedee.kotlin.mutiny;` in your application descriptor. This opt-in module
 combines the managed runtime with the upstream Mutiny coroutine adapters:
 
@@ -29546,7 +29588,7 @@ Do not add the upstream JAR alongside the wrapper: they contain the same package
 
 ## Build and verify
 
-Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.6.0 platform artifacts.
+Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.7.0-SNAPSHOT platform artifacts.
 The wrapper pins Maven 4.0.0-rc-7. Kotlin compiler/stdlib/reflection are aligned at 2.4.21;
 coroutines use 1.11.0. Vert.x follows the GuicedEE BOM (5.2.3 in the initial baseline).
 Existing official Maven plugin versions are inherited.
@@ -29747,7 +29789,7 @@ class GuicedCoroutines @Inject constructor(private val vertx: Vertx, private val
 
 Unrelocated upstream coroutine adapters, excluding split-package convenience functions and their dependent builder.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `mutiny.kotlin`.
 - [Source POM](https://github.com/GuicedEE/Kotlin/blob/master/mutiny-kotlin/pom.xml).
@@ -29783,7 +29825,7 @@ Thin Kotlin/JVM integration over Vert.x's `vertx-lang-kotlin-coroutines`. Guice 
 GuicedEE owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
 Vert.x `Future<T>` type. Suspending services can run inside those boundaries.
 
-This is initial development against **GuicedEE 2.6.0**. These new artifacts have not been
+This is initial development against **GuicedEE 2.7.0-SNAPSHOT**. These new artifacts have not been
 published to Maven Central. The current platform baseline must be installed locally until
 its release is available; cloning this repository alone does not supply that baseline.
 
@@ -29793,7 +29835,7 @@ its release is available; cloning this repository alone does not supply that bas
 <dependency>
     <groupId>guiced.net</groupId>
     <artifactId>kotlin</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -29861,7 +29903,7 @@ shutdown cancels all remaining owned work.
 
 ## Optional Mutiny support
 
-Use `guiced.net:kotlin-mutiny:2.6.0` in place of the core `kotlin` dependency and
+Use `guiced.net:kotlin-mutiny:2.7.0-SNAPSHOT` in place of the core `kotlin` dependency and
 `requires com.guicedee.kotlin.mutiny;` in your application descriptor. This opt-in module
 combines the managed runtime with the upstream Mutiny coroutine adapters:
 
@@ -29915,7 +29957,7 @@ Do not add the upstream JAR alongside the wrapper: they contain the same package
 
 ## Build and verify
 
-Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.6.0 platform artifacts.
+Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.7.0-SNAPSHOT platform artifacts.
 The wrapper pins Maven 4.0.0-rc-7. Kotlin compiler/stdlib/reflection are aligned at 2.4.21;
 coroutines use 1.11.0. Vert.x follows the GuicedEE BOM (5.2.3 in the initial baseline).
 Existing official Maven plugin versions are inherited.
@@ -29967,7 +30009,7 @@ Licensed under Apache-2.0. The wrappers retain upstream Vert.x and SmallRye code
 
 Optional module combining the managed coroutine runtime with upstream Mutiny coroutine adapters.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.kotlin.mutiny`.
 - [Source POM](https://github.com/GuicedEE/Kotlin/blob/master/mutiny/pom.xml).
@@ -30002,7 +30044,7 @@ Thin Kotlin/JVM integration over Vert.x's `vertx-lang-kotlin-coroutines`. Guice 
 GuicedEE owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
 Vert.x `Future<T>` type. Suspending services can run inside those boundaries.
 
-This is initial development against **GuicedEE 2.6.0**. These new artifacts have not been
+This is initial development against **GuicedEE 2.7.0-SNAPSHOT**. These new artifacts have not been
 published to Maven Central. The current platform baseline must be installed locally until
 its release is available; cloning this repository alone does not supply that baseline.
 
@@ -30012,7 +30054,7 @@ its release is available; cloning this repository alone does not supply that bas
 <dependency>
     <groupId>guiced.net</groupId>
     <artifactId>kotlin</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -30080,7 +30122,7 @@ shutdown cancels all remaining owned work.
 
 ## Optional Mutiny support
 
-Use `guiced.net:kotlin-mutiny:2.6.0` in place of the core `kotlin` dependency and
+Use `guiced.net:kotlin-mutiny:2.7.0-SNAPSHOT` in place of the core `kotlin` dependency and
 `requires com.guicedee.kotlin.mutiny;` in your application descriptor. This opt-in module
 combines the managed runtime with the upstream Mutiny coroutine adapters:
 
@@ -30134,7 +30176,7 @@ Do not add the upstream JAR alongside the wrapper: they contain the same package
 
 ## Build and verify
 
-Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.6.0 platform artifacts.
+Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.7.0-SNAPSHOT platform artifacts.
 The wrapper pins Maven 4.0.0-rc-7. Kotlin compiler/stdlib/reflection are aligned at 2.4.21;
 coroutines use 1.11.0. Vert.x follows the GuicedEE BOM (5.2.3 in the initial baseline).
 Existing official Maven plugin versions are inherited.
@@ -30186,7 +30228,7 @@ Licensed under Apache-2.0. The wrappers retain upstream Vert.x and SmallRye code
 
 GuicedEE serial-port utility exposing CRTP-fluent CerialPortConnection APIs on top of jSerialComm.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.cerial`.
 - [Source POM](https://github.com/GuicedEE/Cerial/blob/master/pom.xml).
@@ -30290,7 +30332,7 @@ Built on [jSerialComm](https://fazecast.github.io/jSerialComm/) · [Vert.x](http
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:cerial:2.6.0")
+implementation("guiced.net:cerial:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -30973,7 +31015,7 @@ public SerialPortException(String message, Throwable cause, boolean enableSuppre
 
 MicroProfile Config implementation for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.microprofile.config`.
 - [Source POM](https://github.com/GuicedEE/microprofile-config/blob/master/pom.xml).
@@ -31051,7 +31093,7 @@ Configuration is an opt-in integration. `guiced.net:inject` does not depend on t
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:config:2.6.0")
+implementation("guiced.net:config:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -31457,7 +31499,7 @@ public static void main(String[] args);
 
 Integrates Vert.x Consul Client for service registration, health checks, and KV access
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.consul`.
 - [Source POM](https://github.com/GuicedEE/Consul/blob/master/pom.xml).
@@ -31536,7 +31578,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.i
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:consul:2.6.0")
+implementation("guiced.net:consul:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -31784,7 +31826,7 @@ public WrappedConsulOptions(String name, String host, int port, boolean ssl, Str
 
 Consul health/catalog-based AddressResolver for Vert.x service discovery
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.consul.resolver`.
 - [Source POM](https://github.com/GuicedEE/ConsulServiceResolver/blob/master/pom.xml).
@@ -31858,7 +31900,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.i
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:consul-service-resolver:2.6.0")
+implementation("guiced.net:consul-service-resolver:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -32034,7 +32076,7 @@ public ConsulEndpointResolver(Vertx vertx, ConsulClient client, boolean passingO
 
 MicroProfile Metrics for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.metrics`.
 - [Source POM](https://github.com/GuicedEE/Metrics/blob/master/pom.xml).
@@ -32128,7 +32170,7 @@ Built on [Vert.x Dropwizard Metrics](https://vertx.io/docs/vertx-dropwizard-metr
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:metrics:2.6.0")
+implementation("guiced.net:metrics:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -33042,7 +33084,7 @@ int port() default -1;
 
 MicroProfile Health for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.health`.
 - [Source POM](https://github.com/GuicedEE/Health/blob/master/pom.xml).
@@ -33134,7 +33176,7 @@ Built on [Vert.x Health Checks](https://vertx.io/docs/vertx-health-check/java/) 
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:health:2.6.0")
+implementation("guiced.net:health:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -33583,7 +33625,7 @@ public GuicedHealthCheckResponse(String name, Status status, Map<String, Object>
 
 Provides Hazelcast integration for GuicedEE with Vert.x cluster manager support, JCache, and distributed data structures
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.guicedhazelcast`.
 - [Source POM](https://github.com/GuicedEE/Hazelcast/blob/master/pom.xml).
@@ -33671,7 +33713,7 @@ Built on [Hazelcast](https://hazelcast.com/) · [Vert.x Hazelcast Cluster Manage
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:hazelcast:2.6.0")
+implementation("guiced.net:hazelcast:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -34250,7 +34292,7 @@ Config buildConfig(Config serverConfig);
 
 MicroProfile Fault Tolerance for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.faulttolerance`.
 - [Source POM](https://github.com/GuicedEE/FaultTolerance/blob/master/pom.xml).
@@ -34326,7 +34368,7 @@ Built on [MicroProfile Fault Tolerance](https://github.com/eclipse/microprofile-
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:fault-tolerance:2.6.0")
+implementation("guiced.net:fault-tolerance:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -34708,7 +34750,7 @@ public TimeoutInterceptor();
 
 Optional Jakarta CDI compatibility bridge for the Guice runtime.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.cdi`.
 - [Source POM](https://github.com/GuicedEE/GuicedCDI/blob/master/pom.xml).
@@ -34789,7 +34831,7 @@ Built on [Google Guice](https://github.com/google/guice) · [Jakarta CDI](https:
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:cdi:2.6.0")
+implementation("guiced.net:cdi:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -35216,7 +35258,7 @@ GuiceCDIBeanManager getBeanManager();
 
 Provides annotation-driven IBM MQ integration for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.ibmmq`.
 - [Source POM](https://github.com/GuicedEE/GuicedIBMMQ/blob/master/pom.xml).
@@ -35486,7 +35528,7 @@ public static ConnectionFactory createConnectionFactory(IBMMQConnectionOptions o
 
 Provides a convenient means to use RabbitMQ
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.rabbit`.
 - [Source POM](https://github.com/GuicedEE/GuicedRabbit/blob/master/pom.xml).
@@ -35573,7 +35615,7 @@ Built on [Vert.x RabbitMQ Client](https://vertx.io/docs/vertx-rabbitmq-client/ja
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:rabbitmq:2.6.0")
+implementation("guiced.net:rabbitmq:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -36265,7 +36307,7 @@ boolean confirmPublishes() default false;
 
 Provides annotation-driven Kafka consumer and producer integration for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.kafka`.
 - [Source POM](https://github.com/GuicedEE/GuicedKafka/blob/master/pom.xml).
@@ -36350,7 +36392,7 @@ Built on [Vert.x Kafka Client](https://vertx.io/docs/vertx-kafka-client/java/) �
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:kafka:2.6.0")
+implementation("guiced.net:kafka:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -36921,7 +36963,7 @@ public String getTopicName();
 
 Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.microprofile.jwt`.
 - [Source POM](https://github.com/GuicedEE/microprofile-jwt/blob/master/pom.xml).
@@ -37006,7 +37048,7 @@ Built on [MicroProfile JWT](https://github.com/eclipse/microprofile-jwt-auth) ·
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:jwt:2.6.0")
+implementation("guiced.net:jwt:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -37367,7 +37409,7 @@ public VertxJsonWebToken(User vertxUser);
 
 Provides annotation-driven SMTP mail client integration for GuicedEE using Vert.x Mail Client
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.mailclient`.
 - [Source POM](https://github.com/GuicedEE/MailClient/blob/master/pom.xml).
@@ -37449,7 +37491,7 @@ Built on [Vert.x Mail Client](https://vertx.io/docs/vertx-mail-client/java/) · 
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:mail-client:2.6.0")
+implementation("guiced.net:mail-client:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -37913,7 +37955,7 @@ public String getDefaultFrom();
 
 Loads OpenAPI
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.openapi`.
 - [Source POM](https://github.com/GuicedEE/OpenAPI/blob/master/pom.xml).
@@ -38014,7 +38056,7 @@ evidence and existing limitations.
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:openapi:2.6.0")
+implementation("guiced.net:openapi:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -38455,7 +38497,7 @@ OpenAPIConfiguration config(OpenAPIConfiguration config);
 
 Installs a Swagger-UI endpoint into GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.swaggerui`.
 - [Source POM](https://github.com/GuicedEE/SwaggerUI/blob/master/pom.xml).
@@ -38520,7 +38562,7 @@ Built on [Swagger UI](https://swagger.io/tools/swagger-ui/)   [Vert.x](https://
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:swagger-ui:2.6.0")
+implementation("guiced.net:swagger-ui:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -38665,7 +38707,7 @@ public static final String DEFAULT_INDEX_PAGE;
 
 Provides a convenient means to use Telemetry
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.telemetry`.
 - [Source POM](https://github.com/GuicedEE/GuicedTelemetry/blob/master/pom.xml).
@@ -38763,7 +38805,7 @@ Built on [OpenTelemetry SDK](https://opentelemetry.io/docs/languages/java/) · [
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:telemetry:2.6.0")
+implementation("guiced.net:telemetry:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -39319,7 +39361,7 @@ boolean logSignals() default false;
 
 Integrates Vert.x Web
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx.web`.
 - [Source POM](https://github.com/GuicedEE/GuicedVertxWeb/blob/master/pom.xml).
@@ -39396,7 +39438,7 @@ Built on [Vert.x Web](https://vertx.io/docs/vertx-web/java/) · [GuicedEE](https
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:web:2.6.0")
+implementation("guiced.net:web:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -39819,7 +39861,7 @@ public static List<Router> getSubRouters();
 
 An integration library for Apache CXF SOAP web services on Vert.x inside the GuicedEE framework
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.webservices`.
 - [Source POM](https://github.com/GuicedEE/WebServices/blob/master/pom.xml).
@@ -40169,7 +40211,7 @@ public static String cleanPath(String path);
 
 GraphQL integration for GuicedEE using Vert.x Web GraphQL
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx.graphql`.
 - [Source POM](https://github.com/GuicedEE/GraphQL/blob/master/pom.xml).
@@ -40279,7 +40321,7 @@ Built on [Vert.x 5](https://vertx.io/) · [GraphQL-Java](https://www.graphql-jav
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:graphql:2.6.0")
+implementation("guiced.net:graphql:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -40620,7 +40662,7 @@ RuntimeWiring.Builder configureWiring(RuntimeWiring.Builder builder);
 
 Integrates Vert.x Service Resolver for service discovery via Kubernetes or DNS SRV
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx.servicediscovery`.
 - [Source POM](https://github.com/GuicedEE/ServiceDiscovery/blob/master/pom.xml).
@@ -40705,7 +40747,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Vert.x Service Resolver](https://vert
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:service-discovery:2.6.0")
+implementation("guiced.net:service-discovery:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -40989,7 +41031,7 @@ public static AddressResolver<ServiceAddress> resolveForClass(Class<?> clazz);
 
 Detects the deployment platform and supplies runtime defaults.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.runtime.autoconfigure`.
 - [Source POM](https://github.com/GuicedEE/RuntimeAutoconfigure/blob/master/pom.xml).
@@ -41782,7 +41824,7 @@ String providerId();
 
 Registers and resolves named services with health-aware selection.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.service.registry`.
 - [Source POM](https://github.com/GuicedEE/ServiceRegistry/blob/master/pom.xml).
@@ -41887,7 +41929,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Google Guice](https://github.com/goog
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:service-registry:2.6.0")
+implementation("guiced.net:service-registry:2.7.0-SNAPSHOT")
 ```
 </details>
 
@@ -42317,7 +42359,7 @@ public static final ServiceStatus WARNING;
 
 Optional build-time Guice interception and reflection registration for native images.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.nativeimage`.
 - [Source POM](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/pom.xml).

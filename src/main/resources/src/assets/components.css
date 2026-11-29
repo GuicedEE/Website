@@ -153,11 +153,15 @@ wa-page[view='mobile'] .product-jwebmp.product-active > .logo-jwebmp-svg {
     font-size: 1rem;     /* reset so the mask-image span keeps its dimensions */
 }
 
-/* Mobile: hide Star and Docs buttons and version badges to save header space */
+/* Keep the version button available in the compact header. */
 wa-page[view='mobile'] .product-star,
-wa-page[view='mobile'] .product-docs,
-wa-page[view='mobile'] .version-badge {
+wa-page[view='mobile'] .product-docs {
     display: none;
+}
+
+wa-page[view='mobile'] .version-badge::part(base) {
+    padding-inline: .4rem;
+    font-size: .7rem;
 }
 
 /* Hide the menu sidebar when in mobile view (burger button visible) */

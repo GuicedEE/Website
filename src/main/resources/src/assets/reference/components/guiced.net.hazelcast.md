@@ -2,7 +2,7 @@
 
 Provides Hazelcast integration for GuicedEE with Vert.x cluster manager support, JCache, and distributed data structures
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.guicedhazelcast`.
 - [Source POM](https://github.com/GuicedEE/Hazelcast/blob/master/pom.xml).
@@ -90,7 +90,7 @@ Built on [Hazelcast](https://hazelcast.com/) · [Vert.x Hazelcast Cluster Manage
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:hazelcast:2.6.0")
+implementation("guiced.net:hazelcast:2.7.0-SNAPSHOT")
 ```
 </details>
 

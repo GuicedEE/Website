@@ -2,7 +2,7 @@
 
 The BOM for Hibernate
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/BOM/blob/master/HibernateBOM/pom.xml).
@@ -59,7 +59,7 @@ Then declare dependencies without versions:
 
 ```kotlin
 dependencies {
-    implementation(platform("guiced.net:bom:2.6.0"))
+    implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
 
     implementation("guiced.net:vertx")
     // no version needed — managed by the platform

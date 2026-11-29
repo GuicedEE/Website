@@ -2,7 +2,7 @@
 
 https://github.com/jsr107/jsr107spec
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `cache.api`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/JCache/cache-api/pom.xml).

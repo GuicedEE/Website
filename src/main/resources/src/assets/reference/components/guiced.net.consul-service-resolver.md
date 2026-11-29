@@ -2,7 +2,7 @@
 
 Consul health/catalog-based AddressResolver for Vert.x service discovery
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.consul.resolver`.
 - [Source POM](https://github.com/GuicedEE/ConsulServiceResolver/blob/master/pom.xml).
@@ -76,7 +76,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.i
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:consul-service-resolver:2.6.0")
+implementation("guiced.net:consul-service-resolver:2.7.0-SNAPSHOT")
 ```
 </details>
 

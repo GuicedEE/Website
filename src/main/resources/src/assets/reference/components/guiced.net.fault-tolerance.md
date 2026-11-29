@@ -2,7 +2,7 @@
 
 MicroProfile Fault Tolerance for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.faulttolerance`.
 - [Source POM](https://github.com/GuicedEE/FaultTolerance/blob/master/pom.xml).
@@ -78,7 +78,7 @@ Built on [MicroProfile Fault Tolerance](https://github.com/eclipse/microprofile-
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:fault-tolerance:2.6.0")
+implementation("guiced.net:fault-tolerance:2.7.0-SNAPSHOT")
 ```
 </details>
 

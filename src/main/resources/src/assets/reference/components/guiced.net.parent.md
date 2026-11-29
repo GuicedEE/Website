@@ -2,7 +2,7 @@
 
 The parent POM file for Guiced EE Builds
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `pom`.
 - JPMS module: not declared in this source POM/directory; inspect the build configuration.
 - [Source POM](https://github.com/GuicedEE/Parent/blob/master/pom.xml).

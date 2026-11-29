@@ -2,7 +2,7 @@
 
 Zstd JNI with a corrected JPMS descriptor; native names and binaries are preserved.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.github.luben.zstd_jni`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/zstd-jni/pom.xml).

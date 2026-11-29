@@ -2,7 +2,7 @@
 
 Optional build-time Guice interception and reflection registration for native images.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.nativeimage`.
 - [Source POM](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/pom.xml).

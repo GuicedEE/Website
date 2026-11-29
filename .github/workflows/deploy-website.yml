@@ -71,7 +71,7 @@ jobs:
         run: |
           : "${MAVEN_PACKAGES_USERNAME:?Set the MAVEN_PACKAGES_USERNAME repository variable}"
           : "${MAVEN_PACKAGES_TOKEN:?Set the MAVEN_PACKAGES_TOKEN production environment secret}"
-          mvn -B -ntp --settings .github/maven-settings.xml -Pwebsite-ci \
+          mvn -B -ntp -U --settings .github/maven-settings.xml \
             -Dwebsite.angular.build=false -Djwebmp.angular.docker=false install
 
       - name: Build Angular site

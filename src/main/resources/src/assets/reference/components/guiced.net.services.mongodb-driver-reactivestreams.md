@@ -2,7 +2,7 @@
 
 JPMS modularized shade of org.mongodb:mongodb-driver-reactivestreams exposing the org.mongodb.driver.reactivestreams module. This is the driver io.vertx:vertx-mongo-client depends on, which is how the whole MongoDB chain reaches GuicedEE consumers.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.mongodb.driver.reactivestreams`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/mongodb-driver-reactivestreams/pom.xml).

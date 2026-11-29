@@ -2,7 +2,7 @@
 
 Guice-first integration layer for Vert.x 5: bootstraps Vert.x from GuicedEE, wires verticles and event bus publishers/consumers, and supplies codecs plus Mutiny helpers.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx`.
 - [Source POM](https://github.com/GuicedEE/Guiced-Vert.x/blob/master/pom.xml).
@@ -168,7 +168,7 @@ Guice-first integration layer for **Vert.x 5**. Bootstraps Vert.x from the [Guic
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:vertx:2.6.0")
+implementation("guiced.net:vertx:2.7.0-SNAPSHOT")
 ```
 </details>
 

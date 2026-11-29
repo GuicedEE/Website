@@ -16,7 +16,14 @@ server.listen(0, '127.0.0.1', async () => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`http://127.0.0.1:${server.address().port}/builder`);
-    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => customElements.get('wa-select') && customElements.get('wa-switch'));
+    const versionButton = page.locator('wa-button#version-badge');
+    assert.equal((await versionButton.textContent()).trim(), '2.7.0-SNAPSHOT');
+    await versionButton.click();
+    const snapshotLink = page.locator('wa-popover[for="version-badge"] wa-button').filter({hasText:'Browse 2.7.0-SNAPSHOT'});
+    await snapshotLink.waitFor({state:'visible'});
+    assert.equal(await snapshotLink.getAttribute('href'), 'https://maven.guiced.net/snapshots/guiced/net/bom/2.7.0-SNAPSHOT/');
+    await page.keyboard.press('Escape');
     await page.locator('wa-select[label="Language"]').click();
     await page.getByRole('option', {name:'Kotlin',exact:true}).click();
     await page.waitForFunction(() => document.querySelector('wa-select[label="Language"]').value === 'kotlin');
@@ -27,6 +34,12 @@ server.listen(0, '127.0.0.1', async () => {
       await page.getByText('Commercetools SDK', {exact:true}).click();
       await page.locator('wa-select[label="Runtime target"]').click();
       await page.getByRole('option', {name:'Native image starter (SPI)'}).click();
+      await page.locator('wa-button').filter({hasText:'Native image setup'}).click();
+      const dialog = page.locator('#builder-native-dialog[open]');
+      await dialog.locator('.builder-native-intro').getByText('GraalVM for JDK 25').waitFor({state:'visible'});
+      await dialog.locator('.builder-native-guide').getByText('Build with Maven', {exact:true}).waitFor({state:'visible'});
+      await dialog.getByText('Done', {exact:true}).click();
+      await dialog.waitFor({state:'hidden'});
     }
     for (const gradle of [false, true]) {
       await page.locator('wa-switch[name="useGradle"]').evaluate((el, value) => {
@@ -40,12 +53,19 @@ server.listen(0, '127.0.0.1', async () => {
       assert(!zip.file('my-service/src/main/java/com/example/myservice/Boot.java'));
       const build = await zip.file('my-service/' + (gradle ? 'build.gradle.kts' : 'pom.xml')).async('string');
       assert(build.includes('2.4.21'));
+      assert(build.includes('https://maven.pkg.github.com/guicedee/packages'));
+      assert(build.includes('https://maven.guiced.net/releases/'));
+      assert(build.includes('https://maven.guiced.net/snapshots/'));
       if (gradle) {
-        assert(build.includes('platform("guiced.net:bom:2.6.0")'));
+        assert(build.includes('platform("guiced.net:bom:2.7.0-SNAPSHOT")'));
         assert(build.includes('implementation("guiced.net:inject")'));
+        assert(build.includes('environmentVariable("GITHUB_TOKEN")'));
+        assert(build.includes('releasesOnly()') && build.includes('snapshotsOnly()'));
       } else {
         assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>bom<\/artifactId>/);
         assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>inject<\/artifactId>/);
+        assert.match(build, /guiced\.net\/releases\/<\/url>\s*<snapshots><enabled>false<\/enabled><\/snapshots>/);
+        assert.match(build, /guiced\.net\/snapshots\/<\/url>\s*<releases><enabled>false<\/enabled><\/releases>\s*<snapshots><enabled>true<\/enabled><\/snapshots>/);
       }
       if (nativeSdk) {
         assert(zip.file('my-service/NativeBuild.java'));

@@ -2,7 +2,7 @@
 
 GraphQL integration for GuicedEE using Vert.x Web GraphQL
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.vertx.graphql`.
 - [Source POM](https://github.com/GuicedEE/GraphQL/blob/master/pom.xml).
@@ -112,7 +112,7 @@ Built on [Vert.x 5](https://vertx.io/) · [GraphQL-Java](https://www.graphql-jav
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:graphql:2.6.0")
+implementation("guiced.net:graphql:2.7.0-SNAPSHOT")
 ```
 </details>
 

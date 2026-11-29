@@ -2,7 +2,7 @@
 
 Optional Jakarta CDI compatibility bridge for the Guice runtime.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.cdi`.
 - [Source POM](https://github.com/GuicedEE/GuicedCDI/blob/master/pom.xml).
@@ -83,7 +83,7 @@ Built on [Google Guice](https://github.com/google/guice) · [Jakarta CDI](https:
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:cdi:2.6.0")
+implementation("guiced.net:cdi:2.7.0-SNAPSHOT")
 ```
 </details>
 

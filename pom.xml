@@ -6,7 +6,7 @@
 
     <groupId>guiced.net</groupId>
     <artifactId>website</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>GuicedEE Website</name>
@@ -18,8 +18,8 @@
         <ignore.moditect>true</ignore.moditect>
         <flatten.pom>false</flatten.pom>
         <jwebmp.version>2.0.3-SNAPSHOT</jwebmp.version>
-        <guicedee.version>2.6.0</guicedee.version>
-        <guicedee.bom.version>2.6.0</guicedee.bom.version>
+        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+        <guicedee.bom.version>2.7.0-SNAPSHOT</guicedee.bom.version>
         <guicedee.website.build.version>${guicedee.version}</guicedee.website.build.version>
 
         <maven.compiler.release>25</maven.compiler.release>
@@ -194,7 +194,7 @@
                     <installDependencies>${website.angular.build}</installDependencies>
                     <buildAngular>${website.angular.build}</buildAngular>
                     <buildDockerImage>${jwebmp.angular.docker}</buildDockerImage>
-                    <dockerImageName>gedmarc/guicedee-website:2.6.0</dockerImageName>
+                    <dockerImageName>gedmarc/guicedee-website:2.7.0-SNAPSHOT</dockerImageName>
                     <dockerBaseImage>nginx:alpine</dockerBaseImage>
                     <nginxServerName>guicedee.com www.guicedee.com</nginxServerName>
                     <nginxLetsEncrypt>false</nginxLetsEncrypt>
@@ -229,13 +229,4 @@
         </plugins>
     </build>
 
-    <profiles>
-        <profile>
-            <id>website-ci</id>
-            <properties>
-                <jwebmp.version>2.0.3-website.1</jwebmp.version>
-                <guicedee.website.build.version>2.6.0-website.1</guicedee.website.build.version>
-            </properties>
-        </profile>
-    </profiles>
 </project>

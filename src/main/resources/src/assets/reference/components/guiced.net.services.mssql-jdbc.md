@@ -2,7 +2,7 @@
 
 Microsoft JDBC Driver for SQL Server.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.microsoft.sqlserver.jdbc`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Database/mssql-jdbc/pom.xml).

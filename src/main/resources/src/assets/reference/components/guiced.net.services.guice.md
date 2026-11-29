@@ -2,7 +2,7 @@
 
 GuicedEE fork of Google Guice with JPMS support and extension SPIs.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.google.guice`.
 - [Source POM](https://github.com/GuicedEE/guice-core/blob/master/pom.xml).

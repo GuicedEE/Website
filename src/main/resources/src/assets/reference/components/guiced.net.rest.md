@@ -2,7 +2,7 @@
 
 An integration library for Rest services on vertx
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.rest`.
 - [Source POM](https://github.com/GuicedEE/RestServices/blob/master/pom.xml).
@@ -112,7 +112,7 @@ Built on [Vert.x 5](https://vertx.io/) · [Jakarta REST](https://jakarta.ee/spec
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:rest:2.6.0")
+implementation("guiced.net:rest:2.7.0-SNAPSHOT")
 ```
 </details>
 

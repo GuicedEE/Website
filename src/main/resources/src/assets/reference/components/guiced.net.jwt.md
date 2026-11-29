@@ -2,7 +2,7 @@
 
 Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.microprofile.jwt`.
 - [Source POM](https://github.com/GuicedEE/microprofile-jwt/blob/master/pom.xml).
@@ -87,7 +87,7 @@ Built on [MicroProfile JWT](https://github.com/eclipse/microprofile-jwt-auth) ·
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:jwt:2.6.0")
+implementation("guiced.net:jwt:2.7.0-SNAPSHOT")
 ```
 </details>
 

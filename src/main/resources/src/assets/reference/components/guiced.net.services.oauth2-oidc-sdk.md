@@ -2,7 +2,7 @@
 
 A JPMS modularized shade of oauth2-oidc-sdk (com.nimbusds:oauth2-oidc-sdk) exposing the oauth2.oidc.sdk module for GuicedEE and jlink. Includes content-type, lang-tag, JSON Smart and Accessors Smart; reuses the native Nimbus JOSE/JWT and ASM modules.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `oauth2.oidc.sdk`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/oauth2-oidc-sdk/pom.xml).
@@ -95,8 +95,8 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/o
 
 # Nimbus OAuth2/OIDC JPMS service
 
-`guiced.net.services:oauth2-oidc-sdk:2.6.0` supplies the explicit
-`oauth2.oidc.sdk` module for jlink. Import `guiced.net:bom:2.6.0`
+`guiced.net.services:oauth2-oidc-sdk:2.7.0-SNAPSHOT` supplies the explicit
+`oauth2.oidc.sdk` module for jlink. Import `guiced.net:bom:2.7.0-SNAPSHOT`
 in Maven dependency management, then use:
 
 ```xml

@@ -2,7 +2,7 @@
 
 This package contains a verified version of the data file from http://user-agent-string.info. During the verification process the data are checked for ability to run against the current implementation. The goal is to provide frequently updated resources for detection of user agents without having to release a new implementation.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `net.sf.uadetector.resources`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/uadetector-resources/pom.xml).

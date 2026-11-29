@@ -29,13 +29,13 @@ public final class NativeBuilderSupport {
 
                 getNativePomDeps(): string {
                     return this.isNative() ? `
-                        <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.6.0</version></dependency>
+                        <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.7.0-SNAPSHOT</version></dependency>
                         <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>` : '';
                 }
 
                 getNativeGradleDeps(): string {
                     return this.isNative() ? `
-                    implementation("guiced.net:native-image:2.6.0")
+                    implementation("guiced.net:native-image:2.7.0-SNAPSHOT")
                     compileOnly("org.graalvm.sdk:nativeimage:25.0.4.1")` : '';
                 }
 
@@ -90,6 +90,10 @@ public final class NativeBuilderSupport {
                     return this.nativeGuideSource.replaceAll('@ARTIFACT@', this.artifactId)
                         .replaceAll('@VERSION@', this.version).replaceAll('@MODULE@', this.artifactId.replace(/-/g, '.'))
                         .replaceAll('@MAIN@', this.packageName + '.Boot');
+                }
+
+                getNativeDialogGuide(): string {
+                    return this.getNativeGuide().split('\\n').slice(2).join('\\n');
                 }
 
                 addNativeFiles(zip: any, base: string, pkgPath: string) {

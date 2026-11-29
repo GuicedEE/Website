@@ -2,7 +2,7 @@
 
 Unrelocated upstream coroutine adapters, excluding split-package convenience functions and their dependent builder.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `mutiny.kotlin`.
 - [Source POM](https://github.com/GuicedEE/Kotlin/blob/master/mutiny-kotlin/pom.xml).
@@ -38,7 +38,7 @@ Thin Kotlin/JVM integration over Vert.x's `vertx-lang-kotlin-coroutines`. Guice 
 GuicedEE owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
 Vert.x `Future<T>` type. Suspending services can run inside those boundaries.
 
-This is initial development against **GuicedEE 2.6.0**. These new artifacts have not been
+This is initial development against **GuicedEE 2.7.0-SNAPSHOT**. These new artifacts have not been
 published to Maven Central. The current platform baseline must be installed locally until
 its release is available; cloning this repository alone does not supply that baseline.
 
@@ -48,7 +48,7 @@ its release is available; cloning this repository alone does not supply that bas
 <dependency>
     <groupId>guiced.net</groupId>
     <artifactId>kotlin</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -116,7 +116,7 @@ shutdown cancels all remaining owned work.
 
 ## Optional Mutiny support
 
-Use `guiced.net:kotlin-mutiny:2.6.0` in place of the core `kotlin` dependency and
+Use `guiced.net:kotlin-mutiny:2.7.0-SNAPSHOT` in place of the core `kotlin` dependency and
 `requires com.guicedee.kotlin.mutiny;` in your application descriptor. This opt-in module
 combines the managed runtime with the upstream Mutiny coroutine adapters:
 
@@ -170,7 +170,7 @@ Do not add the upstream JAR alongside the wrapper: they contain the same package
 
 ## Build and verify
 
-Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.6.0 platform artifacts.
+Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.7.0-SNAPSHOT platform artifacts.
 The wrapper pins Maven 4.0.0-rc-7. Kotlin compiler/stdlib/reflection are aligned at 2.4.21;
 coroutines use 1.11.0. Vert.x follows the GuicedEE BOM (5.2.3 in the initial baseline).
 Existing official Maven plugin versions are inherited.

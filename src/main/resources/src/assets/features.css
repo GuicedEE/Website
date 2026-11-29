@@ -211,6 +211,12 @@ wa-icon.icon-shrink {
 .builder-file-path { overflow-wrap: anywhere; color: var(--wa-color-text-quiet); margin-bottom: .5rem; }
 .builder-file-content pre { margin: 0; padding: 1rem; max-height: 65vh; overflow: auto; background: #101827; border-radius: .5rem; white-space: pre; }
 .builder-file-tree, .builder-file-content pre { scrollbar-width: thin; scrollbar-color: var(--wa-color-brand-fill-loud) var(--wa-color-neutral-fill-quiet); }
+.builder-native-intro { padding: clamp(.85rem, 3vw, 1.25rem); border-radius: .85rem;
+    border: 1px solid var(--wa-color-neutral-border-quiet); background: var(--wa-color-brand-fill-quiet); }
+.builder-native-intro h3, .builder-native-intro p { margin: 0; }
+.builder-native-guide { display: block; min-width: 0; overflow-wrap: anywhere; }
+.builder-native-guide h2 { margin-block: 1.35rem .6rem; font-size: 1.05rem; }
+.builder-native-guide pre { margin-block: .75rem; border-radius: .65rem; overflow-x: auto; }
 @media (max-width: 700px) {
     .builder-file-browser { grid-template-columns: minmax(0, 1fr); }
     .builder-file-tree { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--wa-color-neutral-border-quiet); }

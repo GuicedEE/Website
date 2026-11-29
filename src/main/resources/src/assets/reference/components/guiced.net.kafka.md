@@ -2,7 +2,7 @@
 
 Provides annotation-driven Kafka consumer and producer integration for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.kafka`.
 - [Source POM](https://github.com/GuicedEE/GuicedKafka/blob/master/pom.xml).
@@ -87,7 +87,7 @@ Built on [Vert.x Kafka Client](https://vertx.io/docs/vertx-kafka-client/java/) Â
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:kafka:2.6.0")
+implementation("guiced.net:kafka:2.7.0-SNAPSHOT")
 ```
 </details>
 

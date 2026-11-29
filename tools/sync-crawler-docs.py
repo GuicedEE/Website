@@ -220,6 +220,12 @@ def main():
         f'The {source_line} source reference covers all {len(inventory)} components in the GuicedEE release reactor. '
         'Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, '
         'and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.\n\n'
+        '## Maven and Gradle repositories\n\n'
+        f'Import `guiced.net:bom:{source_line}` in Maven dependency management or as a Gradle platform. '
+        'Use current module names such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client`, and `guiced.net:web-services`.\n\n'
+        '- [GuicedEE releases](https://maven.guiced.net/releases/): Public Maven repository for release versions.\n'
+        '- [GuicedEE snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.\n'
+        f'- [Maven and Gradle setup]({BASE}/reference/overview.md#artifact-repositories): Repository filters, BOM import, and authenticated GitHub Packages fallback.\n\n'
         '## Start here\n\n'
         f'- [Developer reference]({BASE}/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.\n'
         f'- [Getting started]({BASE}/getting-started.md): Build and run a modular application with Maven or Gradle.\n'
@@ -258,7 +264,11 @@ def main():
         '- [EntityAssist](https://github.com/Entity-Assist/EntityAssistReactive): Reactive persistence entities and query utilities.\n'
     )
     output['llms.txt'] = index
-    output['llms-full.txt'] = '# GuicedEE complete reference\n\n' + overview + '\n\n' + '\n\n---\n\n'.join(all_docs)
+    output['llms-full.txt'] = (
+        '# GuicedEE complete reference\n\n'
+        f'This source reference uses `guiced.net:bom:{source_line}`.\n\n'
+        + overview + '\n\n' + '\n\n---\n\n'.join(all_docs)
+    )
     for file in (SITE / 'tools/sync-crawler-docs.py', SITE / 'tools/ExtractApi.java'):
         read(file)
     output['reference/inventory.json'] = json.dumps({'schemaVersion': 2, 'sourceLine': source_line, 'components': inventory, 'inputs': dict(sorted(inputs.items()))}, indent=2, ensure_ascii=False) + '\n'

@@ -2,7 +2,7 @@
 
 Integrates Vert.x Persistence
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.persistence`.
 - [Source POM](https://github.com/GuicedEE/GuicedVertxPersistence/blob/master/pom.xml).
@@ -167,7 +167,7 @@ Built on [Hibernate Reactive](https://hibernate.org/reactive/) · [Vert.x SQL Cl
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:persistence:2.6.0")
+implementation("guiced.net:persistence:2.7.0-SNAPSHOT")
 ```
 </details>
 

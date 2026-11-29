@@ -2,7 +2,7 @@
 
 Types that extend and augment the Java Collections Framework.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.collections4`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-collections/pom.xml).

@@ -2,7 +2,7 @@
 
 A modularized test containers implementation
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.testcontainers`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/testcontainers/pom.xml).

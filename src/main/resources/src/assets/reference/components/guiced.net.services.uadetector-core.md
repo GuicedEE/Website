@@ -2,7 +2,7 @@
 
 The UADetector core library includes the API and implementation to read the detection information and the functions to identify User-Agents, but not the database (also known as UAS data). The UAS data can be found in the resources module.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `net.sf.uadetector.core`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/uadetector-core/pom.xml).

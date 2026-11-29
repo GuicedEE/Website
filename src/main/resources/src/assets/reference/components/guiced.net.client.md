@@ -2,7 +2,7 @@
 
 GuicedEE Client
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.client`.
 - [Source POM](https://github.com/GuicedEE/Client/blob/master/pom.xml).
@@ -138,7 +138,7 @@ This library is the **client SPI** — it defines the contracts that all GuicedE
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:client:2.6.0")
+implementation("guiced.net:client:2.7.0-SNAPSHOT")
 ```
 </details>
 

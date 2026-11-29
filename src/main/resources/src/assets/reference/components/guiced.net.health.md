@@ -2,7 +2,7 @@
 
 MicroProfile Health for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.health`.
 - [Source POM](https://github.com/GuicedEE/Health/blob/master/pom.xml).
@@ -94,7 +94,7 @@ Built on [Vert.x Health Checks](https://vertx.io/docs/vertx-health-check/java/) 
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:health:2.6.0")
+implementation("guiced.net:health:2.7.0-SNAPSHOT")
 ```
 </details>
 

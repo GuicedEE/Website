@@ -2,7 +2,7 @@
 
 Apache Commons BeanUtils provides an easy-to-use but flexible wrapper around reflection and introspection.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.beanutils`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-beanutils/pom.xml).

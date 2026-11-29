@@ -2,7 +2,7 @@
 
 The Apache Commons CSV library provides a simple interface for reading and writing CSV files of various types.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.commons.csv`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/Commons/commons-csv/pom.xml).

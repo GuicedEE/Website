@@ -2,7 +2,7 @@
 
 Explicit JPMS wrapper for Okio JVM.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `okio`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Libraries/okio/pom.xml).

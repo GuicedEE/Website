@@ -2,7 +2,7 @@
 
 GuicedEE Inject is an open-source Guice integration library that discovers binders/modules across JARs via SPI and classpath scanning, bootstraps logging, job services, and JRT URL handling, and keeps optional adapters (e.g., Vert.x) isolated. Requires Java 25 LTS.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.guicedinjection`.
 - [Source POM](https://github.com/GuicedEE/GuicedInjection/blob/master/pom.xml).
@@ -115,7 +115,7 @@ JSON is opt-in: core has no Jackson runtime dependency. Add `guiced.net.represen
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:inject:2.6.0")
+implementation("guiced.net:inject:2.7.0-SNAPSHOT")
 ```
 </details>
 

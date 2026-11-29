@@ -237,8 +237,7 @@ JavaScript bundle.
 The workflow pins GitHub Actions by commit SHA, Maven by release and checksum,
 and nginx by image digest. It checks out the website and resolves the GuicedEE
 and JWebMP build dependencies from GitHub Packages.
-The `website-ci` profile pins versions `2.6.0-website.1` and `2.0.3-website.1` from the
-compatible sources recorded in [DevelopmentSuite commit `8dae566`](https://github.com/GuicedEE/DevelopmentSuite/commit/8dae566ebfe2360a1ec67e451c3d5445053960df).
+The build resolves `guiced.net:bom:2.7.0-SNAPSHOT` and JWebMP `2.0.3-SNAPSHOT` from the snapshot-enabled repositories in `.github/maven-settings.xml`. The website and App Builder show `https://maven.guiced.net/releases/` for releases and `https://maven.guiced.net/snapshots/` for snapshots, with authenticated GitHub Packages as a fallback. Publish both snapshot sets before starting the production workflow.
 
 Configure the repository variables and `production` environment secrets in
 [GitHub Actions settings](https://github.com/GuicedEE/Website/settings/secrets/actions).
@@ -320,7 +319,7 @@ Use subscription `aee3c089-49a8-472c-8d40-5bf568a1ff55` (Pay-As-You-Go), tenant 
 
 ## 2.6.0 content
 
-The Releases and Capabilities pages preview the modular Firebase/Commercetools SDKs, external modular dependencies, Jackson 3 policy for Commercetools, SDK Javadocs and full application jlink validation. See the [release notes](../RELEASE-2.6.0.md). Website examples and version badges target 2.6.0. Publication and deployment remain pending.
+The Releases and Capabilities pages preview the modular Firebase/Commercetools SDKs, external modular dependencies, Jackson 3 policy for Commercetools, SDK Javadocs and full application jlink validation. See the [release notes](../RELEASE-2.6.0.md). The live guide examples and version badge target `2.7.0-SNAPSHOT`.
 
 ## Homepage benchmark carousel
 
@@ -376,4 +375,4 @@ real JVM builds/tests, including Firebase and Commercetools with native starter 
 claim a Kotlin native-image executable or live cloud-service calls. Nothing is deployed by these checks.
 Run `tools/verify-kotlin-builder.cjs` with `PLAYWRIGHT_MODULE` pointing to your Playwright installation,
 then Maven 4 `verify` / Gradle 9.4.1 `build` in `target/kotlin-generated` using JDK 25.
-Unpublished 2.6.0 artifacts must be installed locally; Gradle validation uses a local-repository init script.
+Before the snapshots are published, install the `2.7.0-SNAPSHOT` artifacts locally; Gradle validation uses a local-repository init script.

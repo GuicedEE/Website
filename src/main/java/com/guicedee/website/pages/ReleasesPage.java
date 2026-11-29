@@ -188,14 +188,14 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         continuitySection.setID("v2-4-0-clustering");
         layout.add(continuitySection);
 
-        // Current release
+        // Current development line
         var currentContent = new WaStack<>();
         currentContent.setGap(PageSize.Medium);
 
         var currentGrid = new WaGrid<>();
         currentGrid.setMinColumnSize("14rem");
         currentGrid.setGap(PageSize.Small);
-        currentGrid.add(featureCard("Version", "2.6.0", "Available on GitHub Packages"));
+        currentGrid.add(featureCard("Version", "2.7.0-SNAPSHOT", "Development line for GitHub Packages"));
         currentGrid.add(featureCard("Java baseline", "JDK 25+", "Latest LTS target"));
         currentGrid.add(featureCard("MicroProfile Config", "3.1.2", "Actionable source diagnostics"));
         currentGrid.add(featureCard("Vert.x", "5.2.3", "Mutiny 3.3.1"));
@@ -206,8 +206,8 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         currentGrid.add(featureCard("ClassGraph", "6.0.2", "Java 25+ scanner"));
         currentContent.add(currentGrid);
 
-        layout.add(buildSection("Current release", "v2.6.0",
-                "Updated reactive dependencies, official Swagger Core 3 integration and Maven 4 on the Java 25 platform.",
+        layout.add(buildSection("Development snapshot", "2.7.0-SNAPSHOT",
+                "Import guiced.net:bom and use short module names such as inject, telemetry, mail-client and web-services.",
                 true, currentContent));
 
         // v2.3.0 release

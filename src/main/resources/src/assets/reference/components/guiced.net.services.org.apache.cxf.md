@@ -2,7 +2,7 @@
 
 Apache CXF is an open-source services framework that aids in the development of services using front-end programming APIs, like JAX-WS and JAX-RS.
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `org.apache.cxf`.
 - [Source POM](https://github.com/GuicedEE/Services/blob/master/Apache/CXF/apache-cxf/pom.xml).

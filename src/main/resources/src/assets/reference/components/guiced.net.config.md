@@ -2,7 +2,7 @@
 
 MicroProfile Config implementation for GuicedEE
 
-- Version line: `2.6.0` (verify publication separately).
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
 - JPMS module: `com.guicedee.microprofile.config`.
 - [Source POM](https://github.com/GuicedEE/microprofile-config/blob/master/pom.xml).
@@ -80,7 +80,7 @@ Configuration is an opt-in integration. `guiced.net:inject` does not depend on t
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("guiced.net:config:2.6.0")
+implementation("guiced.net:config:2.7.0-SNAPSHOT")
 ```
 </details>
 

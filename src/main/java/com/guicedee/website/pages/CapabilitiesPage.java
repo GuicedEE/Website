@@ -701,7 +701,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
         content.add(codeBlockWithTitle("Nimbus for modular OAuth2/OIDC and DPoP applications",
                 """
-                        <!-- Import guiced.net:bom:2.6.0 in dependencyManagement -->
+                        <!-- Import guiced.net:bom:2.7.0-SNAPSHOT in dependencyManagement -->
                         <dependency>
                             <groupId>guiced.net.services</groupId>
                             <artifactId>oauth2-oidc-sdk</artifactId>
@@ -736,7 +736,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         module my.keycloak.provider {
                             requires static org.keycloak.api;
                         }"""));
-        content.add(bodyText("keycloak-api 2.6.0 is built from Keycloak 26.8.2 and is a compile-only boundary. " +
+        content.add(bodyText("keycloak-api is built from Keycloak 26.8.2 and is a compile-only boundary. " +
                 "Do not copy the GuicedEE bundle into a Keycloak server; deploy only your provider JAR and let the server supply " +
                 "its own Keycloak runtime classes.", "m"));
 
