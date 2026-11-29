@@ -1,6 +1,6 @@
 # guiced.net:hazelcast
 
-Provides Hazelcast integration for GuicedEE with Vert.x cluster manager support, JCache, and distributed data structures
+Provides Hazelcast integration for Guiced with Vert.x cluster manager support, JCache, and distributed data structures
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -62,7 +62,7 @@ module com.guicedee.guicedhazelcast {
 
 Source: [README.md](https://github.com/GuicedEE/Hazelcast/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Hazelcast
+# Guiced Hazelcast
 
 [![Build](https://github.com/GuicedEE/GuicedHazelcast/actions/workflows/build.yml/badge.svg)](https://github.com/GuicedEE/GuicedHazelcast/actions/workflows/build.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/guiced.net/hazelcast)](https://central.sonatype.com/artifact/guiced.net/hazelcast)
@@ -72,7 +72,7 @@ Source: [README.md](https://github.com/GuicedEE/Hazelcast/blob/master/README.md)
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-**Annotation-driven Hazelcast integration** for the [GuicedEE](https://github.com/GuicedEE) / Vert.x stack.
+**Annotation-driven Hazelcast integration** for the [Guiced](https://github.com/GuicedEE) / Vert.x stack.
 Declare server and client configuration with annotations — everything is discovered at startup via ClassGraph, wired through Guice, and automatically configures the Vert.x Hazelcast cluster manager for clustered event-bus and distributed data structures.
 
 Built on [Hazelcast](https://hazelcast.com/) · [Vert.x Hazelcast Cluster Manager](https://vertx.io/docs/vertx-hazelcast/java/) · [Google Guice](https://github.com/google/guice) · [JCache (JSR-107)](https://jcp.org/en/jsr/detail?id=107) · JPMS module `com.guicedee.guicedhazelcast` · Java 25+
@@ -395,7 +395,7 @@ flowchart LR
     com_guicedee_guicedhazelcast --> io_vertx_clustermanager_hazelcast["io.vertx.clustermanager.hazelcast<br/>Vert.x Hazelcast cluster manager"]
     com_guicedee_guicedhazelcast --> cache_annotations_ri_guice["cache.annotations.ri.guice<br/>JCache annotation support"]
     com_guicedee_guicedhazelcast --> com_guicedee_vertx["com.guicedee.vertx<br/>Vert.x lifecycle"]
-    com_guicedee_guicedhazelcast --> com_guicedee_client["com.guicedee.client<br/>GuicedEE SPI contracts"]
+    com_guicedee_guicedhazelcast --> com_guicedee_client["com.guicedee.client<br/>Guiced SPI contracts"]
     com_guicedee_guicedhazelcast --> io_github_classgraph["io.github.classgraph<br/>annotation scanning"]
     com_guicedee_guicedhazelcast --> org_apache_commons_lang3["org.apache.commons.lang3<br/>StringUtils"]
 ```

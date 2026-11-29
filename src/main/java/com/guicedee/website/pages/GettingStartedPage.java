@@ -143,7 +143,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(headingText("h1", "xl", "Hello World with GuicedEE"));
+        content.add(headingText("h1", "xl", "Hello World with Guiced"));
 
         var intro = bodyText("Get a reactive REST endpoint running in under 5 minutes. " +
                 "The quickest way is to use the IntelliJ plugin — or follow the manual steps below. " +
@@ -221,7 +221,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         content.setGap(PageSize.Medium);
 
 
-        var desc = bodyTextHtml("The fastest way to get a GuicedEE project running is to install the " +
+        var desc = bodyTextHtml("The fastest way to get a Guiced project running is to install the " +
                 brandCode("Guiced") + " IntelliJ IDEA plugin. It creates a fully configured project — " +
                 brandCode("pom.xml") + ", " + brandCode("module-info.java") + ", bootstrap class, and REST endpoint — " +
                 "in a single wizard. No manual setup required.", "m");
@@ -248,8 +248,8 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         "target=\"_blank\" style=\"color:var(--wa-color-brand)\">JetBrains Marketplace</a>.",
                 null));
 
-        grid.add(featureCard("2. New Project → GuicedEE",
-                "Use File → New Project and select the GuicedEE template. " +
+        grid.add(featureCard("2. New Project → Guiced",
+                "Use File → New Project and select the Guiced template. " +
                         "Pick your modules (REST, Persistence, WebSockets, etc.) and the wizard generates everything.",
                 null));
 
@@ -285,7 +285,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         mavenGrid.setMinColumnSize("14rem");
         mavenGrid.setGap(PageSize.Small);
         mavenGrid.add(featureCard("JDK 25+", "Download from adoptium.net or use SDKMAN.", "Required"));
-        mavenGrid.add(buildToolCard("Maven 3.9+ / 4+", "Any modern Maven version works. GuicedEE itself is built with Maven 4.", true));
+        mavenGrid.add(buildToolCard("Maven 3.9+ / 4+", "Any modern Maven version works. Guiced itself is built with Maven 4.", true));
         mavenGrid.add(featureCard("Your IDE", "IntelliJ IDEA, VS Code, or Eclipse — all work.", "Recommended"));
         mavenPrereqs.add(mavenGrid);
         content.add(mavenPrereqs);
@@ -303,7 +303,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         content.add(gradlePrereqs);
 
         return buildSection("Prerequisites", "What you need",
-                "GuicedEE targets the latest Java and tooling.", false, content);
+                "Guiced targets the latest Java and tooling.", false, content);
     }
 
     private WaCard<?> buildToolCard(String title, String description, boolean switchToGradle)
@@ -331,7 +331,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Start with the GuicedEE BOM and REST module. The build file includes the public GuicedEE repositories.", "m");
+        var desc = bodyText("Start with the Guiced BOM and REST module. The build file includes the public Guiced repositories.", "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
@@ -422,7 +422,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyTextHtml("GuicedEE uses the Java Platform Module System. Create a " + brandCode("module-info.java") +
+        var desc = bodyTextHtml("Guiced uses the Java Platform Module System. Create a " + brandCode("module-info.java") +
                 " that opens your package for injection.", "m");
         desc.setWaColorText("quiet");
         content.add(desc);
@@ -468,7 +468,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
         var explain = bodyTextHtml("Call " + brandCode("GuiceApplication.run(Runnable)") + " and register the module name from " +
                 brandCode("module-info.java") + " in its preparation callback. " +
-                "GuicedEE discovers your classes, creates the " + brandCode("Guice") + " injector, starts the " + brandCode("Vert.x") + " HTTP server, " +
+                "Guiced discovers your classes, creates the " + brandCode("Guice") + " injector, starts the " + brandCode("Vert.x") + " HTTP server, " +
                 "and registers your REST routes — all automatically. The call returns after asynchronous startup completes. " +
                 "Failed startup triggers cleanup and exits the process unsuccessfully. Use this runner in your application's main entry point.", "m");
         explain.setWaColorText("quiet");
@@ -501,7 +501,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                             @GET
                             @Produces(MediaType.TEXT_PLAIN)
                             public String hello() {
-                                return "Hello, GuicedEE!";
+                                return "Hello, Guiced!";
                             }
                         
                             @GET
@@ -543,7 +543,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         content.add(codeBlockWithTitle("Test it",
                 """
                         curl http://localhost:8080/hello
-                        # => Hello, GuicedEE!
+                        # => Hello, Guiced!
                         
                         curl http://localhost:8080/hello/World
                         # => Hello, World!"""));
@@ -564,11 +564,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyTextHtml("When you called " + brandCode("GuiceApplication.run(Runnable)") + ", GuicedEE executed this lifecycle:", "m");
+        var desc = bodyTextHtml("When you called " + brandCode("GuiceApplication.run(Runnable)") + ", Guiced executed this lifecycle:", "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(mermaidDiagramWithTitle("GuicedEE Bootstrap Lifecycle",
+        content.add(mermaidDiagramWithTitle("Guiced Bootstrap Lifecycle",
                 """
                         graph LR
                             subgraph Discovery
@@ -626,7 +626,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Now that you have a running Hello World, explore what GuicedEE can really do.", "m");
+        var desc = bodyText("Now that you have a running Hello World, explore what Guiced can really do.", "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 

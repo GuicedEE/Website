@@ -378,7 +378,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                 for another host or deployment. Membership and event-bus ports are separate endpoints.
                 single-instance.env.example disables the event-bus cluster, local member and client.
 
-                The built-in GuicedEE configurator owns the cluster manager; do not create another one.
+                The built-in Guiced configurator owns the cluster manager; do not create another one.
                 Configure only one HazelcastServerOptions annotation per assembled application.
                 Selecting Hazelcast alone generates an owned cache member with clustered=false;
                 selecting Vert.x clustering intentionally enables TCP membership and the event-bus cluster.

@@ -49,7 +49,7 @@ module com.guicedee.vertx.web {
 
 Source: [README.md](https://github.com/GuicedEE/GuicedVertxWeb/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Vert.x Web
+# Guiced Vert.x Web
 
 [![Build](https://github.com/GuicedEE/GuicedVertxWeb/actions/workflows/build.yml/badge.svg)](https://github.com/GuicedEE/GuicedVertxWeb/actions/workflows/build.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/guiced.net/web)](https://central.sonatype.com/artifact/guiced.net/web)
@@ -59,12 +59,12 @@ Source: [README.md](https://github.com/GuicedEE/GuicedVertxWeb/blob/master/READM
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-Reactive **HTTP/HTTPS server bootstrap** for [GuicedEE](https://github.com/GuicedEE) applications using **Vert.x 5**.
+Reactive **HTTP/HTTPS server bootstrap** for [Guiced](https://github.com/GuicedEE) applications using **Vert.x 5**.
 Provides the `RouterConfig`, `HttpServer`, and `BodyHandler` plumbing that higher-level modules ([rest](https://github.com/GuicedEE/RestServices), [websockets](https://github.com/GuicedEE/GuicedVertxSockets), etc.) build on top of. Configuration is environment-driven; extension is SPI-driven.
 
 JSON support is opt-in: add `guiced.net.representations:json-representation` to activate the shared mapper and Vert.x JSON codec through SPI. Web itself has no Jackson runtime dependency. See [activation and migration](https://github.com/GuicedEE/Client/blob/master/JSON_OPT_IN.md).
 
-Built on [Vert.x Web](https://vertx.io/docs/vertx-web/java/) · [GuicedEE](https://github.com/GuicedEE) · JPMS module `com.guicedee.vertx.web` · Java 25+
+Built on [Vert.x Web](https://vertx.io/docs/vertx-web/java/) · [Guiced](https://github.com/GuicedEE) · JPMS module `com.guicedee.vertx.web` · Java 25+
 
 ## 📦 Installation
 
@@ -95,7 +95,7 @@ implementation("guiced.net:web:2.7.0-SNAPSHOT")
 
 ## 🚀 Quick Start
 
-Bootstrap GuicedEE — the web server starts automatically via the post-startup hook:
+Bootstrap Guiced — the web server starts automatically via the post-startup hook:
 
 ```java
 IGuiceContext.registerModuleForScanning.add("my.app");
@@ -294,7 +294,7 @@ flowchart LR
     com_guicedee_vertx_web --> com_guicedee_vertx["com.guicedee.vertx<br/>Vert.x lifecycle, event bus, verticles"]
     com_guicedee_vertx_web --> io_vertx_web["io.vertx.web<br/>Vert.x Web — Router, BodyHandler, etc."]
     com_guicedee_vertx_web --> io_vertx_core["io.vertx.core<br/>Vert.x core — HttpServer, HttpServerOptions"]
-    com_guicedee_vertx_web --> com_guicedee_client["com.guicedee.client<br/>GuicedEE SPI contracts"]
+    com_guicedee_vertx_web --> com_guicedee_client["com.guicedee.client<br/>Guiced SPI contracts"]
 ```
 
 ## 🧩 JPMS

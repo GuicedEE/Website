@@ -1,6 +1,6 @@
 # guiced.net:fault-tolerance
 
-MicroProfile Fault Tolerance for GuicedEE
+MicroProfile Fault Tolerance for Guiced
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -22,7 +22,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 
 ```java
 /**
- * The GuicedEE Fault Tolerance module provides MicroProfile Fault Tolerance integration via Guice AOP interceptors.
+ * The Guiced Fault Tolerance module provides MicroProfile Fault Tolerance integration via Guice AOP interceptors.
  *
  * <p>It automatically binds interceptors for {@code @Retry}, {@code @Timeout}, {@code @CircuitBreaker},
  * {@code @Bulkhead}, {@code @Fallback}, and {@code @Asynchronous} annotations when the Guice injector is created.</p>
@@ -49,7 +49,7 @@ module com.guicedee.faulttolerance {
 
 Source: [README.md](https://github.com/GuicedEE/FaultTolerance/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Fault Tolerance
+# Guiced Fault Tolerance
 
 See [reactive timeout handling](https://github.com/GuicedEE/FaultTolerance/blob/master/REACTIVE_TIMEOUT.md) for asynchronous completion deadlines, cancellation and Vert.x context behavior.
 
@@ -60,7 +60,7 @@ See [reactive timeout handling](https://github.com/GuicedEE/FaultTolerance/blob/
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-green)
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 
-Seamless **MicroProfile Fault Tolerance** integration for [GuicedEE](https://github.com/GuicedEE) applications using **Guice AOP interceptors**.
+Seamless **MicroProfile Fault Tolerance** integration for [Guiced](https://github.com/GuicedEE) applications using **Guice AOP interceptors**.
 Annotate your methods with standard `@Retry`, `@Timeout`, `@CircuitBreaker`, `@Bulkhead`, `@Fallback`, and `@Asynchronous` — fault tolerance behavior is applied automatically via Guice method interception.
 
 Built on [MicroProfile Fault Tolerance](https://github.com/eclipse/microprofile-fault-tolerance) · [Google Guice](https://github.com/google/guice) · JPMS module `com.guicedee.faulttolerance` · Java 25+
@@ -123,7 +123,7 @@ public class MyService {
 }
 ```
 
-**Step 2** — Bootstrap GuicedEE (fault tolerance interceptors are registered automatically):
+**Step 2** — Bootstrap Guiced (fault tolerance interceptors are registered automatically):
 
 ```java
 IGuiceContext.instance();
@@ -306,8 +306,8 @@ flowchart TD
 ```mermaid
 flowchart LR
     com_guicedee_faulttolerance["com.guicedee.faulttolerance"]
-    com_guicedee_faulttolerance --> com_guicedee_guicedinjection["com.guicedee.guicedinjection<br/>GuicedEE runtime — scanning, Guice, lifecycle"]
-    com_guicedee_faulttolerance --> com_guicedee_client["com.guicedee.client<br/>GuicedEE client — IGuiceContext, Environment"]
+    com_guicedee_faulttolerance --> com_guicedee_guicedinjection["com.guicedee.guicedinjection<br/>Guiced runtime — scanning, Guice, lifecycle"]
+    com_guicedee_faulttolerance --> com_guicedee_client["com.guicedee.client<br/>Guiced client — IGuiceContext, Environment"]
     com_guicedee_faulttolerance --> com_google_guice["com.google.guice<br/>Guice — AOP, AbstractModule, Matchers"]
     com_guicedee_faulttolerance --> com_guicedee_modules_services_faulttolerance["com.guicedee.modules.services.faulttolerance<br/>MicroProfile Fault Tolerance API — annotations"]
 ```

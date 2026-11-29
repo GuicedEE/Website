@@ -1,6 +1,6 @@
 # guiced.net:swagger-ui
 
-Installs a Swagger-UI endpoint into GuicedEE
+Installs a Swagger-UI endpoint into Guiced
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -38,7 +38,7 @@ open module com.guicedee.swaggerui {
 
 Source: [README.md](https://github.com/GuicedEE/SwaggerUI/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Swagger UI
+# Guiced Swagger UI
 
 [![Build](https://github.com/GuicedEE/SwaggerUI/actions/workflows/build.yaml/badge.svg)](https://github.com/GuicedEE/SwaggerUI/actions/workflows/build.yaml)
 [![Maven Central](https://img.shields.io/maven-central/v/guiced.net/swagger-ui)](https://central.sonatype.com/artifact/guiced.net/swagger-ui)
@@ -49,7 +49,7 @@ Source: [README.md](https://github.com/GuicedEE/SwaggerUI/blob/master/README.md)
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.x 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-**Browsersable Swagger UI** for the [GuicedEE](https://github.com/GuicedEE) / Vert.x stack.
+**Browsersable Swagger UI** for the [Guiced](https://github.com/GuicedEE) / Vert.x stack.
 Add the dependency and a fully functional Swagger UI is mounted at `/swagger/` automatically  it reads from your `/openapi.json` endpoint out of the box, with zero code required.
 
 Built on [Swagger UI](https://swagger.io/tools/swagger-ui/)   [Vert.x](https://vertx.io/)   [Google Guice](https://github.com/google/guice)   JPMS module `com.guicedee.swaggerui`   Java 25+
@@ -93,7 +93,7 @@ implementation("guiced.net:swagger-ui:2.7.0-SNAPSHOT")
 
 **Step 1**  Add both dependencies (see [Installation](#installation)).
 
-**Step 2**  Bootstrap GuicedEE:
+**Step 2**  Bootstrap Guiced:
 
 ```java
 IGuiceContext.instance().inject();

@@ -1,6 +1,6 @@
 # 🎯 AI Prompt Reference
 
-This document provides a guide for effectively prompting AI agents when working on the GuicedEE project. It links the technology stack, architectural rules, and specialized AI skills available in this repository.
+This document provides a guide for effectively prompting AI agents when working on the Guiced project. It links the technology stack, architectural rules, and specialized AI skills available in this repository.
 
 ## 🧠 Using AI Skills
 
@@ -35,7 +35,7 @@ When asking an agent to generate or update diagrams:
 Always remind the agent of the following stack constraints:
 - **Java 25+** (using latest preview features where applicable).
 - **Maven** as the build tool.
-- **Guice** for Dependency Injection (via GuicedEE).
+- **Guice** for Dependency Injection (via Guiced).
 - **Vert.x 5** for the reactive engine.
 - **JWebMP** for the front-end component model.
 - **WebAwesome** for UI components and icons.

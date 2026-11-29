@@ -54,7 +54,7 @@ module com.guicedee.consul {
 
 Source: [README.md](https://github.com/GuicedEE/Consul/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Consul
+# Guiced Consul
 
 [![Build](https://github.com/GuicedEE/GuicedConsul/actions/workflows/build.yml/badge.svg)](https://github.com/GuicedEE/GuicedConsul/actions/workflows/build.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/guiced.net/consul)](https://github.com/GuicedEE/GuicedConsul)
@@ -64,7 +64,7 @@ Source: [README.md](https://github.com/GuicedEE/Consul/blob/master/README.md). H
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-Core **Consul integration for GuicedEE** using Vert.x Consul Client. Provides annotation-driven Consul client access, automatic service registration, health check wiring, and clean deregistration on shutdown.
+Core **Consul integration for Guiced** using Vert.x Consul Client. Provides annotation-driven Consul client access, automatic service registration, health check wiring, and clean deregistration on shutdown.
 
 Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.io/docs/vertx-consul-client/java/) · [Google Guice](https://github.com/google/guice) · JPMS module `com.guicedee.consul` · Java 25+
 

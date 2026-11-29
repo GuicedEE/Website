@@ -1,6 +1,6 @@
 # guiced.net.services:jna-platform-bridge
 
-Provides the JPMS name required by Azure Identity while using GuicedEE's shaded JNA implementation.
+Provides the JPMS name required by Azure Identity while using Guiced's shaded JNA implementation.
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -18,7 +18,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 
 ```java
 /**
- * Azure Identity requires this JPMS name as well as com.sun.jna. GuicedEE's
+ * Azure Identity requires this JPMS name as well as com.sun.jna. Guiced's
  * shaded JNA artifact contains both sets of packages in com.sun.jna; this
  * empty bridge makes the second name resolvable without adding raw JNA jars.
  */
@@ -29,4 +29,4 @@ module com.sun.jna.platform {
 
 ## Usage
 
-This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new GuicedEE facade. Consult the source POM for shading, relocations, service merging and native resources.
+This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new Guiced facade. Consult the source POM for shading, relocations, service merging and native resources.

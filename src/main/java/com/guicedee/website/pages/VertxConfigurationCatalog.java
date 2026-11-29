@@ -115,7 +115,7 @@ final class VertxConfigurationCatalog {
             };
             case "Address Resolver" -> new String[][] {
                 {"@AddressResolverOptions.hostsPath", "VERTX_ADDR_RESOLVER_HOSTS_PATH", "String", "\"\"", "system hosts file", "implemented. Core runtime; environment-only configuration supported."},
-                {"@AddressResolverOptions.hostsRefreshPeriod", "VERTX_ADDR_RESOLVER_HOSTS_REFRESH_PERIOD", "int / paired TimeUnit", "0", "0", "implemented. GuicedEE defaults this pair to milliseconds; upstream raw default unit is nanoseconds. Zero disables refresh."},
+                {"@AddressResolverOptions.hostsRefreshPeriod", "VERTX_ADDR_RESOLVER_HOSTS_REFRESH_PERIOD", "int / paired TimeUnit", "0", "0", "implemented. Guiced defaults this pair to milliseconds; upstream raw default unit is nanoseconds. Zero disables refresh."},
                 {"@AddressResolverOptions.hostsRefreshPeriodUnit", "VERTX_ADDR_RESOLVER_HOSTS_REFRESH_PERIOD_UNIT", "java.util.concurrent.TimeUnit / TimeUnit enum", "java.util.concurrent.TimeUnit.MILLISECONDS", "java.util.concurrent.TimeUnit.MILLISECONDS", "implemented. Core runtime; environment-only configuration supported."},
                 {"@AddressResolverOptions.servers", "VERTX_ADDR_RESOLVER_SERVERS", "String[]", "{}", "system DNS servers", "implemented. Core runtime; environment-only configuration supported."},
                 {"@AddressResolverOptions.rotateServers", "VERTX_ADDR_RESOLVER_ROTATE_SERVERS", "boolean", "false", "system resolver", "implemented. Core runtime; environment-only configuration supported."},
@@ -151,7 +151,7 @@ final class VertxConfigurationCatalog {
                 {"@FileSystemOptions.fileCacheDirAsExactPath", "VERTX_FILESYSTEM_FILE_CACHE_DIR_AS_EXACT_PATH", "boolean", "false", "false", "implemented. Core runtime; environment-only configuration supported."},
             };
             case "Vert.x Runtime & Consumers" -> new String[][] {
-                {"@MetricsOptions.enabled", "VERTX_METRICS_ENABLED", "boolean", "false", "false", "implemented. Base Vert.x metrics flag. When the GuicedEE metrics module is installed, its configurator supplies metrics options; use METRICS_ENABLED to control that integration."},
+                {"@MetricsOptions.enabled", "VERTX_METRICS_ENABLED", "boolean", "false", "false", "implemented. Base Vert.x metrics flag. When the Guiced metrics module is installed, its configurator supplies metrics options; use METRICS_ENABLED to control that integration."},
                 {"@VertX.eventLoopPoolSize", "VERTX_EVENT_LOOP_POOL_SIZE", "int", "-1", "2 * available processors", "implemented. Annotation -1 inherits processor-based sizing; a configured pool size must be positive."},
                 {"@VertX.workerPoolSize", "VERTX_WORKER_POOL_SIZE", "int", "20", "20", "implemented. Core runtime; environment-only configuration supported."},
                 {"@VertX.blockedThreadCheckInterval", "VERTX_BLOCKED_THREAD_CHECK_INTERVAL", "long / paired TimeUnit", "1000", "1000", "implemented. Core runtime; environment-only configuration supported."},

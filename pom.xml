@@ -9,8 +9,8 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>GuicedEE Website</name>
-    <description>Public website module for the GuicedEE project.</description>
+    <name>Guiced Website</name>
+    <description>Public website module for the Guiced project.</description>
 
     <properties>
         <project.scm.nameUrl>/GuicedEE/Website</project.scm.nameUrl>

@@ -14,7 +14,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 
 - `jakarta.servlet:jakarta.servlet-api`; scope `compile`.
 - `commons-io:commons-io`; scope `compile`.
-- `portlet-api:portlet-api`; scope `compile`; optional.
+- `org.apache.portals:portlet-api_1.0_spec`; scope `compile`; optional.
 - `commons-fileupload:commons-fileupload`; scope `compile`; optional.
 
 ## JPMS descriptor
@@ -34,4 +34,4 @@ module org.apache.commons.fileupload {
 
 ## Usage
 
-This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new GuicedEE facade. Consult the source POM for shading, relocations, service merging and native resources.
+This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new Guiced facade. Consult the source POM for shading, relocations, service merging and native resources.

@@ -44,7 +44,7 @@ final class SiteDiscovery {
                     const titles: Record<string, string> = {TITLES};
                     const known = Object.hasOwn(titles, path);
                     const canonical = 'https://guicedee.com/' + (known ? path : 'home');
-                    const title = known ? titles[path] + ' | GuicedEE' : 'Page not found | GuicedEE';
+                    const title = known ? titles[path] + ' | Guiced' : 'Page not found | Guiced';
                     this.document.title = title;
                     const link = (rel: string, href: string, type?: string) => {
                         let element = this.document.head.querySelector<HTMLLinkElement>('link[rel="' + rel + '"]');

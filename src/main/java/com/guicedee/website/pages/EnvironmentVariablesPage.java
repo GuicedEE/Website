@@ -57,8 +57,8 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         var introContent = new WaStack<>();
         introContent.setGap(PageSize.Medium);
         introContent.add(headingText("h1", "xl", "Annotations & Environment Variables"));
-        var intro = bodyText("Every GuicedEE module supports environment variable overrides for deploy-time configuration. "
-                + "The Vert.x configuration tables below are generated from the GuicedEE annotation and runtime lookup inventory for Vert.x 5.2.3.", "l");
+        var intro = bodyText("Every Guiced module supports environment variable overrides for deploy-time configuration. "
+                + "The Vert.x configuration tables below are generated from the Guiced annotation and runtime lookup inventory for Vert.x 5.2.3.", "l");
         intro.setWaColorText("quiet");
         introContent.add(intro);
 
@@ -117,7 +117,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.add(bodyText("GuiceApplication.run(Main.class) registers @GuiceOptions and repeatable @EnvironmentProperty defaults before bootstrap. Class defaults override package defaults. Both ${NAME:default} and ${NAME:-default} placeholders are supported, including nested values. Missing placeholders without a fallback remain unresolved.", "m"));
         content.add(bodyText("Text annotation entries also accept bare property names: @HttpServerOptions(host = \"APP_BIND_HOST\") first checks HTTP_HOST across its normal sources, then looks up APP_BIND_HOST in JVM properties, OS environment, .env.local, .env and application defaults. If neither exists, the annotation text remains literal. Each string-array entry resolves separately. Found values can contain placeholders, but are not followed recursively as bare names; explicit external overrides and placeholder results remain values.", "m"));
         content.add(bodyText("Module option annotations work on classes and packages. SPI mode requires their declaring class or package in IGuiceDiscovery; scanner mode requires the application module/package to be scanned. Singleton configurations reject duplicates. VertxConfigurator.options and HTTP server configurators run after declarative options and can deliberately override them.", "m"));
-        content.add(bodyText("The tables separate annotation defaults from behavior without an annotation. GuicedEE orchestration controls and intentional defaults are distinguished from raw Vert.x 5.2.3 options. Reserved event metadata has no built-in runtime effect. Complex options, callbacks, classloaders and transport objects remain programmatic SPI settings.", "m"));
+        content.add(bodyText("The tables separate annotation defaults from behavior without an annotation. Guiced orchestration controls and intentional defaults are distinguished from raw Vert.x 5.2.3 options. Reserved event metadata has no built-in runtime effect. Complex options, callbacks, classloaders and transport objects remain programmatic SPI settings.", "m"));
         return section("Configuration Search Order", "Vert.x 5.2.3 configuration contract", "Annotations, sources, activation and extension points", content);
     }
 
@@ -125,7 +125,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
-        content.add(bodyText("The shared text lookup applies across GuicedEE configuration annotations: normal scoped key, normal global key, then the annotation text as a property name, then its literal value. Each key uses the source order above. Scope selectors use the declared name; registries store the resolved name. Arrays resolve entry by entry, and explicit overrides are not interpreted again as bare names.", "m"));
+        content.add(bodyText("The shared text lookup applies across Guiced configuration annotations: normal scoped key, normal global key, then the annotation text as a property name, then its literal value. Each key uses the source order above. Scope selectors use the declared name; registries store the resolved name. Arrays resolve entry by entry, and explicit overrides are not interpreted again as bare names.", "m"));
         content.add(bodyText("The inventory covers 266 text members in 69 owned annotations across 31 runtime modules. EnvironmentProperty.name identifies a literal configuration key. InjectLogger level/file hints have no built-in consumer; its logger name resolves normally. Standard and third-party annotations such as Named qualifiers and Jakarta REST paths retain their defined semantics. Cloud metadata defaults do not create or reconfigure cloud resources.", "m"));
         content.add(envTable("Module annotation text coverage", AnnotationTextCatalog.rows(), "Module", "Text members", "Resolution / scope"));
         return section("Annotation Text Across Modules", "Shared property lookup", "Bare names, placeholders, arrays and scope", content);
@@ -150,7 +150,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.add(envTable(
                 "Logging & Runtime",
                 new String[][]{
-                        {"GUICEDEE_LOG_LEVEL", "@GuiceOptions.logLevel; log level for GuicedEE internals", "INFO"},
+                        {"GUICEDEE_LOG_LEVEL", "@GuiceOptions.logLevel; log level for Guiced internals", "INFO"},
                         {"GUICEDEE_DISCOVERY_MODE", "@GuiceOptions.discoveryMode; scan or spi. Register the application before bootstrap", "scan"},
                         {"GUICEDEE_STARTUP_TIMEOUT_SECONDS", "Startup wait timeout; GuiceApplication.run supplies 300 seconds, lower-level context startup uses 60", "300 / 60"},
                         {"LOG_LEVEL", "Global application log level", "INFO"},
@@ -160,7 +160,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("Injection & Runtime", "GuicedEE Inject",
+        return section("Injection & Runtime", "Guiced Inject",
                 "Core bootstrap, classpath scanning, and logging configuration.", content);
     }
 
@@ -178,7 +178,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("JSON", "GuicedEE JSON Representations",
+        return section("JSON", "Guiced JSON Representations",
                 "Jackson ObjectMapper configuration via environment variables.", content);
     }
 
@@ -186,7 +186,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
 
     private WaStack<?> buildWebSection()
     {
-        return configurationSection("HTTP Server", "GuicedEE HTTP defaults are intentionally larger than upstream request limits. HTTPS ALPN and cleartext H2C have independent controls; keystores remain environment settings. Complex TLS, network, HTTP/2 and WebSocket options use VertxHttpServerOptionsConfigurator.");
+        return configurationSection("HTTP Server", "Guiced HTTP defaults are intentionally larger than upstream request limits. HTTPS ALPN and cleartext H2C have independent controls; keystores remain environment settings. Complex TLS, network, HTTP/2 and WebSocket options use VertxHttpServerOptionsConfigurator.");
     }
 
     // ── Vert.x ──────────────────────────────────────────
@@ -239,7 +239,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
 
     private WaStack<?> buildVertxAddressResolverSection()
     {
-        return configurationSection("Address Resolver", "DNS servers and search domains are comma-separated. The hosts refresh value and unit are applied together; GuicedEE uses milliseconds by default. Empty lists and paths inherit system defaults.");
+        return configurationSection("Address Resolver", "DNS servers and search domains are comma-separated. The hosts refresh value and unit are applied together; Guiced uses milliseconds by default. Empty lists and paths inherit system defaults.");
     }
 
     // ── REST Client ─────────────────────────────────────
@@ -335,7 +335,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("REST Client", "GuicedEE REST Client",
+        return section("REST Client", "Guiced REST Client",
                 "Annotation-driven REST client with Vert.x WebClient.", content);
     }
 
@@ -358,7 +358,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("REST CORS", "GuicedEE REST — CORS",
+        return section("REST CORS", "Guiced REST — CORS",
                 "Cross-Origin Resource Sharing configuration for Jakarta REST endpoints.", content);
     }
 
@@ -388,7 +388,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("Health Checks", "GuicedEE Health",
+        return section("Health Checks", "Guiced Health",
                 "MicroProfile Health integration with Vert.x — includes downstream health aggregation.", content);
     }
 
@@ -473,7 +473,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("RabbitMQ", "GuicedEE RabbitMQ",
+        return section("RabbitMQ", "Guiced RabbitMQ",
                 "Annotation-driven RabbitMQ messaging with scoped env var overrides.", content);
     }
 
@@ -567,7 +567,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("Kafka", "GuicedEE Kafka",
+        return section("Kafka", "Guiced Kafka",
                 "Annotation-driven Kafka messaging with scoped env var overrides.", content);
     }
 
@@ -623,7 +623,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("IBM MQ", "GuicedEE IBM MQ",
+        return section("IBM MQ", "Guiced IBM MQ",
                 "Annotation-driven IBM MQ messaging with scoped env var overrides.", content);
     }
 
@@ -646,7 +646,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("Persistence", "GuicedEE Persistence",
+        return section("Persistence", "Guiced Persistence",
                 "Reactive JPA persistence with Hibernate Reactive. Uses ${VAR} placeholders in persistence.xml.", content);
     }
 
@@ -672,7 +672,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("Web Services", "GuicedEE Web Services",
+        return section("Web Services", "Guiced Web Services",
                 "SOAP web services configuration using Apache CXF conventions.", content);
     }
 
@@ -695,7 +695,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("Service Discovery", "GuicedEE Service Discovery",
+        return section("Service Discovery", "Guiced Service Discovery",
                 "Vert.x Service Resolver integration with Kubernetes and DNS SRV backends.", content);
     }
 
@@ -716,7 +716,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("Service Registry", "GuicedEE Service Registry",
+        return section("Service Registry", "Guiced Service Registry",
                 "Named service registry with health-aware resolution, status change events, "
                 + "exponential backoff, and graceful shutdown.", content);
     }
@@ -753,7 +753,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("Consul", "GuicedEE Consul",
+        return section("Consul", "Guiced Consul",
                 "HashiCorp Consul integration — service registration, health checks, "
                 + "KV config, and Consul-based address resolution.", content);
     }
@@ -785,7 +785,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 }
         ));
 
-        return section("MCP", "GuicedEE MCP Server",
+        return section("MCP", "Guiced MCP Server",
                 "Model Context Protocol server configuration for AI tool integrations.", content);
     }
 

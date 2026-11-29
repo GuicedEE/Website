@@ -23,7 +23,7 @@ public final class Boot
         LogUtils.addHighlightedConsoleLogger();
         IGuiceContext.instance().inject();
         ApplicationBuilderService.getInstance().initialize();
-        log.info("GuicedEE Website ready.");
+        log.info("Guiced Website ready.");
     }
 }
 

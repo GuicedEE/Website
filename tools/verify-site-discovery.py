@@ -135,7 +135,7 @@ def main():
             documents[name] = body
         index = documents['llms.txt']
         full = documents['llms-full.txt']
-        assert index.startswith('# GuicedEE\n\n> ')
+        assert index.startswith('# Guiced\n\n> ')
         assert index.encode('utf-8') == (ASSETS / 'llms.txt').read_bytes()
         snapshot = (ASSETS / 'llms-full.txt').read_text(encoding='utf-8')
         assert full.startswith(snapshot) and '# Website documentation' in full[len(snapshot):]
@@ -168,11 +168,11 @@ def main():
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(base + '/modules', wait_until='networkidle')
-            page.wait_for_function("document.title === 'Modules | GuicedEE'")
+            page.wait_for_function("document.title === 'Modules | Guiced'")
             assert page.locator('link[rel=canonical]').count() == 1
             assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://guicedee.com/modules'
             page.locator('wa-button[routerlink="/home"]').first.click()
-            page.wait_for_function("document.title === 'Home | GuicedEE'")
+            page.wait_for_function("document.title === 'Home | Guiced'")
             assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://guicedee.com/home'
             assert page.locator('link[rel=alternate]').get_attribute('href') == 'https://guicedee.com/home.md'
             assert not errors, errors

@@ -30,7 +30,7 @@ COMPONENT_DESCRIPTIONS = {
     'guiced.net.services:apache-poi': 'Modular Apache POI APIs for Microsoft Office documents.',
     'guiced.net.services:cloudevents': 'JPMS wrapper for the CloudEvents Java SDK.',
     'guiced.net.services:ehcache': 'Modular Ehcache provider for JCache.',
-    'guiced.net.services:guice': 'GuicedEE fork of Google Guice with JPMS support and extension SPIs.',
+    'guiced.net.services:guice': 'Guiced fork of Google Guice with JPMS support and extension SPIs.',
     'guiced.net.services:hazelcast-hibernate': 'Hazelcast integration for Hibernate caching.',
     'guiced.net.services:hibernate-core': 'Modular Hibernate ORM with native-image metadata.',
     'guiced.net.services:hibernate-jcache': 'Modular Hibernate integration for JCache.',
@@ -121,7 +121,7 @@ def main():
     read(ROOT / 'pom.xml')
     source_line = pom(ROOT / 'GuicedEE/bom/pom.xml').findtext('version')
     if not source_line:
-        raise SystemExit('The GuicedEE BOM must declare its source version')
+        raise SystemExit('The Guiced BOM must declare its source version')
     paths = modules()
     repos = sorted(source_repositories(ROOT, paths, read), key=lambda repo: -len(repo[0].parts))
     tracked = {path: tracked_files(path) for path in paths}
@@ -197,7 +197,7 @@ def main():
             contents = re.sub(r'\[([^\]\n]*)\]\(([^\s)]+)\)', resolve_link, contents)
             doc += f'## Module guide\n\nSource: [{readme.name}]({source_url(readme)}). Historical version examples retain their original context.\n\n' + contents.strip() + '\n\n'
         else:
-            doc += '## Usage\n\n' + ('Import this POM in dependency management, or use it as a parent only when its documentation specifies that role. It provides build/version alignment rather than runtime functions.' if packaging == 'pom' else 'This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new GuicedEE facade. Consult the source POM for shading, relocations, service merging and native resources.') + '\n\n'
+            doc += '## Usage\n\n' + ('Import this POM in dependency management, or use it as a parent only when its documentation specifies that role. It provides build/version alignment rather than runtime functions.' if packaging == 'pom' else 'This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new Guiced facade. Consult the source POM for shading, relocations, service merging and native resources.') + '\n\n'
         module_apis = []
         for file in java_sources[path]:
             read(file)
@@ -214,17 +214,17 @@ def main():
         output[doc_path] = doc
         all_docs.append(doc)
     index = (
-        '# GuicedEE\n\n'
-        '> GuicedEE is a Guice-first platform for modular Java 25 and Kotlin applications on Vert.x, with reactive persistence, '
+        '# Guiced\n\n'
+        '> Guiced is a Guice-first platform for modular Java 25 and Kotlin applications on Vert.x, with reactive persistence, '
         'HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and GraalVM Native Image support.\n\n'
-        f'The {source_line} source reference covers all {len(inventory)} components in the GuicedEE release reactor. '
+        f'The {source_line} source reference covers all {len(inventory)} components in the Guiced release reactor. '
         'Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, '
         'and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.\n\n'
         '## Maven and Gradle repositories\n\n'
         f'Import `guiced.net:bom:{source_line}` in Maven dependency management or as a Gradle platform. '
         'Use current module names such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client`, and `guiced.net:web-services`.\n\n'
-        '- [GuicedEE releases](https://maven.guiced.net/releases/): Public Maven repository for release versions.\n'
-        '- [GuicedEE snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.\n'
+        '- [Guiced releases](https://maven.guiced.net/releases/): Public Maven repository for release versions.\n'
+        '- [Guiced snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.\n'
         f'- [Maven and Gradle setup]({BASE}/reference/overview.md#artifact-repositories): Repository filters, BOM import, and authenticated GitHub Packages fallback.\n\n'
         '## Start here\n\n'
         f'- [Developer reference]({BASE}/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.\n'
@@ -237,7 +237,7 @@ def main():
     for route, title, description in [
         ('home', 'Overview and benchmarks', 'Platform overview and performance context.'),
         ('capabilities', 'Capabilities and annotations', 'Integration behavior and annotation examples.'),
-        ('modules', 'Module catalog', 'GuicedEE runtime modules and integrations.'),
+        ('modules', 'Module catalog', 'Guiced runtime modules and integrations.'),
         ('services', 'Library services', 'JPMS wrappers and upstream library integrations.'),
         ('environment-variables', 'Environment variables', 'Runtime configuration keys and defaults.'),
         ('cloud', 'Cloud deployment', 'Container and platform deployment guidance.'),
@@ -259,13 +259,13 @@ def main():
         f'- [DevelopmentSuite]({DEV_SUITE}): Source checkout and coordinated Maven reactor.\n'
         '\n## Optional\n\n'
         f'- [Complete reference]({BASE}/llms-full.txt): All release component documents and website guides in one Markdown file.\n'
-        '- [GuicedEE organization](https://github.com/GuicedEE): Source repositories and issue trackers.\n'
+        '- [Guiced organization](https://github.com/GuicedEE): Source repositories and issue trackers.\n'
         '- [JWebMP](https://jwebmp.com): Java-authored web interfaces and Angular generation.\n'
         '- [EntityAssist](https://github.com/Entity-Assist/EntityAssistReactive): Reactive persistence entities and query utilities.\n'
     )
     output['llms.txt'] = index
     output['llms-full.txt'] = (
-        '# GuicedEE complete reference\n\n'
+        '# Guiced complete reference\n\n'
         f'This source reference uses `guiced.net:bom:{source_line}`.\n\n'
         + overview + '\n\n' + '\n\n---\n\n'.join(all_docs)
     )

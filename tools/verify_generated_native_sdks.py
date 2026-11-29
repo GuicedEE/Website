@@ -157,7 +157,7 @@ def metadata():
     target = PROJECT / 'src/main/resources/META-INF/native-image/dev.guicedee.benchmarks'
     shutil.copytree(base, target)
     for path in target.glob('*/sdk-services/reflect-config.json'):
-        # GuicedEE retains the Native Image ServiceLoader feature.
+        # Guiced retains the Native Image ServiceLoader feature.
         path.unlink()
     compat = target / 'compatibility'
     compat.mkdir()

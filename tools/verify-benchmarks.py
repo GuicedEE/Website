@@ -139,8 +139,8 @@ def main():
                         }""", arg=build_values[index])
                         config = build_panel.locator('wa-chart').evaluate("e => typeof e.config === 'string' ? JSON.parse(e.config) : e.config")
                         assert config['data']['datasets'][0]['data'] == build_values[index], (mode, label, config)
-                        labels = (['GuicedEE native', 'Quarkus native', 'Micronaut native'] if index == 2 else
-                                  [['GuicedEE SPI', 'JAR · java -m'], ['GuicedEE scanner', 'JAR · java -m'], 'Quarkus fast-JAR', 'Micronaut JVM'])
+                        labels = (['Guiced native', 'Quarkus native', 'Micronaut native'] if index == 2 else
+                                  [['Guiced SPI', 'JAR · java -m'], ['Guiced scanner', 'JAR · java -m'], 'Quarkus fast-JAR', 'Micronaut JVM'])
                         assert config['data']['labels'] == labels, (mode, label, config)
                         if index != 2:
                             column = 'compile' if index == 0 else 'package'
@@ -155,7 +155,7 @@ def main():
                         chart_panel = page.locator('.benchmark-panel').filter(has_text=title)
                         config = chart_panel.locator('wa-chart').evaluate("e => typeof e.config === 'string' ? JSON.parse(e.config) : e.config")
                         assert config['data']['datasets'][0]['data'] == values, (mode, label, config)
-                        assert config['data']['labels'] == ['GuicedEE native', 'Quarkus native', 'Micronaut native']
+                        assert config['data']['labels'] == ['Guiced native', 'Quarkus native', 'Micronaut native']
                         table = chart_panel.locator('wa-data-grid').first
                         rows = table.evaluate('e => e.data')
                         unit = 'MiB' if label == 'Native-Image' else 'ms'
@@ -193,7 +193,7 @@ def main():
                             page.locator('.showcase-navigation wa-button').filter(has_text='CDI').click()
                             cdi = page.locator('.cdi-setup')
                             cdi.locator('[part="header"]').first.click()
-                            service = cdi.locator('.code-details').filter(has_text='GuicedEE CDI service')
+                            service = cdi.locator('.code-details').filter(has_text='Guiced CDI service')
                             if not service.evaluate('e => e.open'):
                                 service.locator('[part="header"]').click()
                             service.locator('pre').wait_for(state='visible')

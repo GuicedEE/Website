@@ -1,6 +1,6 @@
 # guiced.net.services:java-dataloader
 
-A JPMS modularized shade of java-dataloader (com.graphql-java:java-dataloader) exposing the org.dataloader module for a clean GuicedEE / jlink pipeline.
+A JPMS modularized shade of java-dataloader (com.graphql-java:java-dataloader) exposing the org.dataloader module for a clean Guiced / jlink pipeline.
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -38,4 +38,4 @@ module org.dataloader {
 
 ## Usage
 
-This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new GuicedEE facade. Consult the source POM for shading, relocations, service merging and native resources.
+This artifact integrates the dependencies listed above. Use their upstream public APIs and the JPMS descriptor; it does not imply a new Guiced facade. Consult the source POM for shading, relocations, service merging and native resources.

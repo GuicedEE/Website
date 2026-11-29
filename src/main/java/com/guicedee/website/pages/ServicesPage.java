@@ -36,7 +36,7 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
         var introContent = new WaStack<>();
         introContent.setGap(PageSize.Medium);
         introContent.add(headingText("h1", "xl", "JPMS Service Modules"));
-        var intro = bodyText("GuicedEE repackages over 50 third-party libraries as proper JPMS modules " +
+        var intro = bodyText("Guiced repackages over 50 third-party libraries as proper JPMS modules " +
                 "with explicit module-info.java descriptors. These service modules plug cleanly into the " +
                 "Java Module System so you can use them in JLink and JPackage builds.", "l");
         intro.setWaColorText("quiet");

@@ -1,10 +1,10 @@
-# 🌐 GuicedEE Website
+# 🌐 Guiced Website
 
 [![JDK](https://img.shields.io/badge/JDK-25%2B-0A7?logo=java)](https://openjdk.org/projects/jdk/25/)
 [![Build](https://img.shields.io/badge/Build-Maven-C71A36?logo=apachemaven)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-This repository powers the **public GuicedEE website** hosted at `https://guicedee.com`, presenting the entire GuicedEE ecosystem with the documentation, samples, and builder tools consumers expect.
+This repository powers the **public Guiced website** hosted at `https://guicedee.com`, presenting the entire Guiced ecosystem with the documentation, samples, and builder tools consumers expect.
 
 ## AI documentation and crawler discovery
 
@@ -21,7 +21,7 @@ The homepage, builder and crawler-documentation updates are live at
 All 298 public assets match the verified build. Runtime target sits beside
 Language, and Service Discovery is grouped under Cloud SDKs. Release highlights
 from 2.6.0 through 2.4.0 use aligned, responsive card grids. The homepage selector
-reads Developer, and the Native-Image comparison names GuicedEE, Quarkus and
+reads Developer, and the Native-Image comparison names Guiced, Quarkus and
 Micronaut alongside their chart and table values. The site also serves the complete
 AI reference, robots and sitemap. Page section links sit beneath their page in
 the desktop menu and mobile drawer. Only one branch stays expanded, and page
@@ -44,7 +44,7 @@ removed and the header star uses the lighter brand pink at full opacity.
 Carousel scrolling continues onto the page at either end of a slide, including
 slides that need no internal scrolling. Section links no longer include a fixed
 750 ms pause; they wait only for the required rendering or component transitions.
-Compile and JVM package now show both GuicedEE modular JAR discovery modes,
+Compile and JVM package now show both Guiced modular JAR discovery modes,
 SPI and scanner, labelled `java -m`, alongside Quarkus and Micronaut. The chart
 labels fit on mobile and match the complete build grid.
 The App Builder groups its module options into two columns when space permits,
@@ -87,7 +87,7 @@ See the
 [deployment record](docs/website-publication-2026-11-16.md) for the source revision,
 immutable image and validation details.
 
-## Historical GuicedEE 2.5.0 website deployment
+## Historical Guiced 2.5.0 website deployment
 
 Revision `guicedee-website--v250-20261102` served 100% of traffic before the update above.
 Its image was `docker.io/gedmarc/guicedee-website@sha256:0f2aa357fd405c2ba514740686577260c59329b2dc49ec033c320aa585a6f3fe`.
@@ -96,10 +96,10 @@ six SPA routes returned the matching index. Release notes, catalog versions
 and application examples targeted 2.5.0. The separate backend was not redeployed.
 Evidence: `target/release-2.5.0-website-public-verification.json` in DevSuite.
 
-## GuicedEE 2.4.2 website content
+## Guiced 2.4.2 website content
 
 The version badge, module and service catalogs, dependency examples, and Maven/Gradle application downloads target
-GuicedEE 2.4.2. The release page covers the refreshed reactive runtime, official Swagger Core 3 integration (including
+Guiced 2.4.2. The release page covers the refreshed reactive runtime, official Swagger Core 3 integration (including
 its pinned upstream snapshot), and Maven 4 model 4.1.0. Historical release notes and deployment records remain dated
 to the versions they describe. Regenerate the Angular site from its Java sources using the commands below before deployment.
 
@@ -110,7 +110,7 @@ The capabilities page documents explicit cluster activation, lifecycle ownership
 owner-local STOMP commands, private replies/storage, broadcast fan-out, bounded socket cleanup and reconnect recovery.
 The environment reference includes the activation gates and Hazelcast member settings. The application builder uses
 `guiced.net:hazelcast` / `com.guicedee.guicedhazelcast` and `guiced.net:websockets` / `com.guicedee.vertx.sockets`.
-The release changelog describes the production capabilities shipped with GuicedEE.
+The release changelog describes the production capabilities shipped with Guiced.
 
 The Application Builder offers separate **Hazelcast** (cache-only) and **Vert.x clustering (Hazelcast)**
 selections. Either adds the Hazelcast dependency and a `cluster/package-info.java` preview and source file.
@@ -118,7 +118,7 @@ Clustering generates explicit TCP membership and advertised event-bus endpoints,
 `cluster-b.env.example`, `single-instance.env.example`, and `CLUSTERING.md` in both Maven and Gradle downloads.
 Load the environment examples explicitly into separate processes; they are not automatically read.
 The generated `Boot` uses `GuiceApplication.run(Runnable)` and enables scanning in its preparation callback.
-Generated Maven projects pin Compiler Plugin 3.15.0 for Java 25 bytecode support. The GuicedEE BOM manages
+Generated Maven projects pin Compiler Plugin 3.15.0 for Java 25 bytecode support. The Guiced BOM manages
 the current `guiced.net:hazelcast` coordinate so clustering selections need no dependency version override.
 
 Regenerate from Java and build the production front end locally, without creating a Docker image:
@@ -135,10 +135,10 @@ Check the regenerated production bundle and its new section/aside anchors; Maven
 browser output. Keep generated TypeScript untouched and fix its Java owners. Publishing or deploying is separate.
 
 ## ✨ Site Vision
-- Surface every GuicedEE module and plugin alongside its capabilities so users can discover, inspect, and compose the platform into new apps.
-- Provide a dedicated **Services** directory that highlights each modular service offering and explains how it plugs into the larger GuicedEE stack.
-- Offer an **Application Builder** UI that lets visitors choose GuicedEE modules/plugins, configure settings, and download a ready-to-run ZIP containing the generated source package tailored to their selections.
-- Treat GuicedVertx and GuicedInject as implicit foundations for every construction flow; they are assumed by default whenever GuicedEE modules are composed.
+- Surface every Guiced module and plugin alongside its capabilities so users can discover, inspect, and compose the platform into new apps.
+- Provide a dedicated **Services** directory that highlights each modular service offering and explains how it plugs into the larger Guiced stack.
+- Offer an **Application Builder** UI that lets visitors choose Guiced modules/plugins, configure settings, and download a ready-to-run ZIP containing the generated source package tailored to their selections.
+- Treat GuicedVertx and GuicedInject as implicit foundations for every construction flow; they are assumed by default whenever Guiced modules are composed.
 - Show a single monolithic application entry point using `GuiceApplication.run(Runnable)` from `com.guicedee.guicedinjection`. Register the application's JPMS module in the preparation callback before injection. The runner waits for asynchronous startup; failures trigger cleanup and an unsuccessful process exit.
 - Document hosting/security expectations: the site runs on **Azure Container Apps** behind the platform's managed ingress (TLS termination + Azure edge protection) and remains otherwise open to the public.
 - Curate extensive **media-rich write-ups and imagery** for each module, service, and plugin, enabling the marketing/evangelism story to come alive alongside the data and application builder.
@@ -191,10 +191,10 @@ This site’s Services section lists a complete, statically-defined set of modul
 Each service card describes configuration patterns, integration requirements, and the modular contracts they expose so teams can adopt them independently.
 
 ## 🧱 Application Builder
-Note on scope: The Application Builder is for composing GuicedEE modules and services. JWebMP/WebAwesome are the technologies used to power this website and the optional UI starter in the generated ZIP, but they are not selectable modules in the builder and the builder is not a JWebMP project generator.
+Note on scope: The Application Builder is for composing Guiced modules and services. JWebMP/WebAwesome are the technologies used to power this website and the optional UI starter in the generated ZIP, but they are not selectable modules in the builder and the builder is not a JWebMP project generator.
 
-Visitors can craft a custom GuicedEE application by:
-1. Selecting desired GuicedEE modules and plugins from the Module Catalog.
+Visitors can craft a custom Guiced application by:
+1. Selecting desired Guiced modules and plugins from the Module Catalog.
 2. Picking the services they wish to include from the Services Section.
 3. Configuring optional settings (e.g., logging level, MapStruct mapping mode, service configuration presets).
 4. Clicking **Build App** to trigger the builder backend which packages the chosen artifacts into a ZIP archive containing:
@@ -227,8 +227,8 @@ The public site is a **static Angular SPA served by nginx** — the `angular-mav
 
 ### Automated deployment
 
-[Deploy GuicedEE website](.github/workflows/deploy-website.yml) runs on pushes to
-`master` and can be started from **Actions → Deploy GuicedEE website → Run workflow**
+[Deploy Guiced website](.github/workflows/deploy-website.yml) runs on pushes to
+`master` and can be started from **Actions → Deploy Guiced website → Run workflow**
 with `master` selected. It generates the Angular project, builds the production
 bundle, smoke-tests the nginx image and pushes an image tag containing the source
 commit SHA. Azure deploys the image by digest. The workflow checks that the new
@@ -236,7 +236,7 @@ revision is ready and that the public homepage and `/releases` serve the built
 JavaScript bundle.
 
 The workflow pins GitHub Actions by commit SHA, Maven by release and checksum,
-and nginx by image digest. It checks out the website and resolves the GuicedEE
+and nginx by image digest. It checks out the website and resolves the Guiced
 and JWebMP build dependencies from GitHub Packages.
 The build resolves `guiced.net:bom:2.7.0-SNAPSHOT` and JWebMP `2.0.3-SNAPSHOT` from the snapshot-enabled repositories in `.github/maven-settings.xml`. The website and App Builder show `https://maven.guiced.net/releases/` for releases and `https://maven.guiced.net/snapshots/` for snapshots, with authenticated GitHub Packages as a fallback. Publish both snapshot sets before starting the production workflow.
 
@@ -268,7 +268,7 @@ Deployment verified on 16 October 2026: revision `guicedee-website--v241-2026101
 serves 100% of traffic from `docker.io/gedmarc/guicedee-website@sha256:5a59bea733666fa5472a9fe3b33c514cb8a2d4b6ec3fd849ce3f106f11dcf316`
 (tag `2.4.1-20261016`). All 94 HTML/JavaScript/CSS assets and six public routes
 match the local production build. The catalog, examples, application downloads and
-release notes target GuicedEE 2.4.1. The website backend was also upgraded to revision
+release notes target Guiced 2.4.1. The website backend was also upgraded to revision
 `website-backend--v241-20261016`; readiness, APIs, CORS and protected internal routes passed.
 
 Previous deployment, verified on 15 October 2026: revision `guicedee-website--v240-apm-20261015`
@@ -346,7 +346,7 @@ The homepage uses a manual Web Awesome carousel and Pro `wa-chart` bar charts. T
 
 Startup, memory and build charts retain a labelled 15 November 2026 public snapshot if fetching or validation fails. Persistence retains the validated 16 November 2026 snapshot, with separate startup, read and CRUD-cycle views. Finite positive numeric values are required. Source text is Angular-interpolated, never injected as HTML. The full report links retain methodology and raw evidence. These are separate benchmark cohorts, not universal framework performance claims. [Snapshot refresh and browser verification](docs/performance-publication.md) describes the publication contract.
 
-The comparison cards use compact `wa-data-grid` rows beneath each chart. Developer builds default to clean compile versus clean compile, with separate JVM packaging and native-build views. Each chart shows its matching pair: GuicedEE SPI and Quarkus fast-JAR for compile/JVM package; GuicedEE native and Quarkus native for native build. Methodology stays in the linked benchmark report. Native runtime panels compare GuicedEE native with Quarkus native. Application jlink remains covered by the detailed benchmark report, outside the homepage comparisons.
+The comparison cards use compact `wa-data-grid` rows beneath each chart. Developer builds default to clean compile versus clean compile, with separate JVM packaging and native-build views. Each chart shows its matching pair: Guiced SPI and Quarkus fast-JAR for compile/JVM package; Guiced native and Quarkus native for native build. Methodology stays in the linked benchmark report. Native runtime panels compare Guiced native with Quarkus native. Application jlink remains covered by the detailed benchmark report, outside the homepage comparisons.
 
 The native build comparison validates the published CSV baseline (`quarkus-standard-native`) before accepting refreshed data. All homepage comparisons retain the public-data and dated-fallback policy above.
 
@@ -354,7 +354,7 @@ The developer-build panel retains the complete nine-artifact build grid from `RE
 
 The startup panel includes a nine-row runtime grid: stack-example startup median/range, starts, warm p50, peak charged container memory, matching baseline and startup percentage difference. Default/C1 switches the six JVM rows, while the three separately measured native rows remain unchanged. The table uses the same public summary JSON as the native chart, with validated complete cohorts and dated snapshots.
 
-The Kotlin carousel slide presents the planned launch support across GuicedEE modules, with constructor injection, coroutine work and Kotlin data classes. Its example follows the current `GuicedCoroutines.future` boundary and links to the Kotlin examples. The module-wide Kotlin work is still in progress; this website copy is staged for its completion before launch.
+The Kotlin carousel slide presents the planned launch support across Guiced modules, with constructor injection, coroutine work and Kotlin data classes. Its example follows the current `GuicedCoroutines.future` boundary and links to the Kotlin examples. The module-wide Kotlin work is still in progress; this website copy is staged for its completion before launch.
 
 Search sits above Home in the left menu, aligned with the homepage carousel selectors, and also appears in the mobile drawer. A theme-colored magnifying glass prefixes the field; results float in an anchored WebAwesome popup without moving the navigation. Its local index is generated from the page component trees, including module/service descriptions, static examples and environment-variable tables. Results show their page, section and an excerpt around the match. Opening a result navigates to a stable heading fragment, expands enclosing details or selects its carousel slide, then scrolls to and highlights the heading. Result URLs also work on reload and browser back/forward, with the matching aside preserved. Remote README dialogs and builder options that require changing selections are excluded. Keyboard users can press Enter for the first result, use arrow keys through results, or Escape to dismiss them; clicking outside also closes the popup.
 
@@ -367,7 +367,7 @@ Artifact cells in the build/runtime grids use decorative `wa-progress-bar` backg
 ## Kotlin application downloads
 
 The Application Builder includes a **Java / Kotlin** language selector. Kotlin downloads contain `Boot.kt`,
-`AppModule.kt`, a JUnit test, Kotlin 2.4.21 Maven/Gradle configuration, and the GuicedEE Kotlin runtime.
+`AppModule.kt`, a JUnit test, Kotlin 2.4.21 Maven/Gradle configuration, and the Guiced Kotlin runtime.
 Previews and ZIP downloads use the same language selection. JPMS descriptors, package annotations and
 native-image registration/build helpers remain Java in the mixed-source project.
 

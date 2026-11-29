@@ -14,7 +14,7 @@ The builder places Runtime target beside Language in the responsive metadata
 grid. Service Discovery and its five options are nested under Cloud SDKs.
 The homepage uses vertical scrollers to keep all eight slides at a stable height,
 includes the persistence example and simplified CDI excerpt, and shows Micronaut
-alongside GuicedEE and Quarkus. The existing WebAssembly research preview retains
+alongside Guiced and Quarkus. The existing WebAssembly research preview retains
 its experimental status and validation limits.
 
 The site now publishes `llms.txt`, the complete reference, 127 component documents
@@ -47,7 +47,7 @@ and browser evidence are retained under
 the `target/website-publish-*` prefix. The local preview remains available at
 `http://localhost:4200/builder` while its preview container is running.
 
-This publication updates the static frontend. It does not publish GuicedEE
+This publication updates the static frontend. It does not publish Guiced
 framework artifacts to Maven Central or redeploy the separate website backend.
 
 ## Release-card layout follow-up
@@ -88,7 +88,7 @@ Evidence is retained under `target/website-release-history/` in DevSuite.
 ## Developer selector and native comparison
 
 Source `4ed17e874feed77071244f32d04df8146b0c2471` shortens the homepage selector
-to Developer and explicitly names GuicedEE, Quarkus and Micronaut in the
+to Developer and explicitly names Guiced, Quarkus and Micronaut in the
 Native-Image caption. Micronaut was already included in the published chart and
 table; the comparison data and its measurement date remain unchanged.
 
@@ -102,7 +102,7 @@ The production build and three local browser scenarios passed, including
 unavailable and invalid benchmark responses. Public checks verified the label,
 all three framework values in both native charts and their visible table rows,
 build modes and complete grids. Native peak container memory is 68.57 MiB for
-GuicedEE, 55.30 MiB for Quarkus and 85.26 MiB for Micronaut. All 298 live assets
+Guiced, 55.30 MiB for Quarkus and 85.26 MiB for Micronaut. All 298 live assets
 match the production build. Evidence is retained under
 `target/website-native-comparison/` in DevSuite.
 
@@ -283,7 +283,7 @@ All 298 public assets match the production build. Evidence is retained under
 
 ## Modular JAR developer comparisons
 
-Source `b9e8f807c5d4085c6fcecbd820973af2b59c4e0e` shows both GuicedEE modular
+Source `b9e8f807c5d4085c6fcecbd820973af2b59c4e0e` shows both Guiced modular
 JAR variants in the Compile and JVM package charts: SPI discovery and scanner
 discovery. The chart and build grid explicitly label their `java -m` launch mode.
 The existing benchmark Dockerfile runs both on the full JDK with `--module-path`

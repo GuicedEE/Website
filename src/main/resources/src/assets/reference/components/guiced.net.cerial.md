@@ -1,6 +1,6 @@
 # guiced.net:cerial
 
-GuicedEE serial-port utility exposing CRTP-fluent CerialPortConnection APIs on top of jSerialComm.
+Guiced serial-port utility exposing CRTP-fluent CerialPortConnection APIs on top of jSerialComm.
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -42,35 +42,39 @@ import com.guicedee.client.services.lifecycle.IGuicePreDestroy;
  */
 module com.guicedee.cerial {
     requires static lombok;
-
     requires com.fasterxml.jackson.annotation;
     requires java.logging;
-
     requires org.apache.logging.log4j;
     requires io.vertx.core;
     requires org.apache.logging.log4j.core;
     requires org.apache.commons.io;
     requires com.guicedee.guicedinjection;
-
     requires static com.guicedee.health;
     requires static com.guicedee.telemetry;
     requires static com.guicedee.modules.services.opentelemetry;
-
     requires transitive com.fazecast.jSerialComm;
     requires transitive org.apache.commons.lang3;
     requires transitive com.guicedee.client;
     requires transitive com.guicedee.jsonrepresentation;
 
     exports com.guicedee.cerial;
-    opens com.guicedee.cerial to com.google.guice,tools.jackson.databind,com.guicedee.health;
-    opens com.guicedee.cerial.implementations to com.google.guice,tools.jackson.databind,com.guicedee.health;
+
+    opens com.guicedee.cerial to
+            com.google.guice,
+            tools.jackson.databind,
+            com.guicedee.health;
+    opens com.guicedee.cerial.implementations to
+            com.google.guice,
+            tools.jackson.databind,
+            com.guicedee.health;
 
     exports com.guicedee.cerial.enumerations;
     exports com.guicedee.cerial.implementations;
 
-    provides IGuiceModule with CerialPortsBindings;
-    provides IGuicePreDestroy with CerialPreDestroy;
-
+    provides IGuiceModule with
+            CerialPortsBindings;
+    provides IGuicePreDestroy with
+            CerialPreDestroy;
 }
 ```
 
@@ -78,7 +82,7 @@ module com.guicedee.cerial {
 
 Source: [README.md](https://github.com/GuicedEE/Cerial/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Cerial
+# Guiced Cerial
 
 [![Build](https://github.com/GuicedEE/Cerial/actions/workflows/build.yml/badge.svg)](https://github.com/GuicedEE/Cerial/actions/workflows/build.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/guiced.net/cerial)](https://central.sonatype.com/artifact/guiced.net/cerial)
@@ -88,7 +92,7 @@ Source: [README.md](https://github.com/GuicedEE/Cerial/blob/master/README.md). H
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-Lifecycle-aware **serial port connectivity** for [GuicedEE](https://github.com/GuicedEE) applications using **jSerialComm** and **Vert.x 5**.
+Lifecycle-aware **serial port connectivity** for [Guiced](https://github.com/GuicedEE) applications using **jSerialComm** and **Vert.x 5**.
 Inject `@Named` `CerialPortConnection` singletons by port number, configure with CRTP-fluent setters, and let the framework handle connection lifecycle, idle monitoring, automatic reconnect with exponential backoff, MicroProfile Health reporting, and optional OpenTelemetry tracing.
 
 Built on [jSerialComm](https://fazecast.github.io/jSerialComm/) · [Vert.x](https://vertx.io/) · [Google Guice](https://github.com/google/guice) · [MicroProfile Health](https://github.com/eclipse/microprofile-health) · JPMS module `com.guicedee.cerial` · Java 25+
@@ -343,8 +347,8 @@ Messages use emoji prefixes for quick scanning:
 
 ```
 com.guicedee.cerial
- ├── com.guicedee.guicedinjection   (GuicedEE runtime — scanning, Guice, lifecycle)
- ├── com.guicedee.client            (GuicedEE SPI contracts — IGuicePreDestroy, IGuiceModule)
+ ├── com.guicedee.guicedinjection   (Guiced runtime — scanning, Guice, lifecycle)
+ ├── com.guicedee.client            (Guiced SPI contracts — IGuicePreDestroy, IGuiceModule)
  ├── com.guicedee.jsonrepresentation (JSON serialization — IJsonRepresentation)
  ├── com.fazecast.jSerialComm       (jSerialComm — serial port I/O)
  ├── io.vertx.core                  (Vert.x — timers for idle monitor and reconnect)
@@ -462,14 +466,14 @@ public void end();
 
 ```java
 public static NumberFormat portNumberFormat;
+public CerialPortConnection(int comPort, BaudRate baudRate, int seconds);
+public CerialPortConnection(int comPort, BaudRate baudRate);
 public static void addBytesWritten(long bytes, String portName);
 public static void addBytesRead(long bytes, String portName);
 @org.jspecify.annotations.NonNull public J setConnectionPort(SerialPort connectionPort);
 public J reset();
-public CerialPortConnection(int comPort, BaudRate baudRate, int seconds);
 @org.jspecify.annotations.NonNull public J setComPort(int comPort);
 public org.apache.logging.log4j.core.Logger getLog();
-public CerialPortConnection(int comPort, BaudRate baudRate);
 public CerialIdleMonitor getMonitor();
 @Trace @SpanAttribute("connection_status") public synchronized J connect();
 @Trace @SpanAttribute("connection_status") public synchronized J disconnect();
@@ -525,9 +529,9 @@ public static final BaudRate $57600;
 public static final BaudRate $115200;
 public static final BaudRate $128000;
 public static final BaudRate $256000;
+@JsonCreator public static BaudRate from(String s);
 @Override public String toString();
 public int toInt();
-@JsonCreator public static BaudRate from(String s);
 ```
 
 ## ComPortStatus
@@ -594,9 +598,9 @@ public static final DataBits $5;
 public static final DataBits $6;
 public static final DataBits $7;
 public static final DataBits $8;
+@JsonCreator public static DataBits fromString(String s);
 public int toInt();
 @Override public String toString();
-@JsonCreator public static DataBits fromString(String s);
 ```
 
 ## FlowControl
@@ -638,8 +642,8 @@ public static final Parity Odd;
 public static final Parity Even;
 public static final Parity Mark;
 public static final Parity Space;
-public int toInt();
 @JsonCreator public static Parity from(String value);
+public int toInt();
 ```
 
 ## StopBits
@@ -652,8 +656,8 @@ public int toInt();
 public static final StopBits $1;
 public static final StopBits $2;
 public static final StopBits $1_5;
-public int toInt();
 @JsonCreator public static StopBits from(String name);
+public int toInt();
 ```
 
 ## CerialDataTracer
@@ -760,10 +764,10 @@ public static final Mode All;
 
 ```java
 public DataSerialPortMessageListener(char[] delimiter, SerialPort comPort, CerialPortConnection<?> connection);
+public static byte[] remove(byte[] array, byte toRemove);
 @Override public byte[] getMessageDelimiter();
 @Override public boolean delimiterIndicatesEndOfMessage();
 @Override public int getListeningEvents();
-public static byte[] remove(byte[] array, byte toRemove);
 @Override public void serialEvent(SerialPortEvent event);
 public void processReceivedBytes(byte[] newData);
 ```

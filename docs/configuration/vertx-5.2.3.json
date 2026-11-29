@@ -2032,7 +2032,7 @@
       ],
       "status": "implemented",
       "activation": "Core runtime; environment-only configuration supported.",
-      "behavior": "GuicedEE defaults this pair to milliseconds; upstream raw default unit is nanoseconds. Zero disables refresh.",
+      "behavior": "Guiced defaults this pair to milliseconds; upstream raw default unit is nanoseconds. Zero disables refresh.",
       "declaration": "GuicedEE/vertx/src/main/java/com/guicedee/vertx/spi/AddressResolverOptions.java",
       "consumers": [
         "GuicedEE/vertx/src/main/java/com/guicedee/vertx/spi/VertXPreStartup.java"
@@ -2632,7 +2632,7 @@
       ],
       "status": "implemented",
       "activation": "Core runtime; environment-only configuration supported.",
-      "behavior": "Base Vert.x metrics flag. When the GuicedEE metrics module is installed, its configurator supplies metrics options; use METRICS_ENABLED to control that integration.",
+      "behavior": "Base Vert.x metrics flag. When the Guiced metrics module is installed, its configurator supplies metrics options; use METRICS_ENABLED to control that integration.",
       "declaration": "GuicedEE/vertx/src/main/java/com/guicedee/vertx/spi/MetricsOptions.java",
       "consumers": [
         "GuicedEE/vertx/src/main/java/com/guicedee/vertx/spi/VertXPreStartup.java"

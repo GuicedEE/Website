@@ -1,7 +1,7 @@
 ```mermaid
 sequenceDiagram
     participant Visitor as Website Visitor
-    participant SPA as GuicedEE Web UI
+    participant SPA as Guiced Web UI
     participant Builder as Application Builder Service
     participant CI as GitHub Actions
 

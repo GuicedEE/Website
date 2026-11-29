@@ -1,6 +1,6 @@
-# Annotation text across GuicedEE modules
+# Annotation text across Guiced modules
 
-GuicedEE-owned configuration annotations use the shared `Environment` resolver when
+Guiced-owned configuration annotations use the shared `Environment` resolver when
 their text reaches a runtime setting. The audit inventories **266 text members in 69
 annotations across 31 runtime modules**, including modules with no owned text members.
 See the [member inventory](module-annotation-text.json) and its
@@ -41,7 +41,7 @@ logger injector consumes `@InjectLogger.value`; `level`, `fileName` and
 `rollingFileName` remain reserved hints with no built-in setting to apply. Standard
 and third-party annotation contracts, including Guice/Jakarta `@Named` qualifiers and
 Jakarta REST paths, retain their defined semantics. Java reflection exposes declarations;
-resolution happens at GuicedEE's configuration consumers.
+resolution happens at Guiced's configuration consumers.
 
 ## Validation and maintenance
 

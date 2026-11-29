@@ -68,10 +68,10 @@ GROUPS = {
     'RedisOptions': 'Redis', 'RedisOptionsContainer': 'Redis'
 }
 SPECIAL = {
-    'vertx.MetricsOptions.enabled': 'Base Vert.x metrics flag. When the GuicedEE metrics module is installed, its configurator supplies metrics options; use METRICS_ENABLED to control that integration.',
+    'vertx.MetricsOptions.enabled': 'Base Vert.x metrics flag. When the Guiced metrics module is installed, its configurator supplies metrics options; use METRICS_ENABLED to control that integration.',
     'VertX.eventLoopPoolSize': 'Annotation -1 inherits processor-based sizing; a configured pool size must be positive.',
     'VertX.haEnabled': 'Requires an enabled cluster manager; does not enable clustering itself.',
-    'AddressResolverOptions.hostsRefreshPeriod': 'GuicedEE defaults this pair to milliseconds; upstream raw default unit is nanoseconds. Zero disables refresh.',
+    'AddressResolverOptions.hostsRefreshPeriod': 'Guiced defaults this pair to milliseconds; upstream raw default unit is nanoseconds. Zero disables refresh.',
     'AddressResolverOptions.ndots': '-1 in the annotation inherits the system resolver setting.',
     'EventBusOptions.clusterPublicPort': '-1 inherits the cluster bind port; the setter is only called for an explicit port.',
     'FileSystemOptions.fileCacheDir': 'Empty inherits the upstream cache directory (including Vert.x JVM property overrides).',
@@ -224,7 +224,7 @@ for item in coverage:
 java.append('            };')
 java += ['            default -> throw new IllegalArgumentException("Unknown configuration group: " + group);', '        };', '    }', '}', '']
 write('src/main/java/com/guicedee/website/pages/VertxConfigurationCatalog.java', '\n'.join(java))
-example = ['# GuicedEE configuration for Vert.x 5.2.3.', '# Generated reference: uncomment only the settings your application needs.',
+example = ['# Guiced configuration for Vert.x 5.2.3.', '# Generated reference: uncomment only the settings your application needs.',
            '# Values below are annotation defaults, not a runnable deployment preset.', '# Precedence: JVM > OS > .env.local > .env > application > option annotation/default.',
            '# Annotation text: normal option key first, then bare-name lookup in the same source order, then literal.',
            '# Array entries resolve separately; explicit placeholders remain supported. Bare names are followed once.', '']

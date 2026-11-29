@@ -21,7 +21,7 @@ Firestore documents matched, and both applications exited with code zero.
 | Firebase Admin Firestore write/read | Official Firestore emulator, project `demo-devsuite` | Three unique documents, each read back through the SDK with SKU `fixture` and total 250 |
 | Independent persistence check | Firestore emulator REST API | Python reads all three documents and verifies their stored fields |
 
-The application starts through the generated GuicedEE boot sequence, runs all three
+The application starts through the generated Guiced boot sequence, runs all three
 cycles, closes the SDK workload, destroys the Guice context and exits. The harness
 requires exit code zero, three success markers, successful recorded upstream requests
 and independent Firestore persistence checks. Each probe starts fresh fixtures and
@@ -46,7 +46,7 @@ benchmark checkout are not modified. Generated Guice JVM helper names are filter
 and the benchmark's modular resource/reflection preparation is applied.
 
 This additional setup belongs to the SDK workload test. The downloaded starter's
-baseline metadata remains focused on GuicedEE startup; selecting these SDKs alone
+baseline metadata remains focused on Guiced startup; selecting these SDKs alone
 does not supply metadata for arbitrary Firebase or Commercetools operations.
 
 ## Reproduce locally

@@ -36,7 +36,7 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         heroContent.setGap(PageSize.Medium);
         heroContent.add(headingText("h1", "xl", "Cloud & Service Registry"));
         var heroDesc = bodyText(
-                "Deploy anywhere — Azure Container Apps, Kubernetes, bare metal — and let GuicedEE auto-discover "
+                "Deploy anywhere — Azure Container Apps, Kubernetes, bare metal — and let Guiced auto-discover "
                 + "your services, construct URLs, monitor health, and wire REST clients by simple name. "
                 + "Zero configuration files, zero manual URL management.", "l");
         heroDesc.setWaColorText("quiet");
@@ -108,7 +108,7 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 "Supports any cloud or on-premise"));
 
         layout.add(section("Platforms", "Platform Auto-Detection",
-                "GuicedEE detects your cloud platform at startup and extracts DNS information "
+                "Guiced detects your cloud platform at startup and extracts DNS information "
                 + "to auto-construct service URLs.",
                 platformContent));
 
@@ -283,7 +283,7 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         consulContent.setGap(PageSize.Medium);
 
         consulContent.add(bodyText(
-                "GuicedEE ships a first-class Consul module for service registration, health checking, "
+                "Guiced ships a first-class Consul module for service registration, health checking, "
                 + "and address resolution. Declare @ConsulOptions on your package-info to connect to "
                 + "a Consul agent — services are registered automatically on startup and deregistered on shutdown.", "m"));
 

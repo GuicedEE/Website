@@ -13,10 +13,10 @@ python tools/verify-benchmarks.py /path/to/benchmarks --url https://guicedee.com
 
 The current snapshot uses benchmark revision `db61c9a`: SDK runtime/build results
 from 15 November 2026 and persistence batch `20261116-165501` from 16 November 2026.
-Runtime, memory, build and persistence charts and grids include GuicedEE, Quarkus
+Runtime, memory, build and persistence charts and grids include Guiced, Quarkus
 and Micronaut. Quarkus remains the baseline for the table percentages.
 
-Compile and JVM package show both GuicedEE modular JAR variants, labelled
+Compile and JVM package show both Guiced modular JAR variants, labelled
 `java -m`: SPI discovery and scanner discovery. Their clean compile medians are
 3.52 s and 3.72 s; complete JVM package medians are 4.10 s and 3.88 s. These are
 the existing full-JDK benchmark artifacts, launched with `--module-path` and `-m`
@@ -82,7 +82,7 @@ Verification completed:
   page refresh, with no JavaScript errors.
 - Local browser checks also passed with unavailable and invalid dataset responses.
 
-The public persistence startup chart shows GuicedEE **14.45 s** and Quarkus
+The public persistence startup chart shows Guiced **14.45 s** and Quarkus
 **11.85 s**. The underlying dataset includes Micronaut at **15.45 s**. These are
 three-start medians under the quota above, not unrestricted-machine startup times.
 The SDK figures retain their 15 November measurement date.

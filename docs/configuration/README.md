@@ -1,4 +1,4 @@
-# GuicedEE configuration for Vert.x 5.2.3
+# Guiced configuration for Vert.x 5.2.3
 
 The website's **Annotations & Environment Variables** page is generated from the
 framework declarations and executable environment lookups. The current contract covers
@@ -11,7 +11,7 @@ are recorded explicitly; they are not advertised as environment switches.
 - [Upstream setter coverage and extension points](vertx-5.2.3-upstream.csv)
 - [Original review and reproduction evidence](../reviews/vertx-5.2.3/REVIEW.md)
 - [Fixes and validation](../reviews/vertx-5.2.3/FIXES.md)
-- [Annotation text across all GuicedEE modules](ANNOTATION_TEXT.md)
+- [Annotation text across all Guiced modules](ANNOTATION_TEXT.md)
 
 ## Value resolution
 
@@ -66,7 +66,7 @@ classloaders and other unexposed API options remain programmatic.
   Execution durations retain explicit paired units. Benchmark overrides remain explicit.
 - Filesystem annotation defaults now enable classpath resolution and caching, matching
   ordinary upstream defaults. Empty cache paths inherit the upstream path.
-- DNS hosts refresh defaults to milliseconds in GuicedEE, matching its documented contract.
+- DNS hosts refresh defaults to milliseconds in Guiced, matching its documented contract.
   The upstream raw API defaults to nanoseconds. `hostsRefreshPeriodUnit` is independently
   configurable. DNS `ndots = -1` inherits system resolver settings.
 - `RedisOptions.database = -1` preserves the URI database. Non-negative values select that

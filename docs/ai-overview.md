@@ -1,12 +1,12 @@
-# GuicedEE developer reference
+# Guiced developer reference
 
-> GuicedEE is a Guice-first, JPMS modular platform for reactive Java and Kotlin services on Vert.x. Select the integrations your application needs; the runtime discovers their lifecycle hooks and bindings.
+> Guiced is a Guice-first, JPMS modular platform for reactive Java and Kotlin services on Vert.x. Select the integrations your application needs; the runtime discovers their lifecycle hooks and bindings.
 
 ## Scope and versions
 
-The [component inventory](https://guicedee.com/reference/inventory.json) records the source version, Maven coordinates and JPMS names. Use one GuicedEE BOM version across an application. Check the [release notes](https://guicedee.com/releases.md) for repository availability and migration guidance before choosing a version.
+The [component inventory](https://guicedee.com/reference/inventory.json) records the source version, Maven coordinates and JPMS names. Use one Guiced BOM version across an application. Check the [release notes](https://guicedee.com/releases.md) for repository availability and migration guidance before choosing a version.
 
-The linked module documents contain source README instructions, dependencies, module descriptors, and declared API signatures. Source READMEs can include historical examples and validation notes: use the inventory for coordinates, and check the particular version's source for behavior. The API index covers source declarations, not inherited or Lombok-generated members. SDK wrappers expose upstream APIs; their POMs identify the upstream artifacts instead of inventing GuicedEE facade functions.
+The linked module documents contain source README instructions, dependencies, module descriptors, and declared API signatures. Source READMEs can include historical examples and validation notes: use the inventory for coordinates, and check the particular version's source for behavior. The API index covers source declarations, not inherited or Lombok-generated members. SDK wrappers expose upstream APIs; their POMs identify the upstream artifacts instead of inventing Guiced facade functions.
 
 ## Artifact repositories
 
@@ -102,7 +102,7 @@ Service Registry manages named services, resolution and health. Service Discover
 
 ## Kotlin
 
-`guiced.net:kotlin` provides coroutine integration over the normal GuicedEE lifecycle. `GuicedCoroutines.future { ... }` bridges suspending code to Vert.x `Future`; optional Kotlin/Mutiny adapters are separate artifacts. Java and Kotlin share the same Guice injector, REST annotations, JPMS model and integrations. A `suspend` function is not automatically a registered REST endpoint: use the documented adapter boundary. The Kotlin sources list public extension functions and coroutine helpers.
+`guiced.net:kotlin` provides coroutine integration over the normal Guiced lifecycle. `GuicedCoroutines.future { ... }` bridges suspending code to Vert.x `Future`; optional Kotlin/Mutiny adapters are separate artifacts. Java and Kotlin share the same Guice injector, REST annotations, JPMS model and integrations. A `suspend` function is not automatically a registered REST endpoint: use the documented adapter boundary. The Kotlin sources list public extension functions and coroutine helpers.
 
 ## Firebase, Commercetools and modular library services
 

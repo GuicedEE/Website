@@ -81,8 +81,8 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         progress.add(contentCard("JWebMP rendering and Angular generation", "JWebMP produces matching HTML and CSS on the JVM and in WASI. Its Angular component generator also produces byte-identical TypeScript, HTML and SCSS.",
                 "A two-component project with one route and a public asset also matches byte for byte. The host builds it and Chromium exercises the route.", Appearance.Outlined, "m", "m"));
         content.add(progress);
-        content.add(bodyText("The initial profile focuses on outbound APIs and Java application logic. GuicedEE's existing HTTP servers, WebSockets and other Vert.x integrations remain on the JVM.", "m"));
-        content.add(bodyText("The preview covers selected workloads. Production REST-client compatibility, full GuicedEE startup and browser Wasm remain separate research milestones.", "m"));
+        content.add(bodyText("The initial profile focuses on outbound APIs and Java application logic. Guiced's existing HTTP servers, WebSockets and other Vert.x integrations remain on the JVM.", "m"));
+        content.add(bodyText("The preview covers selected workloads. Production REST-client compatibility, full Guiced startup and browser Wasm remain separate research milestones.", "m"));
 
         var validation = new WaDetails<>();
         validation.setSummary("Validation snapshot · 28 November 2026");
@@ -104,7 +104,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.setGap(PageSize.Medium);
 
         content.add(headingText("h1", "xl", "Platform Capabilities"));
-        var intro = bodyText("A deep dive into every capability GuicedEE provides. Each section includes " +
+        var intro = bodyText("A deep dive into every capability Guiced provides. Each section includes " +
                 "code examples, configuration options, and the module coordinates you need to get started.", "l");
         intro.setWaColorText("quiet");
         content.add(intro);
@@ -134,7 +134,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         diagrams.setGap(PageSize.Large);
         var diagram = new WaStack<>();
         diagram.setTag("figure");
-        diagram.addAttribute("aria-label", "Application architecture: your code, selected modules, and the GuicedEE foundation");
+        diagram.addAttribute("aria-label", "Application architecture: your code, selected modules, and the Guiced foundation");
         diagram.setGap(PageSize.Small);
         diagram.addStyle("width:100%;max-width:48rem;margin:0 auto;box-sizing:border-box");
         diagram.add(headingText("h3", "m", "JVM application"));
@@ -151,7 +151,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         modules.add(choices);
         diagram.add(modules);
         diagram.add(architectureConnector());
-        diagram.add(architectureLayer("GuicedEE foundation", "Guice injection and lifecycle · Vert.x reactive runtime", true));
+        diagram.add(architectureLayer("Guiced foundation", "Guice injection and lifecycle · Vert.x reactive runtime", true));
 
         var caption = bodyText("Java 25 · JPMS modules · One aligned BOM", "s");
         caption.setTag("figcaption");
@@ -357,7 +357,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                                 .setServer(serviceAddress));"""));
 
         content.add(headingText("h3", "m", "Resolve a REST client by service name"));
-        content.add(bodyText("For a typed GuicedEE REST client, add guiced.net:rest-client and guiced.net:service-registry. Register the service URL, then refer to its name from @Endpoint. This registry lookup is separate from the Vert.x address resolver shown above.", "m"));
+        content.add(bodyText("For a typed Guiced REST client, add guiced.net:rest-client and guiced.net:service-registry. Register the service URL, then refer to its name from @Endpoint. This registry lookup is separate from the Vert.x address resolver shown above.", "m"));
         content.add(codeBlockWithTitle("Register the service · package-info.java",
                 """
                         @RegisteredService(name = "inventory-api",
@@ -395,7 +395,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.add(featureCard("Kubernetes (generic)", "Detects KUBERNETES_SERVICE_HOST, POD_NAME, namespace, and cluster DNS.", null));
         grid.add(featureCard("ICloudRuntimeProvider SPI", "Plug in custom cloud providers — implement and register via ServiceLoader.", null));
         grid.add(featureCard("Zero-config pairing", "Pairs with service-discovery 'auto' resolver type. When runtime is detected, the correct resolver is chosen automatically.", null));
-        grid.add(featureCard("Environment defaults", "Infers service name, port, hostname, region, and fills missing GuicedEE config automatically.", null));
+        grid.add(featureCard("Environment defaults", "Infers service name, port, hostname, region, and fills missing Guiced config automatically.", null));
         content.add(grid);
 
         content.add(codeBlockWithTitle("Auto-detected runtime info",
@@ -737,7 +737,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             requires static org.keycloak.api;
                         }"""));
         content.add(bodyText("keycloak-api is built from Keycloak 26.8.2 and is a compile-only boundary. " +
-                "Do not copy the GuicedEE bundle into a Keycloak server; deploy only your provider JAR and let the server supply " +
+                "Do not copy the Guiced bundle into a Keycloak server; deploy only your provider JAR and let the server supply " +
                 "its own Keycloak runtime classes.", "m"));
 
         content.add(codeBlockWithTitle("ABAC policy-based authorization",
@@ -1040,7 +1040,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                 "ticket races, owner loss, quorum recovery, and actual slow TCP peers. Regenerate Java-authored Angular and exercise " +
                 "two isolated browser contexts. Repeat against the packaged application and compare the exact tested framework JARs.", "m"));
         return buildSection("Clustering & WebSocket Continuity", "Scale with explicit ownership",
-                "GuicedEE Hazelcast lifecycle, JWebMP STOMP routing, bounded sockets and reconnect recovery.", true, content);
+                "Guiced Hazelcast lifecycle, JWebMP STOMP routing, bounded sockets and reconnect recovery.", true, content);
     }
 
     private WaStack<?> buildMessagingCapability()
@@ -1122,7 +1122,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         kafkaFeatures.add(featureCard("Guice-managed", "Consumers bound as singletons. KafkaTopicPublisher instances injectable by @Named(\"topic-name\").", null));
         kafkaFeatures.add(featureCard("Admin client", "Topics created at startup via KafkaAdminClient using @KafkaTopicCreate (repeatable).", null));
         kafkaFeatures.add(featureCard("Worker threads", "@KafkaTopicOptions(worker = true) offloads message processing to the Vert.x worker pool.", null));
-        kafkaFeatures.add(featureCard("Call-scoped handling", "Each message is processed within a GuicedEE CallScoper transaction boundary.", null));
+        kafkaFeatures.add(featureCard("Call-scoped handling", "Each message is processed within a Guiced CallScoper transaction boundary.", null));
         kafkaFeatures.add(featureCard("Env overrides", "KAFKA_{NAME}_{PROPERTY} for name-specific, KAFKA_{PROPERTY} for global fallback.", null));
         kafkaFeatures.add(featureCard("Graceful shutdown", "All consumers, producers, and admin clients are closed on application shutdown.", null));
         kafkaSection.add(kafkaFeatures);
@@ -1317,7 +1317,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             // Full programmatic customization
                         }"""));
 
-        var note = bodyText("This three-tier pattern applies to every GuicedEE module: " +
+        var note = bodyText("This three-tier pattern applies to every Guiced module: " +
                 "HTTP server, health, metrics, telemetry, persistence, RabbitMQ, Kafka, IBM MQ, and more. " +
                 "You only need MicroProfile Config properties files if you want " +
                 "@ConfigProperty injection — everything else works with annotations and env vars.", "m");
@@ -1383,7 +1383,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         sdkGrid.add(featureCard("Zstd and Okio wrappers",
                 "The zstd-jni artifact preserves com.github.luben.zstd_jni and native resources while correcting its descriptor. The okio artifact supplies the explicit okio module needed by Moneta, OkHttp and Kotlin. Both use the com.guicedee.modules.services group.", "Linkable dependency graph"));
         content.add(sdkGrid);
-        content.add(bodyText("Use the GuicedEE BOM to align wrapper versions; Versioner and StandaloneBOM manage upstream versions. These additions are prepared for 2.6.0 and have passed local application-linking checks. Publication is pending.", "m"));
+        content.add(bodyText("Use the Guiced BOM to align wrapper versions; Versioner and StandaloneBOM manage upstream versions. These additions are prepared for 2.6.0 and have passed local application-linking checks. Publication is pending.", "m"));
         return buildSection("Modular SDKs", "Firebase and commerce integrations",
                 "In 2.6.0: grouped vendor SDKs with shared modular support libraries and SDK-scoped API documentation.", true, content);
     }
@@ -1554,11 +1554,11 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
             Map.entry("cdi", "CDI/Basic"),
             Map.entry("config", "Config/Basic"),
             Map.entry("telemetry", "Telemetry/Basic"),
-            Map.entry("jwt", "JWT/Basic"),
+            Map.entry("jwt", "JWT/Claims"),
             Map.entry("health", "Health/Basic"),
             Map.entry("metrics", "Metrics/Basic"),
             Map.entry("hazelcast", "Hazelcast/Client"),
-            Map.entry("mailclient", "MailClient"),
+            Map.entry("mailclient", "MailClient/Basic"),
             Map.entry("fault-tolerance", "FaultTolerance/Basic"),
             Map.entry("service-discovery", "ServiceDiscovery/Basic"),
             Map.entry("runtime-autoconfigure", "RuntimeAutoconfigure/Basic")
@@ -1569,7 +1569,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Every GuicedEE module in the catalog, with coordinates and descriptions.", "m");
+        var desc = bodyText("Every Guiced module in the catalog, with coordinates and descriptions.", "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 

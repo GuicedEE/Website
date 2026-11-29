@@ -49,7 +49,7 @@ module com.guicedee.consul.resolver {
 
 Source: [README.md](https://github.com/GuicedEE/ConsulServiceResolver/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Consul Service Resolver
+# Guiced Consul Service Resolver
 
 [![Build](https://github.com/GuicedEE/GuicedConsulServiceResolver/actions/workflows/build.yml/badge.svg)](https://github.com/GuicedEE/GuicedConsulServiceResolver/actions/workflows/build.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/guiced.net/consul-service-resolver)](https://github.com/GuicedEE/GuicedConsulServiceResolver)
@@ -59,9 +59,9 @@ Source: [README.md](https://github.com/GuicedEE/ConsulServiceResolver/blob/maste
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-Bridges **Consul health/catalog lookups** into the GuicedEE service-discovery module via the `IServiceResolverProvider` SPI. Provides a Consul-backed `AddressResolver` for Vert.x HTTP clients with automatic healthy-instance load balancing.
+Bridges **Consul health/catalog lookups** into the Guiced service-discovery module via the `IServiceResolverProvider` SPI. Provides a Consul-backed `AddressResolver` for Vert.x HTTP clients with automatic healthy-instance load balancing.
 
-Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.io/docs/vertx-consul-client/java/) · [GuicedEE Consul](https://github.com/GuicedEE/Consul) · [GuicedEE Service Discovery](https://github.com/GuicedEE/ServiceDiscovery) · JPMS module `com.guicedee.consul.resolver` · Java 25+
+Built on [Vert.x 5](https://vertx.io/) · [Vert.x Consul Client](https://vertx.io/docs/vertx-consul-client/java/) · [Guiced Consul](https://github.com/GuicedEE/Consul) · [Guiced Service Discovery](https://github.com/GuicedEE/ServiceDiscovery) · JPMS module `com.guicedee.consul.resolver` · Java 25+
 
 ## 📦 Installation
 
@@ -226,10 +226,10 @@ public ConsulAddressResolver(ConsulClient consulClient, boolean passingOnly);
 public ConsulEndpointResolver(Vertx vertx, ConsulClient client, boolean passingOnly);
 @Override public ServiceAddress tryCast(Address address);
 @Override public SocketAddress addressOf(SocketAddress server);
-@Override public Future<ServiceEntryList> resolve(ServiceAddress address, EndpointBuilder<B, SocketAddress> builder);
-@Override public B endpoint(ServiceEntryList state);
-@Override public boolean isValid(ServiceEntryList state);
-@Override public void dispose(ServiceEntryList state);
+@Override public Future<B> resolve(ServiceAddress address, EndpointBuilder<B, SocketAddress> builder);
+@Override public B endpoint(B state);
+@Override public boolean isValid(B state);
+@Override public void dispose(B state);
 @Override public void close();
 ```
 

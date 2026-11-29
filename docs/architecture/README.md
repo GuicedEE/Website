@@ -1,6 +1,6 @@
 # Architecture Index
 
-This directory catalogues the architecture and system-flow diagrams that ground the GuicedEE Website. Every diagram is stored as Mermaid source so diagrams stay textual, traceable, and editable.
+This directory catalogues the architecture and system-flow diagrams that ground the Guiced Website. Every diagram is stored as Mermaid source so diagrams stay textual, traceable, and editable.
 
 ## Diagrams
 - Context & Scope — `c4-context.md`

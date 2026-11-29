@@ -1,6 +1,6 @@
 # guiced.net.services:oauth2-oidc-sdk
 
-A JPMS modularized shade of oauth2-oidc-sdk (com.nimbusds:oauth2-oidc-sdk) exposing the oauth2.oidc.sdk module for GuicedEE and jlink. Includes content-type, lang-tag, JSON Smart and Accessors Smart; reuses the native Nimbus JOSE/JWT and ASM modules.
+A JPMS modularized shade of oauth2-oidc-sdk (com.nimbusds:oauth2-oidc-sdk) exposing the oauth2.oidc.sdk module for Guiced and jlink. Includes content-type, lang-tag, JSON Smart and Accessors Smart; reuses the native Nimbus JOSE/JWT and ASM modules.
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -142,7 +142,7 @@ into consumers' module paths.
 ## Security integration
 
 Core OAuth2/OIDC and JDK-backed JOSE/DPoP operations are supported. The shade does
-not install a GuicedEE authentication provider or a request handler. The application
+not install a Guiced authentication provider or a request handler. The application
 must validate token signatures, trusted issuer, audience and lifetime before
 authorizing requests. Nimbus's DPoP verifier checks the proof, HTTP method/URI,
 access-token hash and key binding. Supply replay protection shared across instances
@@ -155,7 +155,7 @@ those integrations requires their dependencies and corresponding JPMS read edges
 
 ## Build and validate
 
-Use Maven 4 and JDK 25+. Install the changed Versioner, StandaloneBOM and GuicedEE
+Use Maven 4 and JDK 25+. Install the changed Versioner, StandaloneBOM and Guiced
 BOM first, in that order (`mvn -B -N install` in each module). From this directory:
 
 ```powershell
@@ -163,7 +163,7 @@ mvn -B install -DskipTests -Dmaven.javadoc.skip=true
 ./verify-jlink.ps1 -JdkHome $env:JAVA_HOME
 ```
 
-The smoke consumer imports the GuicedEE BOM and declares only this service. Its
+The smoke consumer imports the Guiced BOM and declares only this service. Its
 runtime graph must contain exactly the service, JOSE/JWT and ASM. The script links
 and runs a fresh runtime image, exercising OIDC metadata, JSON bean serialization
 (Accessors Smart/ASM), RSA JWT signing and ES256 DPoP verification. Wrong HTTP

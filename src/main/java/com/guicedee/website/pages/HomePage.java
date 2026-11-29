@@ -280,26 +280,26 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         section.add(nav);
         var carousel = new WaCarousel<>();
         carousel.addAttribute("#showcase", "");
-        carousel.addAttribute("aria-label", "Discover GuicedEE performance and capabilities");
+        carousel.addAttribute("aria-label", "Discover Guiced performance and capabilities");
         carousel.addAttribute("(wa-slide-change)", "showcaseIndex = $any($event).detail.index");
         carousel.setNavigation(true);
         carousel.setPagination(true);
         carousel.addClass("performance-carousel");
         var intro = new WaCarouselItem<>();
-        intro.add(showcaseScroller(buildHero(), "Discover GuicedEE"));
+        intro.add(showcaseScroller(buildHero(), "Discover Guiced"));
         carousel.add(intro);
         carousel.add(benchmarkSlide(0, "01 / MEASURED PERFORMANCE", "Keeping pace with the best.",
                 "Quarkus is our primary comparison because both frameworks build on Vert.x. Different application models, the same stack example: startup, OAuth, REST, GraphQL and a Firestore write/read. Explore the measurements and setup.",
-                "Stack example startup · milliseconds", "GuicedEE, Quarkus and Micronaut native · median startup through the stack example · 0.25 CPU / 500 MiB.", "native-standard"));
+                "Stack example startup · milliseconds", "Guiced, Quarkus and Micronaut native · median startup through the stack example · 0.25 CPU / 500 MiB.", "native-standard"));
         carousel.add(benchmarkSlide(1, "02 / DEVELOPER EXPERIENCE", "Build. Run. Keep your flow.",
                 "Small build cycles leave more room for ideas. Compare clean JVM compilation with the same application workload.",
-                "Clean JVM compile · seconds", "GuicedEE modular JARs run with java -m on the full JDK, using SPI or scanner discovery. Clean offline builds with dependencies cached.", "build-performance"));
+                "Clean JVM compile · seconds", "Guiced modular JARs run with java -m on the full JDK, using SPI or scanner discovery. Clean offline builds with dependencies cached.", "build-performance"));
         carousel.add(benchmarkSlide(2, "03 / NATIVE IMAGE", "Your Guice application. Ahead of time.",
                 "Opt-in native-image support keeps runtime injection, scopes and interceptors. SPI discovery and application reachability metadata prepare your application for a closed world.",
-                "Peak container memory · MiB", "GuicedEE, Quarkus and Micronaut native · whole-container charged memory, not heap. Support is workload-specific; JVM and application jlink remain options.", "native-standard"));
+                "Peak container memory · MiB", "Guiced, Quarkus and Micronaut native · whole-container charged memory, not heap. Support is workload-specific; JVM and application jlink remain options.", "native-standard"));
         carousel.add(benchmarkSlide(3, "04 / PERSISTENCE", "Real transactions. Real evidence.",
                 "A PostgreSQL workload across 15 related entities: committed writes, joined reads, updates and rollbacks.",
-                "Launch to committed graph · seconds", "0.25 CPU / 500 MiB per app. Startup includes the first committed 15-entity graph. CRUD cycles include three write transactions and one read. GuicedEE uses reactive stateless sessions; Quarkus and Micronaut use ORM transactions.", "postgresql-persistence"));
+                "Launch to committed graph · seconds", "0.25 CPU / 500 MiB per app. Startup includes the first committed 15-entity graph. CRUD cycles include three write transactions and one read. Guiced uses reactive stateless sessions; Quarkus and Micronaut use ORM transactions.", "postgresql-persistence"));
         carousel.add(buildCdiSlide());
         carousel.add(buildKotlinSlide());
         carousel.add(buildWebAssemblySlide());
@@ -370,14 +370,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         copy.addClass("benchmark-copy");
         copy.add(captionText("06 / KOTLIN SUPPORT").addClass("hero-eyebrow"));
         copy.add(headingText("h2", "xl", "Your stack. Now in Kotlin."));
-        copy.add(bodyText("Kotlin across your GuicedEE stack — from REST and persistence to messaging and integrations. Keep the modules you know, with concise Kotlin code and coroutines for asynchronous work.", "l"));
+        copy.add(bodyText("Kotlin across your Guiced stack — from REST and persistence to messaging and integrations. Keep the modules you know, with concise Kotlin code and coroutines for asynchronous work.", "l"));
         var features = new WaCluster<>();
         features.setGap(PageSize.ExtraSmall);
         for (String feature : new String[]{"Constructor injection", "Coroutines", "Kotlin data classes"}) {
             features.add(buildTag(feature, Variant.Neutral));
         }
         copy.add(features);
-        copy.add(bodyText("Guice handles injection. Vert.x runs your asynchronous work. GuicedEE manages coroutine scope and shutdown.", "m"));
+        copy.add(bodyText("Guice handles injection. Vert.x runs your asynchronous work. Guiced manages coroutine scope and shutdown.", "m"));
         var examples = exampleButton("Kotlin");
         examples.setText("Explore Kotlin examples →");
         copy.add(examples);
@@ -385,7 +385,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         var example = new WaStack<>();
         example.addClass("benchmark-visual kotlin-example");
-        example.add(captionText("KOTLIN + GUICEDEE").addClass("kotlin-code-label"));
+        example.add(captionText("KOTLIN + GUICED").addClass("kotlin-code-label"));
         example.add(headingText("h3", "m", "Familiar endpoints. Suspending services."));
         example.add(codeBlock("""
                 @Path("/hello")
@@ -445,8 +445,8 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         setup.addClass("build-comparison-grid cdi-setup");
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
-        content.add(bodyText("Both frameworks build on Vert.x, making Quarkus a useful comparison for the same stack example. Shared annotations include @ApplicationScoped, Jakarta @Inject, Jakarta REST endpoints, @Retry and @Timeout. GuicedEE uses a Guice-backed CDI bridge; Quarkus uses its CDI runtime. In GuicedEE, @ConfigProperty injects the value directly, without an additional @Inject. This is not a full CDI-compliance claim.", "m"));
-        content.add(codeBlockWithTitle("GuicedEE CDI service — excerpt", """
+        content.add(bodyText("Both frameworks build on Vert.x, making Quarkus a useful comparison for the same stack example. Shared annotations include @ApplicationScoped, Jakarta @Inject, Jakarta REST endpoints, @Retry and @Timeout. Guiced uses a Guice-backed CDI bridge; Quarkus uses its CDI runtime. In Guiced, @ConfigProperty injects the value directly, without an additional @Inject. This is not a full CDI-compliance claim.", "m"));
+        content.add(codeBlockWithTitle("Guiced CDI service — excerpt", """
                 @ApplicationScoped
                 public class Service {
                     @ConfigProperty(name = "bench.upstream")
@@ -474,7 +474,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                 bench.config.marker=application-properties
                 """));
         content.add(bodyText("BENCH_UPSTREAM and BENCH_PHASE_DIAGNOSTICS override the dotted property keys. The /configuration endpoint verifies the file-only marker, effective upstream and completed initialization. HTTP, Vert.x and observability bootstrap settings still use the benchmark .env. Quarkus currently reads its workload settings with ConfigProvider and initializes Workload in a field initializer, rather than using this @ConfigProperty/@PostConstruct pattern.", "m"));
-        content.add(codeBlockWithTitle("GuicedEE bootstrap", """
+        content.add(codeBlockWithTitle("Guiced bootstrap", """
                 GuiceApplication.run(() -> {
                     IGuiceContext.registerModule(Main.class);
                 });
@@ -696,7 +696,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var tags = new WaCluster();
         tags.setGap(PageSize.Small);
         tags.addClass("hero-tags");
-        tags.add(buildTag("GuicedEE", Variant.Brand));
+        tags.add(buildTag("Guiced", Variant.Brand));
         tags.add(buildTag("Vert.x 5", Variant.Success));
         tags.add(buildTag("Jackson 3", Variant.Success));
         tags.add(buildTag("Java 25+", Variant.Neutral));
@@ -727,7 +727,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
         var description = bodyText("Give your AI assistant the same patterns your team uses. " +
-                "Install individual skills for GuicedEE, JWebMP, EntityAssist and ActivityMaster with Agent Package Manager.", "m");
+                "Install individual skills for Guiced, JWebMP, EntityAssist and ActivityMaster with Agent Package Manager.", "m");
         description.setWaColorText("quiet");
         content.add(description);
 
@@ -764,7 +764,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var description = bodyTextHtml("Create a GuicedEE application right inside IntelliJ IDEA. " +
+        var description = bodyTextHtml("Create a Guiced application right inside IntelliJ IDEA. " +
                 "Choose your modules and let the project wizard generate your " + brandCode("pom.xml") + ", " +
                 brandCode("module-info.java") + " and application bootstrap.", "m");
         description.setWaColorText("quiet");
@@ -798,7 +798,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         grid.add(featureCardHtml("2. Write your code",
                 "Use standard annotations — " + brandCode("@Path") + ", " + brandCode("@Inject") + ", " + brandCode("@Liveness") + ", " + brandCode("@ConfigProperty") + ". " +
-                        "GuicedEE discovers everything via " + brandCode("ClassGraph") + " and wires it through " + brandCode("Guice") + ".",
+                        "Guiced discovers everything via " + brandCode("ClassGraph") + " and wires it through " + brandCode("Guice") + ".",
                 "Standards you already know."));
 
         grid.add(featureCardHtml("3. Run it",
@@ -818,13 +818,13 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var intro = bodyText("Every GuicedEE module follows the same philosophy: sensible defaults out of the box, " +
+        var intro = bodyText("Every Guiced module follows the same philosophy: sensible defaults out of the box, " +
                 "annotations for customization, and environment variables for deployment overrides. " +
                 "You'll never touch an XML configuration file (unless you want MicroProfile Config properties files).", "m");
         intro.setWaColorText("quiet");
         content.add(intro);
 
-        content.add(codeBlockWithTitle("Traditional framework vs GuicedEE",
+        content.add(codeBlockWithTitle("Traditional framework vs Guiced",
                 """
                         // ❌ Traditional framework:
                         //   - application.yml
@@ -836,7 +836,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         //   - A code generator to set it all up
                         //   - A dev console for management
 
-                        // ✅ GuicedEE:
+                        // ✅ Guiced:
                         GuiceApplication.run(() -> {});
                         // That's it. Your REST endpoints, health checks,
                         // persistence units, and WebSocket handlers are live."""));
@@ -847,7 +847,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         grid.add(featureCardHtml("No persistence.xml?",
                 "Configure your database with a " + brandCode("DatabaseModule") + ". " +
-                        "GuicedEE creates the persistence unit from supplied properties, merged with " + brandCode("persistence.xml") + " if provided.",
+                        "Guiced creates the persistence unit from supplied properties, merged with " + brandCode("persistence.xml") + " if provided.",
                 "Properties + persistence.xml = merged configuration."));
 
         grid.add(featureCardHtml("No web.xml ever",
@@ -856,7 +856,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                 "HTTP_PORT=8080, done."));
 
         grid.add(featureCardHtml("No beans.xml",
-                brandCode("Guice") + " doesn't need one. GuicedEE discovers your modules, bindings, and lifecycle hooks via JPMS " + brandCode("ServiceLoader") + " and " + brandCode("ClassGraph") + ". " +
+                brandCode("Guice") + " doesn't need one. Guiced discovers your modules, bindings, and lifecycle hooks via JPMS " + brandCode("ServiceLoader") + " and " + brandCode("ClassGraph") + ". " +
                         "Since " + brandCode("Guice") + " supports JIT (Just-In-Time) binding, you can often skip explicit registration altogether.",
                 "SPI is the configuration."));
 
@@ -998,7 +998,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
-        var intro = bodyTextHtml("GuicedEE's REST module adapts standard Jakarta REST (JAX-RS) annotations to the " + brandCode("Vert.x 5 Router") + ". " +
+        var intro = bodyTextHtml("Guiced's REST module adapts standard Jakarta REST (JAX-RS) annotations to the " + brandCode("Vert.x 5 Router") + ". " +
                 "Routes are discovered at startup by " + brandCode("ClassGraph") + ", resource instances come from the " + brandCode("Guice") + " injector, " +
                 "and methods can return plain values, " + brandCode("Uni&lt;T&gt;") + ", or " + brandCode("Future&lt;T&gt;") + ". CORS, security, and exception mapping all work " +
                 "via annotations and SPI — no " + brandCode("web.xml") + ", no " + brandCode("Application") + " subclass, no registration code.", "m");
@@ -1154,7 +1154,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
-        var intro = bodyTextHtml("Security in GuicedEE uses standard Jakarta security annotations with pluggable " + brandCode("Vert.x") + " " +
+        var intro = bodyTextHtml("Security in Guiced uses standard Jakarta security annotations with pluggable " + brandCode("Vert.x") + " " +
                 "authentication and authorization handlers. No " + brandCode("security.xml") + ", no realm configuration files — " +
                 "annotate your resources and plug in your auth provider via SPI.", "m");
         intro.setWaColorText("quiet");
@@ -1190,7 +1190,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         features.add(featureCardHtml("@RolesAllowed",
                 "Standard Jakarta annotation. Apply at class or method level. " +
-                        "GuicedEE's " + brandCode("SecurityHandler") + " checks roles against the authenticated " + brandCode("Vert.x User") + ".",
+                        "Guiced's " + brandCode("SecurityHandler") + " checks roles against the authenticated " + brandCode("Vert.x User") + ".",
                 null));
 
         features.add(featureCard("@PermitAll / @DenyAll",
@@ -1309,7 +1309,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
-        var intro = bodyTextHtml("The " + brandCode("Vert.x 5") + " HTTP server, router, and verticle infrastructure are fully managed by GuicedEE. " +
+        var intro = bodyTextHtml("The " + brandCode("Vert.x 5") + " HTTP server, router, and verticle infrastructure are fully managed by Guiced. " +
                 "Three SPI extension points let you customize every layer. Per-verticle isolation means you can run " +
                 "different API groups on separate worker pools with their own threading models.", "m");
         intro.setWaColorText("quiet");
@@ -1462,7 +1462,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         content.setGap(PageSize.Medium);
 
         var intro = bodyTextHtml("Eclipse MicroProfile provides an additive support mechanism, implemented through " + brandCode("Guice") + " integration. " +
-                "If you know the MicroProfile annotations, you already know GuicedEE.", "m");
+                "If you know the MicroProfile annotations, you already know Guiced.", "m");
         intro.setWaColorText("quiet");
         content.add(intro);
 
@@ -1575,7 +1575,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         "Your IDE catches every error at compile time.",
                 "Type-safe from editor to production."));
 
-        return platformSection("Foundations", "What makes GuicedEE different",
+        return platformSection("Foundations", "What makes Guiced different",
                 "A cohesive platform where Guice DI, Vert.x reactivity, and JPMS modularity work together — not against each other.",
                 grid);
     }
@@ -1666,7 +1666,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var intro = bodyTextHtml("Because every GuicedEE module is JPMS Level 3 with explicit " + brandCode("module-info.java") + " descriptors, " +
+        var intro = bodyTextHtml("Because every Guiced module is JPMS Level 3 with explicit " + brandCode("module-info.java") + " descriptors, " +
                 "you can use the " + brandCode("moditect-maven-plugin") + " to create a custom Java runtime that contains only the modules your application actually uses. " +
                 "The result is a self-contained image — no external JDK required at deploy time — that ships in a minimal Docker container.", "m");
         intro.setWaColorText("quiet");
@@ -1823,7 +1823,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         jlinkNote.setWaColorText("quiet");
         content.add(jlinkNote);
 
-        var deployNote = bodyTextHtml("Every GuicedEE module declares its SPI " + brandCode("provides") + " and " + brandCode("uses") + " directives in " + brandCode("module-info.java") + ", " +
+        var deployNote = bodyTextHtml("Every Guiced module declares its SPI " + brandCode("provides") + " and " + brandCode("uses") + " directives in " + brandCode("module-info.java") + ", " +
                 "so JLink can resolve the full service graph automatically. No reflection hacks, no runtime classpath surprises. " +
                 "What you see in " + brandCode("module-info.java") + " is exactly what ships.", "s");
         deployNote.setWaColorText("quiet");
@@ -1841,12 +1841,12 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var intro = bodyTextHtml("GuicedEE ships production-ready logging out of the box. Locally, you get colorized, " +
+        var intro = bodyTextHtml("Guiced ships production-ready logging out of the box. Locally, you get colorized, " +
                 "human-readable console output with highlighting. In the cloud, set one environment variable and every " +
                 "log line switches to compact JSON — ready for ingestion by CloudWatch, Stackdriver, Loki, Datadog, or any log aggregator. " +
                 "This is a programmatic alternative to XML configuration — existing " + brandCode("log4j2.xml") + " and " + brandCode("log4j2.properties") + " files, " +
                 "standard Log4j2 API calls, and Lombok's " + brandCode("@Log4j2") + " annotation all continue to work exactly as expected. " +
-                "GuicedEE simply gives you a code-first option that integrates with environment variables and the DI lifecycle.", "m");
+                "Guiced simply gives you a code-first option that integrates with environment variables and the DI lifecycle.", "m");
         intro.setWaColorText("quiet");
         content.add(intro);
 
@@ -2027,7 +2027,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         grid.setGap(PageSize.Medium);
 
         grid.add(featureCard("AI skills marketplace",
-                "Install reusable GuicedEE, JWebMP, EntityAssist and ActivityMaster guidance with Agent Package Manager (APM). " +
+                "Install reusable Guiced, JWebMP, EntityAssist and ActivityMaster guidance with Agent Package Manager (APM). " +
                         "Choose the skills your project needs from the AI Rules catalog.",
                 "Consistent patterns for AI-assisted development."));
 

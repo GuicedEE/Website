@@ -44,7 +44,7 @@ fix, compiled, and used for the successful native build and startup check.
 ## Reproduction
 
 The project used `com.example:my-service:1.0.0-SNAPSHOT`, module `my.service`, and main
-class `com.example.myservice.Boot`. GuicedEE dependencies were version 2.6.0 from the
+class `com.example.myservice.Boot`. Guiced dependencies were version 2.6.0 from the
 local Maven repository; this validation does not claim those artifacts are published.
 
 Follow the generated `NATIVE.md`:

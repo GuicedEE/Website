@@ -1,15 +1,15 @@
-# GuicedEE
+# Guiced
 
-> GuicedEE is a Guice-first platform for modular Java 25 and Kotlin applications on Vert.x, with reactive persistence, HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and GraalVM Native Image support.
+> Guiced is a Guice-first platform for modular Java 25 and Kotlin applications on Vert.x, with reactive persistence, HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and GraalVM Native Image support.
 
-The 2.7.0-SNAPSHOT source reference covers all 127 components in the GuicedEE release reactor. Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.
+The 2.7.0-SNAPSHOT source reference covers all 127 components in the Guiced release reactor. Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.
 
 ## Maven and Gradle repositories
 
 Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gradle platform. Use current module names such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client`, and `guiced.net:web-services`.
 
-- [GuicedEE releases](https://maven.guiced.net/releases/): Public Maven repository for release versions.
-- [GuicedEE snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.
+- [Guiced releases](https://maven.guiced.net/releases/): Public Maven repository for release versions.
+- [Guiced snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.
 - [Maven and Gradle setup](https://guicedee.com/reference/overview.md#artifact-repositories): Repository filters, BOM import, and authenticated GitHub Packages fallback.
 
 ## Start here
@@ -24,7 +24,7 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 
 - [Overview and benchmarks](https://guicedee.com/home.md): Platform overview and performance context.
 - [Capabilities and annotations](https://guicedee.com/capabilities.md): Integration behavior and annotation examples.
-- [Module catalog](https://guicedee.com/modules.md): GuicedEE runtime modules and integrations.
+- [Module catalog](https://guicedee.com/modules.md): Guiced runtime modules and integrations.
 - [Library services](https://guicedee.com/services.md): JPMS wrappers and upstream library integrations.
 - [Environment variables](https://guicedee.com/environment-variables.md): Runtime configuration keys and defaults.
 - [Cloud deployment](https://guicedee.com/cloud.md): Container and platform deployment guidance.
@@ -38,23 +38,23 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 - [guiced.net.services:mutiny-kotlin](https://guicedee.com/reference/components/guiced.net.services.mutiny-kotlin.md): Unrelocated upstream coroutine adapters, excluding split-package convenience functions and their dependent builder.
 - [guiced.net.services:vertx-lang-kotlin-coroutines](https://guicedee.com/reference/components/guiced.net.services.vertx-lang-kotlin-coroutines.md): Unrelocated Vert.x Kotlin coroutine classes with an explicit JPMS descriptor.
 - [guiced.net:cdi](https://guicedee.com/reference/components/guiced.net.cdi.md): Optional Jakarta CDI compatibility bridge for the Guice runtime.
-- [guiced.net:cerial](https://guicedee.com/reference/components/guiced.net.cerial.md): GuicedEE serial-port utility exposing CRTP-fluent CerialPortConnection APIs on top of jSerialComm.
-- [guiced.net:client](https://guicedee.com/reference/components/guiced.net.client.md): GuicedEE Client
-- [guiced.net:config](https://guicedee.com/reference/components/guiced.net.config.md): MicroProfile Config implementation for GuicedEE
+- [guiced.net:cerial](https://guicedee.com/reference/components/guiced.net.cerial.md): Guiced serial-port utility exposing CRTP-fluent CerialPortConnection APIs on top of jSerialComm.
+- [guiced.net:client](https://guicedee.com/reference/components/guiced.net.client.md): Guiced Client
+- [guiced.net:config](https://guicedee.com/reference/components/guiced.net.config.md): MicroProfile Config implementation for Guiced
 - [guiced.net:consul-service-resolver](https://guicedee.com/reference/components/guiced.net.consul-service-resolver.md): Consul health/catalog-based AddressResolver for Vert.x service discovery
 - [guiced.net:consul](https://guicedee.com/reference/components/guiced.net.consul.md): Integrates Vert.x Consul Client for service registration, health checks, and KV access
-- [guiced.net:fault-tolerance](https://guicedee.com/reference/components/guiced.net.fault-tolerance.md): MicroProfile Fault Tolerance for GuicedEE
-- [guiced.net:graphql](https://guicedee.com/reference/components/guiced.net.graphql.md): GraphQL integration for GuicedEE using Vert.x Web GraphQL
-- [guiced.net:hazelcast](https://guicedee.com/reference/components/guiced.net.hazelcast.md): Provides Hazelcast integration for GuicedEE with Vert.x cluster manager support, JCache, and distributed data structures
-- [guiced.net:health](https://guicedee.com/reference/components/guiced.net.health.md): MicroProfile Health for GuicedEE
-- [guiced.net:ibmmq](https://guicedee.com/reference/components/guiced.net.ibmmq.md): Provides annotation-driven IBM MQ integration for GuicedEE
-- [guiced.net:inject](https://guicedee.com/reference/components/guiced.net.inject.md): GuicedEE Inject is an open-source Guice integration library that discovers binders/modules across JARs via SPI and classpath scanning, bootstraps logging, job services, and JRT URL handling, and keeps optional adapters (e.g., Vert.x) isolated. Requires Java 25 LTS.
+- [guiced.net:fault-tolerance](https://guicedee.com/reference/components/guiced.net.fault-tolerance.md): MicroProfile Fault Tolerance for Guiced
+- [guiced.net:graphql](https://guicedee.com/reference/components/guiced.net.graphql.md): GraphQL integration for Guiced using Vert.x Web GraphQL
+- [guiced.net:hazelcast](https://guicedee.com/reference/components/guiced.net.hazelcast.md): Provides Hazelcast integration for Guiced with Vert.x cluster manager support, JCache, and distributed data structures
+- [guiced.net:health](https://guicedee.com/reference/components/guiced.net.health.md): MicroProfile Health for Guiced
+- [guiced.net:ibmmq](https://guicedee.com/reference/components/guiced.net.ibmmq.md): Provides annotation-driven IBM MQ integration for Guiced
+- [guiced.net:inject](https://guicedee.com/reference/components/guiced.net.inject.md): Guiced Inject is an open-source Guice integration library that discovers binders/modules across JARs via SPI and classpath scanning, bootstraps logging, job services, and JRT URL handling, and keeps optional adapters (e.g., Vert.x) isolated. Requires Java 25 LTS.
 - [guiced.net:jwt](https://guicedee.com/reference/components/guiced.net.jwt.md): Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.
-- [guiced.net:kafka](https://guicedee.com/reference/components/guiced.net.kafka.md): Provides annotation-driven Kafka consumer and producer integration for GuicedEE
+- [guiced.net:kafka](https://guicedee.com/reference/components/guiced.net.kafka.md): Provides annotation-driven Kafka consumer and producer integration for Guiced
 - [guiced.net:kotlin-mutiny](https://guicedee.com/reference/components/guiced.net.kotlin-mutiny.md): Optional module combining the managed coroutine runtime with upstream Mutiny coroutine adapters.
-- [guiced.net:kotlin](https://guicedee.com/reference/components/guiced.net.kotlin.md): GuicedEE Kotlin runtime
-- [guiced.net:mail-client](https://guicedee.com/reference/components/guiced.net.mail-client.md): Provides annotation-driven SMTP mail client integration for GuicedEE using Vert.x Mail Client
-- [guiced.net:metrics](https://guicedee.com/reference/components/guiced.net.metrics.md): MicroProfile Metrics for GuicedEE
+- [guiced.net:kotlin](https://guicedee.com/reference/components/guiced.net.kotlin.md): Guiced Kotlin runtime
+- [guiced.net:mail-client](https://guicedee.com/reference/components/guiced.net.mail-client.md): Provides annotation-driven SMTP mail client integration for Guiced using Vert.x Mail Client
+- [guiced.net:metrics](https://guicedee.com/reference/components/guiced.net.metrics.md): MicroProfile Metrics for Guiced
 - [guiced.net:native-image](https://guicedee.com/reference/components/guiced.net.native-image.md): Optional build-time Guice interception and reflection registration for native images.
 - [guiced.net:openapi](https://guicedee.com/reference/components/guiced.net.openapi.md): Loads OpenAPI
 - [guiced.net:persistence](https://guicedee.com/reference/components/guiced.net.persistence.md): Integrates Vert.x Persistence
@@ -64,10 +64,10 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 - [guiced.net:runtime-autoconfigure](https://guicedee.com/reference/components/guiced.net.runtime-autoconfigure.md): Detects the deployment platform and supplies runtime defaults.
 - [guiced.net:service-discovery](https://guicedee.com/reference/components/guiced.net.service-discovery.md): Integrates Vert.x Service Resolver for service discovery via Kubernetes or DNS SRV
 - [guiced.net:service-registry](https://guicedee.com/reference/components/guiced.net.service-registry.md): Registers and resolves named services with health-aware selection.
-- [guiced.net:swagger-ui](https://guicedee.com/reference/components/guiced.net.swagger-ui.md): Installs a Swagger-UI endpoint into GuicedEE
+- [guiced.net:swagger-ui](https://guicedee.com/reference/components/guiced.net.swagger-ui.md): Installs a Swagger-UI endpoint into Guiced
 - [guiced.net:telemetry](https://guicedee.com/reference/components/guiced.net.telemetry.md): Provides a convenient means to use Telemetry
-- [guiced.net:vertx](https://guicedee.com/reference/components/guiced.net.vertx.md): Guice-first integration layer for Vert.x 5: bootstraps Vert.x from GuicedEE, wires verticles and event bus publishers/consumers, and supplies codecs plus Mutiny helpers.
-- [guiced.net:web-services](https://guicedee.com/reference/components/guiced.net.web-services.md): An integration library for Apache CXF SOAP web services on Vert.x inside the GuicedEE framework
+- [guiced.net:vertx](https://guicedee.com/reference/components/guiced.net.vertx.md): Guice-first integration layer for Vert.x 5: bootstraps Vert.x from Guiced, wires verticles and event bus publishers/consumers, and supplies codecs plus Mutiny helpers.
+- [guiced.net:web-services](https://guicedee.com/reference/components/guiced.net.web-services.md): An integration library for Apache CXF SOAP web services on Vert.x inside the Guiced framework
 - [guiced.net:web](https://guicedee.com/reference/components/guiced.net.web.md): Integrates Vert.x Web
 - [guiced.net:websockets](https://guicedee.com/reference/components/guiced.net.websockets.md): An integration library for Reactive Websockets in Guice
 
@@ -86,7 +86,7 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 - [guiced.net.services:cache-annotations-ri-guice](https://guicedee.com/reference/components/guiced.net.services.cache-annotations-ri-guice.md): javax.cache.guice
 - [guiced.net.services:cache-api](https://guicedee.com/reference/components/guiced.net.services.cache-api.md): https://github.com/jsr107/jsr107spec
 - [guiced.net.services:cloudevents](https://guicedee.com/reference/components/guiced.net.services.cloudevents.md): JPMS wrapper for the CloudEvents Java SDK.
-- [guiced.net.services:com.ibm.mq.jakarta.client](https://guicedee.com/reference/components/guiced.net.services.com.ibm.mq.jakarta.client.md): com.ibm.mq.jakarta.client
+- [guiced.net.services:com.ibm.mq.jakarta.client](https://guicedee.com/reference/components/guiced.net.services.com.ibm.mq.jakarta.client.md): Redirects the former wrapper coordinate to the original IBM Jakarta Messaging client.
 - [guiced.net.services:commercetools](https://guicedee.com/reference/components/guiced.net.services.commercetools.md): Grouped Commercetools Java SDK, GraphQL models and HTTP client JPMS module.
 - [guiced.net.services:commons-beanutils](https://guicedee.com/reference/components/guiced.net.services.commons-beanutils.md): Apache Commons BeanUtils provides an easy-to-use but flexible wrapper around reflection and introspection.
 - [guiced.net.services:commons-collections4](https://guicedee.com/reference/components/guiced.net.services.commons-collections4.md): Types that extend and augment the Java Collections Framework.
@@ -99,12 +99,12 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 - [guiced.net.services:ehcache](https://guicedee.com/reference/components/guiced.net.services.ehcache.md): Modular Ehcache provider for JCache.
 - [guiced.net.services:fault-tolerance-core](https://guicedee.com/reference/components/guiced.net.services.fault-tolerance-core.md): fault-tolerance
 - [guiced.net.services:firebase-admin](https://guicedee.com/reference/components/guiced.net.services.firebase-admin.md): Grouped Firebase Admin and Google SDK JPMS module.
-- [guiced.net.services:graphql-java](https://guicedee.com/reference/components/guiced.net.services.graphql-java.md): A JPMS modularized shade of GraphQL-Java (com.graphql-java:graphql-java) exposing the com.graphqljava module for a clean GuicedEE / jlink pipeline. ANTLR remains relocated internally by GraphQL-Java under the graphql.org.antlr.* namespace. The stale Guava copy that GraphQL-Java bundles under graphql.com.google.common.* is stripped out of this shade and its references are rewritten back to com.google.common.* so the module reuses the canonical com.google.guava:guava (module com.google.common) already shipped by GuicedEE. This avoids duplicating Guava and removes the security risk of an out-of-date, embedded copy.
+- [guiced.net.services:graphql-java](https://guicedee.com/reference/components/guiced.net.services.graphql-java.md): A JPMS modularized shade of GraphQL-Java (com.graphql-java:graphql-java) exposing the com.graphqljava module for a clean Guiced / jlink pipeline. ANTLR remains relocated internally by GraphQL-Java under the graphql.org.antlr.* namespace. The stale Guava copy that GraphQL-Java bundles under graphql.com.google.common.* is stripped out of this shade and its references are rewritten back to com.google.common.* so the module reuses the canonical com.google.guava:guava (module com.google.common) already shipped by Guiced. This avoids duplicating Guava and removes the security risk of an out-of-date, embedded copy.
 - [guiced.net.services:guice-assistedinject](https://guicedee.com/reference/components/guiced.net.services.guice-assistedinject.md): Guice Assisted Inject
 - [guiced.net.services:guice-grapher](https://guicedee.com/reference/components/guiced.net.services.guice-grapher.md): Guice Grapher
 - [guiced.net.services:guice-jmx](https://guicedee.com/reference/components/guiced.net.services.guice-jmx.md): Guice JMX
 - [guiced.net.services:guice-jndi](https://guicedee.com/reference/components/guiced.net.services.guice-jndi.md): Guice JNDI
-- [guiced.net.services:guice](https://guicedee.com/reference/components/guiced.net.services.guice.md): GuicedEE fork of Google Guice with JPMS support and extension SPIs.
+- [guiced.net.services:guice](https://guicedee.com/reference/components/guiced.net.services.guice.md): Guiced fork of Google Guice with JPMS support and extension SPIs.
 - [guiced.net.services:hazelcast-all](https://guicedee.com/reference/components/guiced.net.services.hazelcast-all.md): JPMS Hazelcast with shared Jackson 3 and no bundled Jackson 2 runtime
 - [guiced.net.services:hazelcast-hibernate](https://guicedee.com/reference/components/guiced.net.services.hazelcast-hibernate.md): Hazelcast integration for Hibernate caching.
 - [guiced.net.services:health-core](https://guicedee.com/reference/components/guiced.net.services.health-core.md): health
@@ -113,27 +113,27 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 - [guiced.net.services:hibernate-reactive](https://guicedee.com/reference/components/guiced.net.services.hibernate-reactive.md): JPMS Module-Info's for Hibernate Reactive
 - [guiced.net.services:hibernate-validator](https://guicedee.com/reference/components/guiced.net.services.hibernate-validator.md): Modular Hibernate Validator for Jakarta Bean Validation.
 - [guiced.net.services:jandex](https://guicedee.com/reference/components/guiced.net.services.jandex.md): jandex
-- [guiced.net.services:java-dataloader](https://guicedee.com/reference/components/guiced.net.services.java-dataloader.md): A JPMS modularized shade of java-dataloader (com.graphql-java:java-dataloader) exposing the org.dataloader module for a clean GuicedEE / jlink pipeline.
+- [guiced.net.services:java-dataloader](https://guicedee.com/reference/components/guiced.net.services.java-dataloader.md): A JPMS modularized shade of java-dataloader (com.graphql-java:java-dataloader) exposing the org.dataloader module for a clean Guiced / jlink pipeline.
 - [guiced.net.services:javassist](https://guicedee.com/reference/components/guiced.net.services.javassist.md): Javassist (JAVA programming ASSISTant) makes Java bytecode manipulation simple. It is a class library for editing bytecodes in Java.
 - [guiced.net.services:javax.security.jacc](https://guicedee.com/reference/components/guiced.net.services.javax.security.jacc.md): JSR-000115 Java(TM) Authorization Contract for Containers API
-- [guiced.net.services:jna-platform-bridge](https://guicedee.com/reference/components/guiced.net.services.jna-platform-bridge.md): Provides the JPMS name required by Azure Identity while using GuicedEE's shaded JNA implementation.
+- [guiced.net.services:jna-platform-bridge](https://guicedee.com/reference/components/guiced.net.services.jna-platform-bridge.md): Provides the JPMS name required by Azure Identity while using Guiced's shaded JNA implementation.
 - [guiced.net.services:jna-platform](https://guicedee.com/reference/components/guiced.net.services.jna-platform.md): jna-platform
-- [guiced.net.services:json](https://guicedee.com/reference/components/guiced.net.services.json.md): JSON is a light-weight, language independent, data interchange format. See http://www.JSON.org/ The files in this package implement JSON encoders/decoders in Java. It also includes the capability to convert between JSON and XML, HTTP headers, Cookies, and CDL. This is a reference implementation. There is a large number of JSON packages in Java. Perhaps someday the Java community will standardize on one. Until then, choose carefully. The license includes this restriction: "The software shall be used for good, not evil." If your conscience cannot live with that, then choose a different package.
+- [guiced.net.services:json](https://guicedee.com/reference/components/guiced.net.services.json.md): JSON is a light-weight, language independent, data interchange format. See http://www.JSON.org/ The files in this package implement JSON encoders/decoders in Java. It also includes the capability to convert between JSON and XML, HTTP headers, Cookies, and CDL. This is a reference implementation. There is a large number of JSON packages in Java. Perhaps someday the Java community will standardize on one. Until then, choose carefully. The bundled JSON-java release is dedicated to the public domain.
 - [guiced.net.services:kafka-client](https://guicedee.com/reference/components/guiced.net.services.kafka-client.md): kafka-client
 - [guiced.net.services:keycloak-api](https://guicedee.com/reference/components/guiced.net.services.keycloak-api.md): Keycloak compile-only JPMS API
 - [guiced.net.services:mapstruct](https://guicedee.com/reference/components/guiced.net.services.mapstruct.md): mapstruct
 - [guiced.net.services:metrics-core](https://guicedee.com/reference/components/guiced.net.services.metrics-core.md): metrics-core
 - [guiced.net.services:microprofile-jwt-auth-api](https://guicedee.com/reference/components/guiced.net.services.microprofile-jwt-auth-api.md): A modularized MicroProfile JWT Auth API for JPMS. Wraps org.eclipse.microprofile.jwt:microprofile-jwt-auth-api with a proper module-info.
 - [guiced.net.services:mongodb-driver-core](https://guicedee.com/reference/components/guiced.net.services.mongodb-driver-core.md): JPMS modularized shade of org.mongodb:mongodb-driver-core exposing the org.mongodb.driver.core module.
-- [guiced.net.services:mongodb-driver-reactivestreams](https://guicedee.com/reference/components/guiced.net.services.mongodb-driver-reactivestreams.md): JPMS modularized shade of org.mongodb:mongodb-driver-reactivestreams exposing the org.mongodb.driver.reactivestreams module. This is the driver io.vertx:vertx-mongo-client depends on, which is how the whole MongoDB chain reaches GuicedEE consumers.
+- [guiced.net.services:mongodb-driver-reactivestreams](https://guicedee.com/reference/components/guiced.net.services.mongodb-driver-reactivestreams.md): JPMS modularized shade of org.mongodb:mongodb-driver-reactivestreams exposing the org.mongodb.driver.reactivestreams module. This is the driver io.vertx:vertx-mongo-client depends on, which is how the whole MongoDB chain reaches Guiced consumers.
 - [guiced.net.services:mssql-jdbc](https://guicedee.com/reference/components/guiced.net.services.mssql-jdbc.md): Microsoft JDBC Driver for SQL Server.
 - [guiced.net.services:nrjavaserial](https://guicedee.com/reference/components/guiced.net.services.nrjavaserial.md): nrjavaserial
-- [guiced.net.services:oauth2-oidc-sdk](https://guicedee.com/reference/components/guiced.net.services.oauth2-oidc-sdk.md): A JPMS modularized shade of oauth2-oidc-sdk (com.nimbusds:oauth2-oidc-sdk) exposing the oauth2.oidc.sdk module for GuicedEE and jlink. Includes content-type, lang-tag, JSON Smart and Accessors Smart; reuses the native Nimbus JOSE/JWT and ASM modules.
+- [guiced.net.services:oauth2-oidc-sdk](https://guicedee.com/reference/components/guiced.net.services.oauth2-oidc-sdk.md): A JPMS modularized shade of oauth2-oidc-sdk (com.nimbusds:oauth2-oidc-sdk) exposing the oauth2.oidc.sdk module for Guiced and jlink. Includes content-type, lang-tag, JSON Smart and Accessors Smart; reuses the native Nimbus JOSE/JWT and ASM modules.
 - [guiced.net.services:okio](https://guicedee.com/reference/components/guiced.net.services.okio.md): Explicit JPMS wrapper for Okio JVM.
 - [guiced.net.services:openpdf](https://guicedee.com/reference/components/guiced.net.services.openpdf.md): OpenPDF
 - [guiced.net.services:org.apache.cxf](https://guicedee.com/reference/components/guiced.net.services.org.apache.cxf.md): Apache CXF is an open-source services framework that aids in the development of services using front-end programming APIs, like JAX-WS and JAX-RS.
 - [guiced.net.services:postgresql](https://guicedee.com/reference/components/guiced.net.services.postgresql.md): The Postgres SQL Driver
-- [guiced.net.services:reactive-streams](https://guicedee.com/reference/components/guiced.net.services.reactive-streams.md): A JPMS modularized shade of Reactive Streams (org.reactivestreams:reactive-streams) exposing the org.reactivestreams module for a clean GuicedEE / jlink pipeline. The upstream artifact ships only an Automatic-Module-Name which cannot be used with jlink; this shade adds an explicit module-info.
+- [guiced.net.services:reactive-streams](https://guicedee.com/reference/components/guiced.net.services.reactive-streams.md): A JPMS modularized shade of Reactive Streams (org.reactivestreams:reactive-streams) exposing the org.reactivestreams module for a clean Guiced / jlink pipeline. The upstream artifact ships only an Automatic-Module-Name which cannot be used with jlink; this shade adds an explicit module-info.
 - [guiced.net.services:reactor-core](https://guicedee.com/reference/components/guiced.net.services.reactor-core.md): JPMS modularized shade of io.projectreactor:reactor-core exposing the reactor.core module. Reactor ships no module descriptor at all (not even an Automatic-Module-Name - the name reactor.core is derived from the file name), so jlink rejects it. It is a non-optional runtime dependency of org.mongodb:mongodb-driver-reactivestreams, which io.vertx:vertx-mongo-client depends on, so it cannot be avoided while the Mongo client is in use.
 - [guiced.net.services:swagger](https://guicedee.com/reference/components/guiced.net.services.swagger.md): swagger
 - [guiced.net.services:telemetry-core](https://guicedee.com/reference/components/guiced.net.services.telemetry-core.md): telemetry-core
@@ -151,14 +151,14 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 
 - [guiced.net:apache-bom](https://guicedee.com/reference/components/guiced.net.apache-bom.md): The BOM for Apache
 - [guiced.net:apache-cxf-bom](https://guicedee.com/reference/components/guiced.net.apache-cxf-bom.md): The BOM for CXF
-- [guiced.net:bom](https://guicedee.com/reference/components/guiced.net.bom.md): The BOM for Guiced EE
+- [guiced.net:bom](https://guicedee.com/reference/components/guiced.net.bom.md): The BOM for Guiced
 - [guiced.net:fasterxml-bom](https://guicedee.com/reference/components/guiced.net.fasterxml-bom.md): The BOM for FasterXML Artefacts
 - [guiced.net:google-bom](https://guicedee.com/reference/components/guiced.net.google-bom.md): The BOM for Google Libraries
 - [guiced.net:hibernate-bom](https://guicedee.com/reference/components/guiced.net.hibernate-bom.md): The BOM for Hibernate
 - [guiced.net:jakarta-bom](https://guicedee.com/reference/components/guiced.net.jakarta-bom.md): The BOM for Jakarta EE
 - [guiced.net:jboss-bom](https://guicedee.com/reference/components/guiced.net.jboss-bom.md): The BOM for JBoss Artefacts
-- [guiced.net:kotlin-parent](https://guicedee.com/reference/components/guiced.net.kotlin-parent.md): Kotlin integration over Vert.x coroutines using GuicedEE Future boundaries.
-- [guiced.net:parent](https://guicedee.com/reference/components/guiced.net.parent.md): The parent POM file for Guiced EE Builds
+- [guiced.net:kotlin-parent](https://guicedee.com/reference/components/guiced.net.kotlin-parent.md): Kotlin integration over Vert.x coroutines using Guiced Future boundaries.
+- [guiced.net:parent](https://guicedee.com/reference/components/guiced.net.parent.md): The parent POM file for Guiced Builds
 - [guiced.net:smallrye-bom](https://guicedee.com/reference/components/guiced.net.smallrye-bom.md): The BOM for SmallRye Artefacts
 - [guiced.net:standalone-bom](https://guicedee.com/reference/components/guiced.net.standalone-bom.md): The BOM for Standalone Artefacts
 - [guiced.net:swagger-bom](https://guicedee.com/reference/components/guiced.net.swagger-bom.md): The BOM for Swagger
@@ -181,6 +181,6 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 ## Optional
 
 - [Complete reference](https://guicedee.com/llms-full.txt): All release component documents and website guides in one Markdown file.
-- [GuicedEE organization](https://github.com/GuicedEE): Source repositories and issue trackers.
+- [Guiced organization](https://github.com/GuicedEE): Source repositories and issue trackers.
 - [JWebMP](https://jwebmp.com): Java-authored web interfaces and Angular generation.
 - [EntityAssist](https://github.com/Entity-Assist/EntityAssistReactive): Reactive persistence entities and query utilities.

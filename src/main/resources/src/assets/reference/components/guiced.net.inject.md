@@ -1,6 +1,6 @@
 # guiced.net:inject
 
-GuicedEE Inject is an open-source Guice integration library that discovers binders/modules across JARs via SPI and classpath scanning, bootstraps logging, job services, and JRT URL handling, and keeps optional adapters (e.g., Vert.x) isolated. Requires Java 25 LTS.
+Guiced Inject is an open-source Guice integration library that discovers binders/modules across JARs via SPI and classpath scanning, bootstraps logging, job services, and JRT URL handling, and keeps optional adapters (e.g., Vert.x) isolated. Requires Java 25 LTS.
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -22,29 +22,23 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 
 ```java
 import com.guicedee.client.services.*;
+import com.guicedee.client.services.IGuiceProvider;
 import com.guicedee.client.services.config.*;
 import com.guicedee.client.services.lifecycle.*;
 import com.guicedee.guicedinjection.JobService;
 import com.guicedee.guicedinjection.implementations.GuiceContextProvision;
-import com.guicedee.client.services.IGuiceProvider;
 
 /**
  * Core Guice context module providing configuration, scanning, and lifecycle hooks.
  */
 module com.guicedee.guicedinjection {
     requires transitive org.apache.commons.lang3;
-
     requires static lombok;
     requires org.apache.logging.log4j.core;
     requires org.apache.logging.log4j.jul;
-
     requires transitive com.guicedee.vertx;
 
     exports com.guicedee.guicedinjection;
-    //exports com.guicedee.guicedinjection.exceptions;
-    //exports com.guicedee.guicedinjection.abstractions;
-    //exports com.guicedee.guicedinjection.pairing;
-    //exports com.guicedee.modules.services.jsonrepresentation.json;
     exports com.guicedee.guicedinjection.representations;
 
     uses IPackageContentsScanner;
@@ -53,8 +47,6 @@ module com.guicedee.guicedinjection {
     uses IGuiceConfigurator;
     uses IGuicePreStartup;
     uses IGuicePreDestroy;
-
-
     uses IGuiceModule;
     uses IGuicePostStartup;
     uses IPathContentsScanner;
@@ -66,18 +58,19 @@ module com.guicedee.guicedinjection {
     uses IGuiceScanJarInclusions;
     uses Log4JConfigurator;
 
-    provides IGuiceScanModuleExclusions with com.guicedee.guicedinjection.implementations.GuiceDefaultModuleExclusions;
-    provides IGuiceScanJarExclusions with com.guicedee.guicedinjection.implementations.GuiceDefaultModuleExclusions;
+    provides IGuiceScanJarExclusions with
+            com.guicedee.guicedinjection.implementations.GuiceDefaultModuleExclusions;
+    provides IGuiceModule with
+            com.guicedee.guicedinjection.injections.ContextBinderGuice;
+    provides IGuiceProvider with
+            GuiceContextProvision;
+    provides IGuicePreDestroy with
+            JobService;
+    provides java.net.spi.URLStreamHandlerProvider with
+            com.guicedee.guicedinjection.urls.JrtUrlHandler;
 
-    provides IGuiceModule with com.guicedee.guicedinjection.injections.ContextBinderGuice;
-    //provides com.guicedee.client.services.lifecycle.IGuiceModule with com.guicedee.guicedinjection.abstractions.GuiceInjectorModule;
-    provides IGuiceProvider with GuiceContextProvision;
-
-    provides IGuicePreDestroy with JobService;
-
-    provides java.net.spi.URLStreamHandlerProvider with com.guicedee.guicedinjection.urls.JrtUrlHandler;
-
-    opens com.guicedee.guicedinjection to tools.jackson.databind;
+    opens com.guicedee.guicedinjection to
+            tools.jackson.databind;
 }
 ```
 
@@ -85,7 +78,7 @@ module com.guicedee.guicedinjection {
 
 Source: [README.md](https://github.com/GuicedEE/GuicedInjection/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Inject
+# Guiced Inject
 
 [![Build](https://github.com/GuicedEE/GuicedInjection/actions/workflows/maven-publish.yml/badge.svg)](https://github.com/GuicedEE/GuicedInjection/actions/workflows/maven-publish.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/guiced.net/inject)](https://github.com/GuicedEE/GuicedInjection)
@@ -95,7 +88,7 @@ Source: [README.md](https://github.com/GuicedEE/GuicedInjection/blob/master/READ
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-The **runtime engine** for [GuicedEE](https://github.com/GuicedEE).
+The **runtime engine** for [Guiced](https://github.com/GuicedEE).
 This is the library you add to your application — it wires together the [Client SPI](https://github.com/GuicedEE/Client), performs classpath scanning, creates the Guice injector, and manages the full startup/shutdown lifecycle.
 
 Built on [Google Guice](https://github.com/google/guice) · JPMS module `com.guicedee.guicedinjection` · Java 25+
@@ -441,17 +434,17 @@ public GuiceConfig();
 ### GuiceContext
 
 ```java
+public static boolean buildingInjector;
 public static void setConsoleLayout(ConsoleLayoutOption option);
+public static Level getDefaultLogLevel();
 public static void setDefaultLogLevel(Level level);
 public static void setDefaultLogLevel(String levelName);
-public static Level getDefaultLogLevel();
-public static boolean buildingInjector;
+public static GuiceContext<?> instance();
 @Override public Optional<Injector> existingInjector();
 public Injector inject();
 @SuppressWarnings("unused") public void destroy();
 public ScanResult getScanResult();
 @SuppressWarnings("unused") public void setScanResult(ScanResult scanResult);
-public static GuiceContext<?> instance();
 public Future<Void> getLoadingFinished();
 @SuppressWarnings("unchecked") public <T extends IDefaultService<T>> Set<T> getLoader(Class<T> loaderType, @SuppressWarnings("unused")
 boolean dontInject, ServiceLoader<T> serviceLoader);
@@ -500,16 +493,6 @@ public static final ConsoleLayoutOption JSON;
 ```java
 @Override public Set<String> excludeModules();
 @Override public Set<String> excludeJars();
-```
-
-## GuiceDefaultModuleInclusions
-
-[Java source](https://github.com/GuicedEE/GuicedInjection/blob/master/src/main/java/com/guicedee/guicedinjection/implementations/GuiceDefaultModuleInclusions.java)
-
-### GuiceDefaultModuleInclusions
-
-```java
-@Override public Set<String> includeModules();
 ```
 
 ## ContextBinderGuice

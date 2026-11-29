@@ -41,7 +41,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         var introContent = new WaStack<>();
         introContent.setGap(PageSize.Medium);
         introContent.add(headingText("h1", "xl", "Releases & Changelog"));
-        var desc = bodyText("Track GuicedEE releases, version history, and what's coming next. " +
+        var desc = bodyText("Track Guiced releases, version history, and what's coming next. " +
                 "All modules are versioned together through the BOM.", "l");
         desc.setWaColorText("quiet");
         introContent.add(desc);
@@ -54,13 +54,13 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
 
         var v260Content = releaseHighlights();
         v260Content.add(featureCard("Keeping pace with the best",
-                "GuicedEE 2.6.0 brings a public benchmark suite covering SDK stack examples, startup, memory, developer builds and PostgreSQL persistence. Compare GuicedEE, Quarkus and Micronaut with reproducible scripts and retained samples.", "Open benchmarks"));
+                "Guiced 2.6.0 brings a public benchmark suite covering SDK stack examples, startup, memory, developer builds and PostgreSQL persistence. Compare Guiced, Quarkus and Micronaut with reproducible scripts and retained samples.", "Open benchmarks"));
         v260Content.add(featureCard("Developer experience",
-                "GuicedEE SPI records a 3.52 s clean compile and a 4.10 s complete runnable JVM package. The suite compares JVM builds with Quarkus fast-JAR and Micronaut JVM; full native packaging takes 67.86 s for GuicedEE.", "Clean offline build medians · 15 November 2026"));
+                "Guiced SPI records a 3.52 s clean compile and a 4.10 s complete runnable JVM package. The suite compares JVM builds with Quarkus fast-JAR and Micronaut JVM; full native packaging takes 67.86 s for Guiced.", "Clean offline build medians · 15 November 2026"));
         v260Content.add(featureCard("Native runtime performance",
-                "655 ms median startup through the cold SDK stack example, 4.93 ms warm request p50 and 68.57 MiB median peak container memory. The native comparison includes GuicedEE, Quarkus and Micronaut, with 18 starts and 270 passing capability checks.", "0.25 CPU / 500 MiB per app · 15 November 2026"));
+                "655 ms median startup through the cold SDK stack example, 4.93 ms warm request p50 and 68.57 MiB median peak container memory. The native comparison includes Guiced, Quarkus and Micronaut, with 18 starts and 270 passing capability checks.", "0.25 CPU / 500 MiB per app · 15 November 2026"));
         v260Content.add(featureCard("Reactive persistence benchmarks",
-                "A PostgreSQL workload across a 15-entity graph records 2.41 ms joined-read p50 and 80.31 ms CRUD-cycle p50 for GuicedEE reactive stateless sessions. The retained three-run batch includes 450 samples per operation and 42 passing correctness checks for GuicedEE.", "0.25 CPU / 500 MiB per app · 16 November 2026"));
+                "A PostgreSQL workload across a 15-entity graph records 2.41 ms joined-read p50 and 80.31 ms CRUD-cycle p50 for Guiced reactive stateless sessions. The retained three-run batch includes 450 samples per operation and 42 passing correctness checks for Guiced.", "0.25 CPU / 500 MiB per app · 16 November 2026"));
         v260Content.add(featureCard("Modular Firebase and Commercetools SDKs",
                 "Firebase Admin 9.12.0 and Commercetools SDK 20.4.0 are grouped behind their existing module names. Use Firebase independently or add the Commercetools API and GraphQL client for commerce integrations.", "2.6.0"));
         v260Content.add(featureCard("Shared modular dependencies",
@@ -73,7 +73,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
                 "Choose Java or Kotlin in the website Application Builder and IntelliJ wizard. Kotlin starters include Maven or Gradle builds, JUnit tests and JPMS descriptors; IntelliJ also includes Kotlin file templates for the framework integrations.", "Developer tools"));
         var v260 = new WaStack<>();
         v260.setGap(PageSize.Medium);
-        var githubPackages = new WaButton<>("Get GuicedEE 2.6.0 on GitHub Packages", Variant.Brand);
+        var githubPackages = new WaButton<>("Get Guiced 2.6.0 on GitHub Packages", Variant.Brand);
         githubPackages.setAsLink("https://github.com/GuicedEE/Packages/packages/2021039?version=2.6.0", "_blank", null);
         v260.add(githubPackages);
         v260.add(v260Content);
@@ -93,10 +93,10 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         benchmarkLinks.add(benchmarkRepository);
         v260.add(benchmarkLinks);
         layout.add(buildSection("v2.6.0", "Performance, native images and modular SDKs",
-                "GuicedEE 2.6.0 is available on GitHub Packages. Maven Central publication is pending.", true, v260));
+                "Guiced 2.6.0 is available on GitHub Packages. Maven Central publication is pending.", true, v260));
 
         var v251Content = releaseHighlights();
-        v251Content.add(featureCard("GuicedEE 2.5.1 on Maven Central",
+        v251Content.add(featureCard("Guiced 2.5.1 on Maven Central",
                 "117 components published with 423 POM/JAR files verified against the signed release manifest. Import com.guicedee:guicedee-bom:2.5.1.", "Production release"));
         v251Content.add(featureCard("Dependency refresh",
                 "Vert.x 5.2.3, Jackson 3.3.0, Hibernate ORM 7.4.15.Final, Hibernate Reactive 4.5.14.Final and ClassGraph 6.0.2.", "Reactive runtime"));
@@ -106,7 +106,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
                 "8 November 2026 — refreshed runtime dependencies and verified Maven Central artifacts.", true, v251Content));
 
         var v250Content = releaseHighlights();
-        v250Content.add(featureCard("GuicedEE 2.5.0 on Maven Central",
+        v250Content.add(featureCard("Guiced 2.5.0 on Maven Central",
                 "All 117 BOMs, parents, runtime modules and JPMS service wrappers are published. " +
                         "Import com.guicedee:guicedee-bom:2.5.0 to align application dependencies.", "Production release"));
         v250Content.add(featureCard("Official Swagger Core 3 release",
@@ -118,7 +118,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
 
         var v242Content = releaseHighlights();
         v242Content.add(featureCard("Updated reactive runtime",
-                "Vert.x 5.2.2, Mutiny 3.3.1, Jackson 3.2.4, Hibernate ORM 7.4.14.Final and Hibernate Reactive 4.5.12.Final are managed together by the GuicedEE BOM.", "Dependency refresh"));
+                "Vert.x 5.2.2, Mutiny 3.3.1, Jackson 3.2.4, Hibernate ORM 7.4.14.Final and Hibernate Reactive 4.5.12.Final are managed together by the Guiced BOM.", "Dependency refresh"));
         v242Content.add(featureCard("Official Swagger Core 3 integration",
                 "OpenAPI generation now uses the official io.swagger.core.v3 artifacts with Jackson 3 and Jakarta REST 4. " +
                         "The runtime remains available through com.guicedee.modules.services:swagger. " +
@@ -159,7 +159,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
                 "The BOM now targets the Java 25+ scanner. Classpath and module sources are enabled explicitly, " +
                         "and hierarchy queries use the new getAll and getDirect APIs.", "Dependency upgrade"));
         classGraphCards.add(featureCard("Application-owned class loading",
-                "GuicedEE and JWebMP load discovered classes without initialization through application-owned classloaders. " +
+                "Guiced and JWebMP load discovered classes without initialization through application-owned classloaders. " +
                         "Package configuration continues to read directly declared annotations.", "Migration"));
         classGraphCards.add(featureCard("Consumer migration",
                 "ClassGraph 6 changes the public metadata API and splits scanning, classpath discovery and the virtual filesystem " +
@@ -220,7 +220,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
 
         v230Grid.add(featureCard("One synchronized 2.3.0 train",
                 "Config, BOMs, parent, runtime modules and shaded services now share version 2.3.0. " +
-                        "Consumers can import one BOM version across the complete GuicedEE stack.",
+                        "Consumers can import one BOM version across the complete Guiced stack.",
                 "Release alignment"));
 
         v230Grid.add(featureCard("Keycloak provider API module",
@@ -231,7 +231,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
 
         v230Grid.add(featureCard("Vert.x 5.2.1",
                 "The Vert.x runtime dependency chain is aligned on 5.2.1 with Netty 4.2.19.Final, SmallRye Mutiny bindings 4.0.2 and Mutiny 3.3.0. " +
-                        "The GuicedEE BOM imports the Vert.x BOM so applications and IntelliJ-generated projects inherit the same managed versions.",
+                        "The Guiced BOM imports the Vert.x BOM so applications and IntelliJ-generated projects inherit the same managed versions.",
                 "Dependency upgrade"));
 
         v230Grid.add(featureCard("Stable dependency refresh",
@@ -256,7 +256,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
 
         v230Content.add(v230Grid);
         layout.add(buildSection("v2.3.0", "Synchronized platform and Keycloak JPMS API",
-                "The coordinated GuicedEE release with Vert.x 5.2.1, current stable dependencies and the new Keycloak provider API service.",
+                "The coordinated Guiced release with Vert.x 5.2.1, current stable dependencies and the new Keycloak provider API service.",
                 true, v230Content));
 
         // v2.2.3 release
@@ -341,7 +341,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
 
         v223Content.add(v223Grid);
         layout.add(buildSection("v2.2.3", "Dependency refresh and expanded JPMS coverage",
-                "A complete GuicedEE release train with refreshed runtime dependencies, five new MongoDB " +
+                "A complete Guiced release train with refreshed runtime dependencies, five new MongoDB " +
                         "service modules and Config 2.2.4 selected by the BOM.",
                 true, v223Content));
 
@@ -349,11 +349,11 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         var v222Content = new WaStack<>();
         v222Content.setGap(PageSize.Medium);
         v222Content.add(featureCard("Coordinated platform release",
-                "GuicedEE runtime and shaded service modules use 2.2.2, with Config 2.2.3 selected by the BOM. " +
+                "Guiced runtime and shaded service modules use 2.2.2, with Config 2.2.3 selected by the BOM. " +
                         "Includes expanded JPMS service coverage and module-path packaging fixes.",
                 "Release history"));
         layout.add(buildSection("v2.2.2", "Platform and service modules",
-                "The previous coordinated GuicedEE release.", false, v222Content));
+                "The previous coordinated Guiced release.", false, v222Content));
 
         // v2.2.1 release
         var v221Content = new WaStack<>();
@@ -377,13 +377,13 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
 
         v221Grid.add(featureCard("Scoped patch BOM",
                 "guicedee-bom 2.2.1 selects com.guicedee.microprofile:config 2.2.1 while keeping the rest of " +
-                        "the GuicedEE runtime and shaded service modules on the compatible 2.2.0 release train.",
+                        "the Guiced runtime and shaded service modules on the compatible 2.2.0 release train.",
                 "Dependency management"));
 
         v221Content.add(v221Grid);
         layout.add(buildSection("v2.2.1", "MicroProfile Config diagnostics",
                 "A focused patch that turns opaque properties parsing failures into precise, fixable startup " +
-                        "diagnostics and exposes the update through the GuicedEE BOM.",
+                        "diagnostics and exposes the update through the Guiced BOM.",
                 true, v221Content));
 
         // v2.2.0 release
@@ -400,13 +400,13 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
                         "serialization, event-bus codecs, and all modules now run on Jackson 3.2.1. The stable " +
                         "com.fasterxml.jackson.annotation annotations (2.x, per JSTEP-1) are retained, so " +
                         "@JsonProperty, @JsonInclude, @JsonAutoDetect, @JsonIdentityInfo, and the reference " +
-                        "annotations continue to work unchanged. GuicedEE tracks the latest Jackson 3 release " +
+                        "annotations continue to work unchanged. Guiced tracks the latest Jackson 3 release " +
                         "rather than the older LTS pinned by vertx-dependencies: standalone-bom imports the " +
                         "Jackson BOM ahead of the Vert.x depchain, so the whole graph resolves from one Jackson.",
                 "Migration · Breaking change"));
 
         v220Grid.add(featureCard("Vert.x JSON uses our Jackson 3 mapper",
-                "Vert.x is now explicitly configured to use the GuicedEE Jackson 3 ObjectMapper via the " +
+                "Vert.x is now explicitly configured to use the Guiced Jackson 3 ObjectMapper via the " +
                         "io.vertx.core.spi.JsonFactory SPI. All Vert.x JSON — Json.encode/decode, " +
                         "JsonObject.mapTo/mapFrom, and event-bus payloads — flows through the same mapper, " +
                         "avoiding Vert.x's Jackson 2 fallback codec.",
@@ -454,7 +454,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         v203Grid.add(featureCard("Runtime Autoconfigure",
                 "New module family: cloud runtime detection SPI with providers for Azure Container Apps, " +
                         "AWS ECS/Fargate/Lambda, GCP Cloud Run, DigitalOcean App Platform, and generic Kubernetes. " +
-                        "Auto-detects platform, infers service name/port/hostname/region, and fills missing GuicedEE config. " +
+                        "Auto-detects platform, infers service name/port/hostname/region, and fills missing Guiced config. " +
                         "Pairs with service-discovery 'auto' resolver type for zero-config multi-cloud resolution.",
                 "New module"));
 

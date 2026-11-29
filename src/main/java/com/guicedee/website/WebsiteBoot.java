@@ -42,7 +42,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Top-level boot component for the GuicedEE website.
+ * Top-level boot component for the Guiced website.
  * <p>
  * The WaPage is the outermost shell.  The banner holds a product navigation
  * bar inspired by the Web Awesome "Awesomeverse" pattern — a wa-cluster of
@@ -110,7 +110,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         cluster.addClass("wa-align-items-stretch");
         cluster.addClass("wa-gap-0");
 
-        // GuicedEE — active product
+        // Guiced — active product
         WaButton<?> guicedeeBtn = new WaButton<>();
         guicedeeBtn.addStyle("position", "relative");
         guicedeeBtn.setAppearance(Appearance.Plain);
@@ -126,9 +126,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         guicedeeLogo.addClass("fa-guicedee-logo");
         guicedeeLogo.addClass("logo-icon");
         guicedeeLogo.addClass("logo-guicedee");
-        guicedeeLogo.addAttribute("label", "GuicedEE");
+        guicedeeLogo.addAttribute("label", "Guiced");
         guicedeeBtn.add(guicedeeLogo);
-        guicedeeBtn.setText("GuicedEE");
+        guicedeeBtn.setText("Guiced");
         guicedeeBtn.setRenderTextBeforeChildren(false);
         guicedeeBtn.add(createStatusBadge("guicedee-website"));
         cluster.add(guicedeeBtn);
@@ -205,7 +205,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         versionButton.addClass("version-badge");
         versionButton.setSize(com.jwebmp.webawesome.components.Size.Small);
         versionButton.setAppearance(Appearance.Outlined);
-        versionButton.addAttribute("aria-label", "GuicedEE 2.7.0-SNAPSHOT details");
+        versionButton.addAttribute("aria-label", "Guiced 2.7.0-SNAPSHOT details");
         versionButton.setID("version-badge");
         cluster.add(versionButton);
 
@@ -223,7 +223,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         popoverContent.setPadding(WaSpaceToken.SpaceM);
 
         var popoverTitle = new WaDiv<>().setTag("strong");
-        popoverTitle.setText("GuicedEE 2.7.0-SNAPSHOT");
+        popoverTitle.setText("Guiced 2.7.0-SNAPSHOT");
         popoverTitle.addStyle("display", "block");
         popoverTitle.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
         popoverTitle.setFontSize(WaTypographyToken.FontSizeM);
@@ -273,11 +273,11 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
 
         var sponsorship = new WaDiv<>().setTag("p");
         sponsorship.setFontSize(WaTypographyToken.FontSizeS);
-        sponsorship.setText("I’m looking for sponsors to help fund future GuicedEE releases.");
+        sponsorship.setText("I’m looking for sponsors to help fund future Guiced releases.");
         popoverContent.add(sponsorship);
 
         var sponsorLink = new Link<>("https://www.patreon.com/GedMarc");
-        sponsorLink.setText("Sponsor GuicedEE on Patreon");
+        sponsorLink.setText("Sponsor Guiced on Patreon");
         popoverContent.add(sponsorLink);
 
         releasePopover.add(popoverContent);
@@ -507,7 +507,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         Link<?> drawerLogo = new Link<>();
         drawerLogo.setTag("a");
         drawerLogo.addAttribute("routerLink", "/home");
-        drawerLogo.addAttribute("aria-label", "GuicedEE Home");
+        drawerLogo.addAttribute("aria-label", "Guiced Home");
         drawerLogo.addClass("appearance-plain");
         var drawerLogoSpan = new DivSimple<>();
         drawerLogoSpan.setTag("i");
@@ -516,7 +516,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         drawerLogoSpan.addClass("logo-icon");
         drawerLogoSpan.addClass("logo-guicedee");
         drawerLogo.add(drawerLogoSpan);
-        drawerLogo.setText("GuicedEE");
+        drawerLogo.setText("Guiced");
         drawerLogo.setRenderTextBeforeChildren(false);
         navHeader.add(drawerLogo);
 

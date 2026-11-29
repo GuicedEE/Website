@@ -20,7 +20,7 @@ final class SiteSearch extends DivSimple<SiteSearch> {
     SiteSearch(String location) {
         setTag("search");
         addClass("site-search");
-        addAttribute("aria-label", "Search GuicedEE documentation");
+        addAttribute("aria-label", "Search Guiced documentation");
         addAttribute("(keydown.escape)", "closeSiteSearch($event)");
         addAttribute("(document:pointerdown)", "dismissSiteSearch($event)");
         var input = new WaInput<>();
@@ -32,7 +32,7 @@ final class SiteSearch extends DivSimple<SiteSearch> {
         icon.addClass("site-search-icon");
         icon.addAttribute("aria-hidden", "true");
         input.setStart(icon);
-        input.addAttribute("aria-label", "Search GuicedEE");
+        input.addAttribute("aria-label", "Search Guiced");
         input.addAttribute("[value]", "searchQuery");
         input.addAttribute("(input)", "searchLocation = '" + location + "'; updateSiteSearch($any($event.target).value)");
         input.addAttribute("(wa-clear)", "updateSiteSearch('')");

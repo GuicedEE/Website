@@ -31,7 +31,7 @@ def main():
                           [row['read']['p50Ms'] for row in persistence_rows],
                           [row['cycle']['p50Ms'] for row in persistence_rows]]
     snapshot = f"Snapshot · {runtime['measuredOn']}"
-    native_source = f"{snapshot} · {' / '.join(str(row['starts']) for row in native_rows)} starts (GuicedEE / Quarkus / Micronaut)"
+    native_source = f"{snapshot} · {' / '.join(str(row['starts']) for row in native_rows)} starts (Guiced / Quarkus / Micronaut)"
     build_source = f"{snapshot} · {runtime['builds']['runs']} clean builds per task"
     persistence_source = (f"Snapshot · {persistence['measuredAt'][:10]} · "
                           f"{persistence['runs']} starts per framework · default JVM")
@@ -48,7 +48,8 @@ def main():
             for name in ids:
                 row = variants[name]
                 startup = row['launchToFirstBusinessMs']
-                grid.append(dict(key=group + name, artifact=row['label'], starts=row['starts'],
+                label = re.sub(r'^GuicedEE(?= |$)', 'Guiced', row['label'])
+                grid.append(dict(key=group + name, artifact=label, starts=row['starts'],
                     startup=f"{startup['median']/1000:.3f}",
                     range=f"{startup['minimum']/1000:.3f}–{startup['maximum']/1000:.3f}",
                     warm=f"{row['warm']['p50Ms']:.2f}", peak=f"{row['peakMiB']['median']:.2f}",

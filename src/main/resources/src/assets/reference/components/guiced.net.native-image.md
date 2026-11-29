@@ -36,7 +36,7 @@ Source: [README.md](https://github.com/GuicedEE/DevelopmentSuite/blob/master/Gui
 # Optional native-image support
 
 `guiced.net:native-image` supplies the explicitly enabled `com.guicedee.nativeimage.GuiceNativeFeature`.
-GuicedEE core has no dependency on this module or GraalVM. JVM applications keep ordinary Guice
+Guiced core has no dependency on this module or GraalVM. JVM applications keep ordinary Guice
 construction and interception.
 
 This is a library, so its executable entry point belongs to the consuming application. It uses the
@@ -68,14 +68,14 @@ silently disabled to make compilation succeed. Runtime bytecode generation and a
 classpath discovery are outside this closed-world integration; the initial benchmark uses the
 existing application discovery SPI.
 
-When GuicedEE core is present, the native adapter replaces the runtime scanner entry point
+When Guiced core is present, the native adapter replaces the runtime scanner entry point
 with an SPI-mode check. This removes the unreachable scanning implementation from the image
 and gives an explicit error if a native application's environment requests scanning. It does
 not change JVM discovery, freeze environment settings, or add a core dependency to this library.
 
 The separate [benchmark project](https://github.com/GuicedEE/benchmarks/blob/master/guicedee-native/pom.xml) retains the original
 application JAR, its descriptor and its workload. Its SDK reachability metadata is workload-specific;
-passing that workload does not imply support for every Firebase product or every GuicedEE integration.
+passing that workload does not imply support for every Firebase product or every Guiced integration.
 
 ## Declared API reference
 

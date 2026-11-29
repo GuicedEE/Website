@@ -1,6 +1,6 @@
 # guiced.net:vertx
 
-Guice-first integration layer for Vert.x 5: bootstraps Vert.x from GuicedEE, wires verticles and event bus publishers/consumers, and supplies codecs plus Mutiny helpers.
+Guice-first integration layer for Vert.x 5: bootstraps Vert.x from Guiced, wires verticles and event bus publishers/consumers, and supplies codecs plus Mutiny helpers.
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -142,11 +142,11 @@ Source: [README.md](https://github.com/GuicedEE/Guiced-Vert.x/blob/master/README
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-Guice-first integration layer for **Vert.x 5**. Bootstraps Vert.x from the [GuicedEE](https://github.com/GuicedEE) lifecycle, wires verticles and event-bus endpoints through dependency injection, and supplies codecs and Mutiny-friendly helpers so you can stay inside one DI container while building reactive services.
+Guice-first integration layer for **Vert.x 5**. Bootstraps Vert.x from the [Guiced](https://github.com/GuicedEE) lifecycle, wires verticles and event-bus endpoints through dependency injection, and supplies codecs and Mutiny-friendly helpers so you can stay inside one DI container while building reactive services.
 
 ## ✨ Features
 
-- **Vert.x lifecycle managed by GuicedEE** — `Vertx` is injected everywhere via `VertXModule`
+- **Vert.x lifecycle managed by Guiced** — `Vertx` is injected everywhere via `VertXModule`
 - **Annotation-driven consumers** — `@VertxEventDefinition` + `@VertxEventOptions` with worker threads, instance counts, local-only, and backpressure hints
 - **Injectable publishers** — `@Named` or `@VertxEventDefinition`, returning Vert.x `Future` or Mutiny `Uni`
 - **Optional JSON mapping** — add `json-representation` for SPI-registered Jackson codecs; see [activation and migration](https://github.com/GuicedEE/Client/blob/master/JSON_OPT_IN.md)
@@ -188,7 +188,7 @@ VERTX_EVENT_LOOP_POOL_SIZE=2
 VERTX_WORKER_POOL_SIZE=20
 ```
 
-Resolution uses GuicedEE `Environment`: system properties, process environment, `.env.local`, `.env`, then annotation/framework defaults. With no annotation or override, Vert.x's runtime defaults are retained. Package/type annotations remain supported:
+Resolution uses Guiced `Environment`: system properties, process environment, `.env.local`, `.env`, then annotation/framework defaults. With no annotation or override, Vert.x's runtime defaults are retained. Package/type annotations remain supported:
 
 ```java
 @VertX(workerPoolSize = 32, haEnabled = true)

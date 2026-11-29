@@ -3,7 +3,7 @@
 The site publishes `/llms.txt` as a focused Markdown index, `/llms-full.txt` as
 the complete reference, `/reference/overview.md` as a developer guide, and
 individual documents under `/reference/components/`. The inventory covers all
-127 components in the current GuicedEE Maven release profiles, including 111
+127 components in the current Guiced Maven release profiles, including 111
 JARs with verified JPMS names. It includes library services, application modules,
 Kotlin adapters, representations, native-image support, BOMs and build parents.
 Tooling and related projects are linked separately with their own version scope.
@@ -28,7 +28,7 @@ the Markdown resources require no JavaScript.
 
 `tools/sync-crawler-docs.py` enumerates the `guicedee-boms`, `services`, `guicedee`
 and `guicedee-native` profiles in DevSuite's root POM, recursively expanding child
-modules. The source version comes from the GuicedEE BOM. The snapshot uses
+modules. The source version comes from the Guiced BOM. The snapshot uses
 Git-tracked module guides and production sources from the checkout. Examples,
 tests and build outputs are excluded. `ExtractApi.java` uses
 the JDK compiler parser without resolving dependencies or running application

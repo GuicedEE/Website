@@ -105,12 +105,12 @@ def main():
         assert page.locator('#explore-platform').get_by_role('heading', name='Explore the platform').is_visible()
         assert page.locator('#ai-skills').is_visible()
         assert page.locator('.home-platform-section[open]').count() == 0
-        for anchor, title in [('foundations', 'What makes GuicedEE different'),
+        for anchor, title in [('foundations', 'What makes Guiced different'),
                               ('modular-by-design', 'Ship only what you need')]:
             page.locator(f'#{anchor}').get_by_text(title, exact=True).click()
             page.wait_for_function('id => document.getElementById(id).open', arg=anchor)
         assert page.locator('.home-platform-section[open]').count() == 2
-        page.locator('#foundations').get_by_text('What makes GuicedEE different', exact=True).click()
+        page.locator('#foundations').get_by_text('What makes Guiced different', exact=True).click()
         page.wait_for_function("!document.getElementById('foundations').open")
         assert page.locator('#modular-by-design').evaluate('e => e.open')
         links = explore().locator('.navigation-section > a')

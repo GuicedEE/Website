@@ -1,4 +1,4 @@
-name: Deploy GuicedEE website
+name: Deploy Guiced website
 
 on:
   push:

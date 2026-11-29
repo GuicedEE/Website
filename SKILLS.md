@@ -1,4 +1,4 @@
-# 🧠 GuicedEE Skills Registry
+# 🧠 Guiced Skills Registry
 
 This directory serves as the central index for all **AI Skills** available in this repository. Skills are modular, self-contained packages that provide specialized knowledge, workflows, and tools to AI agents (like Copilot, Cursor, or ChatGPT).
 
@@ -6,8 +6,8 @@ This directory serves as the central index for all **AI Skills** available in th
 
 | Skill | Description | Usage Example |
 |---|---|---|
-| [**guicedee-client**](./skills/guicedee-client/SKILL.md) | GuicedEE client SPI contracts and lifecycle interfaces. | *Use $guicedee-client to implement lifecycle hooks.* |
-| [**guicedee-inject**](./skills/guicedee-inject/SKILL.md) | Bootstrap the GuicedEE runtime (scanning, DI, hooks). | *Use $guicedee-inject to wire up a new application.* |
+| [**guicedee-client**](./skills/guicedee-client/SKILL.md) | Guiced client SPI contracts and lifecycle interfaces. | *Use $guicedee-client to implement lifecycle hooks.* |
+| [**guicedee-inject**](./skills/guicedee-inject/SKILL.md) | Bootstrap the Guiced runtime (scanning, DI, hooks). | *Use $guicedee-inject to wire up a new application.* |
 | [**guicedee-vertx**](./skills/guicedee-vertx/SKILL.md) | Vert.x 5 event-bus messaging integration. | *Use $guicedee-vertx to add event-bus consumers.* |
 | [**guicedee-web**](./skills/guicedee-web/SKILL.md) | Reactive HTTP/HTTPS server bootstrap with Vert.x. | *Use $guicedee-web to configure custom routes.* |
 | [**guicedee-hazelcast**](./skills/guicedee-hazelcast/SKILL.md) | Hazelcast clustering, Vert.x cluster manager, JCache. | *Use $guicedee-hazelcast to add distributed caching.* |

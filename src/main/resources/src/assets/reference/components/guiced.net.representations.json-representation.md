@@ -56,7 +56,7 @@ module com.guicedee.jsonrepresentation {
 
 Source: [README.md](https://github.com/GuicedEE/JsonRepresentation/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE JSON Representation
+# Guiced JSON Representation
 
 [![Maven Central](https://img.shields.io/maven-central/v/guiced.net.representations/json-representation)](https://central.sonatype.com/artifact/guiced.net.representations/json-representation)
 [![Maven Snapshot](https://img.shields.io/nexus/s/com.guicedee.modules.representations/json-representation?server=https%3A%2F%2Foss.sonatype.org&label=Maven%20Snapshot)](https://oss.sonatype.org/content/repositories/snapshots/com/guicedee/modules/representations/json-representation/)
@@ -66,7 +66,7 @@ Source: [README.md](https://github.com/GuicedEE/JsonRepresentation/blob/master/R
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Jackson](https://img.shields.io/badge/Jackson-3.x-green)
 
-Pre-configured [Jackson](https://github.com/FasterXML/jackson) ObjectMapper setup, Guice bindings, and a mixin interface for painless JSON serialization/deserialization across the [GuicedEE](https://github.com/GuicedEE) ecosystem.
+Pre-configured [Jackson](https://github.com/FasterXML/jackson) ObjectMapper setup, Guice bindings, and a mixin interface for painless JSON serialization/deserialization across the [Guiced](https://github.com/GuicedEE) ecosystem.
 
 Provides two ready-to-use `ObjectMapper` instances (standard JSON and JavaScript-friendly), a `LaxJsonModule` with lenient type handling for dates, booleans, and integers, and the `IJsonRepresentation<J>` interface that gives any class one-liner `toJson()` / `fromJson()` methods.
 
@@ -74,7 +74,7 @@ Built on [Jackson Databind](https://github.com/FasterXML/jackson-databind) · JP
 
 ## 📦 Installation
 
-This library is opt-in. GuicedEE core does not depend on Jackson. Adding the library activates its client `IJsonCodec`, Guice mapper bindings and Vert.x `JsonFactory` providers through SPI on both the module path and classpath. No scanning or enable flag is needed. See [activation, alternative providers and migration](https://github.com/GuicedEE/Client/blob/master/JSON_OPT_IN.md).
+This library is opt-in. Guiced core does not depend on Jackson. Adding the library activates its client `IJsonCodec`, Guice mapper bindings and Vert.x `JsonFactory` providers through SPI on both the module path and classpath. No scanning or enable flag is needed. See [activation, alternative providers and migration](https://github.com/GuicedEE/Client/blob/master/JSON_OPT_IN.md).
 
 ```xml
 <dependency>

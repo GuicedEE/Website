@@ -91,7 +91,7 @@ There is also a scanner reconstruction mismatch: [VerticleBuilder.value()](../..
 
 ### 6. Medium: annotation defaults materially change an otherwise unchanged runtime
 
-| Option | Vert.x 5.2.3 default without `@VertX` | GuicedEE annotation default |
+| Option | Vert.x 5.2.3 default without `@VertX` | Guiced annotation default |
 | --- | --- | --- |
 | Event loops | 2 × available processors | 10 |
 | Maximum worker execution | 60 seconds | 10000 minutes |
@@ -102,7 +102,7 @@ There is also a scanner reconstruction mismatch: [VerticleBuilder.value()](../..
 
 Sources: [VertX.java](../../../../vertx/src/main/java/com/guicedee/vertx/spi/VertX.java), upstream source artifact below.
 
-The benchmarks explicitly preserve their former values, but ordinary applications still experience these differences when adding an annotation for one attribute. Decide which are intentional GuicedEE defaults and which need an unset/inherit representation. The website must distinguish upstream defaults, GuicedEE annotation defaults and effective values without an annotation.
+The benchmarks explicitly preserve their former values, but ordinary applications still experience these differences when adding an annotation for one attribute. Decide which are intentional Guiced defaults and which need an unset/inherit representation. The website must distinguish upstream defaults, Guiced annotation defaults and effective values without an annotation.
 
 ### 7. Medium: placeholders are not resolved consistently
 
@@ -151,7 +151,7 @@ The [environment comparison CSV](environment-website.csv) records every extracte
 
 The following website rows also require correction:
 
-- `VERTX_PUBLISH_THROTTLE_MS` and `VERTX_PUBLISH_QUEUE_WARN`, including their per-address variants: no executable readers found in the GuicedEE source search. These cannot be presented as working overrides.
+- `VERTX_PUBLISH_THROTTLE_MS` and `VERTX_PUBLISH_QUEUE_WARN`, including their per-address variants: no executable readers found in the Guiced source search. These cannot be presented as working overrides.
 - `VERTX_AUTH_OAUTH2_DISCOVERY_URL`: no reader found; the provider currently uses site and well-known-provider configuration.
 - `METRICS_PROMETHEUS_PORT`: no dedicated listener is configured.
 - Event batching/resume rows: distinguish reserved metadata from implemented behavior.
@@ -174,7 +174,7 @@ For the newly added `@HttpServerOptions`, document that `http2Enabled/HTTP2_ENAB
 | DeploymentOptions | 9 | 7 |
 | HttpServerOptions | 74 | 12 |
 
-These are declared methods, not a count of inherited methods or nested configuration fields. HTTP enablement, HTTPS ports and body/upload settings are GuicedEE orchestration controls, so not all 20 HTTP annotation fields correspond to setters on the upstream HTTP options class.
+These are declared methods, not a count of inherited methods or nested configuration fields. HTTP enablement, HTTPS ports and body/upload settings are Guiced orchestration controls, so not all 20 HTTP annotation fields correspond to setters on the upstream HTTP options class.
 
 Missing scalar options worth considering include DNS refresh unit and transport enablement, filesystem exact-cache-path selection, HA group, network/reconnect/TLS options for the event bus, and selected HTTP/2/WebSocket limits. Complex objects such as classloaders, factories, arbitrary JSON and runtime callbacks should retain documented SPI/programmatic configuration. Do not turn every upstream method into a scalar environment variable automatically.
 

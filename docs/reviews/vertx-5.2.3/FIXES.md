@@ -10,7 +10,7 @@ historical evidence. Current documentation is in [the generated configuration co
 | gRPC message/protocol settings ignored | Apply maximum message size and remove disabled WEB/WEB_TEXT/TRANSCODING protocols | Live local HTTP/2 echo, oversized message yields RESOURCE_EXHAUSTED, disabled protocols yield HTTP 415 |
 | Daemon flag ignored | Apply `setUseDaemonThread` | Option and discovery probes |
 | Package and environment-only activation | Shared class/package discovery, duplicate rejection, environment-only core groups and default deployments | SPI/scanner class/package probes and duplicate cases |
-| Default drift | Align core duration/flags/pools and filesystem defaults; retain explicit GuicedEE orchestration defaults | Comparison with native 5.2.3 options; generated defaults |
+| Default drift | Align core duration/flags/pools and filesystem defaults; retain explicit Guiced orchestration defaults | Comparison with native 5.2.3 options; generated defaults |
 | Inconsistent placeholders | Auth, Redis and gRPC use the canonical resolver | Placeholder and request-option tests |
 | Bare annotation property names | Normal option key first, then the annotation text as a key in the same source order; missing names remain literal. String-array entries resolve individually | Source-order, literal, empty-value, placeholder, array, connection, metrics and tracing regression checks |
 | Per-event dot-env bypass | Per-address then global lookup through the canonical source resolver | Dot-env, scope and source-precedence tests |
@@ -62,7 +62,7 @@ application classes/dependencies to have been built.
 ## Build and publication boundary
 
 The six framework modules package successfully together. A full benchmark reactor rebuild
-is currently blocked by pre-existing GuicedEE benchmark dependencies on the unavailable
+is currently blocked by pre-existing Guiced benchmark dependencies on the unavailable
 `comparison-quarkus-standard:1.0-SNAPSHOT` artifact. Those POM changes were preserved.
 The smoke checks use existing benchmark application classes and full module paths with
 the rebuilt framework jars; they do not establish a successful full benchmark rebuild.

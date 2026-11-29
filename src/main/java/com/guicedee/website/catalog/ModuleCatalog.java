@@ -24,11 +24,11 @@ public final class ModuleCatalog
         return SERVICES;
     }
 
-    // Static list of GuicedEE modules; avoids IO-based discovery as per requirements
+    // Static list of Guiced modules; avoids IO-based discovery as per requirements
     private static List<ModuleEntry> buildStaticModules()
     {
         List<ModuleEntry> modules = new ArrayList<>();
-        // Known module identifiers under GuicedEE directory
+        // Known module identifiers under Guiced directory
         String[] ids = new String[]{
                 "cdi",
                 "cerial",
@@ -69,21 +69,21 @@ public final class ModuleCatalog
             String description = switch (id)
             {
                 case "cerial" -> "Modular serial port communications in Java. @Named port injection, auto-reconnect, idle monitoring, and health reporting.";
-                case "fault-tolerance" -> "MicroProfile Fault Tolerance for GuicedEE. @Retry, @Timeout, @CircuitBreaker, @Fallback, and @Bulkhead annotations with Guice AOP interceptors.";
-            case "graphql" -> "SPI-driven GraphQL integration for GuicedEE with Vert.x Web GraphQL. HTTP + WebSocket endpoints, GraphiQL IDE, DataLoader support, VertxFutureAdapter and JsonObjectAdapter auto-configured. Optional GraphQL Gateway stitches remote schemas from services in the service registry.";
+                case "fault-tolerance" -> "MicroProfile Fault Tolerance for Guiced. @Retry, @Timeout, @CircuitBreaker, @Fallback, and @Bulkhead annotations with Guice AOP interceptors.";
+            case "graphql" -> "SPI-driven GraphQL integration for Guiced with Vert.x Web GraphQL. HTTP + WebSocket endpoints, GraphiQL IDE, DataLoader support, VertxFutureAdapter and JsonObjectAdapter auto-configured. Optional GraphQL Gateway stitches remote schemas from services in the service registry.";
             case "hazelcast" -> "Intentional Hazelcast clustering and distributed caching. Explicit activation, lifecycle-owned members/clients, JCache and distributed data structures; an incidental dependency starts no cluster.";
-                case "health" -> "MicroProfile Health integration for GuicedEE with Vert.x 5. @Liveness, @Readiness, @Startup health checks with automatic discovery and JSON endpoints.";
-                case "ibmmq" -> "Annotation-driven IBM MQ integration for GuicedEE. @IBMMQConnectionOptions, @IBMMQQueueDefinition, IBMMQConsumer/Publisher with IBM MQ JMS client.";
+                case "health" -> "MicroProfile Health integration for Guiced with Vert.x 5. @Liveness, @Readiness, @Startup health checks with automatic discovery and JSON endpoints.";
+                case "ibmmq" -> "Annotation-driven IBM MQ integration for Guiced. @IBMMQConnectionOptions, @IBMMQQueueDefinition, IBMMQConsumer/Publisher with IBM MQ JMS client.";
                 case "jwt" -> "MicroProfile JWT Auth bridge for Vert.x 5. Maps Vert.x User to JsonWebToken, @Claim injection without @Inject, CallScope-aware context, Keycloak/OIDC support.";
-                case "kafka" -> "Annotation-driven Kafka consumer and producer integration for GuicedEE. @KafkaConnectionOptions, @KafkaTopicDefinition, KafkaTopicConsumer/Publisher with Vert.x Kafka client.";
-                case "mailclient" -> "Email client integration for GuicedEE with Vert.x 5. SMTP mail sending with Guice-managed configuration and templates.";
-                case "metrics" -> "MicroProfile Metrics for GuicedEE with Vert.x 5 Dropwizard Metrics. @Counted, @Timed annotations, Prometheus scrape endpoint, and Graphite reporting.";
-                case "rest-client" -> "Annotation-driven REST client for GuicedEE using Vert.x 5 WebClient. @Endpoint declarations, RestClient injection, and authentication strategies.";
-                case "runtime-autoconfigure" -> "Cloud runtime detection SPI for GuicedEE. Auto-detects Azure Container Apps, AWS ECS/Lambda, GCP Cloud Run, DigitalOcean App Platform, and Kubernetes — provides environment defaults for service discovery, health, and config.";
-            case "service-discovery" -> "Vert.x Service Resolver integration for GuicedEE. Client-side service discovery via Kubernetes endpoints or DNS SRV records with built-in load balancing and pluggable IServiceResolverProvider SPI.";
-            case "service-registry" -> "Named service registry with health-aware resolution for GuicedEE. Declarative @RegisteredService annotations, auto-constructed URLs from cloud DNS, periodic health monitoring, OpenAPI spec merge, GraphQL schema stitching gateway, and environment-filtered service discovery.";
+                case "kafka" -> "Annotation-driven Kafka consumer and producer integration for Guiced. @KafkaConnectionOptions, @KafkaTopicDefinition, KafkaTopicConsumer/Publisher with Vert.x Kafka client.";
+                case "mailclient" -> "Email client integration for Guiced with Vert.x 5. SMTP mail sending with Guice-managed configuration and templates.";
+                case "metrics" -> "MicroProfile Metrics for Guiced with Vert.x 5 Dropwizard Metrics. @Counted, @Timed annotations, Prometheus scrape endpoint, and Graphite reporting.";
+                case "rest-client" -> "Annotation-driven REST client for Guiced using Vert.x 5 WebClient. @Endpoint declarations, RestClient injection, and authentication strategies.";
+                case "runtime-autoconfigure" -> "Cloud runtime detection SPI for Guiced. Auto-detects Azure Container Apps, AWS ECS/Lambda, GCP Cloud Run, DigitalOcean App Platform, and Kubernetes — provides environment defaults for service discovery, health, and config.";
+            case "service-discovery" -> "Vert.x Service Resolver integration for Guiced. Client-side service discovery via Kubernetes endpoints or DNS SRV records with built-in load balancing and pluggable IServiceResolverProvider SPI.";
+            case "service-registry" -> "Named service registry with health-aware resolution for Guiced. Declarative @RegisteredService annotations, auto-constructed URLs from cloud DNS, periodic health monitoring, OpenAPI spec merge, GraphQL schema stitching gateway, and environment-filtered service discovery.";
             case "persistence" -> "Reactive JPA persistence with Hibernate Reactive 4.5 and ORM 7.4 and Vert.x 5 SQL clients, plus MongoDB document storage, Cassandra wide-column storage, and Redis caching via Vert.x clients. Supports PostgreSQL, MySQL, SQL Server, Oracle, DB2, MongoDB, Cassandra, and Redis.";
-                default -> String.format("GuicedEE module %s exposed on the public site.", name);
+                default -> String.format("Guiced module %s exposed on the public site.", name);
             };
             String bootClass = String.format("com.guicedee.%s.Boot", toPascalCase(id));
             boolean representation = id.endsWith("-representation");
@@ -106,7 +106,7 @@ public final class ModuleCatalog
                 .collect(Collectors.toList());
     }
 
-    // Static list of GuicedEE services; avoids IO-based discovery as per requirements
+    // Static list of Guiced services; avoids IO-based discovery as per requirements
     private static List<ServiceDefinition> buildStaticServices()
     {
         String version = "2.7.0-SNAPSHOT";

@@ -166,7 +166,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Import the GuicedEE BOM and add the modules you need. " +
+        var desc = bodyText("Import the Guiced BOM and add the modules you need. " +
                 "Each module is self-contained with its own JPMS descriptor — you build up, never exclude down.", "m");
         desc.setWaColorText("quiet");
         content.add(desc);
@@ -583,7 +583,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         features.setMinColumnSize("14rem");
         features.setGap(PageSize.Small);
         features.add(featureCardHtml("Hibernate Reactive 4.5 and ORM 7.4", "Fully async with " + brandCode("Mutiny") + " " + brandCode("Uni") + "/" + brandCode("Multi") + ".", null));
-        features.add(featureCardHtml("DatabaseModule required", "GuicedEE creates the persistence unit from supplied properties, merged with " + brandCode("persistence.xml") + " if provided.", null));
+        features.add(featureCardHtml("DatabaseModule required", "Guiced creates the persistence unit from supplied properties, merged with " + brandCode("persistence.xml") + " if provided.", null));
         features.add(featureCardHtml("Multi-database", "Multiple " + brandCode("DatabaseModule") + " subclasses with " + brandCode("@Named") + " qualifiers.", null));
         features.add(featureCardHtml("ConnectionBaseInfoFactory", "Use " + brandCode("ConnectionBaseInfoFactory.createConnectionBaseInfo(\"postgresql\")") + " — supports postgresql, mysql, sqlserver, oracle, db2.", null));
         features.add(featureCardHtml("Vert.x pool", "Pre-initialized connection pools on the event loop.", null));
@@ -857,7 +857,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Each GuicedEE module has its own dedicated page with full API documentation, " +
+        var desc = bodyText("Each Guiced module has its own dedicated page with full API documentation, " +
                 "configuration reference, SPI extension points, and code examples.", "m");
         desc.setWaColorText("quiet");
         content.add(desc);

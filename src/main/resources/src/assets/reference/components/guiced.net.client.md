@@ -1,6 +1,6 @@
 # guiced.net:client
 
-GuicedEE Client
+Guiced Client
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -39,65 +39,83 @@ import com.guicedee.client.services.websocket.IWebSocketMessageReceiver;
 import com.guicedee.client.scopes.mutiny.CallScopeUniInterceptor;
 
 /**
- * GuicedEE client module definition, exporting the client API, lifecycle hooks, scopes, and service contracts.
+ * Guiced client module definition, exporting the client API, lifecycle hooks, scopes, and service contracts.
  */
 module com.guicedee.client {
-        requires transitive com.google.guice;
-        requires transitive io.github.classgraph;
+    requires transitive com.google.guice;
+    requires transitive io.github.classgraph;
 
-        //requires transitive jakarta.validation;
+    exports com.guicedee.client;
 
-        exports com.guicedee.client;
-        requires transitive io.vertx.core;
+    requires transitive io.vertx.core;
+    requires transitive org.jspecify;
+    requires static lombok;
+    requires org.apache.commons.lang3;
 
-        requires transitive org.jspecify;
+    // slf4j config
+    requires org.apache.logging.log4j.core;
+    requires org.apache.logging.log4j.layout.template.json;
+    requires org.apache.logging.log4j.jul;
+    requires org.apache.logging.log4j;
+    requires org.apache.logging.log4j.slf4j2.impl;
+    requires java.logging;
 
-        requires static lombok;
+    requires static jakarta.inject;
+    requires io.smallrye.mutiny;
 
-        requires org.apache.commons.lang3;
+    uses IGuiceProvider;
+    uses com.guicedee.client.services.IGuiceDiscovery;
+    uses com.guicedee.client.services.IJsonCodec;
+    uses IOnCallScopeEnter;
+    uses IOnCallScopeExit;
+    uses IWebSocketMessageReceiver;
 
-        //slf4j config
-        requires org.apache.logging.log4j.core;
-        requires org.apache.logging.log4j.layout.template.json;
-        requires org.apache.logging.log4j.jul;
-        requires org.apache.logging.log4j;
-        requires org.apache.logging.log4j.slf4j2.impl;
-        requires java.logging;
-        //requires io.vertx;
+    opens com.guicedee.client.implementations to
+            com.google.guice;
+    opens com.guicedee.client to
+            tools.jackson.databind;
 
-        requires static jakarta.inject;
-        requires io.smallrye.mutiny;
+    exports com.guicedee.client.services;
+    exports com.guicedee.client.implementations;
+    exports com.guicedee.client.annotations;
+    exports com.guicedee.client.utils;
 
-        uses IGuiceProvider;
-        uses com.guicedee.client.services.IGuiceDiscovery;
-        uses com.guicedee.client.services.IJsonCodec;
-        uses IOnCallScopeEnter;
-        uses IOnCallScopeExit;
-        uses IWebSocketMessageReceiver;
+    opens com.guicedee.client.utils to
+            tools.jackson.databind;
 
-        opens com.guicedee.client.implementations to com.google.guice;
-        opens com.guicedee.client to tools.jackson.databind;
-        exports com.guicedee.client.services;
-        exports com.guicedee.client.implementations;
-        exports com.guicedee.client.annotations;
-        exports com.guicedee.client.utils;
-        opens com.guicedee.client.utils to tools.jackson.databind;
-        exports com.guicedee.client.scopes;
-        exports com.guicedee.client.scopes.mutiny;
-        opens com.guicedee.client.scopes to tools.jackson.databind;
-        opens com.guicedee.client.services to com.google.guice;
-        opens com.guicedee.client.annotations to com.google.guice;
-        exports com.guicedee.client.services.websocket;
-        opens com.guicedee.client.services.websocket to tools.jackson.databind, com.google.guice;
-        exports com.guicedee.client.services.lifecycle;
-        opens com.guicedee.client.services.lifecycle to com.google.guice;
-        opens com.guicedee.client.services.config to com.google.guice;
-        exports com.guicedee.client.services.config;
+    exports com.guicedee.client.scopes;
+    exports com.guicedee.client.scopes.mutiny;
 
-        provides IGuicePreStartup with GuicedEEClientStartup;
-        provides IGuicePostStartup with GuicedEEClientPostStartup;
-        provides IGuiceModule with GuicedEEClientModule;
-        provides io.smallrye.mutiny.infrastructure.UniInterceptor with CallScopeUniInterceptor;
+    opens com.guicedee.client.scopes to
+            tools.jackson.databind;
+    opens com.guicedee.client.services to
+            com.google.guice;
+    opens com.guicedee.client.annotations to
+            com.google.guice;
+
+    exports com.guicedee.client.services.websocket;
+
+    opens com.guicedee.client.services.websocket to
+            tools.jackson.databind,
+            com.google.guice;
+
+    exports com.guicedee.client.services.lifecycle;
+
+    opens com.guicedee.client.services.lifecycle to
+            com.google.guice;
+    opens com.guicedee.client.services.config to
+            com.google.guice;
+
+    exports com.guicedee.client.services.config;
+
+    provides IGuicePreStartup with
+            GuicedEEClientStartup;
+    provides IGuicePostStartup with
+            GuicedEEClientPostStartup;
+    provides IGuiceModule with
+            GuicedEEClientModule;
+    provides io.smallrye.mutiny.infrastructure.UniInterceptor with
+            CallScopeUniInterceptor;
 }
 ```
 
@@ -105,7 +123,7 @@ module com.guicedee.client {
 
 Source: [README.md](https://github.com/GuicedEE/Client/blob/master/README.md). Historical version examples retain their original context.
 
-# GuicedEE Inject Client
+# Guiced Inject Client
 
 [![Build](https://github.com/GuicedEE/Client/actions/workflows/build.yml/badge.svg)](https://github.com/GuicedEE/Client/actions/workflows/build.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=GuicedEE_Client&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=GuicedEE_Client)
@@ -117,13 +135,13 @@ Source: [README.md](https://github.com/GuicedEE/Client/blob/master/README.md). H
 ![Guice 7](https://img.shields.io/badge/Guice-7-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5-green)
 
-Dependency injection interfaces, lifecycle hooks, and scoping primitives for the [GuicedEE](https://github.com/GuicedEE) ecosystem.
+Dependency injection interfaces, lifecycle hooks, and scoping primitives for the [Guiced](https://github.com/GuicedEE) ecosystem.
 Built on [Google Guice](https://github.com/google/guice) and fully modularized for JPMS (`com.guicedee.client`).
 
 See [call-scope Uni lifecycle](https://github.com/GuicedEE/Client/blob/master/docs/call-scope-uni-lifecycle.md) for completion,
 reference release, and cancellation ownership.
 
-This library is the **client SPI** — it defines the contracts that all GuicedEE modules program against without pulling in the full runtime.
+This library is the **client SPI** — it defines the contracts that all Guiced modules program against without pulling in the full runtime.
 
 ## 📦 Installation
 
@@ -144,7 +162,7 @@ implementation("guiced.net:client:2.7.0-SNAPSHOT")
 
 ## 🚀 Quick Start
 
-Register your application module for classpath scanning, then let GuicedEE discover everything automatically:
+Register your application module for classpath scanning, then let Guiced discover everything automatically:
 
 ```java
 // Enable your module for classpath scanning
@@ -265,7 +283,7 @@ auditLog.info("User signed in");
 
 ## 🔍 Classpath Scanner Configuration
 
-GuicedEE supports [explicit discovery through `IGuiceDiscovery`](https://github.com/GuicedEE/Client/blob/master/SPI_DISCOVERY.md), with the contract in `client`. Set `GUICEDEE_DISCOVERY_MODE=spi` for adapted core/Vert.x applications with complete registrations. ClassGraph remains the compatibility default for applications using automatic discovery or integrations that still require raw scan metadata.
+Guiced supports [explicit discovery through `IGuiceDiscovery`](https://github.com/GuicedEE/Client/blob/master/SPI_DISCOVERY.md), with the contract in `client`. Set `GUICEDEE_DISCOVERY_MODE=spi` for adapted core/Vert.x applications with complete registrations. ClassGraph remains the compatibility default for applications using automatic discovery or integrations that still require raw scan metadata.
 The scan scope is controlled through a set of SPI interfaces — implement them and register via `ServiceLoader` / JPMS `provides`.
 
 ### Module & JAR filtering

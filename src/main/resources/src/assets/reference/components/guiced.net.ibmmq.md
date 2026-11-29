@@ -1,6 +1,6 @@
 # guiced.net:ibmmq
 
-Provides annotation-driven IBM MQ integration for GuicedEE
+Provides annotation-driven IBM MQ integration for Guiced
 
 - Version line: `2.7.0-SNAPSHOT` (verify publication separately).
 - Packaging: `jar`.
@@ -13,10 +13,14 @@ Provides annotation-driven IBM MQ integration for GuicedEE
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
 - `org.projectlombok:lombok`; scope `compile`.
-- `guiced.net.services:com.ibm.mq.jakarta.client`; scope `compile`.
+- `com.ibm.mq:com.ibm.mq.jakarta.client`; scope `compile`.
+- `guiced.net.services:json`; scope `compile`.
 - `guiced.net:client`; scope `compile`.
 - `guiced.net.representations:json-representation`; scope `compile`.
 - `jakarta.jms:jakarta.jms-api`; scope `compile`.
+- `org.bouncycastle:bcprov-jdk18on`; scope `compile`.
+- `org.bouncycastle:bcpkix-jdk18on`; scope `compile`.
+- `org.bouncycastle:bcutil-jdk18on`; scope `compile`.
 - `guiced.net:inject`; scope `test`.
 - `guiced.net:vertx`; scope `compile`.
 - `org.junit.jupiter:junit-jupiter-api`; scope `test`.
@@ -37,6 +41,10 @@ module com.guicedee.ibmmq {
     exports com.guicedee.ibmmq.implementations;
 
     requires transitive com.ibm.mq.jakarta;
+    requires transitive jakarta.messaging;
+    requires org.json;
+    requires org.bouncycastle.provider;
+    requires org.bouncycastle.pkix;
     requires com.guicedee.vertx;
     requires com.guicedee.client;
     requires static lombok;
@@ -60,7 +68,7 @@ Source: [README.md](https://github.com/GuicedEE/GuicedIBMMQ/blob/master/README.m
 
 # Guiced IBM MQ
 
-Annotation-driven IBM MQ integration for GuicedEE using the IBM MQ JMS client.
+Annotation-driven IBM MQ integration for Guiced using the IBM MQ JMS client.
 
 ## Quick Start
 
@@ -104,6 +112,18 @@ Annotation-driven IBM MQ integration for GuicedEE using the IBM MQ JMS client.
 Every annotation attribute can be overridden at runtime:
 - `IBMMQ_{NORMALIZED_NAME}_{PROPERTY}` — name-specific override
 - `IBMMQ_{PROPERTY}` — global fallback
+
+## IBM MQ client
+
+The integration uses IBM's `com.ibm.mq:com.ibm.mq.jakarta.client` on the JVM module path. The original client JAR is an automatic JPMS module, so run applications that use this integration on a standard JVM. IBM's [MQ program license terms](https://www.ibm.com/docs/en/ibm-mq/10.0.x?topic=information-mq-redistributable-components) apply to the IBM client.
+
+With a broker running, build and launch the example from `GuicedEE/examples/IBMMQ/Basic`.
+
+```sh
+mvn package
+java --module-path 'target/ibmmq-basic-example-2.7.0-SNAPSHOT.jar:target/libs/2.7.0-SNAPSHOT' \
+  --module com.guicedee.examples.ibmmq.basic/com.guicedee.examples.ibmmq.basic.IBMMQExample
+```
 
 ## License
 

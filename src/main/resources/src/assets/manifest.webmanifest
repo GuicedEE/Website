@@ -1,6 +1,6 @@
 {
-  "name": "GuicedEE",
-  "short_name": "GuicedEE",
+  "name": "Guiced",
+  "short_name": "Guiced",
   "description": "Modular Java and Kotlin services with Guice and Vert.x",
   "id": "/home",
   "start_url": "/home",

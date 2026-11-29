@@ -1,5 +1,5 @@
 {
-  "scope": "GuicedEE-owned runtime annotation declarations; external annotation contracts retain their semantics.",
+  "scope": "Guiced-owned runtime annotation declarations; external annotation contracts retain their semantics.",
   "modules": {
     "cdi": 0,
     "cerial": 0,

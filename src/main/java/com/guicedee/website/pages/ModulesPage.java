@@ -131,7 +131,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
 
         content.add(headingText("h1", "xl", "Module Reference"));
 
-        var intro = bodyText("Every GuicedEE module is a standalone JPMS artifact with its own module-info.java. " +
+        var intro = bodyText("Every Guiced module is a standalone JPMS artifact with its own module-info.java. " +
                 "Each page below documents the full API, configuration, SPI extension points, and code examples. " +
                 "Import the BOM, add the modules you need, and build up your runtime.", "l");
         intro.setWaColorText("quiet");
@@ -217,7 +217,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         grid.add(card);
 
         return buildSection("Core modules", "Injection, lifecycle, and scanning",
-                "The foundation that every GuicedEE application is built on.", true, grid);
+                "The foundation that every Guiced application is built on.", true, grid);
     }
 
     private WaStack<?> buildWebModules() {
@@ -428,7 +428,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "service-discovery", "ServiceDiscovery/Basic"));
 
         grid.add(moduleCard("Consul",
-                "HashiCorp Consul integration for GuicedEE. Annotation-driven @ConsulOptions for connection " +
+                "HashiCorp Consul integration for Guiced. Annotation-driven @ConsulOptions for connection " +
                         "configuration, automatic service registration with health checks, " +
                         "deregistration on shutdown, ACL token support, and KV config prefix.",
                 "guiced.net:consul",
@@ -444,7 +444,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         grid.add(moduleCard("Runtime Autoconfigure",
                 "Cloud runtime detection SPI. Auto-detects Azure Container Apps, AWS ECS/Lambda, " +
                         "GCP Cloud Run, DigitalOcean App Platform, and Kubernetes — populates service name, " +
-                        "hostname, port, region, and replica identity for all GuicedEE modules.",
+                        "hostname, port, region, and replica identity for all Guiced modules.",
                 "guiced.net:runtime-autoconfigure",
                 "runtime-autoconfigure"));
 
@@ -465,7 +465,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "cdi", "CDI/Basic"));
 
         return buildSection("Migration & Compatibility", "Bridges for migrating from other DI frameworks",
-                "These modules are not part of the GuicedEE foundation. They exist to assist projects " +
+                "These modules are not part of the Guiced foundation. They exist to assist projects " +
                         "migrating from Jakarta CDI, Spring, or other DI frameworks to the native Guice-first model. " +
                         "New projects should use Guice annotations and APIs directly.", false, grid);
     }
