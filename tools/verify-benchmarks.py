@@ -73,6 +73,14 @@ def main():
                                 return
                             file = Path(urlparse(route.request.url).path).name
                             body = (docs / file).read_text(encoding='utf-8')
+                            if mode == 'published' and file == 'current-performance.json':
+                                # Simulate data published before the branding update.
+                                value = json.loads(body)
+                                for group in value['groups'].values():
+                                    for row in group['variants'].values():
+                                        if row['label'].startswith('Guiced '):
+                                            row['label'] = 'GuicedEE ' + row['label'].removeprefix('Guiced ')
+                                body = json.dumps(value)
                             if mode == 'invalid' and file == 'persistence-performance.json':
                                 value = json.loads(body)
                                 value['variants']['micronaut']['read']['p50Ms'] = -1
@@ -122,10 +130,13 @@ def main():
                             page.screenshot(path=str(args.output / f'{mode}-persistence.png'))
                     build_panel = page.locator('.benchmark-panel').filter(has_text='Build. Run. Keep your flow.')
                     build_rows = build_panel.locator('.build-grid').evaluate('e => e.data')
-                    runtime_rows = page.locator('.runtime-grid').evaluate('e => e.data')
+                    runtime_grid = page.locator('.benchmark-panel').filter(has_text='Keeping pace with the best.').locator('.runtime-grid')
+                    runtime_rows = runtime_grid.evaluate('e => e.data')
                     assert len(build_rows) == len(runtime_rows) == 9
                     assert any('Micronaut' in row['artifact'] for row in build_rows)
                     assert any('Micronaut' in row['artifact'] for row in runtime_rows)
+                    assert all(row['artifact'].startswith('Guiced ') for row in runtime_rows
+                               if row['artifact'].startswith('Guiced'))
                     developer = page.locator('.showcase-navigation wa-button').filter(has_text='Developer')
                     assert developer.inner_text().strip() == 'Developer'
                     developer.click()

@@ -2,7 +2,7 @@
 
 The website-generated Maven project with **Firebase Admin**, **Commercetools SDK** and
 **Native image starter (SPI)** selected compiled to a Linux executable and completed
-GuicedEE/Vert.x startup. No application code was added to the downloaded starter.
+Guiced/Vert.x startup. No application code was added to the downloaded starter.
 
 A subsequent [SDK operation validation](native-sdk-validation.md) added the benchmark
 workload and its native compatibility setup to a separate copy. Both JVM and native
