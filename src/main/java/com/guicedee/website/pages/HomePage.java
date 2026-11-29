@@ -5,6 +5,7 @@ import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.routing.NgRoutable;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
 import com.jwebmp.core.base.html.DivSimple;
+import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.webawesome.components.PageSize;
 import com.jwebmp.webawesome.components.Variant;
 import com.jwebmp.webawesome.components.WaCluster;
@@ -37,6 +38,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
     {
         removeClass("website-content");
         addClass("home-page");
+        addStyle("max-width", "none");
         buildLandingPage();
     }
 
@@ -113,47 +115,51 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
     private void buildLandingPage()
     {
-        // page size handled by WebsitePage base class
-
         var pageLayout = new WaGrid<>();
         pageLayout.addClass("home-page-layout");
         pageLayout.setGap(PageSize.Large);
         getMain().add(pageLayout);
-        var layout = new WaStack<>();
-        layout.addClass("home-page-main");
-        layout.setGap(PageSize.ExtraLarge);
-        pageLayout.add(layout);
+
+        var introduction = new WaStack<>();
+        introduction.addClass("home-page-main");
+        introduction.setGap(PageSize.ExtraLarge);
+        introduction.add(buildPerformanceCarousel());
+        introduction.add(buildThreeLinesPitch());
+        introduction.add(buildIntelliJPluginSection());
+        pageLayout.add(introduction);
+
+        var platform = new WaStack<>();
+        platform.addClass("home-page-platform");
+        platform.setGap(PageSize.ExtraLarge);
+        var explore = sectionHeader(null, "Explore the platform", "Modules, integrations, tooling and deployment");
+        explore.setID("explore-platform");
+        platform.add(explore);
+        platform.add(buildAiSkillsSection());
+
+        var sections = new WaStack<>();
+        sections.setGap(PageSize.Medium);
+        sections.add(buildFoundationSection());
+        sections.add(buildModularBuildSection());
+        sections.add(buildPluginSection());
+        sections.add(buildZeroConfigSection());
+        sections.add(buildCodeShowcaseSection());
+        sections.add(buildRestServicesSection());
+        sections.add(buildSecuritySection());
+        sections.add(buildVertxDeploymentSection());
+        sections.add(buildMicroProfileSection());
+        sections.add(buildJLinkShippingSection());
+        sections.add(buildCloudAwareLoggingSection());
+        sections.add(buildDeveloperSection());
+        platform.add(sections);
+        platform.add(buildCallToActionSection());
+        pageLayout.add(platform);
+
         var widgetWrapper = new DivSimple<>();
         widgetWrapper.setID("jetbrains-plugin-widget");
         widgetWrapper.setTag("aside");
         widgetWrapper.addClass("home-plugin-widget");
         widgetWrapper.addAttribute("aria-label", "IntelliJ Marketplace plugin");
         pageLayout.add(widgetWrapper);
-
-        layout.add(buildPerformanceCarousel());
-        layout.add(buildThreeLinesPitch());
-        layout.add(buildIntelliJPluginSection());
-        var explore = new WaDetails<>();
-        explore.setID("explore-platform");
-        explore.setSummary("Explore the platform — modules, integrations, tooling and deployment");
-        var more = new WaStack<>();
-        more.setGap(PageSize.ExtraLarge);
-        more.add(buildAiSkillsSection());
-        more.add(buildFoundationSection());
-        more.add(buildModularBuildSection());
-        more.add(buildPluginSection());
-        more.add(buildZeroConfigSection());
-        more.add(buildCodeShowcaseSection());
-        more.add(buildRestServicesSection());
-        more.add(buildSecuritySection());
-        more.add(buildVertxDeploymentSection());
-        more.add(buildMicroProfileSection());
-        more.add(buildJLinkShippingSection());
-        more.add(buildCloudAwareLoggingSection());
-        more.add(buildDeveloperSection());
-        explore.add(more);
-        layout.add(explore);
-        layout.add(buildCallToActionSection());
 
         // Module README dialog
         var dialog = new WaDialog<>("module-readme-dialog");
@@ -226,6 +232,27 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         dialog.add(md);
 
         add(dialog);
+    }
+
+    private WaDetails<?> platformSection(String eyebrow, String title, String description,
+                                         IComponentHierarchyBase<?, ?> content)
+    {
+        var section = new WaDetails<>();
+        section.setID(slugify(eyebrow));
+        section.addClass("home-platform-section");
+
+        var summary = sectionHeader(eyebrow, title, null);
+        summary.addAttribute("slot", "summary");
+        section.add(summary);
+
+        var body = new WaStack<>();
+        body.setGap(PageSize.Medium);
+        var descriptionText = bodyText(description, "m");
+        descriptionText.setWaColorText("quiet");
+        body.add(descriptionText);
+        body.add(content);
+        section.add(body);
+        return section;
     }
 
     private WaStack<?> buildPerformanceCarousel()
@@ -786,7 +813,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
     // ── Zero-configuration section ────────────────────
 
-    private WaStack<?> buildZeroConfigSection()
+    private WaDetails<?> buildZeroConfigSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
@@ -842,14 +869,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
 
 
-        return buildSection("Zero-file-based-config philosophy", "No XML. No YAML. No boilerplate.",
+        return platformSection("Zero-file-based-config philosophy", "No XML. No YAML. No boilerplate.",
                 "Configuration lives in your code, not in a file tree. Override anything at deploy time with environment variables. You can of course still use configuration if you desire",
-                false, content);
+                content);
     }
 
     // ── Code showcase ─────────────────────────────────
 
-    private WaStack<?> buildCodeShowcaseSection()
+    private WaDetails<?> buildCodeShowcaseSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
@@ -959,14 +986,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         }"""));
         content.add(telemetryStack);
 
-        return buildSection("See the code", "Real examples, not toy demos",
+        return platformSection("See the code", "Real examples, not toy demos",
                 "Every snippet below runs in production today. Copy, paste, ship.",
-                true, content);
+                content);
     }
 
     // ── REST services deep dive ───────────────────────
 
-    private WaStack<?> buildRestServicesSection()
+    private WaDetails<?> buildRestServicesSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
@@ -1115,14 +1142,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         REST_CORS_ALLOW_CREDENTIALS=true
                         REST_CORS_MAX_AGE=3600"""));
 
-        return buildSection("REST services", "Jakarta REST on Vert.x 5 — zero registration, full power",
+        return platformSection("REST services", "Jakarta REST on Vert.x 5 — zero registration, full power",
                 "Standard @Path annotations, Guice-injected resources, reactive returns, CORS, security, and a typed REST client — all auto-discovered.",
-                false, content);
+                content);
     }
 
     // ── Security section ──────────────────────────────
 
-    private WaStack<?> buildSecuritySection()
+    private WaDetails<?> buildSecuritySection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
@@ -1270,14 +1297,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         # keytool -genkey -alias dev -keyalg RSA -keysize 2048 \\
                         #   -validity 365 -keystore keystore.jks -storepass changeit"""));
 
-        return buildSection("Security", "Standard annotations, pluggable authentication, secrets in env vars",
+        return platformSection("Security", "Standard annotations, pluggable authentication, secrets in env vars",
                 "Jakarta @RolesAllowed, Vert.x auth handlers, @EndpointSecurity for outbound calls, and HTTPS — all without config files.",
-                true, content);
+                content);
     }
 
     // ── Vert.x deployment & configuration ─────────────
 
-    private WaStack<?> buildVertxDeploymentSection()
+    private WaDetails<?> buildVertxDeploymentSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
@@ -1422,14 +1449,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         # Max header/chunk/form size: 65536 bytes
                         # Max form fields: unlimited (-1)"""));
 
-        return buildSection("Vert.x deployment", "HTTP/HTTPS servers, verticles, and SPI extension points",
+        return platformSection("Vert.x deployment", "HTTP/HTTPS servers, verticles, and SPI extension points",
                 "Three SPI hooks to customize the server, per-verticle isolation for API groups, and environment-driven configuration.",
-                false, content);
+                content);
     }
 
     // ── MicroProfile section ──────────────────────────
 
-    private WaStack<?> buildMicroProfileSection()
+    private WaDetails<?> buildMicroProfileSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
@@ -1497,14 +1524,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
 
 
-        return buildSection("MicroProfile native", "Enterprise standards, Guice-powered",
+        return platformSection("MicroProfile native", "Enterprise standards, Guice-powered",
                 "Eclipse MicroProfile specifications implemented through SPI discovery and Guice injection.",
-                false, content);
+                content);
     }
 
     // ── Foundation section ────────────────────────────
 
-    private WaStack<?> buildFoundationSection()
+    private WaDetails<?> buildFoundationSection()
     {
         var grid = new WaGrid<>();
         grid.setMinColumnSize("15rem");
@@ -1548,14 +1575,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         "Your IDE catches every error at compile time.",
                 "Type-safe from editor to production."));
 
-        return buildSection("Foundations", "What makes GuicedEE different",
+        return platformSection("Foundations", "What makes GuicedEE different",
                 "A cohesive platform where Guice DI, Vert.x reactivity, and JPMS modularity work together — not against each other.",
-                true, grid);
+                grid);
     }
 
     // ── Modular build section ─────────────────────────
 
-    private WaStack<?> buildModularBuildSection()
+    private WaDetails<?> buildModularBuildSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
@@ -1627,14 +1654,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
 
 
-        return buildSection("Modular by design", "Ship only what you need",
+        return platformSection("Modular by design", "Ship only what you need",
                 "A composable stack where you build up your runtime — never exclude down from a kitchen-sink starter.",
-                false, content);
+                content);
     }
 
     // ── JLink / Docker shipping section ───────────────
 
-    private WaStack<?> buildJLinkShippingSection()
+    private WaDetails<?> buildJLinkShippingSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
@@ -1802,14 +1829,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         deployNote.setWaColorText("quiet");
         content.add(deployNote);
 
-        return buildSection("Ship as JLink artifacts", "Custom runtimes in minimal Docker containers",
+        return platformSection("Ship as JLink artifacts", "Custom runtimes in minimal Docker containers",
                 "JPMS Level 3 means every module participates in JLink. Build a custom JRE, copy it into a distroless container, and deploy instantly.",
-                true, content);
+                content);
     }
 
     // ── Cloud-aware logging section ───────────────────
 
-    private WaStack<?> buildCloudAwareLoggingSection()
+    private WaDetails<?> buildCloudAwareLoggingSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
@@ -1914,14 +1941,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         note.setWaColorText("quiet");
         content.add(note);
 
-        return buildSection("Cloud-aware logging", "One env var switches to production-ready JSON",
+        return platformSection("Cloud-aware logging", "One env var switches to production-ready JSON",
                 "CLOUD=true — that's it. Every log line becomes structured JSON for your aggregator. Locally, you get colorized output.",
-                false, content);
+                content);
     }
 
     // ── Plugin section ────────────────────────────────
 
-    private WaStack<?> buildPluginSection()
+    private WaDetails<?> buildPluginSection()
     {
         var grid = new WaGrid<>();
         grid.setMinColumnSize("16rem");
@@ -1967,14 +1994,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         content.add(grid);
 
-        return buildSection("Module catalog", "Drop-in capabilities — add a dependency, get a feature",
+        return platformSection("Module catalog", "Drop-in capabilities — add a dependency, get a feature",
                 "Each integration ships as a micro-module with its own module-info.java. Zero side effects.",
-                true, content);
+                content);
     }
 
     // ── Developer section ─────────────────────────────
 
-    private WaStack<?> buildDeveloperSection()
+    private WaDetails<?> buildDeveloperSection()
     {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
@@ -2022,9 +2049,9 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
 
 
-        return buildSection("For developers", "Open source with practical guardrails",
+        return platformSection("For developers", "Open source with practical guardrails",
                 "Clear patterns, comprehensive testing, and transparent code give teams the controls they need.",
-                false, content);
+                content);
     }
 
     // ── Call to action ────────────────────────────────

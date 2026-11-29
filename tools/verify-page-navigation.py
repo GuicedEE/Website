@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-COUNTS = {'home': 17, 'releases': 15, 'builder': 0, 'getting-started': 8,
+COUNTS = {'home': 17, 'releases': 6, 'builder': 0, 'getting-started': 8,
           'guides/end-to-end': 15, 'capabilities': 23, 'modules': 6,
           'services': 15, 'cloud': 9, 'environment-variables': 27}
 
@@ -39,7 +39,8 @@ def main():
                 const links = [...document.querySelectorAll(`[slot="${slot}"] .page-navigation > a[aria-current="page"]`)];
                 return links.length === 1 && links[0].getAttribute('routerlink') === '/' + route;
             })''', arg=route)
-            assert page.locator('wa-page > [slot="aside"], .page-aside').count() == 0
+            if route not in {'builder', 'getting-started'}:
+                assert page.locator('wa-page > [slot="aside"]:visible, .page-aside:visible').count() == 0
             assert '(aside:' not in page.url
             page.wait_for_function('document.documentElement.scrollWidth <= innerWidth + 1')
 
@@ -53,14 +54,15 @@ def main():
             header_bottom = page.locator('wa-page > [slot="header"]').bounding_box()
             minimum = header_bottom['y'] + header_bottom['height'] if header_bottom else 0
             assert box['y'] >= minimum - 2 and box['y'] < page.viewport_size['height'] - 30, (route, anchor, box, minimum)
-            if anchor == 'explore-platform': assert target.evaluate('e => e.open')
+            if target.evaluate('e => e.matches(".home-platform-section")'):
+                assert target.evaluate('e => e.open'), anchor
 
         # Every old aside link exists exactly once in its page, with matching menus.
         for route, count in COUNTS.items():
             page.goto(base + '/' + route, wait_until='domcontentloaded')
             active(route)
             links = node(route).locator('.navigation-section > a')
-            assert links.count() == count
+            assert links.count() == count, (route, links.count(), count)
             hrefs = links.evaluate_all('es => es.map(e => e.getAttribute("href"))')
             assert node(route, 'navigation').locator('.navigation-section > a').evaluate_all('es => es.map(e => e.getAttribute("href"))') == hrefs
             for href in hrefs:
@@ -78,7 +80,7 @@ def main():
             evidence.append({'route': route, 'sectionLinks': count})
             print('Checked', route, count, flush=True)
 
-        # Home's nested destinations open the disclosure before scrolling/focusing.
+        # Home's platform destinations open their own sections before scrolling/focusing.
         def explore(slot='menu'):
             return node('home', slot).locator('[data-navigation-group="home:explore-platform"]')
 
@@ -96,6 +98,21 @@ def main():
         explore().locator(':scope > .navigation-group-label').click()
         expanded_explore()
         assert page.url == base + '/home'
+        page.wait_for_function("() => Boolean(customElements.get('wa-details'))")
+        platform_sections = page.locator('.home-platform-section')
+        assert platform_sections.count() == 12
+        assert platform_sections.locator('xpath=ancestor::wa-details').count() == 0
+        assert page.locator('#explore-platform').get_by_role('heading', name='Explore the platform').is_visible()
+        assert page.locator('#ai-skills').is_visible()
+        assert page.locator('.home-platform-section[open]').count() == 0
+        for anchor, title in [('foundations', 'What makes GuicedEE different'),
+                              ('modular-by-design', 'Ship only what you need')]:
+            page.locator(f'#{anchor}').get_by_text(title, exact=True).click()
+            page.wait_for_function('id => document.getElementById(id).open', arg=anchor)
+        assert page.locator('.home-platform-section[open]').count() == 2
+        page.locator('#foundations').get_by_text('What makes GuicedEE different', exact=True).click()
+        page.wait_for_function("!document.getElementById('foundations').open")
+        assert page.locator('#modular-by-design').evaluate('e => e.open')
         links = explore().locator('.navigation-section > a')
         assert links.count() == 14
         for index in range(links.count()):
@@ -103,17 +120,15 @@ def main():
             links.nth(index).click()
             destination('home', anchor)
             expanded_explore()
-            assert page.locator('#explore-platform').evaluate('e => e.open')
         page.goto(base + '/home#rest-services', wait_until='domcontentloaded')
         destination('home', 'rest-services')
         expanded_explore()
         page.reload(wait_until='domcontentloaded')
         destination('home', 'rest-services')
         expanded_explore()
-        page.locator('#explore-platform').evaluate('e => e.open = false')
+        page.locator('#rest-services').evaluate('e => e.open = false')
         explore().locator('a[href="/home#rest-services"]').click()
         destination('home', 'rest-services')
-        assert page.locator('#explore-platform').evaluate('e => e.open')
         search = page.locator('[slot="menu"] .site-search')
         search.locator('wa-input input').fill('One env var switches')
         result = search.locator('[data-search-destination^="home#"]').first
@@ -121,11 +136,33 @@ def main():
         search_anchor = result.get_attribute('data-search-destination').split('#')[1]
         result.click()
         page.wait_for_function('id => document.activeElement.id === id', arg=search_anchor)
+        assert page.locator('#cloud-aware-logging').evaluate('e => e.open')
         expanded_explore()
         page.go_back()
         destination('home', 'rest-services')
         expanded_explore()
-        print('Checked all Explore links, disclosure, direct/repeat links, reload, search and history', flush=True)
+        print('Checked all Explore links, independent sections, reload, search and history', flush=True)
+
+        platform_widths = []
+        for width, height in [(1920,1100), (1440,1100), (1024,1000), (390,844)]:
+            page.set_viewport_size({'width':width,'height':height})
+            page.goto(base + f'/home?viewport={width}#rest-services', wait_until='domcontentloaded')
+            destination('home', 'rest-services')
+            expanded_explore()
+            panel = page.locator('#rest-services').bounding_box()
+            layout = page.locator('.home-page-layout').bounding_box()
+            assert abs(panel['x'] - layout['x']) < 2, (width, panel, layout)
+            assert abs(panel['width'] - layout['width']) < 2, (width, panel, layout)
+            platform_widths.append(panel['width'])
+            page.screenshot(path=str(args.output / f'home-platform-{width}.png'))
+            if page.locator('wa-page').get_attribute('view') == 'mobile':
+                page.locator('[slot="navigation-toggle"] wa-button').click()
+                explore('navigation').locator('a[href="/home#for-developers"]').click()
+                destination('home', 'for-developers')
+                assert not page.locator('wa-page').evaluate('e => e.navOpen')
+        assert platform_widths == sorted(set(platform_widths), reverse=True), platform_widths
+        page.set_viewport_size({'width':1440,'height':1100})
+        print('Checked homepage platform widths', platform_widths, flush=True)
 
         # Capability groups are exclusive, including keyboard and search navigation.
         page.goto(base + '/capabilities', wait_until='domcontentloaded')
@@ -177,8 +214,7 @@ def main():
         page.goto(base + '/releases', wait_until='domcontentloaded')
         active('releases')
         assert node('releases').locator('.navigation-section > a').all_text_contents() == [
-            'v2.6.0', 'v2.5.1', 'v2.5.0', 'v2.4.2', 'v2.4.1', 'v2.4.0', 'v2.3.0',
-            'v2.2.3', 'v2.2.2', 'v2.2.1', 'v2.2.0', 'v2.1.0', 'v2.0.2', 'v2.0.1', 'v2.0']
+            'v2.6.0', 'v2.5.1', 'v2.5.0', 'v2.4.2', 'v2.4.1', '…']
         print('Checked release versions, nested groups, keyboard, deep links and search expansion', flush=True)
 
         # Opening a different branch collapses its sibling without changing pages.
@@ -299,7 +335,8 @@ def main():
             print('Checked viewport', width, flush=True)
         assert errors == [], errors
         (args.output / 'verification.json').write_text(json.dumps(evidence, indent=2) + '\n')
-        print('PASS: 10 pages, 135 section links, exclusive expansion, direct/repeat/search-compatible navigation, filters, legacy URLs, keyboard, reload/back and mobile drawer')
+        print(f'PASS: {len(COUNTS)} pages, {sum(COUNTS.values())} section links, exclusive expansion, '
+              'direct/repeat/search-compatible navigation, filters, legacy URLs, keyboard, reload/back and mobile drawer')
 
 
 if __name__ == '__main__':

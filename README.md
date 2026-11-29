@@ -32,8 +32,9 @@ section links within five groups: Core & configuration, Web & security, Data &
 messaging, Cloud & deployment, and Observability & resilience. Only one group
 stays open; section links, search and browser history reveal the matching group.
 Home's Explore the platform branch includes an Overview link and all 13 platform
-sections. Its links open the disclosure and reveal the selected section below
-the fixed header, including when arriving from a bookmark or search result.
+sections. From Foundations onward, each section opens independently and uses
+the full width of the main content area. Menu links, bookmarks, and search
+results still reveal their destinations below the fixed header.
 The 2.6.0 release highlights now include the public benchmark suite, developer
 builds, native runtime and reactive persistence results. Measurements are dated
 15–16 November 2026 and link to the retained benchmark revision `f5770f2`.

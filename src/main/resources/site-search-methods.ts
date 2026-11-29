@@ -110,7 +110,17 @@ async revealSearchFragment(url: string) {
     }
     if (!target || token !== this.searchRevealToken) return;
     await customElements.whenDefined('wa-page');
-    await (this.document.querySelector('wa-page') as any)?.updateComplete;
+    const shell = this.document.querySelector('wa-page') as any;
+    await shell?.updateComplete;
+    if (token !== this.searchRevealToken) return;
+    const drawer = shell?.shadowRoot?.querySelector('wa-drawer');
+    if (drawer?.shadowRoot?.querySelector('dialog')?.open) {
+        // Let the drawer restore focus before opening and focusing the destination.
+        await new Promise<void>(resolve => {
+            drawer.addEventListener('wa-after-hide', () => setTimeout(resolve, 0), {once: true});
+            shell.navOpen = false;
+        });
+    }
     if (token !== this.searchRevealToken) return;
     await this.revealNavigationGroup(route, target);
     if (token !== this.searchRevealToken) return;
@@ -156,7 +166,6 @@ async revealSearchFragment(url: string) {
     await nextFrame();
     // On first load WaPage's ResizeObserver may not have published the header
     // height yet. Wait for that value, so direct links clear the fixed header.
-    const shell = this.document.querySelector('wa-page') as HTMLElement | null;
     const header = shell?.querySelector(':scope > [slot="header"]');
     for (let attempt = 0; shell && header && attempt < 90; attempt++) {
         if (token !== this.searchRevealToken) return;
@@ -175,15 +184,6 @@ async revealSearchFragment(url: string) {
         if (token !== this.searchRevealToken) return;
         // Carousel accessibility follows its intersection/scroll-end observers.
         await nextFrame();
-    }
-    const drawer = shell?.shadowRoot?.querySelector('wa-drawer');
-    if (drawer?.shadowRoot?.querySelector('dialog')?.open) {
-        // A modal drawer blocks page focus while closing and restores its trigger
-        // afterwards. Focus the section after that restoration, only when needed.
-        await new Promise<void>(resolve => {
-            drawer.addEventListener('wa-after-hide', () => setTimeout(resolve, 0), {once: true});
-            (shell as any).navOpen = false;
-        });
     }
     if (token !== this.searchRevealToken || !target.isConnected) return;
     if (!navigationSection) target.classList.add('site-search-target');

@@ -244,11 +244,15 @@ wa-icon.icon-shrink {
 .architecture-comparison { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 1000px) { .architecture-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .home-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.home-page-main { min-width: 0; }
+.home-page-main, .home-page-platform { min-width: 0; }
+.home-page-platform { grid-column: 1 / -1; }
 .home-plugin-widget { min-width: 0; display: flex; justify-content: center; }
+.home-platform-section { min-width: 0; --spacing: clamp(.85rem, 2vw, 1.5rem); }
+.home-platform-section > [slot="summary"] { min-width: 0; gap: var(--wa-space-2xs); }
+.home-platform-section > [slot="summary"] h2 { margin: 0; }
 @media (min-width: 1250px) {
     .home-page-layout { grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem); }
-    .home-plugin-widget { position: sticky; top: 5rem; }
+    .home-plugin-widget { grid-column: 2; grid-row: 1; position: sticky; top: 5rem; }
 }
 .back-to-top { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 90; }
 .back-to-top[hidden] { display: none; }
