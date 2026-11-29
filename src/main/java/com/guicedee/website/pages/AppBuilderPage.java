@@ -35,23 +35,21 @@ import java.util.List;
 @NgComponentReference(App.class)
 @TsDependency(value = "jszip", version = "^3.10.1")
 @NgImportReference(value = "JSZip", reference = "jszip", wrapValueInBraces = false)
-public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgComponent<AppBuilderPage>
-{
-    public AppBuilderPage()
-    {
+public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgComponent<AppBuilderPage> {
+    public AppBuilderPage() {
         renderBuilder();
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         var f = new ArrayList<>(super.fields());
         f.add("groupId = 'com.example';");
         f.add("artifactId = 'my-service';");
         f.add("version = '1.0.0-SNAPSHOT';");
         f.add("packageName = 'com.example.myservice';");
         f.add("selectedModules: string[] = [];");
-        f.add("filePreviewOpen = false; nativeInfoOpen = false; previewFiles: Array<{path: string, name: string, depth: number, directory: boolean}> = []; previewSelected = ''; previewContent = ''; private previewZip: any;");
+        f.add(
+                "filePreviewOpen = false; nativeInfoOpen = false; previewFiles: Array<{path: string, name: string, depth: number, directory: boolean}> = []; previewSelected = ''; previewContent = ''; private previewZip: any;");
         f.add("private previewAsideCleanup?: () => void;");
         f.add("""
                 moduleMap: Record<string, {groupId: string, artifactId: string, moduleName: string}> = {
@@ -103,7 +101,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                     'Runtime Autoconfigure': {groupId: 'guiced.net', artifactId: 'runtime-autoconfigure', moduleName: 'com.guicedee.runtime.autoconfigure'},
                     'TestContainers': {groupId: 'guiced.net.services', artifactId: 'testcontainers', moduleName: 'org.testcontainers'}
                 };
-                
+
                 """);
         f.addAll(NativeBuilderSupport.fields());
         f.addAll(KotlinBuilderSupport.fields());
@@ -111,8 +109,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         var m = new ArrayList<>(super.methods());
         m.add(NativeBuilderSupport.methods());
         m.add(KotlinBuilderSupport.methods());
@@ -213,7 +210,8 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
                     </build>
                 </project>`;
                 }
-                """.replace("@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.indent(4).stripTrailing()));
+                """.replace(
+                "@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.indent(4).stripTrailing()));
         m.add("""
                 getRawGradle(): string {
                     const deps = this.getSelectedDeps();
@@ -477,8 +475,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
         return m;
     }
 
-    private void renderBuilder()
-    {
+    private void renderBuilder() {
         var layout = new WaGrid<>();
         layout.addClass("builder-page-layout");
         layout.setGap(PageSize.Large);
@@ -497,8 +494,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
     }
 
     @Override
-    public List<String> afterViewInit()
-    {
+    public List<String> afterViewInit() {
         var lifecycle = new ArrayList<>(super.afterViewInit());
         lifecycle.add("""
                 (() => {
@@ -525,8 +521,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
     }
 
     @Override
-    public List<String> onDestroy()
-    {
+    public List<String> onDestroy() {
         var lifecycle = new ArrayList<>(super.onDestroy());
         lifecycle.add("this.previewAsideCleanup?.();");
         return lifecycle;
@@ -534,8 +529,7 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
 
     // ── Metadata ─────────────────────────────────────
 
-    private WaStack<?> buildMetadataSection()
-    {
+    private WaStack<?> buildMetadataSection() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -582,18 +576,22 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
         runtime.add(new WaSelectOption<>().setValue("native").setText("Native image starter (SPI)"));
         metadataGrid.add(runtime);
         content.add(metadataGrid);
-        content.add(bodyText("Native image adds SPI discovery, reflection registration and a GraalVM build guide. " +
-                "JVM builds remain available; selected integrations may need additional native metadata.", "s"));
+        content.add(bodyText(
+                "Native image adds SPI discovery, reflection registration and a GraalVM build guide. "
+                        + "JVM builds remain available; selected integrations may need additional native metadata.",
+                "s"));
 
-        return buildSection("Configure", "Project metadata",
+        return buildSection(
+                "Configure",
+                "Project metadata",
                 "Maven/Gradle coordinates and base package for your generated project.",
-                true, content);
+                true,
+                content);
     }
 
     // ── Module selection + Preview ────────────────────
 
-    private WaStack<?> buildModuleSelectionSection()
-    {
+    private WaStack<?> buildModuleSelectionSection() {
         var content = new WaStack<>();
         content.addClass("builder-selection");
         content.setGap(PageSize.Medium);
@@ -689,17 +687,16 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
 
         modulesColumn.add(groups);
         var clusteringNote = new NgIf("isClustered()");
-        clusteringNote.add(bodyText("Vert.x clustering adds Hazelcast TCP membership and event-bus configuration. " +
-                "The generated project includes two-node and single-instance environment examples.", "s"));
+        clusteringNote.add(bodyText(
+                "Vert.x clustering adds Hazelcast TCP membership and event-bus configuration. "
+                        + "The generated project includes two-node and single-instance environment examples.",
+                "s"));
         modulesColumn.add(clusteringNote);
         content.add(modulesColumn);
-        return buildSection("Select", "Modules",
-                "Choose the modules for your generated project.",
-                false, content);
+        return buildSection("Select", "Modules", "Choose the modules for your generated project.", false, content);
     }
 
-    private WaStack<?> buildPreview()
-    {
+    private WaStack<?> buildPreview() {
         // ── Project preview ──
         var previewColumn = new WaStack<>();
         previewColumn.addClass("builder-preview");
@@ -801,14 +798,11 @@ public class AppBuilderPage extends WebsitePage<AppBuilderPage> implements INgCo
         return previewColumn;
     }
 
-
-    private WaDetails<?> moduleGroup(String label)
-    {
+    private WaDetails<?> moduleGroup(String label) {
         return new WaDetails<>().setSummary(label);
     }
 
-    private WaCheckbox<?> moduleCheckbox(String label)
-    {
+    private WaCheckbox<?> moduleCheckbox(String label) {
         var checkbox = new WaCheckbox<>();
         checkbox.setText(label);
         checkbox.addAttribute("[checked]", "selectedModules.includes('" + label + "')");

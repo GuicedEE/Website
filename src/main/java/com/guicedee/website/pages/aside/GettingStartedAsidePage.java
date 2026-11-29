@@ -8,6 +8,9 @@ import com.jwebmp.core.base.html.DivSimple;
 /** Compatibility route for old aside URLs; WebsiteBoot removes the named outlet. */
 @NgComponent("guicedee-getting-started-aside")
 @NgRoutable(path = "getting-started", outlet = "aside")
-public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage> implements INgComponent<GettingStartedAsidePage> {
-    public GettingStartedAsidePage() { setTag("ng-container"); }
+public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage>
+        implements INgComponent<GettingStartedAsidePage> {
+    public GettingStartedAsidePage() {
+        setTag("ng-container");
+    }
 }

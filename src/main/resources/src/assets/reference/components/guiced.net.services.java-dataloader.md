@@ -21,7 +21,6 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 module org.dataloader {
     requires transitive org.reactivestreams;
-
     requires static org.jspecify;
 
     exports org.dataloader;

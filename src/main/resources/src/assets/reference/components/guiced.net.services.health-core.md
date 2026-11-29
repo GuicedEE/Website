@@ -20,7 +20,6 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 
 ```java
 module com.guicedee.modules.services.health {
-
     requires java.logging;
 
     exports org.eclipse.microprofile.health;

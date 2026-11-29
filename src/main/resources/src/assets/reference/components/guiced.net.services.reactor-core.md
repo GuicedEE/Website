@@ -40,11 +40,11 @@ module reactor.core {
     exports reactor.util.retry;
     exports reactor.util.repeat;
 
-    // NOTE: the jar ships META-INF/services for io.micrometer.context.ContextAccessor and
-    // reactor.blockhound.integration.BlockHoundIntegration. Neither interface is on the
-    // module path here (both are optional integrations), so no `provides` clauses are
-    // declared - a `provides` naming an unresolvable service type would not compile.
-    // The service files remain inside the jar for classpath use.
+// NOTE: the jar ships META-INF/services for io.micrometer.context.ContextAccessor and
+// reactor.blockhound.integration.BlockHoundIntegration. Neither interface is on the
+// module path here (both are optional integrations), so no `provides` clauses are
+// declared - a `provides` naming an unresolvable service type would not compile.
+// The service files remain inside the jar for classpath use.
 }
 ```
 

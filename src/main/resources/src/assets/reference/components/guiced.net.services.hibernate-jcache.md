@@ -26,12 +26,13 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 module org.hibernate.orm.jcache {
     requires transitive org.hibernate.orm.core;
-
     requires transitive cache.api;
 
-    opens org.hibernate.cache.jcache.internal to org.hibernate.orm.core;
+    opens org.hibernate.cache.jcache.internal to
+            org.hibernate.orm.core;
 
-    provides org.hibernate.boot.registry.selector.StrategyRegistrationProvider with org.hibernate.cache.jcache.internal.StrategyRegistrationProviderImpl;
+    provides org.hibernate.boot.registry.selector.StrategyRegistrationProvider with
+            org.hibernate.cache.jcache.internal.StrategyRegistrationProviderImpl;
 }
 ```
 

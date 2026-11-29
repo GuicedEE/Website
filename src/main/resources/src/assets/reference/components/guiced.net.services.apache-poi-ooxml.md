@@ -38,21 +38,20 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 open module org.apache.poi.ooxml {
     requires org.apache.poi.poi;
     requires org.apache.xmlbeans;
-    //requires poi.ooxml.schemas;
+    // requires poi.ooxml.schemas;
     requires org.apache.commons.collections4;
     requires org.apache.commons.codec;
     requires org.apache.commons.math3;
-    //requires SparseBitSet;
+    // requires SparseBitSet;
     requires org.slf4j;
     requires java.logging;
     requires java.desktop;
     requires static java.security.jgss;
     requires static java.xml.crypto;
     requires static org.bouncycastle.provider;
-    requires static  org.bouncycastle.pkix;
+    requires static org.bouncycastle.pkix;
     requires org.apache.commons.io;
     requires static org.apache.logging.log4j.core;
-
     requires org.apache.commons.compress;
 
     exports org.apache.poi.xwpf.extractor;
@@ -99,10 +98,9 @@ open module org.apache.poi.ooxml {
     exports org.apache.poi.poifs.crypt.dsig.facets;
     exports org.apache.poi.poifs.crypt.dsig.services;
     exports org.apache.poi.poifs.crypt.temp;
-
     exports org.apache.poi.schemas.ooxml.system.ooxml;
 
-/*    exports org.apache.poi.xwpf.converter.pdf;
+    /*    exports org.apache.poi.xwpf.converter.pdf;
     exports org.apache.poi.xwpf.converter.pdf.internal;
     exports org.apache.poi.xwpf.converter.pdf.internal.elements;
     exports org.apache.poi.xwpf.converter.core;
@@ -122,12 +120,10 @@ open module org.apache.poi.ooxml {
     exports org.apache.poi.xwpf.converter.core.styles.table.cell;
     exports org.apache.poi.xwpf.converter.core.utils;*/
 
-
-
     /*opens org.apache.poi.openxml4j.opc to
-            org.apache.poi.poi;*/
+    org.apache.poi.poi;*/
 
-//  opens org.apache.poi.schemas.ooxml.system.ooxml;
+    //  opens org.apache.poi.schemas.ooxml.system.ooxml;
 
     provides org.apache.poi.extractor.ExtractorProvider with
             org.apache.poi.ooxml.extractor.POIXMLExtractorFactory;

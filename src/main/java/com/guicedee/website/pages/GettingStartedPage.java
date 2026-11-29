@@ -29,25 +29,22 @@ import com.jwebmp.webawesome.components.dialog.WaDialog;
 @NgRoutable(path = "getting-started")
 @NgImportReference(value = "inject", reference = "@angular/core")
 @NgComponentReference(App.class)
-public class GettingStartedPage extends WebsitePage<GettingStartedPage> implements INgComponent<GettingStartedPage>
-{
-    public GettingStartedPage()
-    {
+public class GettingStartedPage extends WebsitePage<GettingStartedPage> implements INgComponent<GettingStartedPage> {
+    public GettingStartedPage() {
         buildGettingStartedPage();
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         var fields = new ArrayList<>(super.fields());
         fields.add("private marketplaceAsideCleanup?: () => void;");
-        fields.add("helloDialogOpen = false; helloSelected = ''; helloContent = ''; helloFiles: Array<{name: string; path: string; depth: number; directory: boolean; content: string}> = [];");
+        fields.add(
+                "helloDialogOpen = false; helloSelected = ''; helloContent = ''; helloFiles: Array<{name: string; path: string; depth: number; directory: boolean; content: string}> = [];");
         return fields;
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         var methods = new ArrayList<>(super.methods());
         methods.add("""
                 openHelloExample() {
@@ -79,8 +76,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
     }
 
     @Override
-    public List<String> afterViewInit()
-    {
+    public List<String> afterViewInit() {
         var a = new ArrayList<>(super.afterViewInit());
         a.add("""
                 (() => {
@@ -110,15 +106,13 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
     }
 
     @Override
-    public List<String> onDestroy()
-    {
+    public List<String> onDestroy() {
         var lifecycle = new ArrayList<>(super.onDestroy());
         lifecycle.add("this.marketplaceAsideCleanup?.();");
         return lifecycle;
     }
 
-    private void buildGettingStartedPage()
-    {
+    private void buildGettingStartedPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -138,16 +132,17 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
     // ── Intro ─────────────────────────────────────────
 
-    private WaCard<?> buildIntro()
-    {
+    private WaCard<?> buildIntro() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(headingText("h1", "xl", "Hello World with Guiced"));
 
-        var intro = bodyText("Get a reactive REST endpoint running in under 5 minutes. " +
-                "The quickest way is to use the IntelliJ plugin — or follow the manual steps below. " +
-                "Either way: one endpoint, zero XML, zero configuration files. Just Java.", "l");
+        var intro = bodyText(
+                "Get a reactive REST endpoint running in under 5 minutes. "
+                        + "The quickest way is to use the IntelliJ plugin — or follow the manual steps below. "
+                        + "Either way: one endpoint, zero XML, zero configuration files. Just Java.",
+                "l");
         intro.setWaColorText("quiet");
         content.add(intro);
 
@@ -170,8 +165,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         return card;
     }
 
-    private WaDialog<?> buildHelloDialog()
-    {
+    private WaDialog<?> buildHelloDialog() {
         var dialog = new WaDialog<>("hello-world-files-dialog");
         dialog.setLabel("Hello World project files");
         dialog.setLightDismiss(true);
@@ -215,16 +209,16 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
     // ── Quickest Start: IntelliJ Plugin ─────────────────
 
-    private WaStack<?> buildQuickestStart()
-    {
+    private WaStack<?> buildQuickestStart() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-
-        var desc = bodyTextHtml("The fastest way to get a Guiced project running is to install the " +
-                brandCode("Guiced") + " IntelliJ IDEA plugin. It creates a fully configured project — " +
-                brandCode("pom.xml") + ", " + brandCode("module-info.java") + ", bootstrap class, and REST endpoint — " +
-                "in a single wizard. No manual setup required.", "m");
+        var desc = bodyTextHtml(
+                "The fastest way to get a Guiced project running is to install the " + brandCode("Guiced")
+                        + " IntelliJ IDEA plugin. It creates a fully configured project — " + brandCode("pom.xml")
+                        + ", " + brandCode("module-info.java") + ", bootstrap class, and REST endpoint — "
+                        + "in a single wizard. No manual setup required.",
+                "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
@@ -242,20 +236,23 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
 
-        grid.add(featureCardHtml("1. Install the plugin",
-                "Open <strong>Settings → Plugins → Marketplace</strong> and search for " + brandCode("Guiced") +
-                        ", or install directly from the <a href=\"https://plugins.jetbrains.com/plugin/com.guicedee.intellij.GEEIntelliJPlugin\" " +
-                        "target=\"_blank\" style=\"color:var(--wa-color-brand)\">JetBrains Marketplace</a>.",
+        grid.add(featureCardHtml(
+                "1. Install the plugin",
+                "Open <strong>Settings → Plugins → Marketplace</strong> and search for " + brandCode("Guiced")
+                        + ", or install directly from the <a href=\"https://plugins.jetbrains.com/plugin/com.guicedee.intellij.GEEIntelliJPlugin\" "
+                        + "target=\"_blank\" style=\"color:var(--wa-color-brand)\">JetBrains Marketplace</a>.",
                 null));
 
-        grid.add(featureCard("2. New Project → Guiced",
-                "Use File → New Project and select the Guiced template. " +
-                        "Pick your modules (REST, Persistence, WebSockets, etc.) and the wizard generates everything.",
+        grid.add(featureCard(
+                "2. New Project → Guiced",
+                "Use File → New Project and select the Guiced template. "
+                        + "Pick your modules (REST, Persistence, WebSockets, etc.) and the wizard generates everything.",
                 null));
 
-        grid.add(featureCard("3. Run",
-                "Click the green play button next to your Boot class. " +
-                        "Your REST endpoints are live at localhost:8080.",
+        grid.add(featureCard(
+                "3. Run",
+                "Click the green play button next to your Boot class. "
+                        + "Your REST endpoints are live at localhost:8080.",
                 null));
 
         content.add(grid);
@@ -267,14 +264,17 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         tags.add(buildTag("IntelliJ 2025+", Variant.Neutral));
         content.add(tags);
 
-        return buildSection("Quickest Start", "IntelliJ Plugin",
-                "30 seconds to a running project — zero manual setup.", true, content);
+        return buildSection(
+                "Quickest Start",
+                "IntelliJ Plugin",
+                "30 seconds to a running project — zero manual setup.",
+                true,
+                content);
     }
 
     // ── Prerequisites ─────────────────────────────────
 
-    private WaStack<?> buildPrerequisites()
-    {
+    private WaStack<?> buildPrerequisites() {
         var content = new WaStack<>();
         content.setGap(PageSize.Small);
 
@@ -285,7 +285,8 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         mavenGrid.setMinColumnSize("14rem");
         mavenGrid.setGap(PageSize.Small);
         mavenGrid.add(featureCard("JDK 25+", "Download from adoptium.net or use SDKMAN.", "Required"));
-        mavenGrid.add(buildToolCard("Maven 3.9+ / 4+", "Any modern Maven version works. Guiced itself is built with Maven 4.", true));
+        mavenGrid.add(buildToolCard(
+                "Maven 3.9+ / 4+", "Any modern Maven version works. Guiced itself is built with Maven 4.", true));
         mavenGrid.add(featureCard("Your IDE", "IntelliJ IDEA, VS Code, or Eclipse — all work.", "Recommended"));
         mavenPrereqs.add(mavenGrid);
         content.add(mavenPrereqs);
@@ -302,12 +303,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         gradlePrereqs.add(gradleGrid);
         content.add(gradlePrereqs);
 
-        return buildSection("Prerequisites", "What you need",
-                "Guiced targets the latest Java and tooling.", false, content);
+        return buildSection(
+                "Prerequisites", "What you need", "Guiced targets the latest Java and tooling.", false, content);
     }
 
-    private WaCard<?> buildToolCard(String title, String description, boolean switchToGradle)
-    {
+    private WaCard<?> buildToolCard(String title, String description, boolean switchToGradle) {
         var card = featureCard(title, description, null);
         var footer = new DivSimple<>();
         footer.addAttribute("slot", "footer");
@@ -326,16 +326,18 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
     // ── Step 1: Create the project ────────────────────
 
-    private WaStack<?> buildStep1Project()
-    {
+    private WaStack<?> buildStep1Project() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Start with the Guiced BOM and REST module. The build file includes the public Guiced repositories.", "m");
+        var desc = bodyText(
+                "Start with the Guiced BOM and REST module. The build file includes the public Guiced repositories.",
+                "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(mavenGradleCodeBlock("Project build file",
+        content.add(mavenGradleCodeBlock(
+                "Project build file",
                 """
                         <?xml version="1.0" encoding="UTF-8"?>
                         <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -343,11 +345,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                                  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
                                  http://maven.apache.org/xsd/maven-4.0.0.xsd">
                             <modelVersion>4.0.0</modelVersion>
-                        
+
                             <groupId>com.example</groupId>
                             <artifactId>hello-guicedee</artifactId>
                             <version>1.0.0-SNAPSHOT</version>
-                        
+
                             <properties>
                                 <maven.compiler.release>25</maven.compiler.release>
                                 <guiced.version>2.7.0-SNAPSHOT</guiced.version>
@@ -366,20 +368,22 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                                     </dependency>
                                 </dependencies>
                             </dependencyManagement>
-                        
+
                             <dependencies>
                                 <dependency>
                                     <groupId>guiced.net</groupId>
                                     <artifactId>rest</artifactId>
                                 </dependency>
                             </dependencies>
-                        </project>""".replace("@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.indent(4).stripTrailing()),
+                        </project>""".replace(
+                                "@MAVEN_REPOSITORIES@",
+                                ProjectRepositories.MAVEN.indent(4).stripTrailing()),
                 """
                         // build.gradle.kts
                         plugins {
                             java
                         }
-                        
+
                         group = "com.example"
                         version = "1.0.0-SNAPSHOT"
 
@@ -390,7 +394,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                                 languageVersion.set(JavaLanguageVersion.of(25))
                             }
                         }
-                        
+
                         dependencies {
                             implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
                             implementation("guiced.net:rest")
@@ -403,61 +407,67 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         tasks.register<Copy>("copyRuntimeDependencies") {
                             from(configurations.runtimeClasspath)
                             into(layout.buildDirectory.dir("runtime-libs"))
-                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()), "kotlin"));
+                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()),
+                "kotlin"));
 
         var tip = new WaDetails<>();
         tip.setSummary("Why just one dependency?");
-        tip.add("The rest module transitively brings in inject (" + brandCode("Guice") + " + " + brandCode("ClassGraph") + ") and web (" + brandCode("Vert.x") + " HTTP server). " +
-                "The BOM aligns all versions. You only declare what you directly use.");
+        tip.add("The rest module transitively brings in inject (" + brandCode("Guice") + " + " + brandCode("ClassGraph")
+                + ") and web (" + brandCode("Vert.x") + " HTTP server). "
+                + "The BOM aligns all versions. You only declare what you directly use.");
         content.add(tip);
 
-        return buildSection("Step 1", "Create the project",
-                "One BOM, one dependency. That's the entire pom.xml.", true, content);
+        return buildSection(
+                "Step 1", "Create the project", "One BOM, one dependency. That's the entire pom.xml.", true, content);
     }
 
     // ── Step 2: Module descriptor ─────────────────────
 
-    private WaStack<?> buildStep2ModuleInfo()
-    {
+    private WaStack<?> buildStep2ModuleInfo() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyTextHtml("Guiced uses the Java Platform Module System. Create a " + brandCode("module-info.java") +
-                " that opens your package for injection.", "m");
+        var desc = bodyTextHtml(
+                "Guiced uses the Java Platform Module System. Create a " + brandCode("module-info.java")
+                        + " that opens your package for injection.",
+                "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(codeBlockWithTitle("src/main/java/module-info.java",
-                """
+        content.add(codeBlockWithTitle("src/main/java/module-info.java", """
                         module hello.guicedee {
                             requires transitive com.guicedee.rest;
                             requires com.guicedee.guicedinjection;
                             opens com.example.hello to com.google.guice, com.guicedee.rest;
                         }"""));
 
-        var explain = bodyTextHtml("The module descriptor reads the REST and injection modules. " +
-                brandCode("opens") + " lets " + brandCode("Guice") + " inject your classes and the REST module invoke your endpoint methods.", "s");
+        var explain = bodyTextHtml(
+                "The module descriptor reads the REST and injection modules. " + brandCode("opens") + " lets "
+                        + brandCode("Guice") + " inject your classes and the REST module invoke your endpoint methods.",
+                "s");
         explain.setWaColorText("quiet");
         content.add(explain);
 
-        return buildSection("Step 2", "Create the module descriptor",
-                "Three lines. Explicit, safe, and JLink-ready.", false, content);
+        return buildSection(
+                "Step 2",
+                "Create the module descriptor",
+                "Three lines. Explicit, safe, and JLink-ready.",
+                false,
+                content);
     }
 
     // ── Step 3: Bootstrap ─────────────────────────────
 
-    private WaStack<?> buildStep3Bootstrap()
-    {
+    private WaStack<?> buildStep3Bootstrap() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("Boot.java",
-                """
+        content.add(codeBlockWithTitle("Boot.java", """
                         package com.example.hello;
-                        
+
                         import com.guicedee.client.IGuiceContext;
                         import com.guicedee.guicedinjection.GuiceApplication;
-                        
+
                         public class Boot {
                             public static void main(String[] args) {
                                 GuiceApplication.run(() -> {
@@ -466,44 +476,44 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                             }
                         }"""));
 
-        var explain = bodyTextHtml("Call " + brandCode("GuiceApplication.run(Runnable)") + " and register the module name from " +
-                brandCode("module-info.java") + " in its preparation callback. " +
-                "Guiced discovers your classes, creates the " + brandCode("Guice") + " injector, starts the " + brandCode("Vert.x") + " HTTP server, " +
-                "and registers your REST routes — all automatically. The call returns after asynchronous startup completes. " +
-                "Failed startup triggers cleanup and exits the process unsuccessfully. Use this runner in your application's main entry point.", "m");
+        var explain = bodyTextHtml(
+                "Call " + brandCode("GuiceApplication.run(Runnable)") + " and register the module name from "
+                        + brandCode("module-info.java")
+                        + " in its preparation callback. " + "Guiced discovers your classes, creates the "
+                        + brandCode("Guice") + " injector, starts the " + brandCode("Vert.x") + " HTTP server, "
+                        + "and registers your REST routes — all automatically. The call returns after asynchronous startup completes. "
+                        + "Failed startup triggers cleanup and exits the process unsuccessfully. Use this runner in your application's main entry point.",
+                "m");
         explain.setWaColorText("quiet");
         content.add(explain);
 
-        return buildSection("Step 3", "Write the bootstrap",
-                "Two lines. Everything else is automatic.", true, content);
+        return buildSection("Step 3", "Write the bootstrap", "Two lines. Everything else is automatic.", true, content);
     }
 
     // ── Step 4: REST endpoint ─────────────────────────
 
-    private WaStack<?> buildStep4Endpoint()
-    {
+    private WaStack<?> buildStep4Endpoint() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("HelloResource.java",
-                """
+        content.add(codeBlockWithTitle("HelloResource.java", """
                         package com.example.hello;
-                        
+
                         import jakarta.ws.rs.GET;
                         import jakarta.ws.rs.Path;
                         import jakarta.ws.rs.PathParam;
                         import jakarta.ws.rs.Produces;
                         import jakarta.ws.rs.core.MediaType;
-                        
+
                         @Path("/hello")
                         public class HelloResource {
-                        
+
                             @GET
                             @Produces(MediaType.TEXT_PLAIN)
                             public String hello() {
                                 return "Hello, Guiced!";
                             }
-                        
+
                             @GET
                             @Path("/{name}")
                             @Produces(MediaType.TEXT_PLAIN)
@@ -512,64 +522,68 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                             }
                         }"""));
 
-        var explain = bodyTextHtml("Standard Jakarta REST annotations. " + brandCode("ClassGraph") + " finds this class at startup, " +
-                "the REST module maps it to " + brandCode("Vert.x") + " routes, and it's live. No registration code.", "m");
+        var explain = bodyTextHtml(
+                "Standard Jakarta REST annotations. " + brandCode("ClassGraph") + " finds this class at startup, "
+                        + "the REST module maps it to " + brandCode("Vert.x")
+                        + " routes, and it's live. No registration code.",
+                "m");
         explain.setWaColorText("quiet");
         content.add(explain);
 
-        return buildSection("Step 4", "Write a REST endpoint",
-                "Standard @Path, @GET — nothing proprietary.", false, content);
+        return buildSection(
+                "Step 4", "Write a REST endpoint", "Standard @Path, @GET — nothing proprietary.", false, content);
     }
 
     // ── Step 5: Run it ────────────────────────────────
 
-    private WaStack<?> buildStep5Run()
-    {
+    private WaStack<?> buildStep5Run() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(mavenGradleCodeBlock("Build and run",
-                """
+        content.add(mavenGradleCodeBlock("Build and run", """
                         mvn clean package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
                         java --module-path "target/hello-guicedee-1.0.0-SNAPSHOT.jar:target/dependency" \\
-                             --module hello.guicedee/com.example.hello.Boot""",
-                """
+                             --module hello.guicedee/com.example.hello.Boot""", """
                         gradle clean build copyRuntimeDependencies
                         java --module-path "build/libs/hello-guicedee-1.0.0-SNAPSHOT.jar:build/runtime-libs" \\
                              --module hello.guicedee/com.example.hello.Boot"""));
 
-        content.add(bodyText("The module path includes the application JAR and its runtime dependencies. On Windows, replace the colon between the two paths with a semicolon; run the command on one line in PowerShell.", "s"));
+        content.add(bodyText(
+                "The module path includes the application JAR and its runtime dependencies. On Windows, replace the colon between the two paths with a semicolon; run the command on one line in PowerShell.",
+                "s"));
 
-        content.add(codeBlockWithTitle("Test it",
-                """
+        content.add(codeBlockWithTitle("Test it", """
                         curl http://localhost:8080/hello
                         # => Hello, Guiced!
-                        
+
                         curl http://localhost:8080/hello/World
                         # => Hello, World!"""));
 
-        var congrats = bodyTextHtml("That's it. A reactive REST service running on " + brandCode("Vert.x 5") + ", " +
-                "with " + brandCode("Guice") + " DI, JPMS modules, and zero configuration files. " +
-                "The entire project is 4 files: " + brandCode("pom.xml") + ", " + brandCode("module-info.java") + ", " + brandCode("Boot.java") + ", " + brandCode("HelloResource.java") + ".", "m");
+        var congrats = bodyTextHtml(
+                "That's it. A reactive REST service running on " + brandCode("Vert.x 5") + ", " + "with "
+                        + brandCode("Guice") + " DI, JPMS modules, and zero configuration files. "
+                        + "The entire project is 4 files: "
+                        + brandCode("pom.xml") + ", " + brandCode("module-info.java") + ", " + brandCode("Boot.java")
+                        + ", " + brandCode("HelloResource.java") + ".",
+                "m");
         content.add(congrats);
 
-        return buildSection("Step 5", "Run it",
-                "Build, run, test. Your Hello World is live.", true, content);
+        return buildSection("Step 5", "Run it", "Build, run, test. Your Hello World is live.", true, content);
     }
 
     // ── What just happened? ───────────────────────────
 
-    private WaStack<?> buildWhatsHappening()
-    {
+    private WaStack<?> buildWhatsHappening() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyTextHtml("When you called " + brandCode("GuiceApplication.run(Runnable)") + ", Guiced executed this lifecycle:", "m");
+        var desc = bodyTextHtml(
+                "When you called " + brandCode("GuiceApplication.run(Runnable)") + ", Guiced executed this lifecycle:",
+                "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(mermaidDiagramWithTitle("Guiced Bootstrap Lifecycle",
-                """
+        content.add(mermaidDiagramWithTitle("Guiced Bootstrap Lifecycle", """
                         graph LR
                             subgraph Discovery
                                 A["🚀 Start"] --> B["🔍 Scan"]
@@ -585,7 +599,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                                 F --> G["🔗 Routes"]
                                 G --> H["✅ Ready"]
                             end
-                            
+
                             style Discovery fill:#29202a,stroke:#a94f78,color:#f5edf2
                             style Wiring fill:#202434,stroke:#777bc1,color:#f1f1f8
                             style Serving fill:#192b27,stroke:#459e85,color:#eaf7f2"""));
@@ -594,35 +608,41 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
 
-        grid.add(featureCardHtml("No Application class",
+        grid.add(featureCardHtml(
+                "No Application class",
                 "No framework-specific base class to extend. Just a " + brandCode("main()") + " method.",
                 null));
 
-        grid.add(featureCardHtml("No registration code",
+        grid.add(featureCardHtml(
+                "No registration code",
                 "Routes are discovered from " + brandCode("@Path") + " annotations. No manual route wiring.",
                 null));
 
-        grid.add(featureCardHtml("No XML / YAML",
-                "No " + brandCode("web.xml") + ", no " + brandCode("application.yml") + ", no " + brandCode("beans.xml") + ". Configuration is code + env vars.",
+        grid.add(featureCardHtml(
+                "No XML / YAML",
+                "No " + brandCode("web.xml") + ", no " + brandCode("application.yml") + ", no " + brandCode("beans.xml")
+                        + ". Configuration is code + env vars.",
                 null));
 
-/*
-        grid.add(featureCardHtml("JPMS Level 3",
-                "Real " + brandCode("module-info.java") + " with explicit " + brandCode("requires") + "/" + brandCode("opens") + ". JLink-ready from day one.",
-                null));
-*/
+        /*
+                grid.add(featureCardHtml("JPMS Level 3",
+                        "Real " + brandCode("module-info.java") + " with explicit " + brandCode("requires") + "/" + brandCode("opens") + ". JLink-ready from day one.",
+                        null));
+        */
 
         content.add(grid);
 
-        return buildSection("What just happened?", "Zero-magic bootstrapping",
+        return buildSection(
+                "What just happened?",
+                "Zero-magic bootstrapping",
                 "Everything is discovered through ClassGraph scanning and SPI — no reflection hacks.",
-                false, content);
+                false,
+                content);
     }
 
     // ── Next steps ────────────────────────────────────
 
-    private WaStack<?> buildNextSteps()
-    {
+    private WaStack<?> buildNextSteps() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -634,37 +654,69 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(nextStepLink(featureCard("End-to-end guide",
-                "Build a real-world microservice with security, persistence, " +
-                        "REST clients, CORS, cloud logging, and JLink deployment.", "/guides/end-to-end"), "/guides/end-to-end"));
+        grid.add(nextStepLink(
+                featureCard(
+                        "End-to-end guide",
+                        "Build a real-world microservice with security, persistence, "
+                                + "REST clients, CORS, cloud logging, and JLink deployment.",
+                        "/guides/end-to-end"),
+                "/guides/end-to-end"));
 
-        grid.add(nextStepLink(featureCardHtml("REST services",
-                "Full JAX-RS adapter — CORS, security, reactive returns, " +
-                        "exception mapping, and " + brandCode("RestInterceptor") + " SPI.", "/guides/end-to-end#rest-endpoints"), "/guides/end-to-end#rest-endpoints"));
+        grid.add(nextStepLink(
+                featureCardHtml(
+                        "REST services",
+                        "Full JAX-RS adapter — CORS, security, reactive returns, " + "exception mapping, and "
+                                + brandCode("RestInterceptor") + " SPI.",
+                        "/guides/end-to-end#rest-endpoints"),
+                "/guides/end-to-end#rest-endpoints"));
 
-        grid.add(nextStepLink(featureCardHtml("REST client",
-                brandCode("@Endpoint") + " annotation, typed " + brandCode("RestClient&lt;S,R&gt;") + ", path parameters, " +
-                        "Bearer/Basic/ApiKey auth, env-var secrets.", "/guides/end-to-end#rest-client"), "/guides/end-to-end#rest-client"));
+        grid.add(nextStepLink(
+                featureCardHtml(
+                        "REST client",
+                        brandCode("@Endpoint") + " annotation, typed " + brandCode("RestClient&lt;S,R&gt;")
+                                + ", path parameters, " + "Bearer/Basic/ApiKey auth, env-var secrets.",
+                        "/guides/end-to-end#rest-client"),
+                "/guides/end-to-end#rest-client"));
 
-        grid.add(nextStepLink(featureCardHtml("Persistence",
-                brandCode("Hibernate Reactive 4.5 and ORM 7.4") + " with " + brandCode("Mutiny") + ". Multi-database, " +
-                        "env-var driven, fully managed by " + brandCode("Guice") + ".", "/guides/end-to-end#persistence"), "/guides/end-to-end#persistence"));
+        grid.add(nextStepLink(
+                featureCardHtml(
+                        "Persistence",
+                        brandCode("Hibernate Reactive 4.5 and ORM 7.4") + " with " + brandCode("Mutiny")
+                                + ". Multi-database, " + "env-var driven, fully managed by " + brandCode("Guice") + ".",
+                        "/guides/end-to-end#persistence"),
+                "/guides/end-to-end#persistence"));
 
-        grid.add(nextStepLink(featureCardHtml("Security",
-                brandCode("@RolesAllowed") + ", " + brandCode("@PermitAll") + ", pluggable " + brandCode("Vert.x") + " auth handlers, " +
-                        "HTTPS/TLS, call-scoped isolation.", "/guides/end-to-end#security"), "/guides/end-to-end#security"));
+        grid.add(nextStepLink(
+                featureCardHtml(
+                        "Security",
+                        brandCode("@RolesAllowed") + ", " + brandCode("@PermitAll") + ", pluggable "
+                                + brandCode("Vert.x") + " auth handlers, " + "HTTPS/TLS, call-scoped isolation.",
+                        "/guides/end-to-end#security"),
+                "/guides/end-to-end#security"));
 
-        grid.add(nextStepLink(featureCardHtml("Cloud & deployment",
-                brandCode("CLOUD=true") + " for JSON logging, JLink custom runtimes, " +
-                        "distroless Docker, ~300 ms cold start.", "/guides/end-to-end#jlink-deployment"), "/guides/end-to-end#jlink-deployment"));
+        grid.add(nextStepLink(
+                featureCardHtml(
+                        "Cloud & deployment",
+                        brandCode("CLOUD=true") + " for JSON logging, JLink custom runtimes, "
+                                + "distroless Docker, ~300 ms cold start.",
+                        "/guides/end-to-end#jlink-deployment"),
+                "/guides/end-to-end#jlink-deployment"));
 
-        grid.add(nextStepLink(featureCardHtml("Verticles & SPI",
-                brandCode("@Verticle") + " isolation, 3 server SPI hooks, " +
-                        "per-pool threading, " + brandCode("VertxRouterConfigurator") + ".", "/guides/end-to-end#verticle-isolation"), "/guides/end-to-end#verticle-isolation"));
+        grid.add(nextStepLink(
+                featureCardHtml(
+                        "Verticles & SPI",
+                        brandCode("@Verticle") + " isolation, 3 server SPI hooks, " + "per-pool threading, "
+                                + brandCode("VertxRouterConfigurator") + ".",
+                        "/guides/end-to-end#verticle-isolation"),
+                "/guides/end-to-end#verticle-isolation"));
 
-        grid.add(nextStepLink(featureCard("All modules",
-                "Health, Metrics, Telemetry, Config, WebSockets, RabbitMQ, " +
-                        "Kafka, IBM MQ, OpenAPI, Swagger UI, Fault Tolerance, and more.", "/modules"), "/modules"));
+        grid.add(nextStepLink(
+                featureCard(
+                        "All modules",
+                        "Health, Metrics, Telemetry, Config, WebSockets, RabbitMQ, "
+                                + "Kafka, IBM MQ, OpenAPI, Swagger UI, Fault Tolerance, and more.",
+                        "/modules"),
+                "/modules"));
 
         content.add(grid);
 
@@ -676,17 +728,18 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         ctas.add(browseExamplesButton());
         content.add(ctas);
 
-        return buildSection("What's next?", "Go deeper",
+        return buildSection(
+                "What's next?",
+                "Go deeper",
                 "Hello World was just the beginning. Each module has its own dedicated guide.",
-                true, content);
+                true,
+                content);
     }
-    private Link<?> nextStepLink(WaCard<?> card, String destination)
-    {
+
+    private Link<?> nextStepLink(WaCard<?> card, String destination) {
         var link = new Link<>(destination);
         link.addClass("next-step-card-link");
         link.add(card);
         return link;
     }
-
 }
-

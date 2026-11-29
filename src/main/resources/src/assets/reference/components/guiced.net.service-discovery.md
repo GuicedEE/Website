@@ -32,7 +32,6 @@ import com.guicedee.vertx.servicediscovery.implementations.ServiceResolverPostSt
 import com.guicedee.vertx.servicediscovery.implementations.ServiceResolverPreStartup;
 
 module com.guicedee.vertx.servicediscovery {
-
     exports com.guicedee.vertx.servicediscovery;
 
     requires transitive com.guicedee.vertx;
@@ -42,17 +41,23 @@ module com.guicedee.vertx.servicediscovery {
     requires io.github.classgraph;
     requires static lombok;
 
-    provides IGuicePreStartup with ServiceResolverPreStartup;
-    provides IGuicePostStartup with ServiceResolverPostStartup;
-    provides IGuiceModule with ServiceResolverModule;
+    provides IGuicePreStartup with
+            ServiceResolverPreStartup;
+    provides IGuicePostStartup with
+            ServiceResolverPostStartup;
+    provides IGuiceModule with
+            ServiceResolverModule;
 
     uses com.guicedee.vertx.servicediscovery.IServiceResolverProvider;
 
-    opens com.guicedee.vertx.servicediscovery to com.google.guice;
-    opens com.guicedee.vertx.servicediscovery.implementations to com.google.guice;
+    opens com.guicedee.vertx.servicediscovery to
+            com.google.guice;
+    opens com.guicedee.vertx.servicediscovery.implementations to
+            com.google.guice;
 
-    //tests
-    exports com.guicedee.vertx.servicediscovery.implementations to com.guicedee.vertx.servicediscovery.test;
+    // tests
+    exports com.guicedee.vertx.servicediscovery.implementations to
+            com.guicedee.vertx.servicediscovery.test;
 }
 ```
 

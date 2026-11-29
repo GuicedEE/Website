@@ -37,6 +37,7 @@ import com.guicedee.rest.implementations.RestServiceScannerConfig;
 
 module com.guicedee.rest {
     requires com.guicedee.jsonrepresentation;
+
     uses com.guicedee.vertx.web.spi.VertxRouterConfigurator;
     uses com.guicedee.vertx.web.spi.VertxHttpServerConfigurator;
     uses com.guicedee.vertx.web.spi.VertxHttpServerOptionsConfigurator;
@@ -44,8 +45,6 @@ module com.guicedee.rest {
 
     requires transitive com.guicedee.vertx.web;
     requires com.guicedee.telemetry;
-
-
     requires transitive jakarta.ws.rs;
     requires jakarta.annotation;
 
@@ -56,21 +55,30 @@ module com.guicedee.rest {
     requires static lombok;
     requires org.slf4j;
 
-    provides IGuiceConfigurator with RestServiceScannerConfig;
-    provides IGuicePreStartup with GuicedRestPreStartup;
-    provides IGuiceModule with RestModule;
-    provides IPackageRejectListScanner with PackageRejectListScanner;
+    provides IGuiceConfigurator with
+            RestServiceScannerConfig;
+    provides IGuicePreStartup with
+            GuicedRestPreStartup;
+    provides IGuiceModule with
+            RestModule;
+    provides IPackageRejectListScanner with
+            PackageRejectListScanner;
+    provides com.guicedee.vertx.web.spi.VertxRouterConfigurator with
+            OperationRegistry,
+            GuicedRestRouterConfigurator;
 
+    opens com.guicedee.rest.services to
+            com.google.guice;
+    opens com.guicedee.rest.implementations to
+            com.google.guice;
+    opens com.guicedee.rest.pathing to
+            com.google.guice,
+            guiced.rest.services.test;
 
-    provides com.guicedee.vertx.web.spi.VertxRouterConfigurator with OperationRegistry, GuicedRestRouterConfigurator;
-
-    opens com.guicedee.rest.services to com.google.guice;
-    opens com.guicedee.rest.implementations to com.google.guice;
-    opens com.guicedee.rest.pathing to com.google.guice, guiced.rest.services.test;
-
-    provides com.guicedee.vertx.web.spi.VertxHttpServerConfigurator with GuicedRestHttpServerConfigurator;
-
-    provides jakarta.ws.rs.ext.RuntimeDelegate with com.guicedee.rest.implementations.GuicedRuntimeDelegate;
+    provides com.guicedee.vertx.web.spi.VertxHttpServerConfigurator with
+            GuicedRestHttpServerConfigurator;
+    provides jakarta.ws.rs.ext.RuntimeDelegate with
+            com.guicedee.rest.implementations.GuicedRuntimeDelegate;
 
     uses RestInterceptor;
 }

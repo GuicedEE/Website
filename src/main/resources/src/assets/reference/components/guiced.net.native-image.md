@@ -23,8 +23,12 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 module com.guicedee.nativeimage {
     requires transitive com.google.guice;
     requires static org.graalvm.nativeimage;
+
     exports com.guicedee.nativeimage;
-    opens com.guicedee.nativeimage to org.graalvm.nativeimage.builder;
+
+    opens com.guicedee.nativeimage to
+            org.graalvm.nativeimage.builder;
+
     uses com.guicedee.nativeimage.GuiceNativeConfiguration;
 }
 ```

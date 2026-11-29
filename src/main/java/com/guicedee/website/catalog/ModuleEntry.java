@@ -3,8 +3,7 @@ package com.guicedee.website.catalog;
 import lombok.Getter;
 
 @Getter
-public final class ModuleEntry
-{
+public final class ModuleEntry {
     private final String id;
     private final String name;
     private final String description;
@@ -15,16 +14,16 @@ public final class ModuleEntry
     private final String readmePath;
     private final String rulesPath;
 
-    public ModuleEntry(String id,
-                       String name,
-                       String description,
-                       String bootClass,
-                       String groupId,
-                       String artifactId,
-                       String version,
-                       String readmePath,
-                       String rulesPath)
-    {
+    public ModuleEntry(
+            String id,
+            String name,
+            String description,
+            String bootClass,
+            String groupId,
+            String artifactId,
+            String version,
+            String readmePath,
+            String rulesPath) {
         this.id = id;
         this.name = name;
         this.description = description;

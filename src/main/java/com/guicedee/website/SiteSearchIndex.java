@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 /** Builds search data from the same Java component trees as the displayed pages. */
 final class SiteSearchIndex {
     record Page(String route, String title, Supplier<WebsitePage<?>> create) {}
+
     static final List<Page> PAGES = List.of(
             new Page("home", "Home", HomePage::new),
             new Page("releases", "Releases", ReleasesPage::new),
@@ -28,7 +29,11 @@ final class SiteSearchIndex {
     private static final class Entry {
         final String anchor, title;
         final StringBuilder text = new StringBuilder();
-        Entry(String anchor, String title) { this.anchor = anchor; this.title = title; }
+
+        Entry(String anchor, String title) {
+            this.anchor = anchor;
+            this.title = title;
+        }
     }
 
     static String javascript() {
@@ -53,14 +58,19 @@ final class SiteSearchIndex {
     }
 
     private static void markdown(ComponentHierarchyBase<?, ?, ?, ?, ?> node, StringBuilder output) {
-        if (List.of("wa-dialog", "wa-tooltip", "wa-popover", "wa-chart", "wa-data-grid").contains(node.getTag())) return;
+        if (List.of("wa-dialog", "wa-tooltip", "wa-popover", "wa-chart", "wa-data-grid")
+                .contains(node.getTag())) return;
         String value = node instanceof Markdown<?> md ? md.getMarkdownContent() : node.getText();
         if (value != null && !value.isBlank()) {
-            String text = node instanceof Markdown<?> ? value : StringEscapeUtils.unescapeHtml4(value.replaceAll("<[^>]*>", " "));
+            String text = node instanceof Markdown<?>
+                    ? value
+                    : StringEscapeUtils.unescapeHtml4(value.replaceAll("<[^>]*>", " "));
             text = text.replaceAll("\\{\\{.*?}}", "").strip();
             if (!text.isBlank()) {
                 String tag = node.getTag();
-                if (tag.matches("h[1-6]")) output.append("#".repeat(Integer.parseInt(tag.substring(1)))).append(' ');
+                if (tag.matches("h[1-6]"))
+                    output.append("#".repeat(Integer.parseInt(tag.substring(1))))
+                            .append(' ');
                 boolean code = "code".equals(tag);
                 if (code) output.append("```\n");
                 output.append(text).append('\n');
@@ -93,7 +103,9 @@ final class SiteSearchIndex {
     private static String plain(String text) {
         if (text == null) return "";
         return StringEscapeUtils.unescapeHtml4(text.replaceAll("<[^>]*>", " "))
-                .replaceAll("\\{\\{.*?}}", " ").replaceAll("\\s+", " ").strip();
+                .replaceAll("\\{\\{.*?}}", " ")
+                .replaceAll("\\s+", " ")
+                .strip();
     }
 
     private static String quote(String text) {

@@ -36,14 +36,18 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
         var introContent = new WaStack<>();
         introContent.setGap(PageSize.Medium);
         introContent.add(headingText("h1", "xl", "JPMS Service Modules"));
-        var intro = bodyText("Guiced repackages over 50 third-party libraries as proper JPMS modules " +
-                "with explicit module-info.java descriptors. These service modules plug cleanly into the " +
-                "Java Module System so you can use them in JLink and JPackage builds.", "l");
+        var intro = bodyText(
+                "Guiced repackages over 50 third-party libraries as proper JPMS modules "
+                        + "with explicit module-info.java descriptors. These service modules plug cleanly into the "
+                        + "Java Module System so you can use them in JLink and JPackage builds.",
+                "l");
         intro.setWaColorText("quiet");
         introContent.add(intro);
-        introContent.add(bodyText("New in 2.6.0: Firebase Admin and Commercetools SDK modules, plus modular Zstd and Okio support. " +
-                "Choose Firebase and Commercetools independently in the App Builder or IntelliJ wizard. " +
-                "Commercetools includes a GraphQL client; server-side GraphQL remains a separate option.", "m"));
+        introContent.add(bodyText(
+                "New in 2.6.0: Firebase Admin and Commercetools SDK modules, plus modular Zstd and Okio support. "
+                        + "Choose Firebase and Commercetools independently in the App Builder or IntelliJ wizard. "
+                        + "Commercetools includes a GraphQL client; server-side GraphQL remains a separate option.",
+                "m"));
 
         var tags = new WaCluster<>();
         tags.setGap(PageSize.Small);
@@ -60,52 +64,58 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
         layout.add(pageFilter("Filter services", "wa-card[appearance=outlined]"));
 
         // Group services by family
-        Map<String, List<ServiceDefinition>> grouped = ApplicationBuilderService.getInstance()
-                .getAvailableServices()
-                .stream()
-                .collect(Collectors.groupingBy(
-                        s -> {
-                            String desc = s.getDescription();
-                            if (desc.contains(":")) {
-                                String family = desc.substring(0, desc.indexOf(":")).trim();
-                                if (family.endsWith(" integration service")) {
-                                    family = family.substring(0, family.length() - " integration service".length()).trim();
-                                }
-                                return family;
-                            }
-                            return "Miscellaneous";
-                        },
-                        LinkedHashMap::new,
-                        Collectors.toList()));
-
+        Map<String, List<ServiceDefinition>> grouped =
+                ApplicationBuilderService.getInstance().getAvailableServices().stream()
+                        .collect(Collectors.groupingBy(
+                                s -> {
+                                    String desc = s.getDescription();
+                                    if (desc.contains(":")) {
+                                        String family = desc.substring(0, desc.indexOf(":"))
+                                                .trim();
+                                        if (family.endsWith(" integration service")) {
+                                            family = family.substring(
+                                                            0, family.length() - " integration service".length())
+                                                    .trim();
+                                        }
+                                        return family;
+                                    }
+                                    return "Miscellaneous";
+                                },
+                                LinkedHashMap::new,
+                                Collectors.toList()));
 
         // Usage section (at top)
         var usageContent = new WaStack<>();
         usageContent.setGap(PageSize.Medium);
 
-        usageContent.add(codeBlockWithTitle("Using a service module",
-                "<!-- Just add the dependency — version comes from the BOM -->\n" +
-                        "<dependency>\n" +
-                        "    <groupId>guiced.net.services</groupId>\n" +
-                        "    <artifactId>postgresql</artifactId>\n" +
-                        "</dependency>"));
+        usageContent.add(codeBlockWithTitle(
+                "Using a service module",
+                "<!-- Just add the dependency — version comes from the BOM -->\n" + "<dependency>\n"
+                        + "    <groupId>guiced.net.services</groupId>\n"
+                        + "    <artifactId>postgresql</artifactId>\n"
+                        + "</dependency>"));
 
-        usageContent.add(codeBlockWithTitle("In your module-info.java",
-                "module my.app {\n" +
-                        "    requires com.guicedee.guicedinjection;\n" +
-                        "    // Service modules export their JPMS packages\n" +
-                        "    requires org.postgresql.jdbc;\n" +
-                        "}"));
+        usageContent.add(codeBlockWithTitle(
+                "In your module-info.java",
+                "module my.app {\n" + "    requires com.guicedee.guicedinjection;\n"
+                        + "    // Service modules export their JPMS packages\n"
+                        + "    requires org.postgresql.jdbc;\n"
+                        + "}"));
 
-        var note = bodyText("Service modules handle the JPMS packaging so you don't have to. " +
-                "Each one provides proper exports, opens, and requires directives. " +
-                "They're tested together with the BOM to ensure compatibility.", "m");
+        var note = bodyText(
+                "Service modules handle the JPMS packaging so you don't have to. "
+                        + "Each one provides proper exports, opens, and requires directives. "
+                        + "They're tested together with the BOM to ensure compatibility.",
+                "m");
         note.setWaColorText("quiet");
         usageContent.add(note);
 
-        layout.add(buildSection("How to use", "Just add the dependency",
+        layout.add(buildSection(
+                "How to use",
+                "Just add the dependency",
                 "Service modules are version-aligned with the BOM. No extra configuration needed.",
-                false, usageContent));
+                false,
+                usageContent));
 
         // Render each family (excluding Misc)
         boolean alt = false;
@@ -121,20 +131,22 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
                 familyGrid.add(serviceCard(service));
             }
 
-            var familySection = buildSection(entry.getValue().size() + " modules", entry.getKey(),
+            var familySection = buildSection(
+                    entry.getValue().size() + " modules",
+                    entry.getKey(),
                     "JPMS-wrapped service modules for " + entry.getKey().toLowerCase() + " integration.",
-                    alt, familyGrid);
+                    alt,
+                    familyGrid);
             // Override ID to use family name slug for aside navigation
-            String slug = entry.getKey().toLowerCase()
-                               .replaceAll("[^a-z0-9]+", "-")
-                               .replaceAll("^-+|-+$", "");
+            String slug =
+                    entry.getKey().toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("^-+|-+$", "");
             familySection.setID(slug);
             layout.add(familySection);
             alt = !alt;
         }
     }
-    private WaCard<?> serviceCard(ServiceDefinition service)
-    {
+
+    private WaCard<?> serviceCard(ServiceDefinition service) {
         var card = new WaCard<>();
         card.setAppearance(Appearance.Outlined);
 
@@ -165,5 +177,4 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
 
         return card;
     }
-
 }

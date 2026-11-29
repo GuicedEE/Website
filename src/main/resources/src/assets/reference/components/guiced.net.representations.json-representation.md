@@ -36,19 +36,19 @@ module com.guicedee.jsonrepresentation {
 
     requires transitive tools.jackson.databind;
     requires transitive tools.jackson.core;
-
     requires com.guicedee.client;
     requires org.apache.commons.lang3;
-
     requires static lombok;
     requires java.logging;
     requires com.fasterxml.jackson.annotation;
-
     requires static jakarta.inject;
 
-    provides IGuiceModule with com.guicedee.modules.services.jsonrepresentation.implementations.ObjectMapperBinder;
-    provides com.guicedee.client.services.IJsonCodec with com.guicedee.modules.services.jsonrepresentation.implementations.JacksonJsonCodec;
-    provides io.vertx.core.spi.JsonFactory with com.guicedee.vertx.spi.json.GuicedVertxJsonFactory;
+    provides IGuiceModule with
+            com.guicedee.modules.services.jsonrepresentation.implementations.ObjectMapperBinder;
+    provides com.guicedee.client.services.IJsonCodec with
+            com.guicedee.modules.services.jsonrepresentation.implementations.JacksonJsonCodec;
+    provides io.vertx.core.spi.JsonFactory with
+            com.guicedee.vertx.spi.json.GuicedVertxJsonFactory;
 }
 ```
 

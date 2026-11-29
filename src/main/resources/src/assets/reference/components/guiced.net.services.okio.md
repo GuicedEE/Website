@@ -20,6 +20,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 module okio {
     requires transitive kotlin.stdlib;
+
     exports okio;
     exports okio.internal;
 }

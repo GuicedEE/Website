@@ -43,19 +43,15 @@ module com.guicedee.modules.services.opentelemetry {
     requires org.apache.logging.log4j;
     requires org.apache.logging.log4j.core;
     requires java.logging;
-
     requires io.vertx.core;
     requires com.google.common;
-
     requires java.net.http;
     requires tools.jackson.core;
     // InstrumentationConfigUtil exposes the Jackson 3 ObjectMapper in its shaded public API.
     requires transitive tools.jackson.databind;
 
-
     uses io.opentelemetry.context.ContextStorageProvider;
     uses io.opentelemetry.sdk.common.export.HttpSenderProvider;
-
     uses io.opentelemetry.sdk.autoconfigure.spi.AutoConfigurationCustomizerProvider;
     uses io.opentelemetry.sdk.autoconfigure.spi.ConfigurablePropagatorProvider;
     uses io.opentelemetry.sdk.autoconfigure.spi.ResourceProvider;
@@ -68,11 +64,12 @@ module com.guicedee.modules.services.opentelemetry {
             io.vertx.tracing.opentelemetry.VertxContextStorageProvider;
     provides io.vertx.core.spi.VertxServiceProvider with
             io.vertx.tracing.opentelemetry.OpenTelemetryTracingFactory;
-
-    provides io.opentelemetry.api.trace.TracerProvider with io.opentelemetry.sdk.trace.SdkTracerProvider;
-    provides io.opentelemetry.api.metrics.MeterProvider with io.opentelemetry.sdk.metrics.SdkMeterProvider;
-    provides io.opentelemetry.api.logs.LoggerProvider with io.opentelemetry.sdk.logs.SdkLoggerProvider;
-
+    provides io.opentelemetry.api.trace.TracerProvider with
+            io.opentelemetry.sdk.trace.SdkTracerProvider;
+    provides io.opentelemetry.api.metrics.MeterProvider with
+            io.opentelemetry.sdk.metrics.SdkMeterProvider;
+    provides io.opentelemetry.api.logs.LoggerProvider with
+            io.opentelemetry.sdk.logs.SdkLoggerProvider;
     provides io.opentelemetry.sdk.common.export.HttpSenderProvider with
             io.opentelemetry.exporter.sender.jdk.internal.JdkHttpSenderProvider;
 
@@ -104,7 +101,7 @@ module com.guicedee.modules.services.opentelemetry {
     exports io.opentelemetry.exporter.internal.otlp.traces;
     exports io.opentelemetry.exporter.otlp.trace;
     exports io.opentelemetry.exporter.sender.jdk.internal;
-    //exports io.opentelemetry.exporter.sender.okhttp.internal;
+    // exports io.opentelemetry.exporter.sender.okhttp.internal;
 
     exports io.opentelemetry.instrumentation.api;
     exports io.opentelemetry.instrumentation.api.instrumenter;
@@ -121,7 +118,6 @@ module com.guicedee.modules.services.opentelemetry {
     exports io.opentelemetry.instrumentation.log4j.appender.v2_17.internal;
     exports io.opentelemetry.instrumentation.log4j.contextdata.v2_17;
     exports io.opentelemetry.instrumentation.log4j.contextdata.v2_17.internal;
-
     exports io.opentelemetry.sdk;
     exports io.opentelemetry.sdk.autoconfigure;
     exports io.opentelemetry.sdk.autoconfigure.internal;
@@ -164,52 +160,113 @@ module com.guicedee.modules.services.opentelemetry {
     exports io.opentelemetry.sdk.trace.export;
     exports io.opentelemetry.sdk.trace.internal;
     exports io.opentelemetry.sdk.trace.samplers;
-
     exports io.vertx.tracing.opentelemetry;
 
-    opens io.opentelemetry.api to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.baggage to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.common to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.incubator to tools.jackson.databind, com.guicedee.guicedinjection;
+    opens io.opentelemetry.api to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.baggage to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.common to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.incubator to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
     // io.opentelemetry.api.incubator.common is not present in the shaded jar. `opens` is
     // validated by the module system exactly like `exports`, so opening an absent package
     // breaks resolution just the same.
-    opens io.opentelemetry.api.incubator.config to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.incubator.internal to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.incubator.logs to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.incubator.metrics to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.incubator.propagation to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.incubator.trace to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.logs to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.metrics to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.api.trace to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.context to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.instrumentation.log4j.appender.v2_17 to tools.jackson.databind, com.guicedee.guicedinjection,org.apache.logging.log4j.core;
-    opens io.opentelemetry.instrumentation.log4j.appender.v2_17.internal to tools.jackson.databind, com.guicedee.guicedinjection,org.apache.logging.log4j.core;
+    opens io.opentelemetry.api.incubator.config to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.incubator.internal to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.incubator.logs to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.incubator.metrics to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.incubator.propagation to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.incubator.trace to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.logs to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.metrics to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.api.trace to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.context to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.instrumentation.log4j.appender.v2_17 to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection,
+            org.apache.logging.log4j.core;
+    opens io.opentelemetry.instrumentation.log4j.appender.v2_17.internal to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection,
+            org.apache.logging.log4j.core;
+    opens io.opentelemetry.exporter.otlp.trace to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.exporter.otlp.logs to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.exporter.otlp.metrics to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.exporter.otlp.http.trace to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
 
-    opens io.opentelemetry.exporter.otlp.trace to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.exporter.otlp.logs to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.exporter.otlp.metrics to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.exporter.otlp.http.trace to tools.jackson.databind, com.guicedee.guicedinjection;
     exports io.opentelemetry.exporter.otlp.http.trace;
     exports io.opentelemetry.exporter.otlp.http.logs;
-    opens io.opentelemetry.exporter.otlp.http.logs to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.exporter.otlp.http.metrics to tools.jackson.databind, com.guicedee.guicedinjection;
 
-    opens io.opentelemetry.sdk.autoconfigure to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk.logs to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk.logs.export to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk.metrics to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk.resources to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk.trace to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk.trace.export to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk.trace.data to tools.jackson.databind, com.guicedee.guicedinjection;
-    opens io.opentelemetry.sdk.logs.data to tools.jackson.databind, com.guicedee.guicedinjection;
-
-
-
-
+    opens io.opentelemetry.exporter.otlp.http.logs to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.exporter.otlp.http.metrics to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.autoconfigure to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.logs to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.logs.export to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.metrics to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.resources to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.trace to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.trace.export to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.trace.data to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens io.opentelemetry.sdk.logs.data to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
 }
 ```
 

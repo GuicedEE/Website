@@ -9,7 +9,8 @@ public final class KotlinBuilderSupport {
     private KotlinBuilderSupport() {}
 
     public static List<String> fields() {
-        return List.of("language = 'java';",
+        return List.of(
+                "language = 'java';",
                 "mavenWrapperUnix = atob('" + encoded("mvnw.txt") + "');",
                 "mavenWrapperWindows = atob('" + encoded("mvnw.cmd.txt") + "');",
                 "mavenWrapperProperties = atob('" + encoded("maven-wrapper.properties") + "');",
@@ -21,7 +22,9 @@ public final class KotlinBuilderSupport {
         try (var input = KotlinBuilderSupport.class.getResourceAsStream("/kotlin-starter/" + name)) {
             if (input == null) throw new IllegalStateException("Missing Kotlin starter: " + name);
             return Base64.getEncoder().encodeToString(input.readAllBytes());
-        } catch (IOException e) { throw new IllegalStateException(e); }
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public static String methods() {

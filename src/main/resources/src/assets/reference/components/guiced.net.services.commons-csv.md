@@ -20,7 +20,6 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 module org.apache.commons.csv {
     exports org.apache.commons.csv;
 
-
     requires static java.sql;
     requires static org.apache.commons.io;
 }

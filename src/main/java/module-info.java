@@ -16,7 +16,8 @@ open module website {
     requires org.apache.commons.text;
     requires com.jwebmp.plugins.fontawesome5pro;
 
-    provides IPageConfigurator with WebsitePageConfigurator;
-    provides TypescriptIndexPageConfigurator with WebsitePageConfigurator;
-
+    provides IPageConfigurator with
+            WebsitePageConfigurator;
+    provides TypescriptIndexPageConfigurator with
+            WebsitePageConfigurator;
 }

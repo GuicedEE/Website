@@ -40,11 +40,13 @@ module io.smallrye.config.core {
     requires org.jboss.logging;
     requires io.smallrye.common.constraint;
 
-  exports org.eclipse.microprofile.context;
-  exports org.eclipse.microprofile.context.spi;
+    exports org.eclipse.microprofile.context;
+    exports org.eclipse.microprofile.context.spi;
+    exports io.smallrye.config._private to
+            org.jboss.logging;
 
-    exports io.smallrye.config._private to org.jboss.logging;
-    opens io.smallrye.config._private to org.jboss.logging;
+    opens io.smallrye.config._private to
+            org.jboss.logging;
 
     uses org.eclipse.microprofile.config.spi.ConfigSource;
     uses org.eclipse.microprofile.config.spi.ConfigSourceProvider;
@@ -60,8 +62,10 @@ module io.smallrye.config.core {
     uses io.smallrye.config.SecretKeysHandlerFactory;
     uses io.smallrye.config.ConfigValidator;
 
-    provides io.smallrye.config.ConfigSourceFactory with io.smallrye.config.PropertiesLocationConfigSourceFactory;
-    provides org.eclipse.microprofile.config.spi.ConfigProviderResolver with io.smallrye.config.SmallRyeConfigProviderResolver;
+    provides io.smallrye.config.ConfigSourceFactory with
+            io.smallrye.config.PropertiesLocationConfigSourceFactory;
+    provides org.eclipse.microprofile.config.spi.ConfigProviderResolver with
+            io.smallrye.config.SmallRyeConfigProviderResolver;
 }
 ```
 

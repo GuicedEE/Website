@@ -9,5 +9,7 @@ import com.jwebmp.core.base.html.DivSimple;
 @NgComponent("guicedee-cloud-aside")
 @NgRoutable(path = "cloud", outlet = "aside")
 public class CloudAsidePage extends DivSimple<CloudAsidePage> implements INgComponent<CloudAsidePage> {
-    public CloudAsidePage() { setTag("ng-container"); }
+    public CloudAsidePage() {
+        setTag("ng-container");
+    }
 }

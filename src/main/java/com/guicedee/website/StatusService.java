@@ -19,11 +19,8 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgDataType;
 @NgImportReference(value = "HttpClient", reference = "@angular/common/http")
 @NgImportReference(value = "signal, computed", reference = "@angular/core")
 @NgImportReference(value = "interval", reference = "rxjs")
-
 @NgField(value = "statusService: StatusService = inject(StatusService);", onParent = true, onSelf = false)
-
 @NgSignal(value = "null as any", type = "any", referenceName = "statusData")
-
 @NgMethod("""
     private http = inject(HttpClient);
 
@@ -63,7 +60,7 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgDataType;
     getHealthTooltip(serviceName: string): string {
         const status = this.getServiceStatus(serviceName);
         const details = this.getServiceHealthDetails(serviceName);
-        
+
         let tooltip = serviceName + ': ' + status;
         if (details && details.length > 0) {
             details.forEach((d: any) => {
@@ -73,17 +70,14 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgDataType;
         return tooltip;
     }
 """)
-public class StatusService implements INgDataType<StatusService>
-{
+public class StatusService implements INgDataType<StatusService> {
     @Override
-    public String renderBeforeClass()
-    {
+    public String renderBeforeClass() {
         return "@Injectable({ providedIn: 'root' })\n";
     }
 
     @Override
-    public StringBuilder renderConstructorBody()
-    {
+    public StringBuilder renderConstructorBody() {
         return new StringBuilder("""
                 this.fetchStatus();
                 // Refresh once per day (86_400_000 ms). A short interval in a long-open/background
@@ -92,4 +86,3 @@ public class StatusService implements INgDataType<StatusService>
                 """);
     }
 }
-

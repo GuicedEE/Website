@@ -59,7 +59,6 @@ module com.guicedee.client {
     requires org.apache.logging.log4j;
     requires org.apache.logging.log4j.slf4j2.impl;
     requires java.logging;
-
     requires static jakarta.inject;
     requires io.smallrye.mutiny;
 

@@ -26,9 +26,7 @@ module org.apache.commons.fileupload {
     exports org.apache.commons.fileupload.servlet;
 
     requires transitive jakarta.servlet;
-
     requires transitive org.apache.commons.io;
-
 }
 ```
 

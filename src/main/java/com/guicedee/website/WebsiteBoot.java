@@ -59,7 +59,11 @@ import java.util.List;
 @NgBootImportReference(value = "LOCALE_ID", reference = "@angular/core")
 @NgBootImportReference(value = "registerLocaleData", reference = "@angular/common")
 @NgBootImportReference(value = "localeEnZa", reference = "@angular/common/locales/en-ZA", direct = true)
-@NgImportReference(value = "localeEnZa", reference = "@angular/common/locales/en-ZA", direct = true, wrapValueInBraces = false)
+@NgImportReference(
+        value = "localeEnZa",
+        reference = "@angular/common/locales/en-ZA",
+        direct = true,
+        wrapValueInBraces = false)
 @NgImportReference(value = "LOCALE_ID", reference = "@angular/core")
 @NgImportReference(value = "registerLocaleData", reference = "@angular/common")
 @NgImportReference(value = "signal", reference = "@angular/core")
@@ -231,7 +235,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
 
         var releaseStatus = new WaDiv<>().setTag("p");
         releaseStatus.setFontSize(WaTypographyToken.FontSizeS);
-        releaseStatus.setText("Development snapshot for JDK 25. Import guiced.net:bom:2.7.0-SNAPSHOT and add modules such as guiced.net:inject and guiced.net:telemetry.");
+        releaseStatus.setText(
+                "Development snapshot for JDK 25. Import guiced.net:bom:2.7.0-SNAPSHOT and add modules such as guiced.net:inject and guiced.net:telemetry.");
         popoverContent.add(releaseStatus);
 
         var snapshotLink = new WaButton<>("Browse 2.7.0-SNAPSHOT", Variant.Brand);
@@ -243,7 +248,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         popoverDesc.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
         popoverDesc.setFontSize(WaTypographyToken.FontSizeS);
         popoverDesc.addStyle("color", "var(--wa-color-neutral-700)");
-        popoverDesc.addAttribute("[innerText]", "app.useGradle() ? 'Repository setup for build.gradle.kts' : 'Repository setup for pom.xml'");
+        popoverDesc.addAttribute(
+                "[innerText]",
+                "app.useGradle() ? 'Repository setup for build.gradle.kts' : 'Repository setup for pom.xml'");
         popoverContent.add(popoverDesc);
 
         var mavenMd = new Markdown<>("```xml\n" + ProjectRepositories.MAVEN + "```");
@@ -266,9 +273,11 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         authNote.addStyle("margin-block-start", WaSpaceToken.SpaceS.var());
         authNote.setFontSize(WaTypographyToken.FontSize2XS);
         authNote.addStyle("color", "var(--wa-color-neutral-600)");
-        authNote.addAttribute("[innerHTML]", "app.useGradle() ? "
-                + "'For GitHub Packages fallback, supply your login and a classic token with <code>read:packages</code>.' : "
-                + "'For GitHub Packages fallback, configure the <code>github</code> server in <code>~/.m2/settings.xml</code> with your login and a classic token with <code>read:packages</code>.'");
+        authNote.addAttribute(
+                "[innerHTML]",
+                "app.useGradle() ? "
+                        + "'For GitHub Packages fallback, supply your login and a classic token with <code>read:packages</code>.' : "
+                        + "'For GitHub Packages fallback, configure the <code>github</code> server in <code>~/.m2/settings.xml</code> with your login and a classic token with <code>read:packages</code>.'");
         popoverContent.add(authNote);
 
         var sponsorship = new WaDiv<>().setTag("p");
@@ -282,7 +291,6 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
 
         releasePopover.add(popoverContent);
         cluster.add(releasePopover);
-
 
         primary.add(cluster);
 
@@ -306,7 +314,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         WaIcon<?> searchIcon = new WaIcon<>("magnifying-glass");
         searchIcon.setFamily("sharp-duotone");
         searchIcon.addStyle("font-size", "var(--wa-font-size-s)");
-        //guiceCoreLink.add(searchIcon);
+        // guiceCoreLink.add(searchIcon);
         guiceCoreLink.setText("Just want guice-core for JDK 25?");
         guiceCoreLink.setRenderTextBeforeChildren(true);
 
@@ -359,8 +367,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         githubBtn.addClass("pseudo-product");
         githubBtn.addClass("product-github");
         githubBtn.setID("product-github");
-        githubBtn.add(new WaIcon<>("github").addAttribute("family", "brands")
-                                            .addAttribute("label", "GitHub"));
+        githubBtn.add(new WaIcon<>("github").addAttribute("family", "brands").addAttribute("label", "GitHub"));
         secondary.add(githubBtn);
         WaTooltip<?> githubTip = new WaTooltip<>();
         githubTip.setForId("product-github");
@@ -393,7 +400,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         docsBtn.addClass("pseudo-product");
         docsBtn.addClass("product-docs");
         docsBtn.setID("product-docs");
-        docsBtn.add(new WaIcon<>("brain-circuit").addAttribute("family", "sharp-duotone").addAttribute("label", "AI Skills Repository"));
+        docsBtn.add(new WaIcon<>("brain-circuit")
+                .addAttribute("family", "sharp-duotone")
+                .addAttribute("label", "AI Skills Repository"));
         secondary.add(docsBtn);
         WaTooltip<?> docsTip = new WaTooltip<>();
         docsTip.setForId("product-docs");
@@ -407,8 +416,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         patreonBtn.addClass("pseudo-product");
         patreonBtn.addClass("product-patreon");
         patreonBtn.setID("product-patreon");
-        patreonBtn.add(new WaIcon<>("patreon").addAttribute("family", "brands")
-                                              .addAttribute("label", "Patreon"));
+        patreonBtn.add(new WaIcon<>("patreon").addAttribute("family", "brands").addAttribute("label", "Patreon"));
         secondary.add(patreonBtn);
         WaTooltip<?> patreonTip = new WaTooltip<>();
         patreonTip.setForId("product-patreon");
@@ -586,7 +594,6 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         drawerBuiltOn.add(drawerBuiltOnLinks);
         burgerMenuNavigation.add(drawerBuiltOn);
 
-
         page.getMain().add(new RouterOutlet<>());
         page.getAside().addClass("builder-page-aside");
         add(page);
@@ -608,17 +615,16 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         add(legacyAside);
     }
 
-    private static WaTreeItem<?> createExternalTreeItem(String url, String text, String icon)
-    {
+    private static WaTreeItem<?> createExternalTreeItem(String url, String text, String icon) {
         WaTreeItem<?> item = new WaTreeItem<>();
         Link<?> link = new Link<>("#");
         item.add(link);
         link.addAttribute("href", url);
         link.addAttribute("target", "guicedee-external");
         link.setRenderTextBeforeChildren(false);
-        if (icon != null)
-        {
-            WaIcon<?> waIcon = new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
+        if (icon != null) {
+            WaIcon<?> waIcon =
+                    new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
             waIcon.setFamily("sharp-duotone");
             link.add(waIcon);
         }
@@ -630,8 +636,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
      * Creates a small status badge dot that reflects the health status of a service.
      * Uses Angular attribute binding to dynamically set the variant based on status.
      */
-    private static WaBadge<?> createStatusBadge(String serviceName)
-    {
+    private static WaBadge<?> createStatusBadge(String serviceName) {
         WaBadge<?> badge = new WaBadge<>();
         badge.setPill(true);
         badge.addAttribute("[attr.variant]", "statusService.getStatusVariant('" + serviceName + "')");
@@ -662,7 +667,10 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
 
         WaIcon<?> warn = new WaIcon<>("exclamation");
         warn.addAttribute("family", "solid");
-        warn.addAttribute("*ngIf", "statusService.getServiceStatus('" + serviceName + "') === 'DEGRADED' || statusService.getServiceStatus('" + serviceName + "') === 'WARNING'");
+        warn.addAttribute(
+                "*ngIf",
+                "statusService.getServiceStatus('" + serviceName
+                        + "') === 'DEGRADED' || statusService.getServiceStatus('" + serviceName + "') === 'WARNING'");
         badge.add(warn);
 
         WaIcon<?> quest = new WaIcon<>("question");
@@ -677,8 +685,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
      * Creates a tooltip for a product button that shows the health status from the StatusService.
      * The tooltip targets the button's ID rather than the small badge, ensuring reliable display.
      */
-    private static WaTooltip<?> createStatusTooltip(String buttonId, String serviceName)
-    {
+    private static WaTooltip<?> createStatusTooltip(String buttonId, String serviceName) {
         WaTooltip<?> tooltip = new WaTooltip<>();
         tooltip.setForId(buttonId);
         tooltip.addAttribute("placement", "bottom");
@@ -708,7 +715,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
     public List<String> fields() {
         var f = new ArrayList<>(INgComponent.super.fields());
         f.add(SiteSearch.fields());
-        //f.add("private router: Router = inject(Router);");
+        // f.add("private router: Router = inject(Router);");
         f.add("private _asideNavigating = false;");
         f.add(SiteNavigation.fields());
         f.add("private document = inject(DOCUMENT);");
@@ -769,10 +776,10 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
     @Override
     public List<String> onDestroy() {
         var destroy = new ArrayList<>(INgComponent.super.onDestroy());
-        destroy.add("window.removeEventListener('scroll', this.navigationScrollListener); cancelAnimationFrame(this.navigationScrollFrame);");
+        destroy.add(
+                "window.removeEventListener('scroll', this.navigationScrollListener); cancelAnimationFrame(this.navigationScrollFrame);");
         destroy.add("this.siteNavigationSubscription?.unsubscribe();");
         destroy.add("this.searchRevealToken++; clearTimeout(this.searchHighlightTimer);");
         return destroy;
     }
-
 }

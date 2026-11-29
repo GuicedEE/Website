@@ -19,6 +19,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 module jakarta.security.jacc.api {
     requires jakarta.servlet;
+
     exports javax.security.jacc;
 }
 ```

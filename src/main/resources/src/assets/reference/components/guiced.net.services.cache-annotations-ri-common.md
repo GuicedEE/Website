@@ -21,10 +21,9 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 module cache.annotations.ri.common {
     requires transitive cache.api;
     requires transitive io.smallrye.mutiny;
-
     requires transitive java.logging;
-    exports org.jsr107.ri.annotations;
 
+    exports org.jsr107.ri.annotations;
 }
 ```
 

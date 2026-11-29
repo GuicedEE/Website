@@ -39,7 +39,6 @@ module org.apache.commons.collections4 {
     exports org.apache.commons.collections4.set;
     exports org.apache.commons.collections4.splitmap;
     exports org.apache.commons.collections4.trie;
-
 }
 ```
 

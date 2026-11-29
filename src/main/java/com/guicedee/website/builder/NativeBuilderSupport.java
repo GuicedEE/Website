@@ -9,7 +9,8 @@ public final class NativeBuilderSupport {
     private NativeBuilderSupport() {}
 
     public static List<String> fields() {
-        return List.of("runtimeTarget = 'jvm';",
+        return List.of(
+                "runtimeTarget = 'jvm';",
                 "nativeBuildSource = atob('" + encoded("NativeBuild.java.txt") + "');",
                 "nativeBootstrapSource = atob('" + encoded("bootstrap-registration.txt") + "');",
                 "nativeMetadataSource = atob('" + encoded("reachability-metadata.json") + "');",
@@ -20,7 +21,9 @@ public final class NativeBuilderSupport {
         try (var input = NativeBuilderSupport.class.getResourceAsStream("/native-starter/" + name)) {
             if (input == null) throw new IllegalStateException("Missing native starter " + name);
             return Base64.getEncoder().encodeToString(input.readAllBytes());
-        } catch (IOException e) { throw new IllegalStateException(e); }
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public static String methods() {

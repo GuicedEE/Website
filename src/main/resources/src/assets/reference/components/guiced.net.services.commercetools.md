@@ -85,7 +85,6 @@ open module commercetools.sdk.java.api {
     requires transitive org.slf4j;
     requires transitive tools.jackson.core;
     requires transitive tools.jackson.databind;
-
     requires com.github.luben.zstd_jni;
     requires org.bouncycastle.provider;
     requires org.bouncycastle.pkix;
@@ -98,6 +97,7 @@ open module commercetools.sdk.java.api {
     requires java.xml;
     requires java.security.jgss;
     requires jdk.unsupported;
+
     exports com.commercetools.api;
     exports com.commercetools.api.client;
     exports com.commercetools.api.client.error;
@@ -285,16 +285,31 @@ open module commercetools.sdk.java.api {
     exports io.vrap.rmf.base.client.utils.json.modules;
     exports io.vrap.rmf.base.client.utils.json.modules.deserializers;
     exports io.vrap.rmf.base.client.utils.json.modules.serializers;
+
     uses com.commercetools.money.MonetaryProvider;
-    provides com.commercetools.money.MonetaryProvider with com.commercetools.money.FastMoneyProvider;
+
+    provides com.commercetools.money.MonetaryProvider with
+            com.commercetools.money.FastMoneyProvider;
+
     uses io.vrap.rmf.base.client.ExecutorHttpClientSupplier;
-    provides io.vrap.rmf.base.client.ExecutorHttpClientSupplier with com.commercetools.http.asynchttp.AsyncHttpClientSupplier;
+
+    provides io.vrap.rmf.base.client.ExecutorHttpClientSupplier with
+            com.commercetools.http.asynchttp.AsyncHttpClientSupplier;
+
     uses io.vrap.rmf.base.client.HttpClientSupplier;
-    provides io.vrap.rmf.base.client.HttpClientSupplier with com.commercetools.http.asynchttp.AsyncHttpClientSupplier;
+
+    provides io.vrap.rmf.base.client.HttpClientSupplier with
+            com.commercetools.http.asynchttp.AsyncHttpClientSupplier;
+
     uses io.vrap.rmf.base.client.SolutionInfo;
-    provides io.vrap.rmf.base.client.SolutionInfo with com.commercetools.http.asynchttp.AsyncHttpClientSolutionInfo;
+
+    provides io.vrap.rmf.base.client.SolutionInfo with
+            com.commercetools.http.asynchttp.AsyncHttpClientSolutionInfo;
+
     uses io.vrap.rmf.base.client.utils.json.ModuleSupplier;
-    provides io.vrap.rmf.base.client.utils.json.ModuleSupplier with com.commercetools.api.json.ApiModuleSupplier;
+
+    provides io.vrap.rmf.base.client.utils.json.ModuleSupplier with
+            com.commercetools.api.json.ApiModuleSupplier;
 }
 ```
 

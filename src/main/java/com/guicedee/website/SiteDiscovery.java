@@ -10,14 +10,18 @@ final class SiteDiscovery {
     private SiteDiscovery() {}
 
     static void writeResources() {
-        var sitemap = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
+        var sitemap = new StringBuilder(
+                "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
         var full = new StringBuilder(resource("/src/assets/llms-full.txt"));
-        full.append("\n\n---\n\n# Website documentation\n\nCharts are interactive; benchmark numbers and methodology are available at https://github.com/GuicedEE/benchmarks.\n\n");
+        full.append(
+                "\n\n---\n\n# Website documentation\n\nCharts are interactive; benchmark numbers and methodology are available at https://github.com/GuicedEE/benchmarks.\n\n");
         for (var page : SiteSearchIndex.PAGES) {
             String markdown = SiteSearchIndex.markdown(page);
             write(page.route() + ".md", markdown);
             full.append("\n\n---\n\n").append(markdown);
-            sitemap.append("  <url><loc>https://guicedee.com/").append(page.route()).append("</loc></url>\n");
+            sitemap.append("  <url><loc>https://guicedee.com/")
+                    .append(page.route())
+                    .append("</loc></url>\n");
         }
         sitemap.append("</urlset>\n");
         write("sitemap.xml", sitemap.toString());
@@ -28,15 +32,22 @@ final class SiteDiscovery {
         try (var input = SiteDiscovery.class.getResourceAsStream(path)) {
             if (input == null) throw new IllegalStateException("Missing crawler reference: " + path);
             return new String(input.readAllBytes(), StandardCharsets.UTF_8);
-        } catch (IOException error) { throw new IllegalStateException(error); }
+        } catch (IOException error) {
+            throw new IllegalStateException(error);
+        }
     }
 
     private static void write(String name, String text) {
-        AppUtils.saveAsset(WebsiteApplication.class, new ByteArrayInputStream(text.getBytes(StandardCharsets.UTF_8)), "src/assets/" + name);
+        AppUtils.saveAsset(
+                WebsiteApplication.class,
+                new ByteArrayInputStream(text.getBytes(StandardCharsets.UTF_8)),
+                "src/assets/" + name);
     }
 
     static String metadataMethod() {
-        String titles = SiteSearchIndex.PAGES.stream().map(page -> "'" + page.route() + "': '" + page.title() + "'").collect(java.util.stream.Collectors.joining(","));
+        String titles = SiteSearchIndex.PAGES.stream()
+                .map(page -> "'" + page.route() + "': '" + page.title() + "'")
+                .collect(java.util.stream.Collectors.joining(","));
         return """
                 private updateSiteMetadata(url: string): void {
                     const tree = this.router.parseUrl(url);

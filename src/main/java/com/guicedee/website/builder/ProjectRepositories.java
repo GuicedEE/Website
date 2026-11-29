@@ -1,7 +1,6 @@
 package com.guicedee.website.builder;
 
-public final class ProjectRepositories
-{
+public final class ProjectRepositories {
     public static final String MAVEN = """
             <repositories>
                 <repository>
@@ -52,7 +51,5 @@ public final class ProjectRepositories
             }
             """;
 
-    private ProjectRepositories()
-    {
-    }
+    private ProjectRepositories() {}
 }

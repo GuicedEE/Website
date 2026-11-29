@@ -24,7 +24,6 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 module com.graphqljava {
     requires transitive org.dataloader;
     requires transitive org.reactivestreams;
-
     requires static org.jspecify;
 
     // Canonical Guava (com.google.guava:guava). GraphQL-Java's internal references to its

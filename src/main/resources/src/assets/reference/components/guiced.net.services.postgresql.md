@@ -19,11 +19,11 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 
 ```java
 module org.postgresql.jdbc {
-
     exports org.postgresql;
     exports org.postgresql.xa;
     exports org.postgresql.ds.common;
-    exports org.postgresql.util to org.hibernate.orm.core;
+    exports org.postgresql.util to
+            org.hibernate.orm.core;
 
     requires java.sql;
     requires java.naming;
@@ -31,7 +31,8 @@ module org.postgresql.jdbc {
     requires java.security.jgss;
     requires java.security.sasl;
 
-    provides java.sql.Driver with org.postgresql.Driver;
+    provides java.sql.Driver with
+            org.postgresql.Driver;
 }
 ```
 

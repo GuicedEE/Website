@@ -34,7 +34,8 @@ final class SiteSearch extends DivSimple<SiteSearch> {
         input.setStart(icon);
         input.addAttribute("aria-label", "Search Guiced");
         input.addAttribute("[value]", "searchQuery");
-        input.addAttribute("(input)", "searchLocation = '" + location + "'; updateSiteSearch($any($event.target).value)");
+        input.addAttribute(
+                "(input)", "searchLocation = '" + location + "'; updateSiteSearch($any($event.target).value)");
         input.addAttribute("(wa-clear)", "updateSiteSearch('')");
         input.addAttribute("(focusin)", "searchLocation = '" + location + "'; searchExpanded = !!searchQuery.trim()");
         input.addAttribute("(keydown.enter)", "openFirstSearchResult($event)");
@@ -49,7 +50,8 @@ final class SiteSearch extends DivSimple<SiteSearch> {
         popup.setShift(true);
         popup.setShiftPadding(12);
         popup.setFlip(true);
-        popup.addAttribute("[active]", "searchExpanded && !!searchQuery.trim() && searchLocation === '" + location + "'");
+        popup.addAttribute(
+                "[active]", "searchExpanded && !!searchQuery.trim() && searchLocation === '" + location + "'");
         input.addAttribute("slot", "anchor");
         popup.add(input);
         add(popup);
@@ -57,13 +59,15 @@ final class SiteSearch extends DivSimple<SiteSearch> {
         var results = new DivSimple<>();
         results.setID("site-search-results-" + location);
         results.addClass("site-search-results");
-        results.addAttribute("[hidden]", "!searchExpanded || !searchQuery.trim() || searchLocation !== '" + location + "'");
+        results.addAttribute(
+                "[hidden]", "!searchExpanded || !searchQuery.trim() || searchLocation !== '" + location + "'");
         results.addAttribute("aria-label", "Search results");
         results.addAttribute("(keydown)", "onSearchResultsKey($event)");
         var count = new WaText<>().setTag("p").setWaCaption("s");
         count.addClass("site-search-count");
         count.addAttribute("role", "status");
-        count.setText("{{searchResultCount === 0 ? 'No matches. Try a module, feature or annotation.' : searchResultCount + ' matches' + (searchResultCount > 12 ? ' · showing 12' : '')}}");
+        count.setText(
+                "{{searchResultCount === 0 ? 'No matches. Try a module, feature or annotation.' : searchResultCount + ' matches' + (searchResultCount > 12 ? ' · showing 12' : '')}}");
         results.add(count);
         var rows = new NgFor<>("result", "searchResults", "result.route + '#' + result.anchor");
         var result = new WaButton<>();
@@ -73,9 +77,21 @@ final class SiteSearch extends DivSimple<SiteSearch> {
         result.addAttribute("(click)", "openSearchResult(result)");
         result.addAttribute("[attr.aria-label]", "result.page + ': ' + result.title");
         result.addAttribute("[attr.data-search-destination]", "result.route + '#' + result.anchor");
-        result.add(new WaText<>().setTag("span").setWaCaption("s").setText("{{result.page}}").addClass("site-search-page"));
-        result.add(new WaText<>().setTag("span").setWaBody("s").setText("{{result.title}}").addClass("site-search-title"));
-        result.add(new WaText<>().setTag("span").setWaCaption("s").setText("{{result.snippet}}").addClass("site-search-snippet"));
+        result.add(new WaText<>()
+                .setTag("span")
+                .setWaCaption("s")
+                .setText("{{result.page}}")
+                .addClass("site-search-page"));
+        result.add(new WaText<>()
+                .setTag("span")
+                .setWaBody("s")
+                .setText("{{result.title}}")
+                .addClass("site-search-title"));
+        result.add(new WaText<>()
+                .setTag("span")
+                .setWaCaption("s")
+                .setText("{{result.snippet}}")
+                .addClass("site-search-snippet"));
         rows.add(result);
         results.add(rows);
         popup.add(results);
@@ -98,6 +114,8 @@ final class SiteSearch extends DivSimple<SiteSearch> {
         try (var input = SiteSearch.class.getResourceAsStream("/site-search-methods.ts")) {
             if (input == null) throw new IllegalStateException("Missing site search methods");
             return new String(input.readAllBytes(), StandardCharsets.UTF_8);
-        } catch (IOException error) { throw new IllegalStateException(error); }
+        } catch (IOException error) {
+            throw new IllegalStateException(error);
+        }
     }
 }

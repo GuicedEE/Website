@@ -22,7 +22,6 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 module io.vertx.clustermanager.hazelcast {
     requires transitive io.vertx.core;
     requires transitive com.hazelcast.all;
-
     requires io.vertx.core.logging;
     requires static io.netty.common;
 
@@ -31,10 +30,15 @@ module io.vertx.clustermanager.hazelcast {
 
     uses io.vertx.spi.cluster.hazelcast.spi.HazelcastObjectProvider;
 
-    provides io.vertx.core.spi.VertxServiceProvider with io.vertx.spi.cluster.hazelcast.HazelcastClusterManager;
+    provides io.vertx.core.spi.VertxServiceProvider with
+            io.vertx.spi.cluster.hazelcast.HazelcastClusterManager;
 
-    opens io.vertx.spi.cluster.hazelcast to com.hazelcast.all, io.vertx.core;
-    opens io.vertx.spi.cluster.hazelcast.impl to com.hazelcast.all, io.vertx.core;
+    opens io.vertx.spi.cluster.hazelcast to
+            com.hazelcast.all,
+            io.vertx.core;
+    opens io.vertx.spi.cluster.hazelcast.impl to
+            com.hazelcast.all,
+            io.vertx.core;
 }
 ```
 

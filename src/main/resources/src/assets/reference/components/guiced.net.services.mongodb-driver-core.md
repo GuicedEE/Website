@@ -28,7 +28,6 @@ module org.mongodb.driver.core {
     requires transitive org.mongodb.bson;
     // Non-optional runtime dependency upstream: the driver registers RecordCodecProvider.
     requires org.mongodb.bson.record.codec;
-
     requires java.logging;
     requires java.management;
     requires java.naming;

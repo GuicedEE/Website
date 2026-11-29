@@ -9,5 +9,7 @@ import com.jwebmp.core.base.html.DivSimple;
 @NgComponent("guicedee-services-aside")
 @NgRoutable(path = "services", outlet = "aside")
 public class ServicesAsidePage extends DivSimple<ServicesAsidePage> implements INgComponent<ServicesAsidePage> {
-    public ServicesAsidePage() { setTag("ng-container"); }
+    public ServicesAsidePage() {
+        setTag("ng-container");
+    }
 }

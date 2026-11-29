@@ -25,7 +25,6 @@ module cache.api {
     exports javax.cache.spi;
 
     uses javax.cache.spi.CachingProvider;
-
 }
 ```
 

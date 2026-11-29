@@ -131,9 +131,11 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
 
         content.add(headingText("h1", "xl", "Module Reference"));
 
-        var intro = bodyText("Every Guiced module is a standalone JPMS artifact with its own module-info.java. " +
-                "Each page below documents the full API, configuration, SPI extension points, and code examples. " +
-                "Import the BOM, add the modules you need, and build up your runtime.", "l");
+        var intro = bodyText(
+                "Every Guiced module is a standalone JPMS artifact with its own module-info.java. "
+                        + "Each page below documents the full API, configuration, SPI extension points, and code examples. "
+                        + "Import the BOM, add the modules you need, and build up your runtime.",
+                "l");
         intro.setWaColorText("quiet");
         content.add(intro);
 
@@ -173,13 +175,17 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         var stack = new WaStack<>();
         stack.setGap(PageSize.Small);
 
-        var body = bodyText("GuiceContext, ClassGraph scanning, lifecycle SPI (IGuicePreStartup, IGuiceModule, " +
-                "IGuicePostStartup, IGuicePreDestroy), JobService, Environment utilities, CallScope.", "m");
+        var body = bodyText(
+                "GuiceContext, ClassGraph scanning, lifecycle SPI (IGuicePreStartup, IGuiceModule, "
+                        + "IGuicePostStartup, IGuicePreDestroy), JobService, Environment utilities, CallScope.",
+                "m");
         body.setWaColorText("quiet");
         stack.add(body);
 
-        var clientBody = bodyText("Client API — IGuiceContext interface, Environment, CallScoper, CallScopeProperties. " +
-                "The lightweight API that all modules depend on.", "m");
+        var clientBody = bodyText(
+                "Client API — IGuiceContext interface, Environment, CallScoper, CallScopeProperties. "
+                        + "The lightweight API that all modules depend on.",
+                "m");
         clientBody.setWaColorText("quiet");
         stack.add(clientBody);
 
@@ -216,8 +222,12 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
 
         grid.add(card);
 
-        return buildSection("Core modules", "Injection, lifecycle, and scanning",
-                "The foundation that every Guiced application is built on.", true, grid);
+        return buildSection(
+                "Core modules",
+                "Injection, lifecycle, and scanning",
+                "The foundation that every Guiced application is built on.",
+                true,
+                grid);
     }
 
     private WaStack<?> buildWebModules() {
@@ -225,53 +235,71 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(moduleCard("Vert.x Core",
-                "@Verticle annotation, VerticleBuilder, EventBus codecs, deployment options. " +
-                        "Threading models, HA, worker pool configuration.",
+        grid.add(moduleCard(
+                "Vert.x Core",
+                "@Verticle annotation, VerticleBuilder, EventBus codecs, deployment options. "
+                        + "Threading models, HA, worker pool configuration.",
                 "guiced.net:vertx",
-                "vertx", "Vertx/Basic"));
+                "vertx",
+                "Vertx/Basic"));
 
-        grid.add(moduleCard("Web Server",
-                "HTTP/HTTPS auto-start, Router, BodyHandler, 3 SPI hooks " +
-                        "(VertxHttpServerOptionsConfigurator, VertxHttpServerConfigurator, VertxRouterConfigurator).",
+        grid.add(moduleCard(
+                "Web Server",
+                "HTTP/HTTPS auto-start, Router, BodyHandler, 3 SPI hooks "
+                        + "(VertxHttpServerOptionsConfigurator, VertxHttpServerConfigurator, VertxRouterConfigurator).",
                 "guiced.net:web",
-                "web", "Web/Basic"));
+                "web",
+                "Web/Basic"));
 
-        grid.add(moduleCard("HTTP Proxy",
-                "Vert.x 5 reverse proxy. ProxyModule abstract class, ProxyConnectionInfo config, " +
-                        "interceptors via Guice, response caching, WebSocket forwarding, @Named multi-proxy.",
+        grid.add(moduleCard(
+                "HTTP Proxy",
+                "Vert.x 5 reverse proxy. ProxyModule abstract class, ProxyConnectionInfo config, "
+                        + "interceptors via Guice, response caching, WebSocket forwarding, @Named multi-proxy.",
                 "guiced.net:vertx + io.vertx:vertx-http-proxy",
-                "vertx", "Vertx/HttpProxy"));
+                "vertx",
+                "Vertx/HttpProxy"));
 
-        grid.add(moduleCard("REST Services",
-                "Jakarta REST (JAX-RS) adapter. @Path, @GET, @POST, all parameter annotations, " +
-                        "reactive returns, @Cors, @RolesAllowed, ExceptionMapper, RestInterceptor SPI.",
+        grid.add(moduleCard(
+                "REST Services",
+                "Jakarta REST (JAX-RS) adapter. @Path, @GET, @POST, all parameter annotations, "
+                        + "reactive returns, @Cors, @RolesAllowed, ExceptionMapper, RestInterceptor SPI.",
                 "guiced.net:rest",
-                "rest", "Rest/Basic"));
+                "rest",
+                "Rest/Basic"));
 
-        grid.add(moduleCard("REST Client",
-                "@Endpoint annotation, typed RestClient<S,R>, path parameters, " +
-                        "Bearer/JWT/Basic/ApiKey auth, env-var secrets, RestClientConfigurator SPI.",
+        grid.add(moduleCard(
+                "REST Client",
+                "@Endpoint annotation, typed RestClient<S,R>, path parameters, "
+                        + "Bearer/JWT/Basic/ApiKey auth, env-var secrets, RestClientConfigurator SPI.",
                 "guiced.net:rest-client",
-                "rest-client", "RestClient/Basic"));
+                "rest-client",
+                "RestClient/Basic"));
 
-        grid.add(moduleCard("WebSockets",
-                "RFC 6455 with call-scoped connections, action-based message routing, " +
-                        "group join/leave/broadcast, per-message compression (RFC 7692).",
+        grid.add(moduleCard(
+                "WebSockets",
+                "RFC 6455 with call-scoped connections, action-based message routing, "
+                        + "group join/leave/broadcast, per-message compression (RFC 7692).",
                 "guiced.net:websockets",
-                "websockets", "WebSockets/Basic"));
+                "websockets",
+                "WebSockets/Basic"));
 
-        grid.add(moduleCard("GraphQL",
-                "SPI-driven GraphQL with Vert.x Web GraphQL. HTTP + WebSocket endpoints, " +
-                        "GraphiQL IDE, DataLoader support. Optional Gateway stitches remote schemas " +
-                        "from services in the service registry with environment-filtered discovery. " +
-                        "The shaded com.graphqljava module strips GraphQL-Java's embedded Guava and " +
-                        "reuses the canonical com.google.common — no duplicate, no stale CVEs.",
+        grid.add(moduleCard(
+                "GraphQL",
+                "SPI-driven GraphQL with Vert.x Web GraphQL. HTTP + WebSocket endpoints, "
+                        + "GraphiQL IDE, DataLoader support. Optional Gateway stitches remote schemas "
+                        + "from services in the service registry with environment-filtered discovery. "
+                        + "The shaded com.graphqljava module strips GraphQL-Java's embedded Guava and "
+                        + "reuses the canonical com.google.common — no duplicate, no stale CVEs.",
                 "guiced.net:graphql",
-                "graphql", "GraphQL/Basic"));
+                "graphql",
+                "GraphQL/Basic"));
 
-        return buildSection("Web & REST", "HTTP servers, REST services, and real-time communication",
-                "The reactive web stack built on Vert.x 5.", false, grid);
+        return buildSection(
+                "Web & REST",
+                "HTTP servers, REST services, and real-time communication",
+                "The reactive web stack built on Vert.x 5.",
+                false,
+                grid);
     }
 
     private WaStack<?> buildDataModules() {
@@ -279,38 +307,48 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         grid.setMinColumnSize("20rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(moduleCard("Persistence",
-                "Hibernate Reactive 4.5 and ORM 7.4 with Mutiny. DatabaseModule, ConnectionBaseInfo, " +
-                        "env-var driven config, multi-database support, reactive sessions.",
+        grid.add(moduleCard(
+                "Persistence",
+                "Hibernate Reactive 4.5 and ORM 7.4 with Mutiny. DatabaseModule, ConnectionBaseInfo, "
+                        + "env-var driven config, multi-database support, reactive sessions.",
                 "guiced.net:persistence",
-                "persistence", "Persistence/Basic"));
+                "persistence",
+                "Persistence/Basic"));
 
-        grid.add(moduleCard("JSON Representation",
-                "IJsonRepresentation adds toJson() and fromJson() helpers to your objects. " +
-                        "Shared Jackson 3 ObjectMapper bindings keep JSON serialization consistent across DTOs and messages.",
+        grid.add(moduleCard(
+                "JSON Representation",
+                "IJsonRepresentation adds toJson() and fromJson() helpers to your objects. "
+                        + "Shared Jackson 3 ObjectMapper bindings keep JSON serialization consistent across DTOs and messages.",
                 "guiced.net.representations:json-representation",
                 "json-representation"));
 
-        grid.add(moduleCard("Excel Representation",
-                "Read XLSX worksheets into typed objects with IExcelRepresentation.fromExcel() and ExcelReader. " +
-                        "The first row supplies field names for mapping spreadsheet records.",
+        grid.add(moduleCard(
+                "Excel Representation",
+                "Read XLSX worksheets into typed objects with IExcelRepresentation.fromExcel() and ExcelReader. "
+                        + "The first row supplies field names for mapping spreadsheet records.",
                 "guiced.net.representations:excel-representation",
                 "excel-representation"));
 
-        grid.add(moduleCard("XML Representation",
-                "IXmlRepresentation provides toXml() and fromXml() helpers through Jakarta XML Binding (JAXB). " +
-                        "Cached JAXB contexts support repeated object serialization and parsing.",
+        grid.add(moduleCard(
+                "XML Representation",
+                "IXmlRepresentation provides toXml() and fromXml() helpers through Jakarta XML Binding (JAXB). "
+                        + "Cached JAXB contexts support repeated object serialization and parsing.",
                 "guiced.net.representations:xml-representation",
                 "xml-representation"));
 
-        grid.add(moduleCard("CSV — Apache Commons",
-                "Read and write delimited records with CSVFormat, CSVParser and CSVPrinter. " +
-                        "CSV support comes from the modular Apache Commons CSV service library.",
+        grid.add(moduleCard(
+                "CSV — Apache Commons",
+                "Read and write delimited records with CSVFormat, CSVParser and CSVPrinter. "
+                        + "CSV support comes from the modular Apache Commons CSV service library.",
                 "guiced.net.services:commons-csv",
                 "commons-csv"));
 
-        return buildSection("Data & persistence", "Database access, serialization, and data formats",
-                "Reactive persistence and JSON, XML, Excel and CSV data formats.", true, grid);
+        return buildSection(
+                "Data & persistence",
+                "Database access, serialization, and data formats",
+                "Reactive persistence and JSON, XML, Excel and CSV data formats.",
+                true,
+                grid);
     }
 
     private WaStack<?> buildObservabilityModules() {
@@ -318,38 +356,52 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(moduleCard("Health",
-                "MicroProfile Health — @Liveness, @Readiness, @Startup. Auto-discovered checks, " +
-                        "configurable paths, 2-second timeout, Kubernetes-ready.",
+        grid.add(moduleCard(
+                "Health",
+                "MicroProfile Health — @Liveness, @Readiness, @Startup. Auto-discovered checks, "
+                        + "configurable paths, 2-second timeout, Kubernetes-ready.",
                 "guiced.net:health",
-                "health", "Health/Basic"));
+                "health",
+                "Health/Basic"));
 
-        grid.add(moduleCard("Metrics",
-                "MicroProfile Metrics — @Counted, @Timed, @Gauge. " +
-                        "Prometheus and Graphite reporting. Automatic endpoint registration.",
+        grid.add(moduleCard(
+                "Metrics",
+                "MicroProfile Metrics — @Counted, @Timed, @Gauge. "
+                        + "Prometheus and Graphite reporting. Automatic endpoint registration.",
                 "guiced.net:metrics",
-                "metrics", "Metrics/Basic"));
+                "metrics",
+                "Metrics/Basic"));
 
-        grid.add(moduleCard("Telemetry",
-                "@Trace, @SpanAttribute, @TelemetryOptions. OpenTelemetry with OTLP export " +
-                        "to Tempo/Jaeger. Log4j2 appender for trace-correlated logs.",
+        grid.add(moduleCard(
+                "Telemetry",
+                "@Trace, @SpanAttribute, @TelemetryOptions. OpenTelemetry with OTLP export "
+                        + "to Tempo/Jaeger. Log4j2 appender for trace-correlated logs.",
                 "guiced.net:telemetry",
-                "telemetry", "Telemetry/Basic"));
+                "telemetry",
+                "Telemetry/Basic"));
 
-        grid.add(moduleCard("Fault Tolerance",
-                "MicroProfile Fault Tolerance — @Retry, @CircuitBreaker, @Timeout, " +
-                        "@Bulkhead, @Fallback. Guice AOP interception.",
+        grid.add(moduleCard(
+                "Fault Tolerance",
+                "MicroProfile Fault Tolerance — @Retry, @CircuitBreaker, @Timeout, "
+                        + "@Bulkhead, @Fallback. Guice AOP interception.",
                 "guiced.net:fault-tolerance",
-                "fault-tolerance", "FaultTolerance/Basic"));
+                "fault-tolerance",
+                "FaultTolerance/Basic"));
 
-        grid.add(moduleCard("Config",
-                "MicroProfile Config with SmallRye — @ConfigProperty, " +
-                        "env vars → system props → properties files. Type conversion.",
+        grid.add(moduleCard(
+                "Config",
+                "MicroProfile Config with SmallRye — @ConfigProperty, "
+                        + "env vars → system props → properties files. Type conversion.",
                 "guiced.net:config",
-                "config", "Config/Basic"));
+                "config",
+                "Config/Basic"));
 
-        return buildSection("Observability", "Health, metrics, tracing, and configuration",
-                "MicroProfile specifications with zero-config defaults.", false, grid);
+        return buildSection(
+                "Observability",
+                "Health, metrics, tracing, and configuration",
+                "MicroProfile specifications with zero-config defaults.",
+                false,
+                grid);
     }
 
     private WaStack<?> buildIntegrationModules() {
@@ -357,99 +409,126 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(moduleCard("RabbitMQ",
-                "Annotation-driven message queues and exchanges. Auto-recovery, " +
-                        "Vert.x RabbitMQ client, @RabbitConnectionOptions.",
+        grid.add(moduleCard(
+                "RabbitMQ",
+                "Annotation-driven message queues and exchanges. Auto-recovery, "
+                        + "Vert.x RabbitMQ client, @RabbitConnectionOptions.",
                 "guiced.net:rabbitmq",
-                "rabbitmq", "RabbitMQ/Basic"));
+                "rabbitmq",
+                "RabbitMQ/Basic"));
 
-        grid.add(moduleCard("Kafka",
-                "Annotation-driven Apache Kafka integration. @KafkaConnectionOptions, " +
-                        "@KafkaTopicDefinition, consumers, publishers, admin client, " +
-                        "worker threads, and call-scoped message handling via Vert.x Kafka Client.",
+        grid.add(moduleCard(
+                "Kafka",
+                "Annotation-driven Apache Kafka integration. @KafkaConnectionOptions, "
+                        + "@KafkaTopicDefinition, consumers, publishers, admin client, "
+                        + "worker threads, and call-scoped message handling via Vert.x Kafka Client.",
                 "guiced.net:kafka",
-                "kafka", "Kafka/Basic"));
+                "kafka",
+                "Kafka/Basic"));
 
-        grid.add(moduleCard("IBM MQ",
-                "Annotation-driven IBM MQ integration via JMS client. " +
-                        "@IBMMQConnectionOptions, @IBMMQQueueDefinition, consumers, " +
-                        "publishers, and environment variable overrides.",
+        grid.add(moduleCard(
+                "IBM MQ",
+                "Annotation-driven IBM MQ integration via JMS client. "
+                        + "@IBMMQConnectionOptions, @IBMMQQueueDefinition, consumers, "
+                        + "publishers, and environment variable overrides.",
                 "guiced.net:ibmmq",
-                "ibmmq", "IBMMQ/Basic"));
+                "ibmmq",
+                "IBMMQ/Basic"));
 
-        grid.add(moduleCard("OpenAPI",
-                "Auto-generated OpenAPI 3.x specification from @Path annotations. " +
-                        "Served at /openapi. Runtime schema generation.",
+        grid.add(moduleCard(
+                "OpenAPI",
+                "Auto-generated OpenAPI 3.x specification from @Path annotations. "
+                        + "Served at /openapi. Runtime schema generation.",
                 "guiced.net:openapi",
-                "openapi", "OpenAPI/Basic"));
+                "openapi",
+                "OpenAPI/Basic"));
 
-        grid.add(moduleCard("Swagger UI",
-                "Interactive API browser at /swagger/. Auto-configured from " +
-                        "the OpenAPI specification.",
+        grid.add(moduleCard(
+                "Swagger UI",
+                "Interactive API browser at /swagger/. Auto-configured from " + "the OpenAPI specification.",
                 "guiced.net:swagger-ui",
-                "swagger-ui", "OpenAPI/Basic"));
+                "swagger-ui",
+                "OpenAPI/Basic"));
 
-        grid.add(moduleCard("Web Services",
-                "Apache CXF SOAP integration. WSDL-first or code-first " +
-                        "web services with Guice injection.",
+        grid.add(moduleCard(
+                "Web Services",
+                "Apache CXF SOAP integration. WSDL-first or code-first " + "web services with Guice injection.",
                 "guiced.net:web-services",
-                "webservices", "WebServices/Basic"));
+                "webservices",
+                "WebServices/Basic"));
 
-        grid.add(moduleCard("Cerial",
-                "Modular serial port communications in Java. @Named port injection, " +
-                        "auto-reconnect, idle monitoring, and health reporting.",
+        grid.add(moduleCard(
+                "Cerial",
+                "Modular serial port communications in Java. @Named port injection, "
+                        + "auto-reconnect, idle monitoring, and health reporting.",
                 "guiced.net:cerial",
-                "cerial", "Cerial/Basic"));
+                "cerial",
+                "Cerial/Basic"));
 
-        grid.add(moduleCard("Mail Client",
-                "Annotation-driven SMTP mail client with @MailConnectionOptions, " +
-                        "MailService, and session pooling.",
+        grid.add(moduleCard(
+                "Mail Client",
+                "Annotation-driven SMTP mail client with @MailConnectionOptions, "
+                        + "MailService, and session pooling.",
                 "guiced.net:mail-client",
-                "mail-client", "MailClient/Basic"));
+                "mail-client",
+                "MailClient/Basic"));
 
-        grid.add(moduleCard("Hazelcast",
-                "Explicit Vert.x cluster activation, owned members/clients and JCache. " +
-                        "Shared maps and cross-node events; dependency presence alone stays unclustered.",
+        grid.add(moduleCard(
+                "Hazelcast",
+                "Explicit Vert.x cluster activation, owned members/clients and JCache. "
+                        + "Shared maps and cross-node events; dependency presence alone stays unclustered.",
                 "guiced.net:hazelcast",
-                "hazelcast", "Hazelcast/Basic"));
+                "hazelcast",
+                "Hazelcast/Basic"));
 
-        grid.add(moduleCard("Service Registry",
-                "Named service registry with health-aware resolution. @RegisteredService annotations, " +
-                        "auto-constructed URLs from cloud DNS, periodic health monitoring, OpenAPI spec merge, " +
-                        "GraphQL schema stitching, and environment-filtered discovery.",
+        grid.add(moduleCard(
+                "Service Registry",
+                "Named service registry with health-aware resolution. @RegisteredService annotations, "
+                        + "auto-constructed URLs from cloud DNS, periodic health monitoring, OpenAPI spec merge, "
+                        + "GraphQL schema stitching, and environment-filtered discovery.",
                 "guiced.net:service-registry",
-                "service-registry", "ServiceRegistry/Basic"));
+                "service-registry",
+                "ServiceRegistry/Basic"));
 
-        grid.add(moduleCard("Service Discovery",
-                "Vert.x Service Resolver integration. Client-side service discovery via " +
-                        "Kubernetes endpoints or DNS SRV records, pluggable IServiceResolverProvider SPI, " +
-                        "round-robin load balancing, and environment-driven configuration.",
+        grid.add(moduleCard(
+                "Service Discovery",
+                "Vert.x Service Resolver integration. Client-side service discovery via "
+                        + "Kubernetes endpoints or DNS SRV records, pluggable IServiceResolverProvider SPI, "
+                        + "round-robin load balancing, and environment-driven configuration.",
                 "guiced.net:service-discovery",
-                "service-discovery", "ServiceDiscovery/Basic"));
+                "service-discovery",
+                "ServiceDiscovery/Basic"));
 
-        grid.add(moduleCard("Consul",
-                "HashiCorp Consul integration for Guiced. Annotation-driven @ConsulOptions for connection " +
-                        "configuration, automatic service registration with health checks, " +
-                        "deregistration on shutdown, ACL token support, and KV config prefix.",
+        grid.add(moduleCard(
+                "Consul",
+                "HashiCorp Consul integration for Guiced. Annotation-driven @ConsulOptions for connection "
+                        + "configuration, automatic service registration with health checks, "
+                        + "deregistration on shutdown, ACL token support, and KV config prefix.",
                 "guiced.net:consul",
                 "consul"));
 
-        grid.add(moduleCard("Consul Service Resolver",
-                "Consul-based address resolver for the service-discovery module. Provides " +
-                        "IServiceResolverProvider SPI implementation that queries Consul's health API " +
-                        "for healthy service instances — enabling client-side load balancing via Consul.",
+        grid.add(moduleCard(
+                "Consul Service Resolver",
+                "Consul-based address resolver for the service-discovery module. Provides "
+                        + "IServiceResolverProvider SPI implementation that queries Consul's health API "
+                        + "for healthy service instances — enabling client-side load balancing via Consul.",
                 "guiced.net:consul-service-resolver",
                 "consul-service-resolver"));
 
-        grid.add(moduleCard("Runtime Autoconfigure",
-                "Cloud runtime detection SPI. Auto-detects Azure Container Apps, AWS ECS/Lambda, " +
-                        "GCP Cloud Run, DigitalOcean App Platform, and Kubernetes — populates service name, " +
-                        "hostname, port, region, and replica identity for all Guiced modules.",
+        grid.add(moduleCard(
+                "Runtime Autoconfigure",
+                "Cloud runtime detection SPI. Auto-detects Azure Container Apps, AWS ECS/Lambda, "
+                        + "GCP Cloud Run, DigitalOcean App Platform, and Kubernetes — populates service name, "
+                        + "hostname, port, region, and replica identity for all Guiced modules.",
                 "guiced.net:runtime-autoconfigure",
                 "runtime-autoconfigure"));
 
-        return buildSection("Integration", "Messaging, API documentation, serial ports, and web services",
-                "Connect to the ecosystem with messaging, OpenAPI, serial ports, and SOAP.", true, grid);
+        return buildSection(
+                "Integration",
+                "Messaging, API documentation, serial ports, and web services",
+                "Connect to the ecosystem with messaging, OpenAPI, serial ports, and SOAP.",
+                true,
+                grid);
     }
 
     private WaStack<?> buildMigrationModules() {
@@ -457,24 +536,31 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(moduleCard("CDI Bridge (Migration)",
-                "Jakarta CDI compatibility layer for projects migrating from CDI-based frameworks. " +
-                        "Maps @ApplicationScoped, @RequestScoped, @Dependent, and BeanManager to Guice equivalents. " +
-                        "Not a foundation component — new projects should use Guice annotations directly.",
+        grid.add(moduleCard(
+                "CDI Bridge (Migration)",
+                "Jakarta CDI compatibility layer for projects migrating from CDI-based frameworks. "
+                        + "Maps @ApplicationScoped, @RequestScoped, @Dependent, and BeanManager to Guice equivalents. "
+                        + "Not a foundation component — new projects should use Guice annotations directly.",
                 "guiced.net:cdi",
-                "cdi", "CDI/Basic"));
+                "cdi",
+                "CDI/Basic"));
 
-        return buildSection("Migration & Compatibility", "Bridges for migrating from other DI frameworks",
-                "These modules are not part of the Guiced foundation. They exist to assist projects " +
-                        "migrating from Jakarta CDI, Spring, or other DI frameworks to the native Guice-first model. " +
-                        "New projects should use Guice annotations and APIs directly.", false, grid);
+        return buildSection(
+                "Migration & Compatibility",
+                "Bridges for migrating from other DI frameworks",
+                "These modules are not part of the Guiced foundation. They exist to assist projects "
+                        + "migrating from Jakarta CDI, Spring, or other DI frameworks to the native Guice-first model. "
+                        + "New projects should use Guice annotations and APIs directly.",
+                false,
+                grid);
     }
 
     private WaCard<?> moduleCard(String title, String description, String artifact, String moduleId) {
         return moduleCard(title, description, artifact, moduleId, null);
     }
 
-    private WaCard<?> moduleCard(String title, String description, String artifact, String moduleId, String examplePath) {
+    private WaCard<?> moduleCard(
+            String title, String description, String artifact, String moduleId, String examplePath) {
         var card = new WaCard<>();
         card.setAppearance(Appearance.Outlined);
 
@@ -588,4 +674,3 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
         return m;
     }
 }
-

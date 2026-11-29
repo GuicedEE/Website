@@ -26,7 +26,6 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 module org.apache.cxf.rest.openapi {
     requires org.apache.cxf.rest;
     requires org.apache.cxf;
-
     requires transitive com.guicedee.modules.services.openapi;
 
     exports org.apache.cxf.jaxrs.openapi;
@@ -34,8 +33,8 @@ module org.apache.cxf.rest.openapi {
     exports org.apache.cxf.jaxrs.swagger.ui;
     exports org.apache.cxf.jaxrs.openapi.parse;
 
-    provides io.swagger.v3.rest.ext.OpenAPIExtension with org.apache.cxf.jaxrs.openapi.JaxRs2Extension;
-
+    provides io.swagger.v3.rest.ext.OpenAPIExtension with
+            org.apache.cxf.jaxrs.openapi.JaxRs2Extension;
 }
 ```
 

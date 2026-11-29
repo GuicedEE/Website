@@ -24,16 +24,13 @@ import com.jwebmp.webawesome.components.tooltip.WaTooltip;
 
 @NgComponent("guicedee-end-to-end")
 @NgRoutable(path = "guides/end-to-end")
-public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements INgComponent<EndToEndGuidePage>
-{
+public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements INgComponent<EndToEndGuidePage> {
 
-    public EndToEndGuidePage()
-    {
+    public EndToEndGuidePage() {
         buildPage();
     }
 
-    private void buildPage()
-    {
+    private void buildPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -130,17 +127,20 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
 
     // ── Intro ─────────────────────────────────────────
 
-    private WaCard<?> buildIntro()
-    {
+    private WaCard<?> buildIntro() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(headingText("h1", "xl", "End-to-End Guide"));
 
-        var intro = bodyTextHtml("Build production-ready reactive microservices and " + brandCode("moduliths") + " from scratch. " +
-                "This guide covers REST endpoints with security, CORS, outbound REST clients, " +
-                "database persistence with " + brandCode("Hibernate Reactive") + ", " + brandCode("MicroProfile Config") + ", health checks, " +
-                "cloud-aware JSON logging, verticle isolation, and JLink deployment into distroless Docker containers.", "l");
+        var intro = bodyTextHtml(
+                "Build production-ready reactive microservices and " + brandCode("moduliths") + " from scratch. "
+                        + "This guide covers REST endpoints with security, CORS, outbound REST clients, "
+                        + "database persistence with "
+                        + brandCode("Hibernate Reactive") + ", " + brandCode("MicroProfile Config")
+                        + ", health checks, "
+                        + "cloud-aware JSON logging, verticle isolation, and JLink deployment into distroless Docker containers.",
+                "l");
         intro.setWaColorText("quiet");
         content.add(intro);
 
@@ -161,17 +161,19 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
 
     // ── Project setup ─────────────────────────────────
 
-    private WaStack<?> buildProjectSetup()
-    {
+    private WaStack<?> buildProjectSetup() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Import the Guiced BOM and add the modules you need. " +
-                "Each module is self-contained with its own JPMS descriptor — you build up, never exclude down.", "m");
+        var desc = bodyText(
+                "Import the Guiced BOM and add the modules you need. "
+                        + "Each module is self-contained with its own JPMS descriptor — you build up, never exclude down.",
+                "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(mavenGradleCodeBlock("BOM + dependencies",
+        content.add(mavenGradleCodeBlock(
+                "BOM + dependencies",
                 """
                         @MAVEN_REPOSITORIES@
 
@@ -186,7 +188,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                 </dependency>
                             </dependencies>
                         </dependencyManagement>
-                        
+
                         <dependencies>
                             <dependency>
                                 <groupId>guiced.net</groupId>
@@ -214,54 +216,62 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
 
                         dependencies {
                             implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
-                        
+
                             implementation("guiced.net:rest")
                             implementation("guiced.net:health")
                             implementation("guiced.net:config")
                             implementation("guiced.net:rest-client")
                             implementation("guiced.net:persistence")
-                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()), "kotlin"));
+                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()),
+                "kotlin"));
 
-        return buildSection("Project setup", "BOM + only what you need",
-                "Five dependencies for full-featured microservices and moduliths. No version numbers required.", true, content);
+        return buildSection(
+                "Project setup",
+                "BOM + only what you need",
+                "Five dependencies for full-featured microservices and moduliths. No version numbers required.",
+                true,
+                content);
     }
 
     // ── Module descriptor ─────────────────────────────
 
-    private WaStack<?> buildModuleDescriptor()
-    {
+    private WaStack<?> buildModuleDescriptor() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("src/main/java/module-info.java",
-                """
+        content.add(codeBlockWithTitle("src/main/java/module-info.java", """
                         module my.service {
                             requires transitive com.guicedee.guicedinjection;
                             opens com.example.myservice to com.google.guice;
-                        
+
                             provides com.guicedee.client.services.lifecycle.IGuiceModule
                                 with com.example.myservice.AppModule;
                         }"""));
 
-        var note = bodyTextHtml("Explicit " + brandCode("requires") + " for every module you use. " + brandCode("opens") + " for private field and AOP injection. " +
-                brandCode("provides") + " to register your Guice module via " + brandCode("ServiceLoader") + ". This is JPMS Level 3 — JLink resolves " +
-                "the entire graph.", "s");
+        var note = bodyTextHtml(
+                "Explicit " + brandCode("requires") + " for every module you use. " + brandCode("opens")
+                        + " for private field and AOP injection. " + brandCode("provides")
+                        + " to register your Guice module via " + brandCode("ServiceLoader")
+                        + ". This is JPMS Level 3 — JLink resolves " + "the entire graph.",
+                "s");
         note.setWaColorText("quiet");
         content.add(note);
 
-        return buildSection("Module descriptor", "JPMS Level 3 — explicit, safe, JLink-ready",
-                "Every dependency is declared. No automatic modules, no classpath surprises.", false, content);
+        return buildSection(
+                "Module descriptor",
+                "JPMS Level 3 — explicit, safe, JLink-ready",
+                "Every dependency is declared. No automatic modules, no classpath surprises.",
+                false,
+                content);
     }
 
     // ── Guice module & bootstrap ──────────────────────
 
-    private WaStack<?> buildGuiceModuleAndBootstrap()
-    {
+    private WaStack<?> buildGuiceModuleAndBootstrap() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("AppModule.java",
-                """
+        content.add(codeBlockWithTitle("AppModule.java", """
                         public class AppModule extends AbstractModule
                                 implements IGuiceModule<AppModule> {
                             @Override
@@ -271,8 +281,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                             }
                         }"""));
 
-        content.add(codeBlockWithTitle("Boot.java",
-                """
+        content.add(codeBlockWithTitle("Boot.java", """
                         import com.guicedee.client.IGuiceContext;
                         import com.guicedee.guicedinjection.GuiceApplication;
 
@@ -284,34 +293,35 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                             }
                         }"""));
 
-        return buildSection("Guice module & bootstrap", "Bindings + one-line startup",
-                "GuiceApplication.run(Runnable) runs preparation, injects, starts servers, registers routes, and waits for asynchronous startup. " +
-                "Failed startup triggers cleanup and an unsuccessful process exit. Use it in your application's main entry point.",
-                true, content);
+        return buildSection(
+                "Guice module & bootstrap",
+                "Bindings + one-line startup",
+                "GuiceApplication.run(Runnable) runs preparation, injects, starts servers, registers routes, and waits for asynchronous startup. "
+                        + "Failed startup triggers cleanup and an unsuccessful process exit. Use it in your application's main entry point.",
+                true,
+                content);
     }
 
     // ── REST endpoints ────────────────────────────────
 
-    private WaStack<?> buildRestEndpoints()
-    {
+    private WaStack<?> buildRestEndpoints() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("OrderResource.java — full REST resource",
-                """
+        content.add(codeBlockWithTitle("OrderResource.java — full REST resource", """
                         @Path("/api/orders")
                         @Produces(MediaType.APPLICATION_JSON)
                         public class OrderResource {
-                        
+
                             @Inject private OrderService orders;
-                        
+
                             @GET
                             public Uni<List<Order>> list(
                                     @QueryParam("status") String status,
                                     @QueryParam("page") @DefaultValue("1") int page) {
                                 return orders.findByStatus(status, page);
                             }
-                        
+
                             @POST @Consumes(MediaType.APPLICATION_JSON)
                             @RolesAllowed("order:write")
                             public Uni<Response> create(OrderRequest request) {
@@ -319,12 +329,12 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                     .onItem().transform(order ->
                                         Response.status(201).entity(order).build());
                             }
-                        
+
                             @GET @Path("/{id}")
                             public Uni<Order> get(@PathParam("id") String id) {
                                 return orders.findById(id);
                             }
-                        
+
                             @DELETE @Path("/{id}")
                             @RolesAllowed("admin")
                             public Uni<Void> delete(@PathParam("id") String id) {
@@ -335,31 +345,44 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         var features = new WaGrid<>();
         features.setMinColumnSize("12rem");
         features.setGap(PageSize.Small);
-        features.add(featureCardHtml("Reactive returns", brandCode("Uni&lt;T&gt;") + ", " + brandCode("Future&lt;T&gt;") + ", or plain values. Non-blocking on the event loop.", null));
-        features.add(featureCardHtml("Guice-injected", brandCode("@Inject") + " works in every resource. Full DI lifecycle.", null));
-        features.add(featureCardHtml("Auto-discovered", brandCode("ClassGraph") + " finds " + brandCode("@Path") + " classes. No registration.", null));
-        features.add(featureCard("Jackson serialization", "Request/response bodies (de)serialized automatically.", null));
+        features.add(featureCardHtml(
+                "Reactive returns",
+                brandCode("Uni&lt;T&gt;") + ", " + brandCode("Future&lt;T&gt;")
+                        + ", or plain values. Non-blocking on the event loop.",
+                null));
+        features.add(featureCardHtml(
+                "Guice-injected", brandCode("@Inject") + " works in every resource. Full DI lifecycle.", null));
+        features.add(featureCardHtml(
+                "Auto-discovered",
+                brandCode("ClassGraph") + " finds " + brandCode("@Path") + " classes. No registration.",
+                null));
+        features.add(
+                featureCard("Jackson serialization", "Request/response bodies (de)serialized automatically.", null));
         content.add(features);
 
-        return buildSection("REST endpoints", "Jakarta REST on Vert.x 5",
+        return buildSection(
+                "REST endpoints",
+                "Jakarta REST on Vert.x 5",
                 "Standard @Path annotations, Guice injection, reactive returns — all auto-discovered. See the REST module page for full details.",
-                false, content);
+                false,
+                content);
     }
 
     // ── Security ──────────────────────────────────────
 
-    private WaStack<?> buildSecuritySection()
-    {
+    private WaStack<?> buildSecuritySection() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyTextHtml("Apply standard Jakarta security annotations. Then plug in your " + brandCode("Vert.x") + " authentication " +
-                "handler — JWT, OAuth2, Basic, or custom. No security.xml, no realm config files.", "m");
+        var desc = bodyTextHtml(
+                "Apply standard Jakarta security annotations. Then plug in your " + brandCode("Vert.x")
+                        + " authentication "
+                        + "handler — JWT, OAuth2, Basic, or custom. No security.xml, no realm config files.",
+                "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(codeBlockWithTitle("Plug in JWT authentication",
-                """
+        content.add(codeBlockWithTitle("Plug in JWT authentication", """
                         public class SecuritySetup implements IGuicePostStartup<SecuritySetup> {
                             @Override
                             public List<Uni<Boolean>> postLoad() {
@@ -367,10 +390,10 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                     .addPubSecKey(new PubSecKeyOptions()
                                         .setAlgorithm("RS256")
                                         .setBuffer(publicKey)));
-                        
+
                                 SecurityHandler.setDefaultAuthenticationHandler(
                                     JWTAuthHandler.create(jwtAuth));
-                        
+
                                 return List.of(Uni.createFrom().item(true));
                             }
                         }"""));
@@ -378,26 +401,35 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCardHtml("@RolesAllowed", "Class or method level. Checked against the authenticated " + brandCode("Vert.x User") + ".", null));
-        grid.add(featureCard("@PermitAll / @DenyAll", "Method-level overrides class-level. Standard Jakarta annotations.", null));
-        grid.add(featureCardHtml("HTTPS / TLS", brandCode("HTTPS_ENABLED=true") + ", auto-detected JKS or PKCS#12 keystores.", null));
-        grid.add(featureCardHtml("Call-scoped isolation", "Each request gets its own " + brandCode("Guice CallScope") + " with user context.", null));
+        grid.add(featureCardHtml(
+                "@RolesAllowed",
+                "Class or method level. Checked against the authenticated " + brandCode("Vert.x User") + ".",
+                null));
+        grid.add(featureCard(
+                "@PermitAll / @DenyAll", "Method-level overrides class-level. Standard Jakarta annotations.", null));
+        grid.add(featureCardHtml(
+                "HTTPS / TLS", brandCode("HTTPS_ENABLED=true") + ", auto-detected JKS or PKCS#12 keystores.", null));
+        grid.add(featureCardHtml(
+                "Call-scoped isolation",
+                "Each request gets its own " + brandCode("Guice CallScope") + " with user context.",
+                null));
         content.add(grid);
 
-        return buildSection("Security", "@RolesAllowed + pluggable Vert.x auth",
+        return buildSection(
+                "Security",
+                "@RolesAllowed + pluggable Vert.x auth",
                 "Jakarta annotations with Vert.x handlers — no config files. See the security section in capabilities for more.",
-                true, content);
+                true,
+                content);
     }
 
     // ── CORS ──────────────────────────────────────────
 
-    private WaStack<?> buildCorsSection()
-    {
+    private WaStack<?> buildCorsSection() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("@Cors annotation on a resource",
-                """
+        content.add(codeBlockWithTitle("@Cors annotation on a resource", """
                         @Path("/api/data")
                         @Cors(allowedOrigins = {"https://app.example.com"},
                               allowedMethods = {"GET", "POST", "PUT"},
@@ -405,29 +437,29 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                               maxAgeSeconds = 3600)
                         public class DataResource { /* ... */ }"""));
 
-        content.add(codeBlockWithTitle("Or via environment variables",
-                """
+        content.add(codeBlockWithTitle("Or via environment variables", """
                         REST_CORS_ENABLED=true
                         REST_CORS_ALLOWED_ORIGINS=https://app.example.com
                         REST_CORS_ALLOWED_METHODS=GET,POST,PUT,DELETE
                         REST_CORS_ALLOW_CREDENTIALS=true"""));
 
-        return buildSection("CORS", "Annotation or env-var driven",
+        return buildSection(
+                "CORS",
+                "Annotation or env-var driven",
                 "Apply @Cors at class/method level. Override any value with REST_CORS_* env vars at deploy time.",
-                false, content);
+                false,
+                content);
     }
 
     // ── REST client ───────────────────────────────────
 
-    private WaStack<?> buildRestClientSection()
-    {
+    private WaStack<?> buildRestClientSection() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("Declare a typed REST client",
-                """
+        content.add(codeBlockWithTitle("Declare a typed REST client", """
                         public class PaymentService {
-                        
+
                             @Endpoint(url = "https://api.stripe.com/v1/charges",
                                       method = "POST",
                                       security = @EndpointSecurity(
@@ -437,12 +469,12 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                           connectTimeout = 5000, readTimeout = 10000))
                             @Named("stripe-charge")
                             private RestClient<ChargeRequest, ChargeResponse> chargeClient;
-                        
+
                             public Uni<ChargeResponse> charge(ChargeRequest req) {
                                 return chargeClient.send(req);
                             }
                         }
-                        
+
                         // Inject by name anywhere else — no @Endpoint needed:
                         @Inject @Named("stripe-charge")
                         private RestClient<ChargeRequest, ChargeResponse> client;"""));
@@ -456,24 +488,25 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         grid.add(featureCard("Path params", "{userId} placeholders, URL-encoded", null));
         content.add(grid);
 
-        return buildSection("REST client", "Typed, reactive, annotation-driven outbound calls",
+        return buildSection(
+                "REST client",
+                "Typed, reactive, annotation-driven outbound calls",
                 "See the REST client module page for full configuration, error handling, and SPI hooks.",
-                true, content);
+                true,
+                content);
     }
 
     // ── Health checks ─────────────────────────────────
 
-    private WaStack<?> buildHealthChecks()
-    {
+    private WaStack<?> buildHealthChecks() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("AppHealth.java — MicroProfile Health",
-                """
+        content.add(codeBlockWithTitle("AppHealth.java — MicroProfile Health", """
                         @Liveness
                         public class AppHealth implements HealthCheck {
                             @Inject private OrderService orders;
-                        
+
                             @Override
                             public HealthCheckResponse call() {
                                 return HealthCheckResponse
@@ -493,60 +526,69 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         endpoints.add(featureCard("/health/started", "@Startup — finished init?", null));
         content.add(endpoints);
 
-        return buildSection("Health checks", "MicroProfile Health — Kubernetes-ready",
-                "Auto-discovered, auto-registered. Paths configurable via env vars.", false, content);
+        return buildSection(
+                "Health checks",
+                "MicroProfile Health — Kubernetes-ready",
+                "Auto-discovered, auto-registered. Paths configurable via env vars.",
+                false,
+                content);
     }
 
     // ── Configuration ─────────────────────────────────
 
-    private WaStack<?> buildConfiguration()
-    {
+    private WaStack<?> buildConfiguration() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("Inject config values",
-                """
+        content.add(codeBlockWithTitle("Inject config values", """
                         public class DefaultOrderService implements OrderService {
-                        
+
                             @ConfigProperty(name = "order.max-items",
                                             defaultValue = "100")
                             int maxItems;
-                        
+
                             @ConfigProperty(name = "order.default-currency",
                                             defaultValue = "USD")
                             String currency;
                         }"""));
 
-        var note = bodyTextHtml("Priority: 1) Environment variables  2) System properties  " +
-                "3) microprofile-config.properties. Override at deploy time: ORDER_MAX_ITEMS=500", "s");
+        var note = bodyTextHtml(
+                "Priority: 1) Environment variables  2) System properties  "
+                        + "3) microprofile-config.properties. Override at deploy time: ORDER_MAX_ITEMS=500",
+                "s");
         note.setWaColorText("quiet");
         content.add(note);
 
-        return buildSection("Configuration", "MicroProfile Config — no files required",
-                "Typed @ConfigProperty injection. Override everything via env vars.", true, content);
+        return buildSection(
+                "Configuration",
+                "MicroProfile Config — no files required",
+                "Typed @ConfigProperty injection. Override everything via env vars.",
+                true,
+                content);
     }
 
     // ── Persistence ───────────────────────────────────
 
-    private WaStack<?> buildPersistenceSection()
-    {
+    private WaStack<?> buildPersistenceSection() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyTextHtml(brandCode("Hibernate Reactive 4.5 and ORM 7.4") + " with " + brandCode("Mutiny") + ". Non-blocking database access on the " + brandCode("Vert.x") + " event loop. " +
-                "Multi-database support with env-var driven connection details.", "m");
+        var desc = bodyTextHtml(
+                brandCode("Hibernate Reactive 4.5 and ORM 7.4") + " with " + brandCode("Mutiny")
+                        + ". Non-blocking database access on the " + brandCode("Vert.x") + " event loop. "
+                        + "Multi-database support with env-var driven connection details.",
+                "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(codeBlockWithTitle("DatabaseModule — wire your data source",
-                """
+        content.add(codeBlockWithTitle("DatabaseModule — wire your data source", """
                         public class MyDatabaseModule
                                 extends DatabaseModule<MyDatabaseModule> {
                             @Override
                             protected String getPersistenceUnitName() {
                                 return "mydb";
                             }
-                        
+
                             @Override
                             protected ConnectionBaseInfo getConnectionBaseInfo(
                                     PersistenceUnitDescriptor unit, Properties properties) {
@@ -554,16 +596,15 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                             }
                         }"""));
 
-        content.add(codeBlockWithTitle("Reactive queries with Mutiny",
-                """
+        content.add(codeBlockWithTitle("Reactive queries with Mutiny", """
                         @Inject
                         private Mutiny.SessionFactory sessionFactory;
-                        
+
                         public Uni<Order> findById(String id) {
                             return sessionFactory.withSession(session ->
                                 session.find(Order.class, id));
                         }
-                        
+
                         public Uni<List<Order>> findByStatus(String status, int page) {
                             return sessionFactory.withSession(session ->
                                 session.createQuery(
@@ -573,7 +614,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                     .setMaxResults(20)
                                     .getResultList());
                         }
-                        
+
                         public Uni<Order> save(Order order) {
                             return sessionFactory.withTransaction(session ->
                                 session.persist(order).replaceWith(order));
@@ -582,27 +623,42 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         var features = new WaGrid<>();
         features.setMinColumnSize("14rem");
         features.setGap(PageSize.Small);
-        features.add(featureCardHtml("Hibernate Reactive 4.5 and ORM 7.4", "Fully async with " + brandCode("Mutiny") + " " + brandCode("Uni") + "/" + brandCode("Multi") + ".", null));
-        features.add(featureCardHtml("DatabaseModule required", "Guiced creates the persistence unit from supplied properties, merged with " + brandCode("persistence.xml") + " if provided.", null));
-        features.add(featureCardHtml("Multi-database", "Multiple " + brandCode("DatabaseModule") + " subclasses with " + brandCode("@Named") + " qualifiers.", null));
-        features.add(featureCardHtml("ConnectionBaseInfoFactory", "Use " + brandCode("ConnectionBaseInfoFactory.createConnectionBaseInfo(\"postgresql\")") + " — supports postgresql, mysql, sqlserver, oracle, db2.", null));
+        features.add(featureCardHtml(
+                "Hibernate Reactive 4.5 and ORM 7.4",
+                "Fully async with " + brandCode("Mutiny") + " " + brandCode("Uni") + "/" + brandCode("Multi") + ".",
+                null));
+        features.add(featureCardHtml(
+                "DatabaseModule required",
+                "Guiced creates the persistence unit from supplied properties, merged with "
+                        + brandCode("persistence.xml") + " if provided.",
+                null));
+        features.add(featureCardHtml(
+                "Multi-database",
+                "Multiple " + brandCode("DatabaseModule") + " subclasses with " + brandCode("@Named") + " qualifiers.",
+                null));
+        features.add(featureCardHtml(
+                "ConnectionBaseInfoFactory",
+                "Use " + brandCode("ConnectionBaseInfoFactory.createConnectionBaseInfo(\"postgresql\")")
+                        + " — supports postgresql, mysql, sqlserver, oracle, db2.",
+                null));
         features.add(featureCardHtml("Vert.x pool", "Pre-initialized connection pools on the event loop.", null));
         content.add(features);
 
-        return buildSection("Persistence", "Hibernate Reactive 4.5 and ORM 7.4 with Mutiny",
+        return buildSection(
+                "Persistence",
+                "Hibernate Reactive 4.5 and ORM 7.4 with Mutiny",
                 "Fully async database access. See the persistence module page for entities, transactions, and multi-db setup.",
-                false, content);
+                false,
+                content);
     }
 
     // ── Verticle isolation ────────────────────────────
 
-    private WaStack<?> buildVerticleSection()
-    {
+    private WaStack<?> buildVerticleSection() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("package-info.java — isolate the payments API",
-                """
+        content.add(codeBlockWithTitle("package-info.java — isolate the payments API", """
                         @Verticle(value = "payments-pool",
                                   workerPoolSize = 16,
                                   maxWorkerExecuteTime = 30,
@@ -611,8 +667,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                                   Capabilities.Persistence})
                         package com.example.payments;"""));
 
-        content.add(codeBlockWithTitle("Server customization via SPI",
-                """
+        content.add(codeBlockWithTitle("Server customization via SPI", """
                         public class MyServerOptions
                                 implements VertxHttpServerOptionsConfigurator {
                             @Override
@@ -625,33 +680,39 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         var hooks = new WaGrid<>();
         hooks.setMinColumnSize("14rem");
         hooks.setGap(PageSize.Small);
-        hooks.add(featureCardHtml("VertxHttpServerOptionsConfigurator", "Before server creation — ports, TLS, buffers.", null));
-        hooks.add(featureCardHtml("VertxHttpServerConfigurator", "After creation — connection handlers, WebSocket upgrade.", null));
-        hooks.add(featureCardHtml("VertxRouterConfigurator", "Add routes and middleware. " + brandCode("sortOrder()") + " for execution order.", null));
+        hooks.add(featureCardHtml(
+                "VertxHttpServerOptionsConfigurator", "Before server creation — ports, TLS, buffers.", null));
+        hooks.add(featureCardHtml(
+                "VertxHttpServerConfigurator", "After creation — connection handlers, WebSocket upgrade.", null));
+        hooks.add(featureCardHtml(
+                "VertxRouterConfigurator",
+                "Add routes and middleware. " + brandCode("sortOrder()") + " for execution order.",
+                null));
         content.add(hooks);
 
-        return buildSection("Verticle isolation", "@Verticle packages with dedicated worker pools",
-                "Isolate API groups with separate threading, pool sizes, and sub-routers.", true, content);
+        return buildSection(
+                "Verticle isolation",
+                "@Verticle packages with dedicated worker pools",
+                "Isolate API groups with separate threading, pool sizes, and sub-routers.",
+                true,
+                content);
     }
 
     // ── Cloud-aware logging ───────────────────────────
 
-    private WaStack<?> buildCloudLogging()
-    {
+    private WaStack<?> buildCloudLogging() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("One env var switches to JSON",
-                """
+        content.add(codeBlockWithTitle("One env var switches to JSON", """
                         # Local: colorized, human-readable
                         [2026-03-06 14:23:01] [c.e.OrderService] [INFO ] - Order 42 placed
-                        
+
                         # Cloud: CLOUD=true → structured JSON
                         {"level":"INFO","loggerName":"c.e.OrderService",
                          "message":"Order 42 placed","traceId":"abc123"}"""));
 
-        content.add(codeBlockWithTitle("Logging environment variables",
-                """
+        content.add(codeBlockWithTitle("Logging environment variables", """
                         CLOUD=true              # JSON logging
                         LOG_LEVEL=INFO           # Root log level
                         DEBUG=true               # Quick toggle"""));
@@ -659,25 +720,30 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCardHtml("No log4j2.xml required", "Programmatic config in the static initializer. Existing log4j2.xml files are still honoured if present.", null));
+        grid.add(featureCardHtml(
+                "No log4j2.xml required",
+                "Programmatic config in the static initializer. Existing log4j2.xml files are still honoured if present.",
+                null));
         grid.add(featureCard("Stdout/Stderr split", "INFO→stdout, ERROR→stderr. No sidecar.", null));
         grid.add(featureCardHtml("@InjectLogger", "Named loggers via injection. No static fields.", null));
         grid.add(featureCard("Runtime switching", "Switch to JSON at runtime. No restart.", null));
         content.add(grid);
 
-        return buildSection("Cloud-aware logging", "CLOUD=true — that's it",
-                "Colorized locally, JSON in the cloud. Standard log4j2.xml and Log4j2 APIs still work — this is a programmatic alternative, not a replacement.", false, content);
+        return buildSection(
+                "Cloud-aware logging",
+                "CLOUD=true — that's it",
+                "Colorized locally, JSON in the cloud. Standard log4j2.xml and Log4j2 APIs still work — this is a programmatic alternative, not a replacement.",
+                false,
+                content);
     }
 
     // ── JLink deployment ──────────────────────────────
 
-    private WaStack<?> buildJLinkDeployment()
-    {
+    private WaStack<?> buildJLinkDeployment() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(mavenGradleCodeBlock("Moditect JLink → Distroless Docker",
-                """
+        content.add(mavenGradleCodeBlock("Moditect JLink → Distroless Docker", """
                         <!-- pom.xml — moditect-maven-plugin creates the JLink image -->
                         <plugin>
                             <groupId>org.moditect</groupId>
@@ -719,23 +785,22 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                 </execution>
                             </executions>
                         </plugin>
-                        
+
                         # Dockerfile
                         FROM gcr.io/distroless/base-nossl-debian12
                         COPY target/jlink-image /app/jrt
                         ENV CLOUD=true
                         ENTRYPOINT ["/app/jrt/bin/myservice"]
-                        
+
                         # Build and deploy
                         mvn clean package
                         docker build -t my-service:latest .
-                        docker push registry.example.com/my-service:latest""",
-                """
+                        docker push registry.example.com/my-service:latest""", """
                         // build.gradle — moditect Gradle plugin creates the JLink image
                         plugins {
                             id 'org.moditect.gradleplugin' version '1.3.0.Final'
                         }
-                        
+
                         moditect {
                             createRuntimeImage {
                                 modulePath = [
@@ -754,22 +819,24 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                 outputDirectory = file("${buildDir}/jlink-image")
                             }
                         }
-                        
+
                         // Dockerfile
                         // FROM gcr.io/distroless/base-nossl-debian12
                         // COPY build/jlink-image /app/jrt
                         // ENV CLOUD=true
                         // ENTRYPOINT ["/app/jrt/bin/myservice"]
-                        
+
                         // Build and deploy
                         // gradle build
                         // docker build -t my-service:latest .
-                        // docker push registry.example.com/my-service:latest"""
-        ));
+                        // docker push registry.example.com/my-service:latest"""));
 
-        var jlinkNote = bodyTextHtml("<strong>Tip:</strong> You can also invoke " + brandCode("jlink") + " directly from the command line: " +
-                brandCode("jlink --module-path target/libs --add-modules my.service --output target/jlink-image --strip-debug --no-header-files --no-man-pages") +
-                ". The moditect plugin simply wraps this into your build lifecycle.", "s");
+        var jlinkNote = bodyTextHtml(
+                "<strong>Tip:</strong> You can also invoke " + brandCode("jlink") + " directly from the command line: "
+                        + brandCode(
+                                "jlink --module-path target/libs --add-modules my.service --output target/jlink-image --strip-debug --no-header-files --no-man-pages")
+                        + ". The moditect plugin simply wraps this into your build lifecycle.",
+                "s");
         jlinkNote.setWaColorText("quiet");
         content.add(jlinkNote);
 
@@ -782,20 +849,21 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         grid.add(featureCard("Module graph verified", "Moditect validates the SPI graph at build time.", null));
         content.add(grid);
 
-        return buildSection("JLink deployment", "Custom runtimes in minimal Docker containers",
+        return buildSection(
+                "JLink deployment",
+                "Custom runtimes in minimal Docker containers",
                 "JPMS Level 3 makes this possible. Build a custom JRE and ship ~40 MB images.",
-                true, content);
+                true,
+                content);
     }
 
     // ── Lifecycle & env vars ──────────────────────────
 
-    private WaStack<?> buildLifecycleAndEnvVars()
-    {
+    private WaStack<?> buildLifecycleAndEnvVars() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(mermaidDiagramWithTitle("Startup lifecycle",
-                """
+        content.add(mermaidDiagramWithTitle("Startup lifecycle", """
                         graph LR
                             subgraph init ["Initialization"]
                                 A["GuiceApplication.run(Runnable)"] --> B["IGuiceConfigurator"]
@@ -810,30 +878,29 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                                 F --> G["IGuicePostStartup"]
                                 G --> H["IGuicePreDestroy"]
                             end
-                            
+
                             style init fill:#29202a,stroke:#a94f78,color:#f5edf2
                             style discovery fill:#202434,stroke:#777bc1,color:#f1f1f8
                             style runtime fill:#192b27,stroke:#459e85,color:#eaf7f2"""));
 
-        content.add(codeBlockWithTitle("Common environment variables",
-                """
+        content.add(codeBlockWithTitle("Common environment variables", """
                         # HTTP server
                         HTTP_ENABLED=true       HTTP_PORT=8080
                         HTTPS_ENABLED=false     HTTPS_PORT=8443
                         HTTPS_KEYSTORE=/path    HTTPS_KEYSTORE_PASSWORD=changeit
                         VERTX_MAX_BODY_SIZE=524288000
-                        
+
                         # Logging
                         CLOUD=true    LOG_LEVEL=INFO    DEBUG=true
-                        
+
                         # CORS
                         REST_CORS_ENABLED=true
                         REST_CORS_ALLOWED_ORIGINS=https://app.example.com
-                        
+
                         # Telemetry
                         TELEMETRY_SERVICE_NAME=my-service
                         TELEMETRY_OTLP_ENDPOINT=http://tempo:4318
-                        
+
                         # Database
                         DB_URL=jdbc:postgresql://db:5432/mydb
                         DB_USER=postgres    DB_PASSWORD=secret"""));
@@ -841,24 +908,37 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         var tiers = new WaGrid<>();
         tiers.setMinColumnSize("14rem");
         tiers.setGap(PageSize.Small);
-        tiers.add(featureCardHtml("1. Annotations", "Sensible defaults in code — " + brandCode("@HealthOptions") + ", " + brandCode("@TelemetryOptions") + ".", null));
+        tiers.add(featureCardHtml(
+                "1. Annotations",
+                "Sensible defaults in code — " + brandCode("@HealthOptions") + ", " + brandCode("@TelemetryOptions")
+                        + ".",
+                null));
         tiers.add(featureCard("2. Environment vars", "Override any annotation value at deploy time.", null));
-        tiers.add(featureCardHtml("3. SPI hooks", "Programmatic control — " + brandCode("VertxConfigurator") + ", " + brandCode("RestClientConfigurator") + ".", null));
+        tiers.add(featureCardHtml(
+                "3. SPI hooks",
+                "Programmatic control — " + brandCode("VertxConfigurator") + ", " + brandCode("RestClientConfigurator")
+                        + ".",
+                null));
         content.add(tiers);
 
-        return buildSection("Lifecycle & environment", "Three-tier configuration — annotations → env vars → SPI",
-                "Override anything at deploy time without touching code.", false, content);
+        return buildSection(
+                "Lifecycle & environment",
+                "Three-tier configuration — annotations → env vars → SPI",
+                "Override anything at deploy time without touching code.",
+                false,
+                content);
     }
 
     // ── Module pages ──────────────────────────────────
 
-    private WaStack<?> buildModulePages()
-    {
+    private WaStack<?> buildModulePages() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        var desc = bodyText("Each Guiced module has its own dedicated page with full API documentation, " +
-                "configuration reference, SPI extension points, and code examples.", "m");
+        var desc = bodyText(
+                "Each Guiced module has its own dedicated page with full API documentation, "
+                        + "configuration reference, SPI extension points, and code examples.",
+                "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
@@ -866,24 +946,84 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Small);
 
-        grid.add(guideModuleCard("REST services", brandCode("@Path") + ", " + brandCode("@GET") + ", CORS, security, " + brandCode("ExceptionMapper") + ", " + brandCode("RestInterceptor") + ".", "rest", "Rest/Basic"));
-        grid.add(guideModuleCard("REST client", brandCode("@Endpoint") + ", " + brandCode("RestClient&lt;S,R&gt;") + ", auth strategies, path params.", "rest-client", "RestClient/Basic"));
-        grid.add(guideModuleCard("Persistence", brandCode("Hibernate Reactive 4.5 and ORM 7.4") + ", " + brandCode("Mutiny") + ", " + brandCode("DatabaseModule") + ", multi-db.", "persistence", "Persistence/Basic"));
-        grid.add(guideModuleCard("Health", brandCode("@Liveness") + ", " + brandCode("@Readiness") + ", " + brandCode("@Startup") + ", env-var paths.", "health", "Health/Basic"));
-        grid.add(guideModuleCard("Config", brandCode("@ConfigProperty") + ", source priority, env-var overrides.", "config", "Config/Basic"));
-        grid.add(guideModuleCard("Vert.x core", brandCode("EventBus") + ", Verticles, Codecs, deployment.", "vertx", "Vertx/Basic"));
-        grid.add(guideModuleCard("Web server", "HTTP/HTTPS, " + brandCode("Router") + ", " + brandCode("BodyHandler") + ", 3 SPI hooks.", "web", "Web/Basic"));
-        grid.add(guideModuleCard("WebSockets", "RFC 6455, action routing, group broadcast.", "websockets", "WebSockets/Basic"));
-        grid.add(guideModuleCard("RabbitMQ", "Annotation-driven queues, exchanges, consumers.", "rabbitmq", "RabbitMQ/Basic"));
-        grid.add(guideModuleCard("Kafka", "Annotation-driven topics, consumers, publishers with Vert.x Kafka Client.", "kafka", "Kafka/Basic"));
-        grid.add(guideModuleCard("IBM MQ", "Annotation-driven queues, consumers, publishers with IBM MQ JMS.", "ibmmq", "IBMMQ/Basic"));
-        grid.add(guideModuleCard("Telemetry", brandCode("@Trace") + ", OTLP export, Log4j2 correlation.", "telemetry", "Telemetry/Basic"));
-        grid.add(guideModuleCard("Metrics", brandCode("@Counted") + ", " + brandCode("@Timed") + ", Prometheus endpoint.", "metrics", "Metrics/Basic"));
-        grid.add(guideModuleCard("OpenAPI + Swagger", "Auto-generated spec + browsable UI.", "openapi", "OpenAPI/Basic"));
-        grid.add(guideModuleCard("GraphQL", "SPI-driven HTTP + WebSocket + GraphiQL endpoints.", "graphql", "GraphQL/Basic"));
-        grid.add(guideModuleCard("Fault Tolerance", brandCode("@Retry") + ", " + brandCode("@CircuitBreaker") + ", " + brandCode("@Timeout") + ", " + brandCode("@Bulkhead") + ".", "fault-tolerance", "FaultTolerance/Basic"));
-        grid.add(guideModuleCard("CDI Bridge (Migration)", "Migration aid: " + brandCode("@ApplicationScoped") + ", " + brandCode("@RequestScoped") + ", " + brandCode("BeanManager") + " → " + brandCode("Guice") + ". Not a foundation module.", "cdi", "CDI/Basic"));
-        grid.add(guideModuleCard("Inject (core)", brandCode("GuiceContext") + ", " + brandCode("ClassGraph") + ", lifecycle SPI, " + brandCode("JobService") + ".", "inject", "Inject/Basic"));
+        grid.add(guideModuleCard(
+                "REST services",
+                brandCode("@Path") + ", " + brandCode("@GET") + ", CORS, security, " + brandCode("ExceptionMapper")
+                        + ", " + brandCode("RestInterceptor") + ".",
+                "rest",
+                "Rest/Basic"));
+        grid.add(guideModuleCard(
+                "REST client",
+                brandCode("@Endpoint") + ", " + brandCode("RestClient&lt;S,R&gt;") + ", auth strategies, path params.",
+                "rest-client",
+                "RestClient/Basic"));
+        grid.add(guideModuleCard(
+                "Persistence",
+                brandCode("Hibernate Reactive 4.5 and ORM 7.4") + ", " + brandCode("Mutiny") + ", "
+                        + brandCode("DatabaseModule") + ", multi-db.",
+                "persistence",
+                "Persistence/Basic"));
+        grid.add(guideModuleCard(
+                "Health",
+                brandCode("@Liveness") + ", " + brandCode("@Readiness") + ", " + brandCode("@Startup")
+                        + ", env-var paths.",
+                "health",
+                "Health/Basic"));
+        grid.add(guideModuleCard(
+                "Config",
+                brandCode("@ConfigProperty") + ", source priority, env-var overrides.",
+                "config",
+                "Config/Basic"));
+        grid.add(guideModuleCard(
+                "Vert.x core", brandCode("EventBus") + ", Verticles, Codecs, deployment.", "vertx", "Vertx/Basic"));
+        grid.add(guideModuleCard(
+                "Web server",
+                "HTTP/HTTPS, " + brandCode("Router") + ", " + brandCode("BodyHandler") + ", 3 SPI hooks.",
+                "web",
+                "Web/Basic"));
+        grid.add(guideModuleCard(
+                "WebSockets", "RFC 6455, action routing, group broadcast.", "websockets", "WebSockets/Basic"));
+        grid.add(guideModuleCard(
+                "RabbitMQ", "Annotation-driven queues, exchanges, consumers.", "rabbitmq", "RabbitMQ/Basic"));
+        grid.add(guideModuleCard(
+                "Kafka",
+                "Annotation-driven topics, consumers, publishers with Vert.x Kafka Client.",
+                "kafka",
+                "Kafka/Basic"));
+        grid.add(guideModuleCard(
+                "IBM MQ", "Annotation-driven queues, consumers, publishers with IBM MQ JMS.", "ibmmq", "IBMMQ/Basic"));
+        grid.add(guideModuleCard(
+                "Telemetry",
+                brandCode("@Trace") + ", OTLP export, Log4j2 correlation.",
+                "telemetry",
+                "Telemetry/Basic"));
+        grid.add(guideModuleCard(
+                "Metrics",
+                brandCode("@Counted") + ", " + brandCode("@Timed") + ", Prometheus endpoint.",
+                "metrics",
+                "Metrics/Basic"));
+        grid.add(guideModuleCard(
+                "OpenAPI + Swagger", "Auto-generated spec + browsable UI.", "openapi", "OpenAPI/Basic"));
+        grid.add(guideModuleCard(
+                "GraphQL", "SPI-driven HTTP + WebSocket + GraphiQL endpoints.", "graphql", "GraphQL/Basic"));
+        grid.add(guideModuleCard(
+                "Fault Tolerance",
+                brandCode("@Retry") + ", " + brandCode("@CircuitBreaker") + ", " + brandCode("@Timeout") + ", "
+                        + brandCode("@Bulkhead") + ".",
+                "fault-tolerance",
+                "FaultTolerance/Basic"));
+        grid.add(guideModuleCard(
+                "CDI Bridge (Migration)",
+                "Migration aid: " + brandCode("@ApplicationScoped") + ", " + brandCode("@RequestScoped") + ", "
+                        + brandCode("BeanManager") + " → " + brandCode("Guice") + ". Not a foundation module.",
+                "cdi",
+                "CDI/Basic"));
+        grid.add(guideModuleCard(
+                "Inject (core)",
+                brandCode("GuiceContext") + ", " + brandCode("ClassGraph") + ", lifecycle SPI, "
+                        + brandCode("JobService") + ".",
+                "inject",
+                "Inject/Basic"));
         content.add(grid);
 
         var ctas = new WaCluster<>();
@@ -893,12 +1033,15 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         ctas.add(browseExamplesButton());
         content.add(ctas);
 
-        return buildSection("Module deep-dives", "Every module has its own page",
+        return buildSection(
+                "Module deep-dives",
+                "Every module has its own page",
                 "Full API docs, configuration reference, SPI hooks, and examples for each module.",
-                true, content);
+                true,
+                content);
     }
-    private WaCard<?> guideModuleCard(String title, String bodyHtml, String moduleId, String examplePath)
-    {
+
+    private WaCard<?> guideModuleCard(String title, String bodyHtml, String moduleId, String examplePath) {
         var card = new WaCard<>();
         card.setAppearance(Appearance.Outlined);
 
@@ -907,8 +1050,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         headerCluster.setGap(PageSize.Small);
         headerCluster.split();
         headerCluster.add(headingText("h3", "m", title));
-        if (examplePath != null)
-        {
+        if (examplePath != null) {
             headerCluster.add(exampleHeaderIcon(examplePath));
         }
         header.add(headerCluster);
@@ -938,8 +1080,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         var f = new ArrayList<>(super.fields());
         f.add("readmeDialogOpen = false;");
         f.add("readmeModuleTitle = '';");
@@ -978,8 +1119,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         var m = new ArrayList<>(super.methods());
         m.add("""
                 openReadme(moduleId: string, title: string) {
@@ -994,4 +1134,3 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         return m;
     }
 }
-

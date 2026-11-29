@@ -18,16 +18,21 @@ import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
 @NgStyleSheet(value = "public/features.css", name = "GuicedEEFeatures", sortOrder = 203)
 @NgStyleSheet(value = "public/code.css", name = "GuicedEECode", sortOrder = 204)
 @NgComponentReference(MarkdownClipboardButton.class)
-@NgBootImportProvider(value = "provideMarkdown({ mermaidOptions: { provide: MERMAID_OPTIONS, useValue: { startOnLoad: false } }, clipboardOptions: { provide: CLIPBOARD_OPTIONS, useValue: { buttonComponent: MarkdownClipboardButton } } })", overrides = true)
+@NgBootImportProvider(
+        value =
+                "provideMarkdown({ mermaidOptions: { provide: MERMAID_OPTIONS, useValue: { startOnLoad: false } }, clipboardOptions: { provide: CLIPBOARD_OPTIONS, useValue: { buttonComponent: MarkdownClipboardButton } } })",
+        overrides = true)
 @NgBootImportReference(value = "provideMarkdown", reference = "ngx-markdown")
 @NgBootImportReference(value = "MERMAID_OPTIONS", reference = "ngx-markdown")
 @NgBootImportReference(value = "CLIPBOARD_OPTIONS", reference = "ngx-markdown")
-@NgBootImportReference(value = "MarkdownClipboardButton", reference = "./com/guicedee/website/MarkdownClipboardButton/MarkdownClipboardButton")
-public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageConfigurator>, TypescriptIndexPageConfigurator<WebsitePageConfigurator>
-{
+@NgBootImportReference(
+        value = "MarkdownClipboardButton",
+        reference = "./com/guicedee/website/MarkdownClipboardButton/MarkdownClipboardButton")
+public class WebsitePageConfigurator
+        implements IPageConfigurator<WebsitePageConfigurator>,
+                TypescriptIndexPageConfigurator<WebsitePageConfigurator> {
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         page.addCssReference(new CSSReference("GuicedEEBase", 1.0, "/base.css"));
         page.addCssReference(new CSSReference("GuicedEELayout", 1.0, "/layout.css"));
         page.addCssReference(new CSSReference("GuicedEEComponents", 1.0, "/components.css"));
@@ -36,8 +41,7 @@ public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageCon
         WebAwesomePageConfigurator.setWaKitCode("6ea54e8336d3409b");
         Page<?> p = (Page<?>) page;
         // The hosted kit loads WebAwesome; this site does not ship a local loader.
-        p.getJavascriptReferences().removeIf(reference ->
-                "webawesome.loader.js".equals(reference.getLocalReference()));
+        p.getJavascriptReferences().removeIf(reference -> "webawesome.loader.js".equals(reference.getLocalReference()));
         FontAwesome5ProPageConfigurator.setKitCode("3f59d88b7f");
         p.getOptions().setFavIcon("/guicedee-logo.svg");
         p.getOptions().setIcon("/guicedee-logo.svg", "any");
@@ -51,14 +55,12 @@ public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageCon
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return 200;
     }
 }

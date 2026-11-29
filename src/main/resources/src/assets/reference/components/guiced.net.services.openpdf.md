@@ -24,9 +24,8 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 module com.github.librepdf.openpdf {
     requires static java.desktop;
     requires jakarta.annotation;
-
     requires static org.bouncycastle.pkix;
-    //requires static org.bouncycastle.provider;
+    // requires static org.bouncycastle.provider;
     requires static com.github.spotbugs.spotbugs;
     requires static imageio.tiff;
     requires static org.apache.fop;

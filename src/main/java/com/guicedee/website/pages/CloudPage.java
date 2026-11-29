@@ -18,15 +18,12 @@ import com.jwebmp.webawesome.components.card.WaCard;
  */
 @NgComponent("guicedee-cloud")
 @NgRoutable(path = "cloud")
-public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<CloudPage>
-{
-    public CloudPage()
-    {
+public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<CloudPage> {
+    public CloudPage() {
         renderCloud();
     }
 
-    private void renderCloud()
-    {
+    private void renderCloud() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -37,8 +34,9 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         heroContent.add(headingText("h1", "xl", "Cloud & Service Registry"));
         var heroDesc = bodyText(
                 "Deploy anywhere — Azure Container Apps, Kubernetes, bare metal — and let Guiced auto-discover "
-                + "your services, construct URLs, monitor health, and wire REST clients by simple name. "
-                + "Zero configuration files, zero manual URL management.", "l");
+                        + "your services, construct URLs, monitor health, and wire REST clients by simple name. "
+                        + "Zero configuration files, zero manual URL management.",
+                "l");
         heroDesc.setWaColorText("quiet");
         heroContent.add(heroDesc);
 
@@ -83,9 +81,11 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                     M --> J
                 """));
 
-        layout.add(section("Architecture", "How It Works",
+        layout.add(section(
+                "Architecture",
+                "How It Works",
                 "The service registry automatically detects your cloud platform, registers sibling services, "
-                + "and monitors their health — all driven by annotations.",
+                        + "and monitors their health — all driven by annotations.",
                 howItWorksContent));
 
         // ═══ Section: Platform Detection ═══
@@ -93,23 +93,28 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         platformContent.setMinColumnSize("18rem");
         platformContent.setGap(PageSize.Medium);
 
-        platformContent.add(featureCard("Azure Container Apps",
+        platformContent.add(featureCard(
+                "Azure Container Apps",
                 "Auto-detects CONTAINER_APP_ENV_DNS_SUFFIX to construct sibling service URLs. "
-                + "Self-registers with region, revision, and replica metadata.",
+                        + "Self-registers with region, revision, and replica metadata.",
                 "guiced.net:runtime-autoconfigure"));
-        platformContent.add(featureCard("Kubernetes",
+        platformContent.add(featureCard(
+                "Kubernetes",
                 "Register services with explicit cluster URLs like "
-                + "http://service.namespace.svc.cluster.local, or use IServiceRegistryProvider "
-                + "to discover pods via the Kubernetes API.",
+                        + "http://service.namespace.svc.cluster.local, or use IServiceRegistryProvider "
+                        + "to discover pods via the Kubernetes API.",
                 "@RegisteredService(url = \"...\")"));
-        platformContent.add(featureCard("Bare Metal / Custom",
+        platformContent.add(featureCard(
+                "Bare Metal / Custom",
                 "Use environment variable placeholders ${MY_URL} or programmatic "
-                + "ServiceRegistry.register() for any environment.",
+                        + "ServiceRegistry.register() for any environment.",
                 "Supports any cloud or on-premise"));
 
-        layout.add(section("Platforms", "Platform Auto-Detection",
+        layout.add(section(
+                "Platforms",
+                "Platform Auto-Detection",
                 "Guiced detects your cloud platform at startup and extracts DNS information "
-                + "to auto-construct service URLs.",
+                        + "to auto-construct service URLs.",
                 platformContent));
 
         // ═══ Section: Declaring Services ═══
@@ -133,12 +138,15 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         declareContent.add(bodyText(
                 "Each @RegisteredService can have its own healthPath, aliases, external URLs, "
-                + "and Kubernetes internal URL. The registry default healthPath is only used when "
-                + "a service doesn't specify its own.", "m"));
+                        + "and Kubernetes internal URL. The registry default healthPath is only used when "
+                        + "a service doesn't specify its own.",
+                "m"));
 
-        layout.add(section("Declaration", "Declaring Services",
+        layout.add(section(
+                "Declaration",
+                "Declaring Services",
                 "Register services declaratively on package-info.java with full control over "
-                + "URLs, health endpoints, aliases, and multi-domain external URLs.",
+                        + "URLs, health endpoints, aliases, and multi-domain external URLs.",
                 declareContent));
 
         // ═══ Section: URL Resolution ═══
@@ -172,9 +180,11 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 String resolved = ServiceRegistry.resolve("registry:jwebmp-website");
                 """));
 
-        layout.add(section("Resolution", "URL Resolution",
+        layout.add(section(
+                "Resolution",
+                "URL Resolution",
                 "Resolve services by simple name, alias, or registry: prefix. "
-                + "Access internal, external, and Kubernetes URLs independently.",
+                        + "Access internal, external, and Kubernetes URLs independently.",
                 resolutionContent));
 
         // ═══ Section: REST Client Integration ═══
@@ -183,7 +193,7 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         restClientContent.add(bodyTextHtml(
                 "When " + brandCode("service-registry") + " is on the classpath, the REST client "
-                + "automatically resolves service names from the registry. Three URL formats work:",
+                        + "automatically resolves service names from the registry. Three URL formats work:",
                 "m"));
 
         restClientContent.add(codeBlock("""
@@ -205,12 +215,15 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         restClientContent.add(bodyText(
                 "No hard dependency required — the rest-client uses reflection to check if the "
-                + "service registry module is available. If it is, bare service names and registry: "
-                + "prefixes are resolved automatically. If not, URLs pass through as-is.", "m"));
+                        + "service registry module is available. If it is, bare service names and registry: "
+                        + "prefixes are resolved automatically. If not, URLs pass through as-is.",
+                "m"));
 
-        layout.add(section("REST Client", "REST Client Integration",
+        layout.add(section(
+                "REST Client",
+                "REST Client Integration",
                 "Wire REST clients by service name — the registry handles URL resolution, "
-                + "so your code never contains hardcoded URLs.",
+                        + "so your code never contains hardcoded URLs.",
                 restClientContent));
 
         // ═══ Section: Health Monitoring ═══
@@ -233,21 +246,26 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         var healthGrid = new WaGrid<>();
         healthGrid.setMinColumnSize("14rem");
         healthGrid.setGap(PageSize.Medium);
-        healthGrid.add(featureCard("Per-Service Health Paths",
+        healthGrid.add(featureCard(
+                "Per-Service Health Paths",
                 "Each service can specify its own health endpoint. The global default is only a fallback.",
                 null));
-        healthGrid.add(featureCard("Status States",
+        healthGrid.add(featureCard(
+                "Status States",
                 "UP, DOWN, DEGRADED, UNKNOWN — tracked per service with last-checked timestamp.",
                 null));
-        healthGrid.add(featureCard("Health-Aware Resolution",
+        healthGrid.add(featureCard(
+                "Health-Aware Resolution",
                 "ServiceRegistry.healthyUrl() returns empty if the service is DOWN — "
-                + "enabling circuit-breaker patterns.",
+                        + "enabling circuit-breaker patterns.",
                 null));
         healthContent.add(healthGrid);
 
-        layout.add(section("Health", "Health Monitoring",
+        layout.add(section(
+                "Health",
+                "Health Monitoring",
                 "Periodic health checks run via Vert.x WebClient with configurable intervals, "
-                + "timeouts, and per-service health endpoints.",
+                        + "timeouts, and per-service health endpoints.",
                 healthContent));
 
         // ═══ Section: SPI & Extension Points ═══
@@ -273,9 +291,11 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 provides IServiceRegistryProvider with AzureCatalogProvider;
                 """));
 
-        layout.add(section("SPI", "SPI & Extension Points",
+        layout.add(section(
+                "SPI",
+                "SPI & Extension Points",
                 "Plug in custom service catalogs — Consul, Azure API, Kubernetes API, "
-                + "or any external registry — via the IServiceRegistryProvider SPI.",
+                        + "or any external registry — via the IServiceRegistryProvider SPI.",
                 spiContent));
 
         // ═══ Section: Consul Integration ═══
@@ -284,8 +304,9 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         consulContent.add(bodyText(
                 "Guiced ships a first-class Consul module for service registration, health checking, "
-                + "and address resolution. Declare @ConsulOptions on your package-info to connect to "
-                + "a Consul agent — services are registered automatically on startup and deregistered on shutdown.", "m"));
+                        + "and address resolution. Declare @ConsulOptions on your package-info to connect to "
+                        + "a Consul agent — services are registered automatically on startup and deregistered on shutdown.",
+                "m"));
 
         consulContent.add(codeBlock("""
                 @ConsulOptions(
@@ -317,26 +338,32 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         var consulGrid = new WaGrid<>();
         consulGrid.setMinColumnSize("14rem");
         consulGrid.setGap(PageSize.Medium);
-        consulGrid.add(featureCard("Auto-Registration",
+        consulGrid.add(featureCard(
+                "Auto-Registration",
                 "Services are registered with Consul on startup with health check configuration. "
-                + "Automatic deregistration on shutdown.",
+                        + "Automatic deregistration on shutdown.",
                 null));
-        consulGrid.add(featureCard("ACL Token Support",
+        consulGrid.add(featureCard(
+                "ACL Token Support",
                 "Supports Consul ACL tokens via annotation or environment variable (CONSUL_TOKEN).",
                 null));
-        consulGrid.add(featureCard("Address Resolution",
+        consulGrid.add(featureCard(
+                "Address Resolution",
                 "The consul-service-resolver module provides IServiceResolverProvider SPI — "
-                + "queries Consul health API for healthy instances with client-side load balancing.",
+                        + "queries Consul health API for healthy instances with client-side load balancing.",
                 null));
-        consulGrid.add(featureCard("Environment Override",
+        consulGrid.add(featureCard(
+                "Environment Override",
                 "All @ConsulOptions values can be overridden via CONSUL_{NAME}_{PROPERTY} or "
-                + "CONSUL_{PROPERTY} environment variables.",
+                        + "CONSUL_{PROPERTY} environment variables.",
                 null));
         consulContent.add(consulGrid);
 
-        layout.add(section("Consul", "Consul Integration",
+        layout.add(section(
+                "Consul",
+                "Consul Integration",
                 "First-class HashiCorp Consul support — service registration, health checks, "
-                + "and Consul-based service resolution.",
+                        + "and Consul-based service resolution.",
                 consulContent));
 
         // ═══ Section: Configuration Reference ═══
@@ -346,22 +373,27 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         var optionsGrid = new WaGrid<>();
         optionsGrid.setMinColumnSize("18rem");
         optionsGrid.setGap(PageSize.Medium);
-        optionsGrid.add(featureCard("@ServiceRegistryOptions",
+        optionsGrid.add(featureCard(
+                "@ServiceRegistryOptions",
                 "healthCheckInterval (30s), healthPath (/health/ready), registerSelf (true), "
-                + "healthCheckTimeout (5000ms), useHttps (true), defaultPort (0).",
+                        + "healthCheckTimeout (5000ms), useHttps (true), defaultPort (0).",
                 "Global registry configuration"));
-        optionsGrid.add(featureCard("@RegisteredService",
+        optionsGrid.add(featureCard(
+                "@RegisteredService",
                 "name (required), url, healthPath, aliases[], externalUrls[], externalUrl, kubernetesUrl, "
-                + "openApiPath, openApiEnvironments[], graphqlPath, graphqlEnvironments[]. "
-                + "All URL fields support ${ENV_VAR} placeholders.",
+                        + "openApiPath, openApiEnvironments[], graphqlPath, graphqlEnvironments[]. "
+                        + "All URL fields support ${ENV_VAR} placeholders.",
                 "Per-service declaration"));
-        optionsGrid.add(featureCard("Environment Variables",
+        optionsGrid.add(featureCard(
+                "Environment Variables",
                 "CONTAINER_APP_ENV_DNS_SUFFIX (Azure), SERVICE_REGISTRY_DNS_SUFFIX (fallback), "
-                + "plus any custom ${VAR} in URL fields.",
+                        + "plus any custom ${VAR} in URL fields.",
                 "Runtime overrides"));
         configContent.add(optionsGrid);
 
-        layout.add(section("Configuration", "Configuration Reference",
+        layout.add(section(
+                "Configuration",
+                "Configuration Reference",
                 "All configuration is annotation-driven with environment variable overrides.",
                 configContent));
 
@@ -369,15 +401,12 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         var installContent = new WaStack<>();
         installContent.setGap(PageSize.Medium);
 
-        installContent.add(mavenGradleCodeBlock(
-                "Maven / Gradle",
-                """
+        installContent.add(mavenGradleCodeBlock("Maven / Gradle", """
                 <dependency>
                   <groupId>guiced.net</groupId>
                   <artifactId>service-registry</artifactId>
                 </dependency>
-                """,
-                """
+                """, """
                 implementation("guiced.net:service-registry:2.7.0-SNAPSHOT")
                 """));
 
@@ -390,7 +419,9 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 }
                 """));
 
-        layout.add(section("Installation", "Getting Started",
+        layout.add(section(
+                "Installation",
+                "Getting Started",
                 "Add the service-registry dependency and declare your services.",
                 installContent));
 
@@ -400,8 +431,9 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         openApiMergeContent.add(bodyText(
                 "Services can advertise their OpenAPI spec via @RegisteredService metadata. "
-                + "A gateway service can then discover and merge all OpenAPI specs from healthy services, "
-                + "filtered by environment — enabling a unified API documentation portal.", "m"));
+                        + "A gateway service can then discover and merge all OpenAPI specs from healthy services, "
+                        + "filtered by environment — enabling a unified API documentation portal.",
+                "m"));
 
         openApiMergeContent.add(codeBlock("""
                 @RegisteredService(name = "order-service",
@@ -420,9 +452,11 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 //    payment-service=https://payment-service.../openapi.json}
                 """));
 
-        layout.add(section("OpenAPI", "OpenAPI Spec Merge",
+        layout.add(section(
+                "OpenAPI",
+                "OpenAPI Spec Merge",
                 "Discover and aggregate OpenAPI specs from all registered services, "
-                + "filtered by environment (dev, int, prod).",
+                        + "filtered by environment (dev, int, prod).",
                 openApiMergeContent));
 
         // ═══ Section: GraphQL Gateway ═══
@@ -431,9 +465,10 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         graphqlGatewayContent.add(bodyText(
                 "The GraphQL module includes an optional gateway that stitches remote GraphQL schemas "
-                + "from services registered in the service registry. When enabled, it introspects each "
-                + "service's GraphQL endpoint, merges their schemas into a single unified graph, "
-                + "and proxies queries to the originating service — all filtered by environment.", "m"));
+                        + "from services registered in the service registry. When enabled, it introspects each "
+                        + "service's GraphQL endpoint, merges their schemas into a single unified graph, "
+                        + "and proxies queries to the originating service — all filtered by environment.",
+                "m"));
 
         graphqlGatewayContent.add(codeBlock("""
                 // Declare a service with a GraphQL endpoint
@@ -456,28 +491,33 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         var gatewayGrid = new WaGrid<>();
         gatewayGrid.setMinColumnSize("14rem");
         gatewayGrid.setGap(PageSize.Medium);
-        gatewayGrid.add(featureCard("Schema Stitching",
+        gatewayGrid.add(featureCard(
+                "Schema Stitching",
                 "Introspects remote services via standard GraphQL introspection, "
-                + "converts to SDL, and merges into a unified schema.",
+                        + "converts to SDL, and merges into a unified schema.",
                 null));
-        gatewayGrid.add(featureCard("Proxy Data Fetchers",
+        gatewayGrid.add(featureCard(
+                "Proxy Data Fetchers",
                 "Queries for remote types are automatically proxied to the originating "
-                + "service's GraphQL endpoint via Vert.x WebClient.",
+                        + "service's GraphQL endpoint via Vert.x WebClient.",
                 null));
-        gatewayGrid.add(featureCard("Environment Filtering",
+        gatewayGrid.add(featureCard(
+                "Environment Filtering",
                 "Only merge schemas from services allowed in the current environment "
-                + "(dev, int, prod) — controlled via graphqlEnvironments metadata.",
+                        + "(dev, int, prod) — controlled via graphqlEnvironments metadata.",
                 null));
-        gatewayGrid.add(featureCard("Health-Aware",
+        gatewayGrid.add(featureCard(
+                "Health-Aware",
                 "Unhealthy services are automatically excluded from the merged schema. "
-                + "The gateway only stitches schemas from UP or DEGRADED services.",
+                        + "The gateway only stitches schemas from UP or DEGRADED services.",
                 null));
         graphqlGatewayContent.add(gatewayGrid);
 
         graphqlGatewayContent.add(bodyText(
                 "The gateway is optional — it activates only when service-registry and vertx-web-client "
-                + "are on the classpath and GRAPHQL_GATEWAY_ENABLED=true. Your local schema providers "
-                + "always take priority over remote schemas.", "m"));
+                        + "are on the classpath and GRAPHQL_GATEWAY_ENABLED=true. Your local schema providers "
+                        + "always take priority over remote schemas.",
+                "m"));
 
         graphqlGatewayContent.add(mermaidDiagram("""
                 flowchart LR
@@ -489,9 +529,11 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                     D -->|proxy| C
                 """));
 
-        layout.add(section("GraphQL Gateway", "GraphQL Schema Stitching",
+        layout.add(section(
+                "GraphQL Gateway",
+                "GraphQL Schema Stitching",
                 "Merge GraphQL schemas from multiple microservices into a unified endpoint, "
-                + "with environment filtering and health-aware resolution.",
+                        + "with environment filtering and health-aware resolution.",
                 graphqlGatewayContent));
 
         // ═══ Section: Status Change Events ═══
@@ -500,8 +542,9 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         statusEventsContent.add(bodyText(
                 "The service registry fires events whenever a service's health status changes. "
-                + "Implement IServiceStatusChangeListener to react to status transitions — "
-                + "invalidate caches, trigger circuit-breakers, refresh schemas, or send alerts.", "m"));
+                        + "Implement IServiceStatusChangeListener to react to status transitions — "
+                        + "invalidate caches, trigger circuit-breakers, refresh schemas, or send alerts.",
+                "m"));
 
         statusEventsContent.add(codeBlock("""
                 public class MyStatusListener implements IServiceStatusChangeListener<MyStatusListener> {
@@ -532,21 +575,25 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         var statusEventsGrid = new WaGrid<>();
         statusEventsGrid.setMinColumnSize("14rem");
         statusEventsGrid.setGap(PageSize.Medium);
-        statusEventsGrid.add(featureCard("Deduplication",
+        statusEventsGrid.add(featureCard(
+                "Deduplication",
                 "Events only fire when status actually changes — same-status updates are suppressed.",
                 null));
-        statusEventsGrid.add(featureCard("Fault Isolation",
-                "One failing listener never prevents other listeners from receiving events.",
-                null));
-        statusEventsGrid.add(featureCard("Dual Registration",
+        statusEventsGrid.add(featureCard(
+                "Fault Isolation", "One failing listener never prevents other listeners from receiving events.", null));
+        statusEventsGrid.add(featureCard(
+                "Dual Registration",
                 "Register listeners via ServiceLoader (module-info) or programmatically at runtime.",
                 null));
-        statusEventsGrid.add(featureCard("Full Context",
+        statusEventsGrid.add(featureCard(
+                "Full Context",
                 "Listeners receive the service name, previous status, new status, and the full ServiceEntry.",
                 null));
         statusEventsContent.add(statusEventsGrid);
 
-        layout.add(section("Status Events", "Status Change Notifications",
+        layout.add(section(
+                "Status Events",
+                "Status Change Notifications",
                 "React to service health transitions in real-time with the IServiceStatusChangeListener SPI.",
                 statusEventsContent));
 
@@ -556,8 +603,9 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         shutdownContent.add(bodyText(
                 "During rolling deployments or application shutdown, the registry automatically marks "
-                + "this instance as DOWN and fires status change events — ensuring other services "
-                + "see the shutdown immediately rather than waiting for the next health poll to timeout.", "m"));
+                        + "this instance as DOWN and fires status change events — ensuring other services "
+                        + "see the shutdown immediately rather than waiting for the next health poll to timeout.",
+                "m"));
 
         shutdownContent.add(codeBlock("""
                 // Automatic — happens via IGuicePreDestroy during IGuiceContext.destroy()
@@ -582,9 +630,11 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                     Reg->>Reg: Close WebClient
                 """));
 
-        layout.add(section("Shutdown", "Graceful Shutdown",
+        layout.add(section(
+                "Shutdown",
+                "Graceful Shutdown",
                 "Zero-config graceful shutdown — your service is marked DOWN immediately on shutdown, "
-                + "not after the next health check cycle.",
+                        + "not after the next health check cycle.",
                 shutdownContent));
 
         // ═══ Section: Exponential Backoff ═══
@@ -593,8 +643,9 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         backoffContent.add(bodyText(
                 "When a service goes DOWN, the registry doesn't hammer it with health checks every cycle. "
-                + "Instead, it applies exponential backoff — progressively increasing the delay between "
-                + "retries to reduce load on struggling services while still detecting recovery.", "m"));
+                        + "Instead, it applies exponential backoff — progressively increasing the delay between "
+                        + "retries to reduce load on struggling services while still detecting recovery.",
+                "m"));
 
         backoffContent.add(codeBlock("""
                 // Backoff behavior (base interval = 30s):
@@ -610,23 +661,29 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         var backoffGrid = new WaGrid<>();
         backoffGrid.setMinColumnSize("14rem");
         backoffGrid.setGap(PageSize.Medium);
-        backoffGrid.add(featureCard("Reduced Load",
+        backoffGrid.add(featureCard(
+                "Reduced Load",
                 "DOWN services are checked less frequently, preventing resource waste on unreachable endpoints.",
                 null));
-        backoffGrid.add(featureCard("Instant Recovery",
+        backoffGrid.add(featureCard(
+                "Instant Recovery",
                 "The moment a service responds successfully, backoff resets and normal polling resumes.",
                 null));
-        backoffGrid.add(featureCard("Bounded Maximum",
+        backoffGrid.add(featureCard(
+                "Bounded Maximum",
                 "Backoff caps at 32× the base interval — ensuring eventual re-check even for long outages.",
                 null));
-        backoffGrid.add(featureCard("Per-Service Tracking",
+        backoffGrid.add(featureCard(
+                "Per-Service Tracking",
                 "Each service has independent backoff state — one flaky service doesn't affect others.",
                 null));
         backoffContent.add(backoffGrid);
 
-        layout.add(section("Backoff", "Exponential Backoff",
+        layout.add(section(
+                "Backoff",
+                "Exponential Backoff",
                 "Intelligent health check backoff reduces polling pressure on DOWN services "
-                + "while maintaining fast recovery detection.",
+                        + "while maintaining fast recovery detection.",
                 backoffContent));
 
         // ═══ Section: Downstream Health Aggregation ═══
@@ -635,9 +692,10 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         downstreamContent.add(bodyText(
                 "The health module includes a built-in @Readiness check that aggregates health status "
-                + "from all services in the registry. Your gateway's readiness endpoint automatically "
-                + "reflects whether downstream services are reachable — perfect for Kubernetes "
-                + "readiness probes and load balancer health checks.", "m"));
+                        + "from all services in the registry. Your gateway's readiness endpoint automatically "
+                        + "reflects whether downstream services are reachable — perfect for Kubernetes "
+                        + "readiness probes and load balancer health checks.",
+                "m"));
 
         downstreamContent.add(codeBlock("""
                 // Automatic when both modules are on the classpath:
@@ -675,31 +733,36 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
         var downstreamGrid = new WaGrid<>();
         downstreamGrid.setMinColumnSize("14rem");
         downstreamGrid.setGap(PageSize.Medium);
-        downstreamGrid.add(featureCard("Readiness Only",
+        downstreamGrid.add(featureCard(
+                "Readiness Only",
                 "Downstream health is a readiness concern — prevents traffic routing to a gateway "
-                + "when backends are down. Never liveness (don't restart pods for downstream issues).",
+                        + "when backends are down. Never liveness (don't restart pods for downstream issues).",
                 null));
-        downstreamGrid.add(featureCard("Optional Activation",
+        downstreamGrid.add(featureCard(
+                "Optional Activation",
                 "Uses requires static — only activates when service-registry is on the classpath. "
-                + "No hard dependency required.",
+                        + "No hard dependency required.",
                 null));
-        downstreamGrid.add(featureCard("Per-Service Detail",
+        downstreamGrid.add(featureCard(
+                "Per-Service Detail",
                 "Reports each downstream service's status individually in the health response data, "
-                + "plus aggregate counts.",
+                        + "plus aggregate counts.",
                 null));
-        downstreamGrid.add(featureCard("DEGRADED = Healthy",
+        downstreamGrid.add(featureCard(
+                "DEGRADED = Healthy",
                 "Services with DEGRADED status are counted as healthy — only fully DOWN services "
-                + "trigger a failing readiness check.",
+                        + "trigger a failing readiness check.",
                 null));
         downstreamContent.add(downstreamGrid);
 
-        layout.add(section("Downstream Health", "Downstream Health Aggregation",
+        layout.add(section(
+                "Downstream Health",
+                "Downstream Health Aggregation",
                 "Automatically aggregate downstream service health into your readiness endpoint — "
-                + "enabling intelligent traffic routing in Kubernetes and load balancers.",
+                        + "enabling intelligent traffic routing in Kubernetes and load balancers.",
                 downstreamContent));
 
         // ═══ CTA ═══
         layout.add(buildCallToAction());
     }
 }
-

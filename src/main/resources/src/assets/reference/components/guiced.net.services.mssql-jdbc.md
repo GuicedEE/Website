@@ -30,7 +30,6 @@ module com.microsoft.sqlserver.jdbc {
     requires java.sql;
     requires java.naming;
     requires java.security.jgss;
-
     requires static azure.client.runtime;
     requires static azure.keyvault;
     requires static azure.keyvault.webkey;
@@ -39,7 +38,8 @@ module com.microsoft.sqlserver.jdbc {
     requires static okhttp3;
     requires static retrofit2;
 
-    provides java.sql.Driver with com.microsoft.sqlserver.jdbc.SQLServerDriver;
+    provides java.sql.Driver with
+            com.microsoft.sqlserver.jdbc.SQLServerDriver;
 }
 ```
 

@@ -17,6 +17,4 @@ public class App implements INgDataType<App> {
     public String renderBeforeClass() {
         return "@Injectable({ providedIn: 'root' })\n";
     }
-
-
 }

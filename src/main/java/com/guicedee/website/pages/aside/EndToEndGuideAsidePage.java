@@ -8,6 +8,9 @@ import com.jwebmp.core.base.html.DivSimple;
 /** Compatibility route for old aside URLs; WebsiteBoot removes the named outlet. */
 @NgComponent("guicedee-end-to-end-aside")
 @NgRoutable(path = "guides/end-to-end", outlet = "aside")
-public class EndToEndGuideAsidePage extends DivSimple<EndToEndGuideAsidePage> implements INgComponent<EndToEndGuideAsidePage> {
-    public EndToEndGuideAsidePage() { setTag("ng-container"); }
+public class EndToEndGuideAsidePage extends DivSimple<EndToEndGuideAsidePage>
+        implements INgComponent<EndToEndGuideAsidePage> {
+    public EndToEndGuideAsidePage() {
+        setTag("ng-container");
+    }
 }

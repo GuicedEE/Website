@@ -52,7 +52,6 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 module io.vertx.mutiny {
     requires transitive io.vertx.core;
-
     requires io.smallrye.common.ref;
     requires io.smallrye.mutiny;
 
@@ -61,21 +60,17 @@ module io.vertx.mutiny {
     exports io.smallrye.context.impl.cdi;
     exports io.smallrye.context.impl.wrappers;
 
-
-
     requires jakarta.cdi;
-
     requires static io.vertx.web;
-
     requires static io.vertx.codegen.api;
-    //requires io.smallrye.mutiny.vertx.core;
-    //requires vertx.mutiny.generator;
-    //requires io.smallrye.mutiny.vertx.runtime;
+    // requires io.smallrye.mutiny.vertx.core;
+    // requires vertx.mutiny.generator;
+    // requires io.smallrye.mutiny.vertx.runtime;
 
     exports io.vertx.mutiny.core;
     exports io.vertx.mutiny.core.http;
-    //exports io.vertx.mutiny.core.eventbus;
-/*    exports io.vertx.mutiny.core.file;
+    // exports io.vertx.mutiny.core.eventbus;
+    /*    exports io.vertx.mutiny.core.file;
 
     exports io.vertx.mutiny.core.net;
     exports io.vertx.mutiny.core.shareddata;
@@ -97,17 +92,16 @@ module io.vertx.mutiny {
     exports io.vertx.mutiny.ext.web.handler;
     exports io.vertx.mutiny.ext.web.multipart;
     exports io.vertx.mutiny.ext.web.sstore;
-
-
-
     exports io.smallrye.mutiny.vertx;
     exports io.smallrye.mutiny.vertx.core;
     exports io.smallrye.mutiny.vertx.impl;
 
-    opens io.smallrye.mutiny.vertx to io.vertx.core;
-    opens io.smallrye.mutiny.vertx.core to io.vertx.core;
-    opens io.smallrye.mutiny.vertx.impl to io.vertx.core;
-
+    opens io.smallrye.mutiny.vertx to
+            io.vertx.core;
+    opens io.smallrye.mutiny.vertx.core to
+            io.vertx.core;
+    opens io.smallrye.mutiny.vertx.impl to
+            io.vertx.core;
 
 /*
 
@@ -151,8 +145,6 @@ module io.vertx.mutiny {
     opens io.smallrye.mutiny.vertx.core to io.vertx.core;
     opens io.smallrye.mutiny.vertx.impl to io.vertx.core;
 */
-
-
 
 }
 ```

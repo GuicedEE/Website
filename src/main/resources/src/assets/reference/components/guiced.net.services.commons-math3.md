@@ -19,20 +19,20 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 module org.apache.commons.math3 {
     requires java.desktop;
-    //exports org.apache.commons.math3;
+    // exports org.apache.commons.math3;
 
     exports org.apache.commons.math3.analysis;
     exports org.apache.commons.math3.complex;
     exports org.apache.commons.math3.dfp;
-    ////exports org.apache.commons.math3.distribution;
-    //exports org.apache.commons.math3.distribution.fitting;
-    //exports org.apache.commons.math3.exception;
-    //exports org.apache.commons.math3.exception.util;
+    //// exports org.apache.commons.math3.distribution;
+    // exports org.apache.commons.math3.distribution.fitting;
+    // exports org.apache.commons.math3.exception;
+    // exports org.apache.commons.math3.exception.util;
     exports org.apache.commons.math3.filter;
     exports org.apache.commons.math3.fitting;
     exports org.apache.commons.math3.fitting.leastsquares;
     exports org.apache.commons.math3.fraction;
-    //exports org.apache.commons.math3.genetics;
+    // exports org.apache.commons.math3.genetics;
     //  exports org.apache.commons.math3.geometry;
     //  exports org.apache.commons.math3.geometry.enclosing;
     //  exports org.apache.commons.math3.geometry.euclidean.oned;
@@ -61,7 +61,7 @@ module org.apache.commons.math3 {
     exports org.apache.commons.math3.optim.nonlinear.scalar;
     exports org.apache.commons.math3.optim.nonlinear.scalar.gradient;
     exports org.apache.commons.math3.optim.nonlinear.scalar.noderiv;
-    //exports org.apache.commons.math3.random;
+    // exports org.apache.commons.math3.random;
     exports org.apache.commons.math3.special;
     exports org.apache.commons.math3.stat;
     exports org.apache.commons.math3.stat.correlation;
@@ -73,7 +73,7 @@ module org.apache.commons.math3 {
     exports org.apache.commons.math3.stat.interval;
     exports org.apache.commons.math3.stat.ranking;
     exports org.apache.commons.math3.stat.regression;
-    //exports org.apache.commons.math3.transform;
+    // exports org.apache.commons.math3.transform;
     exports org.apache.commons.math3.util;
     exports org.apache.commons.math3.exception;
 }
