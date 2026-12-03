@@ -67,7 +67,7 @@ includes working next-step cards, a build-tool action and a readable lifecycle g
 The carousel also has slide-edge arrows and a native runtime results table.
 Java examples use a midnight-style syntax palette. A back-to-top button appears
 after scrolling, and the IntelliJ Marketplace card sits in the home-page aside.
-Capabilities compares the JVM architecture with the experimental WASI probes and
+Capabilities compares the JVM architecture with the browser Wasm GC and standalone WASI hosts and
 describes both ClassGraph and SPI discovery.
 Getting Started also uses the page aside for its Marketplace display. Introductory
 banners have a bottom-centred radial glow. Capabilities includes a REST client
@@ -326,11 +326,10 @@ The Releases and Capabilities pages preview the modular Firebase/Commercetools S
 
 ## Homepage benchmark carousel
 
-The final carousel item introduces **WebAssembly · Experimental** and links to
-the indexed WebAssembly heading on `/capabilities`. The detail section distinguishes the verified standalone
-Guice and outbound HTTP probes from the planned typed REST-client/Jackson 3 and JWebMP
-rendering work. It includes a dated validation snapshot and is indexed by site search.
-This content is prepared locally; it does not announce a supported Wasm release or a deployment.
+The final carousel item, Getting Started and the 2.7.0-SNAPSHOT release notes link to
+[WebAssembly support](https://guicedee.com/capabilities#webassembly). The section
+describes the tested browser and standalone operations, identifies JVM services,
+and links to the pinned component matrix, reproduction guides and hosted results.
 
 The App Builder offers independent Firebase Admin and Commercetools SDK selections with BOM-managed wrapper coordinates and their original JPMS names. Services lists both SDKs and the Zstd/Okio support modules. The runtime selector defaults to a JVM JAR; Native image starter adds explicit SPI discovery, reflection registration, dual service registration, `NativeBuild.java` and `NATIVE.md` to Maven and Gradle ZIPs. Build previews use the same content as downloads. GraalVM compilation and workload-specific metadata remain application validation steps; selecting an SDK does not assert native compatibility for all its products.
 

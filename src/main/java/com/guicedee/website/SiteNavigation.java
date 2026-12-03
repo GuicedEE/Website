@@ -144,7 +144,7 @@ final class SiteNavigation {
                                             new Section("verticles-deployment", "Verticles"),
                                             new Section("clustering-websocket-continuity", "Clustering & Continuity"),
                                             new Section("jlink-deployment", "JLink & Deployment"),
-                                            new Section("webassembly", "WebAssembly · Experimental"))),
+                                            new Section("webassembly", "WebAssembly support"))),
                             new Section(
                                     "operations",
                                     "Observability & resilience",

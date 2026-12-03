@@ -46,7 +46,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         layout.add(buildRedisCapability());
         layout.add(buildRestCapability());
         layout.add(buildRestClientCapability());
-        layout.add(buildWebAssemblyPreview());
+        layout.add(buildWebAssemblySupport());
         layout.add(buildSecurityCapability());
         layout.add(buildVerticleCapability());
         layout.add(buildPersistenceCapability());
@@ -62,63 +62,40 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         layout.add(buildModuleCatalogSection());
     }
 
-    private WaStack<?> buildWebAssemblyPreview() {
+    private WaStack<?> buildWebAssemblySupport() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
-        var status = new WaCluster<>();
-        status.add(buildTag("Experimental", Variant.Neutral));
-        status.add(buildTag("Browser and standalone WASI", Variant.Neutral));
-        content.add(status);
+        // Preserve the heading fragment used by earlier home-page and search links.
+        content.setID("find-portable-java-one-proven-step-at-a-time");
+        var hosts = grid(2);
+        hosts.add(contentCard(
+                "Browser Wasm GC",
+                "Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 loaded the TeaVM module and its JavaScript runtime. Both passed synchronous Guice injection, provider and scope cleanup, typed Fetch requests and WebSocket reconnection.",
+                "A JWebMP badge rendered identically on the JVM, in Wasmtime and in both browsers. The browsers also exercised Bootstrap 5.3.8 collapse and an Angular 22.2.6 button that called Wasm twice, displaying 1, 2 and 4.",
+                Appearance.Outlined, "m", "m"));
+        hosts.add(contentCard(
+                "Standalone WASI in Wasmtime",
+                "All 11 workflow jobs passed, including five Guice compiler probes. The five used the TeaVM 0.16.0 C backend and wasi-sdk 34. Wasmtime 50.0.1 exercised constructor injection, providers, singleton and request scopes, reflective calls, generic metadata, queues, atomics and cooperative locks.",
+                "The build registered GuiceProbe.Service.value() for interception. In Wasmtime one injector called through to the service and another returned early. Each additional intercepted method needs build-time registration.",
+                Appearance.Outlined, "m", "m"));
+        content.add(hosts);
+        content.add(richText(
+                "Separate [WASI HTTP fixtures](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/portable-baseline.md) verified 120 raw and 150 typed outbound requests, including Jackson decoding and recovery after failures. A bounded inbound route handled 18 wire requests.",
+                "m"));
+        content.add(headingText("h3", "m", "What stays on the JVM"));
         content.add(bodyText(
-                "Guiced 2.7.0-SNAPSHOT runs a qualified subset of Java application logic in Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux. The page loads a TeaVM Wasm GC module and its matching JavaScript runtime.",
-                "l"));
-
-        var progress = grid(2);
-        progress.add(contentCard(
-                "Injection and typed HTTP",
-                "Guice providers, singletons and custom scopes pass lifecycle and failure checks. An experimental synchronous client sends GET and POST requests through WASI HTTP and maps selected responses with Jackson 3.",
-                "The typed HTTP workload covered 150 requests, including deadlines, decode failures and recovery.",
-                Appearance.Outlined,
-                "m",
+                "The browser sends requests to JVM services. Database access, broker connections, SMTP, cluster discovery and inbound HTTP servers run there. The build host generates the Angular component and compiles the application before the browser loads it.",
                 "m"));
-        progress.add(contentCard(
-                "JWebMP rendering and Angular generation",
-                "The JWebMP badge renderer produced identical fragments on the JVM, in standalone Wasmtime and in both browsers. Its Bootstrap 5.3.8 adapter supplies the pill styling and collapse attributes.",
-                "The build host generates and compiles the Angular component. Its button calls a Wasm export in the browser.",
-                Appearance.Outlined,
-                "m",
+        content.add(richText(
+                "[Read the component support matrix](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md) for the tested operations, dependency versions and limits.", "m"));
+        content.add(richText(
+                "Reproduce the [browser fixture](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/README.md) or the [standalone probes](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/README.md). "
+                        + "See the [hosted browser results](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222369029) and [hosted WASI results](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009) from the same revision.",
                 "m"));
-        content.add(progress);
-        content.add(bodyText(
-                "Browser Fetch and WebSocket clients communicate with JVM services. Database access, inbound servers, broker connections and cluster discovery run on the backend.",
-                "m"));
-        content.add(bodyText(
-                "Run ./browser/build.sh and then npm test in the browser directory of the pinned experiment. The fixture guide includes the browser installation command, module hashes and per-component limits.",
-                "m"));
-
-        var validation = new WaDetails<>();
-        validation.setSummary("Guiced 2.7.0-SNAPSHOT verification");
-        var evidence = new WaStack<>();
-        evidence.setGap(PageSize.Small);
-        evidence.add(bodyText(
-                "The HTTP probe completed 129 calls, including nine deliberate connection refusals. A local server independently verified 120 received requests. Checks cover UTF-8 POST bodies, empty responses, 404/500 errors, header/body deadlines, truncated and oversized responses, and successful requests after every handled failure.",
-                "m"));
-        evidence.add(bodyText(
-                "Cleanup passed under a 64-resource limit. Two leak comparisons exhausted the runtime limit as expected. The Guice probe separately verifies providers, scoped identity, cleanup and failure recovery.",
-                "m"));
-        evidence.add(bodyText(
-                "The standalone Guice snapshot passed five scope checks on Linux. The browser suite separately verified synchronous injection, provider and scope cleanup, cancellation and recovery.",
-                "s"));
-        evidence.add(bodyText(
-                "The Angular 22.2.6 production build displayed 1, 2 and 4 as two clicks invoked the browser Wasm module.",
-                "s"));
-        evidence.add(bodyTextHtml("<a href=\"https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md\">Reproduce the browser qualification</a>", "m"));
-        validation.add(evidence);
-        content.add(validation);
         return buildSection(
                 "WebAssembly",
-                "Portable Java, one proven step at a time.",
-                "Browser Wasm GC and standalone WASI execution for selected Guiced components.",
+                "WebAssembly support in Guiced 2.7.0-SNAPSHOT",
+                "Choose the browser for page interactions or WASI for standalone command modules. Each host has its own verified set of operations.",
                 false,
                 content);
     }
@@ -190,22 +167,12 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var wasm = new WaStack<>();
         wasm.setTag("figure");
         wasm.setGap(PageSize.Small);
-        wasm.addAttribute(
-                "aria-label", "Experimental WebAssembly architecture: application logic, Guice and WASI host");
+        wasm.addAttribute("aria-label", "WebAssembly execution hosts and JVM services");
         wasm.addStyle("width:100%;margin:0;box-sizing:border-box");
-        wasm.add(headingText("h3", "m", "WebAssembly · experimental"));
-        wasm.add(architectureLayer(
-                "Java application logic",
-                "Selected Jackson 3 DTOs feed JWebMP rendering and Angular generation",
-                false));
-        wasm.add(architectureConnector());
-        wasm.add(architectureLayer(
-                "Guice injection",
-                "Providers, singletons and custom scopes verified in a standalone WASI probe",
-                false));
-        wasm.add(architectureConnector());
-        wasm.add(architectureLayer("WASI host", "Outbound HTTP, deadlines and guest resource cleanup", true));
-        var wasmCaption = bodyText("Experimental standalone WASI workloads", "s");
+        wasm.add(headingText("h3", "m", "WebAssembly execution hosts"));
+        wasm.add(architectureLayer("Browser", "Wasm GC and JavaScript share page events, Fetch and WebSockets", false));
+        wasm.add(architectureLayer("Standalone", "Wasmtime runs WASI command modules compiled from Java", false));
+        var wasmCaption = bodyText("Guiced 2.7.0-SNAPSHOT · Server-side integrations run on the JVM", "s");
         wasmCaption.setTag("figcaption");
         wasmCaption.setWaColorText("quiet");
         wasmCaption.addStyle("text-align:center;padding-top:var(--wa-spacing-small)");

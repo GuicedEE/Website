@@ -352,14 +352,14 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         copy.addClass("benchmark-copy");
         copy.add(captionText("07 / WEBASSEMBLY").addClass("hero-eyebrow"));
         var status = new WaCluster<>();
-        status.add(buildTag("Experimental", Variant.Neutral));
+        status.add(buildTag("2.7.0-SNAPSHOT", Variant.Neutral));
         copy.add(status);
-        copy.add(headingText("h2", "xl", "Guice meets WebAssembly."));
+        copy.add(headingText("h2", "xl", "Run Guice in WebAssembly"));
         copy.add(bodyText(
-                "Guiced 2.7.0-SNAPSHOT runs a bounded client in Chrome and Firefox. The browser calls Wasm for typed data and JWebMP rendering. Standalone WASI controls cover real Guice scopes and HTTP.",
+                "Chrome and Firefox run Guice injection and JWebMP interactions in a Wasm GC client. In standalone Wasmtime, five Guice compiler probes passed, including scoped injection and interception of a build-time registered method.",
                 "l"));
-        var explore = buildCta("Explore the WebAssembly preview →", "capabilities", Variant.Brand, Appearance.Outlined);
-        explore.addAttribute("fragment", "find-portable-java-one-proven-step-at-a-time");
+        var explore = buildCta("See WebAssembly support →", "capabilities", Variant.Brand, Appearance.Outlined);
+        explore.addAttribute("fragment", "webassembly");
         copy.add(explore);
         panel.add(copy);
 
@@ -382,7 +382,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                 "m",
                 "m"));
         panel.add(progress);
-        slide.add(showcaseScroller(panel, "Experimental WebAssembly preview"));
+        slide.add(showcaseScroller(panel, "WebAssembly support in Guiced 2.7.0-SNAPSHOT"));
         return slide;
     }
 

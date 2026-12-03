@@ -240,6 +240,7 @@ def main():
         '- [Guiced snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.\n'
         f'- [Maven and Gradle setup]({BASE}/reference/overview.md#artifact-repositories): Public repository filters and BOM import.\n\n'
         '## Start here\n\n'
+        f'- [WebAssembly support]({BASE}/reference/overview.md#webassembly-in-270-snapshot): Guiced 2.7.0-SNAPSHOT browser and standalone WASI checks.\n'
         f'- [Developer reference]({BASE}/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.\n'
         f'- [Getting started]({BASE}/getting-started.md): Build and run a modular application with Maven or Gradle.\n'
         f'- [End-to-end guide]({BASE}/guides/end-to-end.md): Walk through a complete application.\n'

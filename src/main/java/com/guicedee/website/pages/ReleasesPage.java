@@ -305,6 +305,9 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         currentGrid.add(featureCard("Guice", "7.x", "Latest DI framework"));
         currentGrid.add(featureCard("ClassGraph", "6.0.2", "Java 25+ scanner"));
         currentContent.add(currentGrid);
+        currentContent.add(richText(
+                "[WebAssembly support in this snapshot](/capabilities#webassembly) covers browser Wasm GC in Chrome and Firefox and five standalone Guice compiler probes in Wasmtime. The support matrix records the tested versions and links to both hosted runs.",
+                "m"));
 
         layout.add(buildSection(
                 "Development snapshot",

@@ -16,6 +16,7 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 
 ## Start here
 
+- [WebAssembly support](https://guicedee.com/reference/overview.md#webassembly-in-270-snapshot): Guiced 2.7.0-SNAPSHOT browser and standalone WASI checks.
 - [Developer reference](https://guicedee.com/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.
 - [Getting started](https://guicedee.com/getting-started.md): Build and run a modular application with Maven or Gradle.
 - [End-to-end guide](https://guicedee.com/guides/end-to-end.md): Walk through a complete application.

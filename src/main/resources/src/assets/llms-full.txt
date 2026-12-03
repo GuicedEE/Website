@@ -120,6 +120,12 @@ The Commercetools path uses Jackson 3 core/databind; do not add Jackson 2 core/d
 
 Preserve upstream module names where supplied. A wrapper's artifact name is not necessarily its JPMS name. Native resources, service providers and reflection metadata are part of runtime compatibility; compilation alone does not verify them.
 
+## WebAssembly in 2.7.0-SNAPSHOT
+
+The browser fixture loads a TeaVM Wasm GC module and its JavaScript runtime. Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 passed synchronous Guice scopes, typed Fetch, WebSocket reconnection, Bootstrap badge and collapse, and a Wasm-backed Angular button. Database, broker, SMTP, cluster and inbound-server operations run on the JVM.
+
+Standalone Wasmtime passed five Guice compiler probes, including constructor injection, scope isolation and interception of the build-time registered `GuiceProbe.Service.value()` method. The standalone workflow passed all 11 jobs. [Website guide](https://guicedee.com/capabilities#webassembly) · [Component support matrix and hosted results](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md)
+
 ## JVM, jlink and Native-Image
 
 Clean compile and normal JVM packaging describe the developer edit/build cycle. Application jlink packages the application and its complete named-module dependency graph with a trimmed Java runtime. It remains a JVM application. Native-Image creates a native executable and needs the relevant reachability metadata, resources and service registrations.
