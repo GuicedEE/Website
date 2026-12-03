@@ -687,6 +687,9 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                     "Startup is the time to the first complete stack example response; peak MiB is whole-container charged memory. Warm p50 is request latency. Results use 0.25 CPU / 500 MiB.",
                     "s"));
             nativeResults.add(captionText("{{ runtimeSources[0] }}"));
+            var examples = buildCta("Run the native examples", "capabilities", Variant.Brand, Appearance.Outlined);
+            examples.addAttribute("fragment", "find-native-examples-on-linux");
+            nativeResults.add(examples);
             panel.add(nativeResults);
         }
         if (index == 3) panel.add(buildPersistenceExample());

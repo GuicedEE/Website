@@ -1711,6 +1711,25 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
         content.add(grid);
 
+        content.add(headingText("h3", "l", "Native examples on Linux"));
+        content.add(bodyTextHtml(
+                "The Guiced 2.7.0-SNAPSHOT examples catalog records Linux x86-64 native runs for 67 targets. "
+                        + "For linked JVM delivery, 63 examples include the application in the runtime image and four use an external module launcher. "
+                        + "The <a href=\"https://github.com/GuicedEE/Examples/issues/14#issuecomment-7377144842\">catalog results</a> link each target to its revision, fixtures and artifact hashes.", "m"));
+        content.add(codeBlockWithTitle("Run Health/Basic from the Guiced Examples checkout", """
+                python3 tools/native-image/build.py Health/Basic
+                ./Health/Basic/target/native-image/health-basic-example
+                # In a second terminal
+                curl --fail http://localhost:8080/health/live""", "bash"));
+        content.add(bodyTextHtml(
+                "Use Maven 4, a GraalVM JDK 25 with native-image, and a native C toolchain. "
+                        + "The <a href=\"https://github.com/GuicedEE/Examples/blob/4a5aef7811197a2cf2b4ca309f8d2de15b58909a/tools/native-image/README.md\">builder guide</a> lists prerequisites for services such as databases and message brokers.", "m"));
+        content.add(bodyTextHtml(
+                "On the JVM and a GraalVM native server, Chromium expanded AG Grid Enterprise order groups, exported an AG Charts Enterprise heatmap, and selected a booking on a FullCalendar Premium resource timeline. "
+                        + "The server supplied the order model and local scripts. Chromium ran the components with runtime license keys. "
+                        + "The core JWebMP example also ran from a jlink image. "
+                        + "<a href=\"https://github.com/JWebMP/Examples/issues/9#issuecomment-7394509401\">JWebMP results and reproduction commands</a>.", "m"));
+
         content.add(mavenGradleCodeBlock("Moditect JLink plugin configuration", """
                         <!-- pom.xml — moditect-maven-plugin creates the JLink image -->
                         <plugin>
