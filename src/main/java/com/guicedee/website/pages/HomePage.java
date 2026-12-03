@@ -356,7 +356,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         copy.add(status);
         copy.add(headingText("h2", "xl", "Guice meets WebAssembly."));
         copy.add(bodyText(
-                "Experimental WASI probes fetch typed data with a Guice-injected client and render it with JWebMP. The Angular component generator produces the same source files on the JVM and in WASI.",
+                "Guiced 2.7.0-SNAPSHOT runs a bounded client in Chrome and Firefox. The browser calls Wasm for typed data and JWebMP rendering. Standalone WASI controls cover real Guice scopes and HTTP.",
                 "l"));
         var explore = buildCta("Explore the WebAssembly preview →", "capabilities", Variant.Brand, Appearance.Outlined);
         explore.addAttribute("fragment", "find-portable-java-one-proven-step-at-a-time");
@@ -366,7 +366,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var progress = new WaStack<>();
         progress.addClass("benchmark-visual wasm-progress");
         progress.add(captionText("RUNNING TODAY").addClass("hero-eyebrow"));
-        progress.add(headingText("h3", "m", "Verified in WASI"));
+        progress.add(headingText("h3", "m", "Verified in Chrome and Firefox"));
         progress.add(contentCard(
                 "Guice injection",
                 "Providers, singletons and custom scopes — including cleanup and failure recovery.",
@@ -376,7 +376,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                 "m"));
         progress.add(contentCard(
                 "Typed HTTP and rendering",
-                "Selected Jackson 3 DTOs, JWebMP HTML and CSS, and Angular component source generation.",
+                "Typed browser Fetch, a Bootstrap badge and collapse, and an Angular action backed by Wasm.",
                 null,
                 Appearance.Outlined,
                 "m",
