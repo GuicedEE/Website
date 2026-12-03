@@ -89,7 +89,7 @@ public final class ModuleCatalog {
                 case "service-registry" ->
                     "Named service registry with health-aware resolution for Guiced. Declarative @RegisteredService annotations, auto-constructed URLs from cloud DNS, periodic health monitoring, OpenAPI spec merge, GraphQL schema stitching gateway, and environment-filtered service discovery.";
                 case "persistence" ->
-                    "Reactive JPA persistence with Hibernate Reactive 4.5 and ORM 7.4 and Vert.x 5 SQL clients, plus MongoDB document storage, Cassandra wide-column storage, and Redis caching via Vert.x clients. Supports PostgreSQL, MySQL, SQL Server, Oracle, DB2, MongoDB, Cassandra, and Redis.";
+                    "Reactive JPA persistence with Hibernate Reactive 5.1 CR3 and ORM 8 CR2 and Vert.x 5 SQL clients, plus MongoDB document storage, Cassandra wide-column storage, and Redis caching via Vert.x clients. Supports PostgreSQL, MySQL, SQL Server, Oracle, DB2, MongoDB, Cassandra, and Redis.";
                 default -> String.format("Guiced module %s exposed on the public site.", name);
             };
             String bootClass = String.format("com.guicedee.%s.Boot", toPascalCase(id));

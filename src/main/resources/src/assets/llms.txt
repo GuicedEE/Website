@@ -4,6 +4,8 @@
 
 The 2.7.0-SNAPSHOT source reference covers all 127 components in the Guiced release reactor. Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.
 
+The [Guiced Versioner](https://github.com/GuicedEE/BOM/blob/master/Versioner/pom.xml) manages Hibernate Reactive `5.1.0.CR3`, Hibernate ORM `8.0.0.CR2`, Jakarta Persistence `4.0.0-M8`, Vert.x `5.2.3`, Mutiny `3.3.2`, SmallRye Mutiny Vert.x bindings `4.1.1`.
+
 ## Maven and Gradle repositories
 
 Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gradle platform. Use current module names such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client`, and `guiced.net:web-services`.
@@ -168,7 +170,9 @@ Import `guiced.net:bom:2.7.0-SNAPSHOT` in Maven dependency management or as a Gr
 
 ## Examples and project tooling
 
-- [Examples](https://github.com/GuicedEE/Examples): Runnable JVM and jlink examples for individual integrations.
+- [Guiced skills](https://github.com/GuicedEE/ai-rules/blob/main/skills.md): Task guides for discovery, persistence, EntityAssist queries and ActivityMaster.
+- [Examples](https://github.com/GuicedEE/Examples): Runnable integration examples and native workload verification.
+- [Native provider evidence](https://github.com/GuicedEE/DevelopmentSuite/blob/master/docs/native-image/metadata-ownership.md): Tested runtime paths, metadata owners and limits.
 - [IntelliJ plugin](https://github.com/GuicedEE/GuicedEEIntelliJPlugin): Project generation, Java and Kotlin templates, and build configuration.
 - [MCP server](https://github.com/GuicedEE/mcp): Model Context Protocol tooling with its own setup and version requirements.
 - [Benchmarks](https://github.com/GuicedEE/benchmarks): Reproducible runtime, build, CDI and persistence measurements.

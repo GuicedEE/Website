@@ -37,41 +37,41 @@ module org.hibernate.reactive {
     requires org.apache.logging.log4j.core;
 
     exports org.hibernate.reactive.mutiny;
-    exports org.hibernate.reactive.mutiny.impl;
+    exports org.hibernate.reactive.mutiny.internal;
 
     // exports org.hibernate.reactive.adapter.impl;
     exports org.hibernate.reactive.boot.spi;
     exports org.hibernate.reactive.common;
     exports org.hibernate.reactive.common.spi;
     exports org.hibernate.reactive.context;
-    exports org.hibernate.reactive.context.impl;
+    exports org.hibernate.reactive.context.internal;
     // exports org.hibernate.reactive.dialect;
     exports org.hibernate.reactive.engine;
-    exports org.hibernate.reactive.engine.impl;
+    exports org.hibernate.reactive.engine.internal;
     exports org.hibernate.reactive.engine.jdbc;
     exports org.hibernate.reactive.engine.spi;
     exports org.hibernate.reactive.event;
-    exports org.hibernate.reactive.event.impl;
+    exports org.hibernate.reactive.event.internal;
     exports org.hibernate.reactive.generator.values;
     exports org.hibernate.reactive.id;
     exports org.hibernate.reactive.id.enhanced;
     // exports org.hibernate.reactive.id.factory.spi;
-    exports org.hibernate.reactive.id.impl;
+    exports org.hibernate.reactive.id.internal;
     exports org.hibernate.reactive.id.insert;
     exports org.hibernate.reactive.loader.ast.internal;
     exports org.hibernate.reactive.loader.ast.spi;
     // exports org.hibernate.reactive.loader.entity;
-    exports org.hibernate.reactive.logging.impl;
+    exports org.hibernate.reactive.logging.internal;
     exports org.hibernate.reactive.metamodel.mapping.internal;
 
     // exports org.hibernate.reactive.persister.collection;
-    exports org.hibernate.reactive.persister.collection.impl;
+    exports org.hibernate.reactive.persister.collection.internal;
     exports org.hibernate.reactive.persister.collection.mutation;
     // exports org.hibernate.reactive.persister.entity;
     exports org.hibernate.reactive.pool;
-    exports org.hibernate.reactive.pool.impl;
+    exports org.hibernate.reactive.pool.internal;
     exports org.hibernate.reactive.provider;
-    exports org.hibernate.reactive.provider.impl;
+    exports org.hibernate.reactive.provider.internal;
     exports org.hibernate.reactive.provider.service;
     exports org.hibernate.reactive.query;
     exports org.hibernate.reactive.query.internal;
@@ -88,7 +88,7 @@ module org.hibernate.reactive {
     exports org.hibernate.reactive.query.sqm.spi;
     exports org.hibernate.reactive.service.internal;
     exports org.hibernate.reactive.session;
-    exports org.hibernate.reactive.session.impl;
+    exports org.hibernate.reactive.session.internal;
     exports org.hibernate.reactive.sql.exec.internal;
     exports org.hibernate.reactive.sql.exec.spi;
     exports org.hibernate.reactive.sql.model;
@@ -97,16 +97,16 @@ module org.hibernate.reactive {
     exports org.hibernate.reactive.sql.results.internal;
     exports org.hibernate.reactive.sql.results.spi;
     exports org.hibernate.reactive.stage;
-    exports org.hibernate.reactive.stage.impl;
+    exports org.hibernate.reactive.stage.internal;
     exports org.hibernate.reactive.tuple;
     exports org.hibernate.reactive.type.descriptor.jdbc;
-    exports org.hibernate.reactive.util.async.impl;
-    exports org.hibernate.reactive.util.impl;
+    exports org.hibernate.reactive.util.async.internal;
+    exports org.hibernate.reactive.util.internal;
     exports org.hibernate.reactive.vertx;
-    exports org.hibernate.reactive.vertx.impl;
+    exports org.hibernate.reactive.vertx.internal;
     // exports org.hibernate.reactive.shaded.hibernate;
 
-    exports org.hibernate.reactive.persister.entity.impl to
+    exports org.hibernate.reactive.persister.entity.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -117,7 +117,7 @@ module org.hibernate.reactive {
 
     // opens org.hibernate.reactive.adapter.impl to org.hibernate.orm.core, io.vertx.core, com.guicedee.guicedinjection;
 
-    opens org.hibernate.reactive.mutiny.impl to
+    opens org.hibernate.reactive.mutiny.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -157,7 +157,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.context.impl to
+    opens org.hibernate.reactive.context.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -175,7 +175,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.engine.impl to
+    opens org.hibernate.reactive.engine.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -207,7 +207,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.event.impl to
+    opens org.hibernate.reactive.event.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -241,7 +241,7 @@ module org.hibernate.reactive {
             org.jboss.logging;
     // opens org.hibernate.reactive.id.factory.spi to org.hibernate.orm.core, io.vertx.core,
     // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
-    opens org.hibernate.reactive.id.impl to
+    opens org.hibernate.reactive.id.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -275,7 +275,7 @@ module org.hibernate.reactive {
             org.jboss.logging;
     // opens org.hibernate.reactive.loader.entity to org.hibernate.orm.core, io.vertx.core,
     // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
-    opens org.hibernate.reactive.logging.impl to
+    opens org.hibernate.reactive.logging.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -294,7 +294,7 @@ module org.hibernate.reactive {
 
     // opens org.hibernate.reactive.persister.collection to org.hibernate.orm.core, io.vertx.core,
     // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
-    opens org.hibernate.reactive.persister.collection.impl to
+    opens org.hibernate.reactive.persister.collection.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -320,7 +320,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.pool.impl to
+    opens org.hibernate.reactive.pool.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -336,7 +336,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.provider.impl to
+    opens org.hibernate.reactive.provider.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -466,7 +466,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.session.impl to
+    opens org.hibernate.reactive.session.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -538,7 +538,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.stage.impl to
+    opens org.hibernate.reactive.stage.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -562,7 +562,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.util.async.impl to
+    opens org.hibernate.reactive.util.async.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -570,7 +570,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.util.impl to
+    opens org.hibernate.reactive.util.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -586,7 +586,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.vertx.impl to
+    opens org.hibernate.reactive.vertx.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -598,30 +598,30 @@ module org.hibernate.reactive {
     // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
 
     provides io.vertx.core.spi.VertxServiceProvider with
-            org.hibernate.reactive.context.impl.ContextualDataStorage;
+            org.hibernate.reactive.context.internal.ContextualDataStorage;
     provides jakarta.persistence.spi.PersistenceProvider with
             org.hibernate.reactive.provider.ReactivePersistenceProvider;
     provides org.hibernate.boot.model.TypeContributor with
-            org.hibernate.reactive.provider.impl.ReactiveTypeContributor;
+            org.hibernate.reactive.provider.internal.ReactiveTypeContributor;
     provides org.hibernate.engine.jdbc.dialect.spi.DialectResolver with
             org.hibernate.reactive.engine.jdbc.dialect.internal.ReactiveStandardDialectResolver;
     provides org.hibernate.integrator.spi.Integrator with
-            org.hibernate.reactive.provider.impl.ReactiveIntegrator;
+            org.hibernate.reactive.provider.internal.ReactiveIntegrator;
     provides org.hibernate.service.spi.SessionFactoryServiceContributor with
             org.hibernate.reactive.service.internal.ReactiveSessionFactoryServiceContributor;
 
     uses io.vertx.sqlclient.spi.Driver;
 
 // Hibernate Reactive 4.0.0.Beta1
-// opens org.hibernate.reactive.vertx.impl to org.hibernate.orm.core, io.vertx.core,
+// opens org.hibernate.reactive.vertx.internal to org.hibernate.orm.core, io.vertx.core,
 // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
-// opens org.hibernate.reactive.logging.impl to org.hibernate.orm.core, io.vertx.core,
+// opens org.hibernate.reactive.logging.internal to org.hibernate.orm.core, io.vertx.core,
 // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
 
 }
 
 // java.lang.IllegalArgumentException: This library does not have private access to interface
-// org.hibernate.reactive.logging.impl.Log
+// org.hibernate.reactive.logging.internal.Log
 ```
 
 ## Usage
@@ -641,9 +641,24 @@ Java public/protected declarations and public interface methods are parsed with 
 ```java
 ```
 
+## ReactiveCollectionLoaderSingleKey
+
+[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-reactive/src/main/java/org/hibernate/reactive/loader/ast/internal/shade/ReactiveCollectionLoaderSingleKey.java)
+
+### ReactiveCollectionLoaderSingleKey
+
+```java
+public ReactiveCollectionLoaderSingleKey(PluralAttributeMapping attributeMapping, LoadQueryInfluencers influencers, SessionFactoryImplementor sessionFactory);
+@Override public PluralAttributeMapping getLoadable();
+public PluralAttributeMapping getAttributeMapping();
+public SelectStatement getSqlAst();
+public JdbcParametersList getJdbcParameters();
+@Override public CompletionStage<PersistentCollection<?>> reactiveLoad(Object key, SharedSessionContractImplementor session);
+```
+
 ## ReactiveEntityManagerFactoryBuilder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-reactive/src/main/java/org/hibernate/reactive/provider/impl/shade/ReactiveEntityManagerFactoryBuilder.java)
+[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-reactive/src/main/java/org/hibernate/reactive/provider/internal/shade/ReactiveEntityManagerFactoryBuilder.java)
 
 ### ReactiveEntityManagerFactoryBuilder
 

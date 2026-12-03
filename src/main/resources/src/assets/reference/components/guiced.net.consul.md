@@ -26,6 +26,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 import com.guicedee.client.services.lifecycle.IGuiceModule;
 import com.guicedee.client.services.lifecycle.IGuicePostStartup;
+import com.guicedee.client.services.lifecycle.IGuicePreDestroy;
 import com.guicedee.client.services.lifecycle.IGuicePreStartup;
 import com.guicedee.consul.ConsulModule;
 import com.guicedee.consul.ConsulPostStartup;
@@ -44,6 +45,8 @@ module com.guicedee.consul {
     provides IGuicePreStartup with
             ConsulPreStartup;
     provides IGuicePostStartup with
+            ConsulPostStartup;
+    provides IGuicePreDestroy with
             ConsulPostStartup;
     provides IGuiceModule with
             ConsulModule;
@@ -285,6 +288,7 @@ String deregisterAfter() default "1m";
 
 ```java
 @Override public List<Uni<Boolean>> postLoad();
+@Override public void onDestroy();
 @Override public Integer sortOrder();
 ```
 

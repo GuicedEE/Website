@@ -681,7 +681,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         grid.add(nextStepLink(
                 featureCardHtml(
                         "Persistence",
-                        brandCode("Hibernate Reactive 4.5 and ORM 7.4") + " with " + brandCode("Mutiny")
+                        brandCode("Hibernate Reactive 5.1 CR3 and ORM 8 CR2") + " with " + brandCode("Mutiny")
                                 + ". Multi-database, " + "env-var driven, fully managed by " + brandCode("Guice") + ".",
                         "/guides/end-to-end#persistence"),
                 "/guides/end-to-end#persistence"));

@@ -309,7 +309,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
 
         grid.add(moduleCard(
                 "Persistence",
-                "Hibernate Reactive 4.5 and ORM 7.4 with Mutiny. DatabaseModule, ConnectionBaseInfo, "
+                "Hibernate Reactive 5.1 CR3 and ORM 8 CR2 with Mutiny. DatabaseModule, ConnectionBaseInfo, "
                         + "env-var driven config, multi-database support, reactive sessions.",
                 "guiced.net:persistence",
                 "persistence",

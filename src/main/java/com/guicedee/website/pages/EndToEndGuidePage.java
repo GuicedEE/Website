@@ -574,7 +574,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         content.setGap(PageSize.Medium);
 
         var desc = bodyTextHtml(
-                brandCode("Hibernate Reactive 4.5 and ORM 7.4") + " with " + brandCode("Mutiny")
+                brandCode("Hibernate Reactive 5.1 CR3 and ORM 8 CR2") + " with " + brandCode("Mutiny")
                         + ". Non-blocking database access on the " + brandCode("Vert.x") + " event loop. "
                         + "Multi-database support with env-var driven connection details.",
                 "m");
@@ -624,7 +624,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
         features.setMinColumnSize("14rem");
         features.setGap(PageSize.Small);
         features.add(featureCardHtml(
-                "Hibernate Reactive 4.5 and ORM 7.4",
+                "Hibernate Reactive 5.1 CR3 and ORM 8 CR2",
                 "Fully async with " + brandCode("Mutiny") + " " + brandCode("Uni") + "/" + brandCode("Multi") + ".",
                 null));
         features.add(featureCardHtml(
@@ -646,7 +646,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
 
         return buildSection(
                 "Persistence",
-                "Hibernate Reactive 4.5 and ORM 7.4 with Mutiny",
+                "Hibernate Reactive 5.1 CR3 and ORM 8 CR2 with Mutiny",
                 "Fully async database access. See the persistence module page for entities, transactions, and multi-db setup.",
                 false,
                 content);
@@ -959,7 +959,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                 "RestClient/Basic"));
         grid.add(guideModuleCard(
                 "Persistence",
-                brandCode("Hibernate Reactive 4.5 and ORM 7.4") + ", " + brandCode("Mutiny") + ", "
+                brandCode("Hibernate Reactive 5.1 CR3 and ORM 8 CR2") + ", " + brandCode("Mutiny") + ", "
                         + brandCode("DatabaseModule") + ", multi-db.",
                 "persistence",
                 "Persistence/Basic"));

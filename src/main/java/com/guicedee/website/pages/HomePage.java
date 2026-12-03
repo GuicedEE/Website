@@ -2178,7 +2178,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                 "WebSockets/Basic"));
         grid.add(pluginCard(
                 "Persistence",
-                brandCode("Hibernate Reactive 4.5 and ORM 7.4") + " + " + brandCode("Mutiny.SessionFactory")
+                brandCode("Hibernate Reactive 5.1 CR3 and ORM 8 CR2") + " + " + brandCode("Mutiny.SessionFactory")
                         + ". Multi-database, env-var driven.",
                 "persistence",
                 "Persistence/Basic"));

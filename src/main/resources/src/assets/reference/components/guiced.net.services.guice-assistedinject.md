@@ -13,6 +13,7 @@ Guice Assisted Inject
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
 - `guiced.net.services:guice`; scope `compile`.
+- `jakarta.inject:jakarta.inject-api`; scope `compile`.
 - `com.google.inject.extensions:guice-assistedinject`; scope `compile`; optional.
 
 ## JPMS descriptor
@@ -20,6 +21,8 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 module com.google.guice.extensions.assistedinject {
     requires com.google.guice;
+    requires jakarta.inject;
+    requires java.logging;
 
     exports com.google.inject.assistedinject;
 

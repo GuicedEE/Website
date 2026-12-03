@@ -39,6 +39,7 @@ module io.cloudevents {
     exports io.cloudevents.types;
 
     uses io.cloudevents.core.format.EventFormat;
+    uses io.cloudevents.core.validator.CloudEventValidator;
 
     provides io.cloudevents.core.format.EventFormat with
             io.cloudevents.jackson.JsonFormat;

@@ -1,6 +1,6 @@
 # Guiced complete reference
 
-This source reference uses `guiced.net:bom:2.7.0-SNAPSHOT`.
+This source reference uses `guiced.net:bom:2.7.0-SNAPSHOT`. Managed versions are Hibernate Reactive `5.1.0.CR3`, Hibernate ORM `8.0.0.CR2`, Jakarta Persistence `4.0.0-M8`, Vert.x `5.2.3`, Mutiny `3.3.2`, SmallRye Mutiny Vert.x bindings `4.1.1`.
 
 # Guiced developer reference
 
@@ -74,6 +74,10 @@ The class-based runner reads application annotation defaults, registers the JPMS
 
 The CDI module bridges supported Jakarta CDI annotations and scopes into Guice. It is an optional compatibility integration. The runtime is not a Servlet container, and applications do not need a CDI XML deployment model. See the CDI module for producers, qualifiers, events, scopes, and BeanManager support and limitations.
 
+For JVM scanning, register application and companion module anchors with `IGuiceContext.registerModule(MyApp.class)` before injection. In SPI discovery mode, list concrete REST resources and model classes in `IGuiceDiscovery`. Register the provider in JPMS and in the classpath service file for applications supporting both launch modes. [Scan scope](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md)
+
+The CDI bridge supports explicit business-method interception through `CdiAroundInvoke.bind(binder, beanClass, interceptorClass)`. Register the concrete bean and a Jakarta interceptor with one directly declared `@AroundInvoke` callback.
+
 ## HTTP, REST and event-driven code
 
 `vertx` owns the reactive runtime and event-bus integration. `web` configures HTTP/HTTPS routing and server lifecycle. `rest` binds Jakarta REST resources and parameters. `rest-client` supplies typed outbound clients, endpoint configuration and authentication strategies. `websockets` integrates socket receivers, actions and connection lifecycle. `web-services` provides SOAP through Apache CXF. GraphQL includes schema providers, data loaders, HTTP/WebSocket endpoints and optional registry-based schema composition.
@@ -93,6 +97,8 @@ Health supplies liveness, readiness and startup checks. Metrics supports instrum
 Persistence integrates Hibernate Reactive and Vert.x SQL clients, plus MongoDB, Cassandra and Redis integrations. Supported SQL paths include PostgreSQL, MySQL, SQL Server, Oracle and DB2; availability and configuration depend on the selected driver. Configure a database module and persistence unit, entity scanning/registration, and the reactive session factory. Use explicit transactions for writes. Stateless sessions require explicit insert/update/delete operations; they do not provide stateful dirty checking or automatic cascade behavior.
 
 JSON, XML and Excel representations are separate artifacts. EntityAssist is a related project for entities and a reactive query DSL; it is not a replacement name for the persistence module. See the module docs for exact session, query and serialization APIs.
+
+Use EntityAssist `exists()` for a filtered yes/no check before pagination, `getCount()` for a total, and `getOrNull()` for an optional row. A grouped count returns the number of result groups. For a typed optional projection use `getOrNull(Value.class)`. Database errors propagate. [EntityAssist query guide](https://github.com/Entity-Assist/EntityAssistReactive#optional-single-row-lookups)
 
 ## Messaging, caching and service discovery
 
@@ -119,6 +125,8 @@ Preserve upstream module names where supplied. A wrapper's artifact name is not 
 Clean compile and normal JVM packaging describe the developer edit/build cycle. Application jlink packages the application and its complete named-module dependency graph with a trimmed Java runtime. It remains a JVM application. Native-Image creates a native executable and needs the relevant reachability metadata, resources and service registrations.
 
 Validate the generated application's entire module path. For jlink, run the linked application and exercise ServiceLoader providers and selected integrations. For Native-Image, execute the compiled application and make representative integration calls; a successful image build alone does not prove network or SDK behavior. Emulator/fixture tests and real cloud-service tests have different coverage and credential requirements.
+
+Inside a native executable, Guiced Persistence defaults `hibernate.accessor.strategy` to `reflection` and honors explicit overrides. The packaged ORM and Reactive service modules supply provider metadata. For changes to those modules, verify the built executable against PostgreSQL. The published evidence records a committed insert and readback from a separate SQL connection. [Native provider workloads](https://github.com/GuicedEE/DevelopmentSuite/blob/master/docs/native-image/metadata-ownership.md)
 
 ## Benchmarks
 
@@ -4690,6 +4698,8 @@ The Apache Commons CSV library provides a simple interface for reading and writi
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
 - `org.apache.commons:commons-csv`; scope `compile`; optional.
+- `commons-io:commons-io`; scope `compile`.
+- `commons-codec:commons-codec`; scope `compile`.
 
 ## JPMS descriptor
 
@@ -4698,7 +4708,8 @@ module org.apache.commons.csv {
     exports org.apache.commons.csv;
 
     requires static java.sql;
-    requires static org.apache.commons.io;
+    requires org.apache.commons.io;
+    requires org.apache.commons.codec;
 }
 ```
 
@@ -6556,6 +6567,7 @@ Guice Assisted Inject
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
 - `guiced.net.services:guice`; scope `compile`.
+- `jakarta.inject:jakarta.inject-api`; scope `compile`.
 - `com.google.inject.extensions:guice-assistedinject`; scope `compile`; optional.
 
 ## JPMS descriptor
@@ -6563,6 +6575,8 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 module com.google.guice.extensions.assistedinject {
     requires com.google.guice;
+    requires jakarta.inject;
+    requires java.logging;
 
     exports com.google.inject.assistedinject;
 
@@ -9531,6 +9545,7 @@ Guice JNDI
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
 - `guiced.net.services:guice`; scope `compile`.
+- `jakarta.inject:jakarta.inject-api`; scope `compile`.
 - `com.google.inject.extensions:guice-jndi`; scope `compile`; optional.
 
 ## JPMS descriptor
@@ -9572,6 +9587,7 @@ Modular Hibernate ORM with native-image metadata.
 
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
+- `org.hibernate.accessor:hibernate-accessor-bytebuddy`; scope `compile`.
 - `org.hibernate.models:hibernate-models`; scope `compile`; optional.
 - `guiced.net:client`; scope `compile`.
 - `jakarta.persistence:jakarta.persistence-api`; scope `compile`.
@@ -9615,6 +9631,8 @@ module org.hibernate.orm.core {
     //  requires javassist;
     requires static antlr;
     requires java.desktop;
+    requires org.hibernate.accessor;
+    requires org.hibernate.accessor.bytebuddy;
     requires net.bytebuddy;
 
     //  requires java.management;
@@ -9648,7 +9666,6 @@ module org.hibernate.orm.core {
     // 6.4
     uses org.hibernate.bytecode.spi.BytecodeProvider;
     uses org.hibernate.boot.model.TypeContributor;
-    uses org.hibernate.boot.model.IdGeneratorStrategyInterpreter;
 
     opens org.hibernate.internal to
             org.jboss.logging;
@@ -9673,12 +9690,6 @@ module org.hibernate.orm.core {
             org.jboss.logging,
             org.hibernate.reactive;
     exports org.hibernate.metamodel.mapping to
-            org.jboss.logging,
-            org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree to
-            org.jboss.logging;
-
-    opens org.hibernate.sql.ast.tree to
             org.jboss.logging,
             org.hibernate.reactive;
 
@@ -9733,7 +9744,7 @@ module org.hibernate.orm.core {
     // exports org.hibernate.jpa.boot.spi;
     // exports org.hibernate.boot.internal;
     // exports org.hibernate.boot.archive.internal;
-    exports org.hibernate.boot.archive.scan.spi;
+    exports org.hibernate.boot.scan.spi;
     // exports org.hibernate.boot.archive.scan.internal;
     exports org.hibernate.boot.archive.spi;
     // exports org.hibernate.boot.cfgxml.internal;
@@ -9802,11 +9813,11 @@ module org.hibernate.orm.core {
     // exports org.hibernate.criterion;
     exports org.hibernate.dialect;
     exports org.hibernate.dialect.function;
-    exports org.hibernate.dialect.hint;
-    exports org.hibernate.dialect.identity;
+
+
     exports org.hibernate.dialect.lock;
-    exports org.hibernate.dialect.pagination;
-    exports org.hibernate.dialect.unique;
+
+
 
     //  exports org.hibernate.ejb;
     exports org.hibernate.engine;
@@ -9833,7 +9844,7 @@ module org.hibernate.orm.core {
     exports org.hibernate.engine.profile;
     exports org.hibernate.engine.query.spi;
     //  exports org.hibernate.engine.query.internal;
-    exports org.hibernate.engine.transaction.spi;
+
     //  exports org.hibernate.engine.transaction.internal.jta;
     exports org.hibernate.engine.transaction.jta.platform.spi;
     exports org.hibernate.engine.transaction.jta.platform.internal;
@@ -9936,7 +9947,7 @@ module org.hibernate.orm.core {
     // exports org.hibernate.resource.jdbc.internal;
     //  exports org.hibernate.resource.jdbc.spi;
     exports org.hibernate.resource.jdbc;
-    exports org.hibernate.result;
+
     // exports org.hibernate.result.internal;
     // exports org.hibernate.result.spi;
     // exports org.hibernate.secure.internal;
@@ -9955,7 +9966,7 @@ module org.hibernate.orm.core {
     exports org.hibernate.tool.schema.spi;
     exports org.hibernate.tool.schema.extract.internal;
     exports org.hibernate.tool.schema.extract.spi;*/
-    exports org.hibernate.transform;
+
     /*  exports org.hibernate.tuple;
     exports org.hibernate.tuple.component;
     exports org.hibernate.tuple.entity;*/
@@ -9974,6 +9985,8 @@ module org.hibernate.orm.core {
 
     opens org.hibernate;
     opens org.hibernate.jpa;
+
+
     opens org.hibernate.xsd.cfg;
     opens org.hibernate.xsd.mapping;
     opens org.hibernate.boot.jaxb.configuration.spi;
@@ -10008,22 +10021,93 @@ module org.hibernate.orm.core {
     uses org.hibernate.boot.spi.MetadataBuilderInitializer;
     uses org.hibernate.boot.spi.MetadataBuilderFactory;
     uses org.hibernate.engine.jdbc.dialect.spi.DialectResolver;
-    uses org.hibernate.boot.spi.MetadataContributor;
-    uses org.hibernate.boot.spi.AdditionalJaxbMappingProducer;
+
+
     uses org.hibernate.boot.spi.SessionFactoryBuilderFactory;
     uses org.hibernate.service.spi.SessionFactoryServiceContributor;
     uses org.hibernate.boot.model.FunctionContributor;
     uses org.hibernate.boot.spi.MetadataBuilderContributor;
     uses org.hibernate.boot.spi.AdditionalMappingContributor;
-    uses org.hibernate.boot.spi.CriteriaBuilderExtension;
-    uses org.hibernate.event.spi.EventManager;
+
+
     uses org.hibernate.query.criteria.spi.CriteriaBuilderExtension;
+
+    exports org.hibernate.action.queue.internal.support to org.hibernate.reactive;
+    exports org.hibernate.action.queue.spi to org.hibernate.reactive;
+    exports org.hibernate.action.queue.spi.decompose to org.hibernate.reactive;
+    exports org.hibernate.action.queue.spi.decompose.collection to org.hibernate.reactive;
+    exports org.hibernate.action.queue.spi.plan to org.hibernate.reactive;
+    exports org.hibernate.boot.registry.internal to org.hibernate.reactive;
+    exports org.hibernate.cascade.spi to org.hibernate.reactive;
+    exports org.hibernate.context.internal to org.hibernate.reactive;
+    exports org.hibernate.dialect.constraint.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.generated.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.identity.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.jdbc.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.lock.internal to org.hibernate.reactive;
+    exports org.hibernate.dialect.mutation.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.sequence.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.sql.ast.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.temptable.internal to org.hibernate.reactive;
+    exports org.hibernate.dialect.temptable.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.type.internal to org.hibernate.reactive;
+    exports org.hibernate.engine.creation.internal.options to org.hibernate.reactive;
+    exports org.hibernate.engine.jdbc.env to org.hibernate.reactive;
+    exports org.hibernate.engine.jdbc.proxy to org.hibernate.reactive;
+    exports org.hibernate.event.jpa.spi to org.hibernate.reactive;
+    exports org.hibernate.graph.internal to org.hibernate.reactive;
+    exports org.hibernate.internal.find to org.hibernate.reactive;
+    exports org.hibernate.mapping to org.hibernate.reactive;
+    exports org.hibernate.models.spi to org.hibernate.reactive;
+    exports org.hibernate.procedure.spi to org.hibernate.reactive;
+    exports org.hibernate.query.named.internal to org.hibernate.reactive;
+    exports org.hibernate.query.named.spi to org.hibernate.reactive;
+    exports org.hibernate.query.results.internal.dynamic to org.hibernate.reactive;
+    exports org.hibernate.query.results.spi to org.hibernate.reactive;
+    exports org.hibernate.query.specification to org.hibernate.reactive;
+    exports org.hibernate.query.specification.internal to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.function to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.mutation.internal to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.mutation.internal.cte to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.mutation.internal.temptable to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.sql.spi to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.delete to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.domain to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.from to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.insert to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.select to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.update to org.hibernate.reactive;
+    exports org.hibernate.resource.beans.internal to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.internal.model.builder to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.creation to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.model to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.model.builder to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.cte to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.expression to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.from to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.predicate to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.select to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.translation to org.hibernate.reactive;
+    exports org.hibernate.sql.exec.internal.lock to org.hibernate.reactive;
+    exports org.hibernate.sql.results.caching.internal to org.hibernate.reactive;
+    exports org.hibernate.sql.results.graph.basic to org.hibernate.reactive;
+    exports org.hibernate.sql.results.graph.collection to org.hibernate.reactive;
+    exports org.hibernate.sql.results.graph.embeddable to org.hibernate.reactive;
+    exports org.hibernate.sql.spi to org.hibernate.reactive;
+    exports org.hibernate.sql.spi.mutation to org.hibernate.reactive;
+    exports org.hibernate.sql.spi.mutation.jdbc to org.hibernate.reactive;
+    exports org.hibernate.type.descriptor.converter.spi to org.hibernate.reactive;
+    exports org.hibernate.type.descriptor.sql.internal to org.hibernate.reactive;
+    exports org.hibernate.type.format to org.hibernate.reactive;
+    exports org.hibernate.type.internal to org.hibernate.reactive;
 
     provides jakarta.persistence.spi.PersistenceProvider with
             org.hibernate.jpa.HibernatePersistenceProvider;
     provides org.hibernate.bytecode.spi.BytecodeProvider with
             org.hibernate.bytecode.internal.bytebuddy.BytecodeProviderImpl;
-    provides org.hibernate.boot.archive.scan.spi.ScannerFactory with
+    provides org.hibernate.boot.scan.spi.ScanningProvider with
             com.guicedee.modules.services.hibernate.scan.ClassGraphScannerFactory;
 
     opens org.hibernate.cache.spi.entry;
@@ -10064,8 +10148,7 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.service to
             org.hibernate.reactive;
-    exports org.hibernate.query.named to
-            org.hibernate.reactive;
+
     exports org.hibernate.internal to
             org.hibernate.reactive,
             org.jboss.logging;
@@ -10121,20 +10204,16 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.persister.entity.mutation to
             org.hibernate.reactive;
-    exports org.hibernate.sql.model.ast.builder to
-            org.hibernate.reactive;
-    exports org.hibernate.sql.model.ast to
-            org.hibernate.reactive;
-    exports org.hibernate.sql.model.jdbc to
-            org.hibernate.reactive;
+
+
+
     exports org.hibernate.sql.model.internal to
             org.hibernate.reactive;
     exports org.hibernate.loader.ast.internal to
             org.hibernate.reactive;
     exports org.hibernate.sql.exec.spi to
             org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree.expression to
-            org.hibernate.reactive;
+
     exports org.hibernate.sql.results.graph.entity.internal to
             org.hibernate.reactive;
     exports org.hibernate.sql.results.graph.embeddable.internal to
@@ -10143,34 +10222,28 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.sql.results.jdbc.internal to
             org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree.select to
-            org.hibernate.reactive;
+
     exports org.hibernate.sql.exec.internal to
             org.hibernate.reactive;
     exports org.hibernate.sql.results.internal.domain to
             org.hibernate.reactive;
     exports org.hibernate.sql.results.graph.collection.internal to
             org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree to
-            org.hibernate.reactive;
+
     exports org.hibernate.sql.results.internal to
             org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.select to
-            org.hibernate.reactive;
+
     exports org.hibernate.query.hql.internal to
             org.hibernate.reactive;
-    exports org.hibernate.query.sqm.sql to
-            org.hibernate.reactive;
-    exports org.hibernate.sql.ast to
-            org.hibernate.reactive;
+
+
     exports org.hibernate.sql.ast.internal to
             org.hibernate.reactive;
     exports org.hibernate.spi to
             org.hibernate.reactive;
     exports org.hibernate.query.sqm.spi to
             org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree.from to
-            org.hibernate.reactive;
+
     exports org.hibernate.sql.results.spi to
             org.hibernate.reactive;
     exports org.hibernate.stat.spi to
@@ -10195,6 +10268,7 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.engine.jdbc.mutation.group to
             org.hibernate.reactive;
+    opens org.hibernate.query.sql.internal to org.hibernate.reactive;
     exports org.hibernate.query.sql.internal to
             org.hibernate.reactive;
     exports org.hibernate.query.results to
@@ -10203,8 +10277,7 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.sql.results.graph.internal to
             org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree.predicate to
-            org.hibernate.reactive;
+
     // exports org.hibernate.reactive.loader.ast.internal to org.hibernate.reactive;
     exports org.hibernate.query.sqm to
             org.hibernate.reactive;
@@ -10225,14 +10298,10 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.internal.util.cache to
             org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.update to
-            org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.delete to
-            org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.from to
-            org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.domain to
-            org.hibernate.reactive;
+
+
+
+
     // exports org.hibernate.reactive.loader.ast.internal to org.hibernate.reactive;
 
     exports org.hibernate.engine.creation.internal to
@@ -10240,9 +10309,9 @@ module org.hibernate.orm.core {
 
     opens org.hibernate.engine.creation.internal to
             org.hibernate.reactive;
-    opens org.hibernate.tuple;
-    opens org.hibernate.tuple.component;
-    opens org.hibernate.tuple.entity;
+
+
+
     opens org.hibernate.dialect to
             org.jboss.logging;
     opens org.hibernate.engine.jdbc.env.internal to
@@ -10262,7 +10331,7 @@ module org.hibernate.orm.core {
     uses org.hibernate.boot.registry.selector.spi.NamedStrategyContributor;
     uses org.hibernate.resource.beans.container.spi.BeanContainer;
     uses org.hibernate.models.spi.ModelsContextProvider;
-    uses org.hibernate.boot.archive.scan.spi.ScannerFactory;
+    uses org.hibernate.boot.scan.spi.ScanningProvider;
 
     // provides org.hibernate.engine.transaction.jta.platform.spi.JtaPlatformProvider with
     // org.hibernate.service.jta.platform.internal.BitronixJtaPlatform;
@@ -10304,7 +10373,8 @@ Java public/protected declarations and public interface methods are parsed with 
 ```java
 public ClassGraphScanner();
 public ClassGraphScanner(IGuiceContext guiceContext);
-@Override public ScanResult scan(ScanEnvironment environment, ScanOptions options, ScanParameters parameters);
+@Override public ScanningResult scan(URL... boundaries);
+@Override public ScanningResult jpaScan(ArchiveDescriptor root, JaxbPersistenceUnitImpl unit);
 ```
 
 ## ClassGraphScannerFactory
@@ -10314,7 +10384,17 @@ public ClassGraphScanner(IGuiceContext guiceContext);
 ### ClassGraphScannerFactory
 
 ```java
-@Override public Scanner getScanner(ArchiveDescriptorFactory archiveDescriptorFactory);
+@Override public Scanner builderScanner(ScanningContext context);
+```
+
+## ExplicitPersistenceScanner
+
+[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-core/src/main/java/com/guicedee/modules/services/hibernate/scan/ExplicitPersistenceScanner.java)
+
+### ExplicitPersistenceScanner
+
+```java
+public static URI resourceAt(URL location, String path);
 ```
 
 ## JarFileBasedArchiveDescriptor
@@ -10326,8 +10406,9 @@ public ClassGraphScanner(IGuiceContext guiceContext);
 ```java
 public JarFileBasedArchiveDescriptor(ArchiveDescriptorFactory archiveDescriptorFactory, URL archiveUrl, String entry);
 public JarFileBasedArchiveDescriptor(ArchiveDescriptorFactory archiveDescriptorFactory, URL archiveUrl, String entry, IGuiceContext guiceContext);
-@Override public void visitArchive(ArchiveContext context);
+@Override public void visitClassEntries(Consumer<ArchiveEntry> consumer);
 @Override public ArchiveEntry findEntry(String path);
+@Override public ArchiveDescriptor resolveJarFileReference(String reference);
 ```
 
 ## HbmMetadataSourceProcessorImpl
@@ -10395,18 +10476,6 @@ protected SingleIdEntityLoaderStandardImpl(EntityMappingType entityDescriptor, L
 @Internal public SingleIdLoadPlan<T> resolveLoadPlan(LockOptions lockOptions, LoadQueryInfluencers influencers);
 ```
 
-## EntityInstantiatorPojoOptimized
-
-[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-core/src/main/java/org/hibernate/metamodel/internal/shade/EntityInstantiatorPojoOptimized.java)
-
-### EntityInstantiatorPojoOptimized
-
-```java
-public EntityInstantiatorPojoOptimized(EntityPersister persister, PersistentClass persistentClass, JavaType<?> javaType, InstantiationOptimizer instantiationOptimizer);
-public EntityInstantiatorPojoOptimized(EntityPersister persister, PersistentClass persistentClass, JavaType<?> javaType, InstantiationOptimizer instantiationOptimizer, IGuiceContext guiceContext);
-@Override public Object instantiate();
-```
-
 ## EntityInstantiatorPojoStandard
 
 [Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-core/src/main/java/org/hibernate/metamodel/internal/shade/EntityInstantiatorPojoStandard.java)
@@ -10414,7 +10483,7 @@ public EntityInstantiatorPojoOptimized(EntityPersister persister, PersistentClas
 ### EntityInstantiatorPojoStandard
 
 ```java
-public EntityInstantiatorPojoStandard(EntityPersister persister, PersistentClass persistentClass, JavaType<?> javaType);
+public EntityInstantiatorPojoStandard(EntityPersister persister, PersistentClass persistentClass, JavaType<?> javaType, AccessorFactory accessorFactory);
 public EntityInstantiatorPojoStandard(EntityPersister persister, PersistentClass persistentClass, JavaType<?> javaType, IGuiceContext guiceContext);
 protected static Constructor<?> resolveConstructor(Class<?> mappedPojoClass);
 @Override public boolean canBeInstantiated();
@@ -10488,6 +10557,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 - `org.jboss.logging:jboss-logging`; scope `compile`.
 - `joda-time:joda-time`; scope `provided`; optional.
 - `com.fasterxml:classmate`; scope `compile`.
+- `org.hibernate.accessor:hibernate-accessor`; scope `compile`.
 - `org.hibernate.validator:hibernate-validator`; scope `compile`; optional.
 - `org.glassfish.expressly:expressly`; scope `compile`; optional.
 - `org.javamoney.moneta:moneta-core`; scope `compile`; optional.
@@ -10504,6 +10574,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 module org.hibernate.validator {
     requires transitive jakarta.validation;
     requires org.jboss.logging;
+    requires org.hibernate.accessor;
     requires transitive java.xml;
     requires com.fasterxml.classmate;
     requires static jakarta.persistence;
@@ -10513,6 +10584,7 @@ module org.hibernate.validator {
     requires java.compiler;
 
     exports org.hibernate.validator;
+    exports org.hibernate.validator.spi.bean;
     exports org.hibernate.validator.spi.cfg;
     exports org.hibernate.validator.spi.group;
     exports org.hibernate.validator.spi.resourceloading;
@@ -10537,6 +10609,7 @@ module org.hibernate.validator {
     exports org.hibernate.validator.internal.util.logging to
             org.jboss.logging;
 
+    uses org.hibernate.validator.spi.bean.BeanConfigurer;
     uses org.hibernate.validator.spi.cfg.ConstraintMappingContributor;
     uses org.hibernate.validator.spi.group.DefaultGroupSequenceProvider;
     uses org.hibernate.validator.spi.resourceloading.ResourceBundleLocator;
@@ -10547,6 +10620,8 @@ module org.hibernate.validator {
 
     provides jakarta.validation.spi.ValidationProvider with
             org.hibernate.validator.HibernateValidator;
+    provides jakarta.el.ExpressionFactory with
+            org.glassfish.expressly.ExpressionFactoryImpl;
 }
 ```
 
@@ -10609,41 +10684,41 @@ module org.hibernate.reactive {
     requires org.apache.logging.log4j.core;
 
     exports org.hibernate.reactive.mutiny;
-    exports org.hibernate.reactive.mutiny.impl;
+    exports org.hibernate.reactive.mutiny.internal;
 
     // exports org.hibernate.reactive.adapter.impl;
     exports org.hibernate.reactive.boot.spi;
     exports org.hibernate.reactive.common;
     exports org.hibernate.reactive.common.spi;
     exports org.hibernate.reactive.context;
-    exports org.hibernate.reactive.context.impl;
+    exports org.hibernate.reactive.context.internal;
     // exports org.hibernate.reactive.dialect;
     exports org.hibernate.reactive.engine;
-    exports org.hibernate.reactive.engine.impl;
+    exports org.hibernate.reactive.engine.internal;
     exports org.hibernate.reactive.engine.jdbc;
     exports org.hibernate.reactive.engine.spi;
     exports org.hibernate.reactive.event;
-    exports org.hibernate.reactive.event.impl;
+    exports org.hibernate.reactive.event.internal;
     exports org.hibernate.reactive.generator.values;
     exports org.hibernate.reactive.id;
     exports org.hibernate.reactive.id.enhanced;
     // exports org.hibernate.reactive.id.factory.spi;
-    exports org.hibernate.reactive.id.impl;
+    exports org.hibernate.reactive.id.internal;
     exports org.hibernate.reactive.id.insert;
     exports org.hibernate.reactive.loader.ast.internal;
     exports org.hibernate.reactive.loader.ast.spi;
     // exports org.hibernate.reactive.loader.entity;
-    exports org.hibernate.reactive.logging.impl;
+    exports org.hibernate.reactive.logging.internal;
     exports org.hibernate.reactive.metamodel.mapping.internal;
 
     // exports org.hibernate.reactive.persister.collection;
-    exports org.hibernate.reactive.persister.collection.impl;
+    exports org.hibernate.reactive.persister.collection.internal;
     exports org.hibernate.reactive.persister.collection.mutation;
     // exports org.hibernate.reactive.persister.entity;
     exports org.hibernate.reactive.pool;
-    exports org.hibernate.reactive.pool.impl;
+    exports org.hibernate.reactive.pool.internal;
     exports org.hibernate.reactive.provider;
-    exports org.hibernate.reactive.provider.impl;
+    exports org.hibernate.reactive.provider.internal;
     exports org.hibernate.reactive.provider.service;
     exports org.hibernate.reactive.query;
     exports org.hibernate.reactive.query.internal;
@@ -10660,7 +10735,7 @@ module org.hibernate.reactive {
     exports org.hibernate.reactive.query.sqm.spi;
     exports org.hibernate.reactive.service.internal;
     exports org.hibernate.reactive.session;
-    exports org.hibernate.reactive.session.impl;
+    exports org.hibernate.reactive.session.internal;
     exports org.hibernate.reactive.sql.exec.internal;
     exports org.hibernate.reactive.sql.exec.spi;
     exports org.hibernate.reactive.sql.model;
@@ -10669,16 +10744,16 @@ module org.hibernate.reactive {
     exports org.hibernate.reactive.sql.results.internal;
     exports org.hibernate.reactive.sql.results.spi;
     exports org.hibernate.reactive.stage;
-    exports org.hibernate.reactive.stage.impl;
+    exports org.hibernate.reactive.stage.internal;
     exports org.hibernate.reactive.tuple;
     exports org.hibernate.reactive.type.descriptor.jdbc;
-    exports org.hibernate.reactive.util.async.impl;
-    exports org.hibernate.reactive.util.impl;
+    exports org.hibernate.reactive.util.async.internal;
+    exports org.hibernate.reactive.util.internal;
     exports org.hibernate.reactive.vertx;
-    exports org.hibernate.reactive.vertx.impl;
+    exports org.hibernate.reactive.vertx.internal;
     // exports org.hibernate.reactive.shaded.hibernate;
 
-    exports org.hibernate.reactive.persister.entity.impl to
+    exports org.hibernate.reactive.persister.entity.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10689,7 +10764,7 @@ module org.hibernate.reactive {
 
     // opens org.hibernate.reactive.adapter.impl to org.hibernate.orm.core, io.vertx.core, com.guicedee.guicedinjection;
 
-    opens org.hibernate.reactive.mutiny.impl to
+    opens org.hibernate.reactive.mutiny.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10729,7 +10804,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.context.impl to
+    opens org.hibernate.reactive.context.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10747,7 +10822,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.engine.impl to
+    opens org.hibernate.reactive.engine.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10779,7 +10854,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.event.impl to
+    opens org.hibernate.reactive.event.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10813,7 +10888,7 @@ module org.hibernate.reactive {
             org.jboss.logging;
     // opens org.hibernate.reactive.id.factory.spi to org.hibernate.orm.core, io.vertx.core,
     // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
-    opens org.hibernate.reactive.id.impl to
+    opens org.hibernate.reactive.id.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10847,7 +10922,7 @@ module org.hibernate.reactive {
             org.jboss.logging;
     // opens org.hibernate.reactive.loader.entity to org.hibernate.orm.core, io.vertx.core,
     // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
-    opens org.hibernate.reactive.logging.impl to
+    opens org.hibernate.reactive.logging.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10866,7 +10941,7 @@ module org.hibernate.reactive {
 
     // opens org.hibernate.reactive.persister.collection to org.hibernate.orm.core, io.vertx.core,
     // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
-    opens org.hibernate.reactive.persister.collection.impl to
+    opens org.hibernate.reactive.persister.collection.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10892,7 +10967,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.pool.impl to
+    opens org.hibernate.reactive.pool.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -10908,7 +10983,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.provider.impl to
+    opens org.hibernate.reactive.provider.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -11038,7 +11113,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.session.impl to
+    opens org.hibernate.reactive.session.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -11110,7 +11185,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.stage.impl to
+    opens org.hibernate.reactive.stage.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -11134,7 +11209,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.util.async.impl to
+    opens org.hibernate.reactive.util.async.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -11142,7 +11217,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.util.impl to
+    opens org.hibernate.reactive.util.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -11158,7 +11233,7 @@ module org.hibernate.reactive {
             net.bytebuddy,
             io.smallrye.mutiny,
             org.jboss.logging;
-    opens org.hibernate.reactive.vertx.impl to
+    opens org.hibernate.reactive.vertx.internal to
             org.hibernate.orm.core,
             io.vertx.core,
             com.guicedee.guicedinjection,
@@ -11170,30 +11245,30 @@ module org.hibernate.reactive {
     // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
 
     provides io.vertx.core.spi.VertxServiceProvider with
-            org.hibernate.reactive.context.impl.ContextualDataStorage;
+            org.hibernate.reactive.context.internal.ContextualDataStorage;
     provides jakarta.persistence.spi.PersistenceProvider with
             org.hibernate.reactive.provider.ReactivePersistenceProvider;
     provides org.hibernate.boot.model.TypeContributor with
-            org.hibernate.reactive.provider.impl.ReactiveTypeContributor;
+            org.hibernate.reactive.provider.internal.ReactiveTypeContributor;
     provides org.hibernate.engine.jdbc.dialect.spi.DialectResolver with
             org.hibernate.reactive.engine.jdbc.dialect.internal.ReactiveStandardDialectResolver;
     provides org.hibernate.integrator.spi.Integrator with
-            org.hibernate.reactive.provider.impl.ReactiveIntegrator;
+            org.hibernate.reactive.provider.internal.ReactiveIntegrator;
     provides org.hibernate.service.spi.SessionFactoryServiceContributor with
             org.hibernate.reactive.service.internal.ReactiveSessionFactoryServiceContributor;
 
     uses io.vertx.sqlclient.spi.Driver;
 
 // Hibernate Reactive 4.0.0.Beta1
-// opens org.hibernate.reactive.vertx.impl to org.hibernate.orm.core, io.vertx.core,
+// opens org.hibernate.reactive.vertx.internal to org.hibernate.orm.core, io.vertx.core,
 // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
-// opens org.hibernate.reactive.logging.impl to org.hibernate.orm.core, io.vertx.core,
+// opens org.hibernate.reactive.logging.internal to org.hibernate.orm.core, io.vertx.core,
 // com.guicedee.guicedinjection,io.vertx.codegen.api,net.bytebuddy,io.smallrye.mutiny,org.jboss.logging;
 
 }
 
 // java.lang.IllegalArgumentException: This library does not have private access to interface
-// org.hibernate.reactive.logging.impl.Log
+// org.hibernate.reactive.logging.internal.Log
 ```
 
 ## Usage
@@ -11213,9 +11288,24 @@ Java public/protected declarations and public interface methods are parsed with 
 ```java
 ```
 
+## ReactiveCollectionLoaderSingleKey
+
+[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-reactive/src/main/java/org/hibernate/reactive/loader/ast/internal/shade/ReactiveCollectionLoaderSingleKey.java)
+
+### ReactiveCollectionLoaderSingleKey
+
+```java
+public ReactiveCollectionLoaderSingleKey(PluralAttributeMapping attributeMapping, LoadQueryInfluencers influencers, SessionFactoryImplementor sessionFactory);
+@Override public PluralAttributeMapping getLoadable();
+public PluralAttributeMapping getAttributeMapping();
+public SelectStatement getSqlAst();
+public JdbcParametersList getJdbcParameters();
+@Override public CompletionStage<PersistentCollection<?>> reactiveLoad(Object key, SharedSessionContractImplementor session);
+```
+
 ## ReactiveEntityManagerFactoryBuilder
 
-[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-reactive/src/main/java/org/hibernate/reactive/provider/impl/shade/ReactiveEntityManagerFactoryBuilder.java)
+[Java source](https://github.com/GuicedEE/Services/blob/master/Hibernate/hibernate-reactive/src/main/java/org/hibernate/reactive/provider/internal/shade/ReactiveEntityManagerFactoryBuilder.java)
 
 ### ReactiveEntityManagerFactoryBuilder
 
@@ -13931,6 +14021,7 @@ module io.cloudevents {
     exports io.cloudevents.types;
 
     uses io.cloudevents.core.format.EventFormat;
+    uses io.cloudevents.core.validator.CloudEventValidator;
 
     provides io.cloudevents.core.format.EventFormat with
             io.cloudevents.jackson.JsonFormat;
@@ -21138,6 +21229,128 @@ This artifact integrates the dependencies listed above. Use their upstream publi
 
 ---
 
+# guiced.net:native-image
+
+Optional build-time Guice interception and reflection registration for native images.
+
+- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
+- Packaging: `jar`.
+- JPMS module: `com.guicedee.nativeimage`.
+- [Source POM](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/pom.xml).
+- [Reference guide](https://guicedee.com/reference/overview.md).
+
+## Direct dependency declarations
+
+Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
+
+- `guiced.net.services:guice`; scope `compile`.
+- `org.graalvm.sdk:nativeimage`; scope `provided`.
+- `org.junit.jupiter:junit-jupiter`; scope `test`.
+- `org.mockito:mockito-core`; scope `test`.
+
+## JPMS descriptor
+
+```java
+module com.guicedee.nativeimage {
+    requires transitive com.google.guice;
+    requires static org.graalvm.nativeimage;
+
+    exports com.guicedee.nativeimage;
+
+    opens com.guicedee.nativeimage to
+            org.graalvm.nativeimage.builder;
+
+    uses com.guicedee.nativeimage.GuiceNativeConfiguration;
+}
+```
+
+## Module guide
+
+Source: [README.md](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/README.md). Historical version examples retain their original context.
+
+# Optional native-image support
+
+`guiced.net:native-image` supplies the explicitly enabled `com.guicedee.nativeimage.GuiceNativeFeature`.
+Guiced core has no dependency on this module or GraalVM. JVM applications keep ordinary Guice
+construction and interception.
+
+This is a library, so its executable entry point belongs to the consuming application. It uses the
+workspace Maven 4 wrapper and the parent/BOM-managed JUnit and Mockito versions. Its metadata classes
+are not Guice-injected; their reflective opens target the native image builder. The creator's local
+executable-scaffolding checks do not resolve these inherited settings or this library-only role.
+
+The feature prepares Guice enhancer classes during image analysis. It retains ordinary runtime
+injector creation, scopes, interceptor instances and service construction. Unenhanced constructors
+and methods use Guice's existing reflection fallback. The AOT enhancer factory in the Guice owner
+module avoids dynamic lambda linkage and does not initialize the application superclass while
+preparing its invokers.
+
+Applications or integration libraries contribute `GuiceNativeConfiguration` through both JPMS
+`provides` and `META-INF/services`. A provider calls `reflect(...)` for reflective entry points and
+`intercept(type, predicate)` for the union of methods selected by its runtime interceptor bindings.
+Multiple selections may be registered when configurations require different method sets. Providers
+must contain metadata only: do not start an injector, load credentials, inspect `.env`, or create
+network clients during the build. Runtime services remain ordinary Guice objects.
+
+`inspectMemberInjection(...)` can inspect classes used for externally constructed instance bindings.
+It retains only proof that a class hierarchy contains no injectable fields or methods, avoiding
+repeated runtime reflection on large library objects. No instances, injectors or injection-point
+objects enter the image heap. Classes with injectable members and unregistered classes keep Guice's
+normal validation, including inherited and generic members and partial error results.
+
+An unregistered interceptor selection fails with a registration error. Interception is never
+silently disabled to make compilation succeed. Runtime bytecode generation and arbitrary runtime
+classpath discovery are outside this closed-world integration; the initial benchmark uses the
+existing application discovery SPI.
+
+When Guiced core is present, the native adapter replaces the runtime scanner entry point
+with an SPI-mode check. This removes the unreachable scanning implementation from the image
+and gives an explicit error if a native application's environment requests scanning. It does
+not change JVM discovery, freeze environment settings, or add a core dependency to this library.
+
+The separate [benchmark project](https://github.com/GuicedEE/benchmarks/blob/master/guicedee-native/pom.xml) retains the original
+application JAR, its descriptor and its workload. Its SDK reachability metadata is workload-specific;
+passing that workload does not imply support for every Firebase product or every Guiced integration.
+
+## Declared API reference
+
+Java public/protected declarations and public interface methods are parsed with the JDK compiler. This includes implementation types; package exports determine JPMS accessibility. Inherited and generated members are not expanded. Kotlin adapters retain their source and comments.
+
+## GuiceNativeConfiguration
+
+[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeConfiguration.java)
+
+### GuiceNativeConfiguration
+
+```java
+void configure(GuiceNativeRegistration registration);
+```
+
+## GuiceNativeFeature
+
+[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeFeature.java)
+
+### GuiceNativeFeature
+
+```java
+@Override public void beforeAnalysis(BeforeAnalysisAccess access);
+```
+
+## GuiceNativeRegistration
+
+[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeRegistration.java)
+
+### GuiceNativeRegistration
+
+```java
+public void inspectMemberInjection(Class<?>... types);
+public void reflect(Class<?>... types);
+public void intercept(Class<?> type, Predicate<Method> selected);
+```
+
+
+---
+
 # guiced.net:client
 
 Guiced Client
@@ -26367,6 +26580,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 - `tools.jackson.core:jackson-databind`; scope `compile`.
 - `guiced.net.services:hibernate-reactive`; scope `compile`.
 - `guiced.net.services:hibernate-core`; scope `compile`.
+- `jakarta.persistence:jakarta.persistence-api`; scope `compile`.
 - `guiced.net:inject`; scope `compile`.
 - `guiced.net:rest`; scope `compile`; optional.
 - `com.h2database:h2`; scope `test`.
@@ -26574,7 +26788,7 @@ Persistence supports explicit model discovery without ClassGraph through `IGuice
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-Reactive **JPA persistence** for [Guiced](https://github.com/GuicedEE) applications using **Hibernate Reactive 4**, **Hibernate ORM 7** and **Vert.x 5**.
+Reactive **JPA persistence** for [Guiced](https://github.com/GuicedEE) applications using **Hibernate Reactive 5.1**, **Hibernate ORM 8.0** and **Vert.x 5**.
 Extend `DatabaseModule`, point it at a `persistence.xml` unit, and the module wires a `Mutiny.SessionFactory` into Guice — fully reactive, annotation-driven, with built-in support for PostgreSQL, MySQL, SQL Server, Oracle, and DB2.
 
 Built on [Hibernate Reactive](https://hibernate.org/reactive/) · [Vert.x SQL Client](https://vertx.io/docs/vertx-sql-client/java/) · [Google Guice](https://github.com/google/guice) · [Mutiny](https://smallrye.io/smallrye-mutiny/) · JPMS module `com.guicedee.persistence` · Java 25+
@@ -27635,10 +27849,8 @@ public DB2ConnectionBaseInfo(boolean xa);
 
 ```java
 public EnhancedEntityBytecodeProvider(Supplier<BytecodeProvider> factory);
-@Override public ReflectionOptimizer getReflectionOptimizer(Class type, String[] getters, String[] setters, Class[] types);
-@Override public ReflectionOptimizer getReflectionOptimizer(Class<?> type, Map<String, PropertyAccess> access);
 @Override public ProxyFactoryFactory getProxyFactoryFactory();
-@Override public Enhancer getEnhancer(EnhancementContext context);
+@Override public EnhancementSession createEnhancementSession(EnhancementModel model, EnhancementEnvironment environment);
 @Override public void resetCaches();
 ```
 
@@ -30986,6 +31198,7 @@ module com.guicedee.cerial {
             CerialPortsBindings;
     provides IGuicePreDestroy with
             CerialPreDestroy;
+    uses IGuiceModule;
 }
 ```
 
@@ -31617,6 +31830,16 @@ public CerialPortsBindings();
 @Override public Integer sortOrder();
 ```
 
+## CerialTracing
+
+[Java source](https://github.com/GuicedEE/Cerial/blob/master/src/main/java/com/guicedee/cerial/implementations/CerialTracing.java)
+
+### CerialTracing
+
+```java
+public static boolean isAvailable();
+```
+
 ## CerialWriteTracer
 
 [Java source](https://github.com/GuicedEE/Cerial/blob/master/src/main/java/com/guicedee/cerial/implementations/CerialWriteTracer.java)
@@ -32219,6 +32442,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 ```java
 import com.guicedee.client.services.lifecycle.IGuiceModule;
 import com.guicedee.client.services.lifecycle.IGuicePostStartup;
+import com.guicedee.client.services.lifecycle.IGuicePreDestroy;
 import com.guicedee.client.services.lifecycle.IGuicePreStartup;
 import com.guicedee.consul.ConsulModule;
 import com.guicedee.consul.ConsulPostStartup;
@@ -32237,6 +32461,8 @@ module com.guicedee.consul {
     provides IGuicePreStartup with
             ConsulPreStartup;
     provides IGuicePostStartup with
+            ConsulPostStartup;
+    provides IGuicePreDestroy with
             ConsulPostStartup;
     provides IGuiceModule with
             ConsulModule;
@@ -32478,6 +32704,7 @@ String deregisterAfter() default "1m";
 
 ```java
 @Override public List<Uni<Boolean>> postLoad();
+@Override public void onDestroy();
 @Override public Integer sortOrder();
 ```
 
@@ -35790,6 +36017,16 @@ public static GuiceCDIBeanManager getBeanManager();
 public static <T> T getBean(Class<T> beanType);
 public static <T> T getBean(Class<T> beanType, String qualifier);
 public static <T> boolean containsBean(Class<T> beanType);
+```
+
+## CdiAroundInvoke
+
+[Java source](https://github.com/GuicedEE/GuicedCDI/blob/master/src/main/java/com/guicedee/cdi/CdiAroundInvoke.java)
+
+### CdiAroundInvoke
+
+```java
+public static void bind(Binder binder, Class<?> bean, Class<?> interceptor);
 ```
 
 ## GuiceCDIBeanManager
@@ -43212,126 +43449,4 @@ public static final ServiceStatus DOWN;
 public static final ServiceStatus UNKNOWN;
 public static final ServiceStatus DEGRADED;
 public static final ServiceStatus WARNING;
-```
-
-
----
-
-# guiced.net:native-image
-
-Optional build-time Guice interception and reflection registration for native images.
-
-- Version line: `2.7.0-SNAPSHOT` (verify publication separately).
-- Packaging: `jar`.
-- JPMS module: `com.guicedee.nativeimage`.
-- [Source POM](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/pom.xml).
-- [Reference guide](https://guicedee.com/reference/overview.md).
-
-## Direct dependency declarations
-
-Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
-
-- `guiced.net.services:guice`; scope `compile`.
-- `org.graalvm.sdk:nativeimage`; scope `provided`.
-- `org.junit.jupiter:junit-jupiter`; scope `test`.
-- `org.mockito:mockito-core`; scope `test`.
-
-## JPMS descriptor
-
-```java
-module com.guicedee.nativeimage {
-    requires transitive com.google.guice;
-    requires static org.graalvm.nativeimage;
-
-    exports com.guicedee.nativeimage;
-
-    opens com.guicedee.nativeimage to
-            org.graalvm.nativeimage.builder;
-
-    uses com.guicedee.nativeimage.GuiceNativeConfiguration;
-}
-```
-
-## Module guide
-
-Source: [README.md](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/README.md). Historical version examples retain their original context.
-
-# Optional native-image support
-
-`guiced.net:native-image` supplies the explicitly enabled `com.guicedee.nativeimage.GuiceNativeFeature`.
-Guiced core has no dependency on this module or GraalVM. JVM applications keep ordinary Guice
-construction and interception.
-
-This is a library, so its executable entry point belongs to the consuming application. It uses the
-workspace Maven 4 wrapper and the parent/BOM-managed JUnit and Mockito versions. Its metadata classes
-are not Guice-injected; their reflective opens target the native image builder. The creator's local
-executable-scaffolding checks do not resolve these inherited settings or this library-only role.
-
-The feature prepares Guice enhancer classes during image analysis. It retains ordinary runtime
-injector creation, scopes, interceptor instances and service construction. Unenhanced constructors
-and methods use Guice's existing reflection fallback. The AOT enhancer factory in the Guice owner
-module avoids dynamic lambda linkage and does not initialize the application superclass while
-preparing its invokers.
-
-Applications or integration libraries contribute `GuiceNativeConfiguration` through both JPMS
-`provides` and `META-INF/services`. A provider calls `reflect(...)` for reflective entry points and
-`intercept(type, predicate)` for the union of methods selected by its runtime interceptor bindings.
-Multiple selections may be registered when configurations require different method sets. Providers
-must contain metadata only: do not start an injector, load credentials, inspect `.env`, or create
-network clients during the build. Runtime services remain ordinary Guice objects.
-
-`inspectMemberInjection(...)` can inspect classes used for externally constructed instance bindings.
-It retains only proof that a class hierarchy contains no injectable fields or methods, avoiding
-repeated runtime reflection on large library objects. No instances, injectors or injection-point
-objects enter the image heap. Classes with injectable members and unregistered classes keep Guice's
-normal validation, including inherited and generic members and partial error results.
-
-An unregistered interceptor selection fails with a registration error. Interception is never
-silently disabled to make compilation succeed. Runtime bytecode generation and arbitrary runtime
-classpath discovery are outside this closed-world integration; the initial benchmark uses the
-existing application discovery SPI.
-
-When Guiced core is present, the native adapter replaces the runtime scanner entry point
-with an SPI-mode check. This removes the unreachable scanning implementation from the image
-and gives an explicit error if a native application's environment requests scanning. It does
-not change JVM discovery, freeze environment settings, or add a core dependency to this library.
-
-The separate [benchmark project](https://github.com/GuicedEE/benchmarks/blob/master/guicedee-native/pom.xml) retains the original
-application JAR, its descriptor and its workload. Its SDK reachability metadata is workload-specific;
-passing that workload does not imply support for every Firebase product or every Guiced integration.
-
-## Declared API reference
-
-Java public/protected declarations and public interface methods are parsed with the JDK compiler. This includes implementation types; package exports determine JPMS accessibility. Inherited and generated members are not expanded. Kotlin adapters retain their source and comments.
-
-## GuiceNativeConfiguration
-
-[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeConfiguration.java)
-
-### GuiceNativeConfiguration
-
-```java
-void configure(GuiceNativeRegistration registration);
-```
-
-## GuiceNativeFeature
-
-[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeFeature.java)
-
-### GuiceNativeFeature
-
-```java
-@Override public void beforeAnalysis(BeforeAnalysisAccess access);
-```
-
-## GuiceNativeRegistration
-
-[Java source](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/native-image/src/main/java/com/guicedee/nativeimage/GuiceNativeRegistration.java)
-
-### GuiceNativeRegistration
-
-```java
-public void inspectMemberInjection(Class<?>... types);
-public void reflect(Class<?>... types);
-public void intercept(Class<?> type, Predicate<Method> selected);
 ```

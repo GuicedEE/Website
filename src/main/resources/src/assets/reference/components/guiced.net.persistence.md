@@ -30,6 +30,7 @@ Versions may be supplied by the BOM or properties in the linked POM; this is not
 - `tools.jackson.core:jackson-databind`; scope `compile`.
 - `guiced.net.services:hibernate-reactive`; scope `compile`.
 - `guiced.net.services:hibernate-core`; scope `compile`.
+- `jakarta.persistence:jakarta.persistence-api`; scope `compile`.
 - `guiced.net:inject`; scope `compile`.
 - `guiced.net:rest`; scope `compile`; optional.
 - `com.h2database:h2`; scope `test`.
@@ -237,7 +238,7 @@ Persistence supports explicit model discovery without ClassGraph through `IGuice
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 ![Vert.X 5](https://img.shields.io/badge/Vert.x-5%2B-green)
 
-Reactive **JPA persistence** for [Guiced](https://github.com/GuicedEE) applications using **Hibernate Reactive 4**, **Hibernate ORM 7** and **Vert.x 5**.
+Reactive **JPA persistence** for [Guiced](https://github.com/GuicedEE) applications using **Hibernate Reactive 5.1**, **Hibernate ORM 8.0** and **Vert.x 5**.
 Extend `DatabaseModule`, point it at a `persistence.xml` unit, and the module wires a `Mutiny.SessionFactory` into Guice — fully reactive, annotation-driven, with built-in support for PostgreSQL, MySQL, SQL Server, Oracle, and DB2.
 
 Built on [Hibernate Reactive](https://hibernate.org/reactive/) · [Vert.x SQL Client](https://vertx.io/docs/vertx-sql-client/java/) · [Google Guice](https://github.com/google/guice) · [Mutiny](https://smallrye.io/smallrye-mutiny/) · JPMS module `com.guicedee.persistence` · Java 25+
@@ -1298,10 +1299,8 @@ public DB2ConnectionBaseInfo(boolean xa);
 
 ```java
 public EnhancedEntityBytecodeProvider(Supplier<BytecodeProvider> factory);
-@Override public ReflectionOptimizer getReflectionOptimizer(Class type, String[] getters, String[] setters, Class[] types);
-@Override public ReflectionOptimizer getReflectionOptimizer(Class<?> type, Map<String, PropertyAccess> access);
 @Override public ProxyFactoryFactory getProxyFactoryFactory();
-@Override public Enhancer getEnhancer(EnhancementContext context);
+@Override public EnhancementSession createEnhancementSession(EnhancementModel model, EnhancementEnvironment environment);
 @Override public void resetCaches();
 ```
 

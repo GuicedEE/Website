@@ -298,10 +298,10 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         currentGrid.add(featureCard("Version", "2.7.0-SNAPSHOT", "Public Guiced snapshot repository"));
         currentGrid.add(featureCard("Java baseline", "JDK 25+", "Latest LTS target"));
         currentGrid.add(featureCard("MicroProfile Config", "3.1.2", "Actionable source diagnostics"));
-        currentGrid.add(featureCard("Vert.x", "5.2.3", "Mutiny 3.3.1"));
+        currentGrid.add(featureCard("Vert.x", "5.2.3", "Mutiny 3.3.2"));
         currentGrid.add(featureCard("Jackson", "3.3.0", "Managed application runtime"));
-        currentGrid.add(featureCard("Hibernate ORM", "7.4.15.Final", "Reactive 4.5.14.Final + Models 1.3.4"));
-        currentGrid.add(featureCard("GraphQL Java", "26.1", "Java DataLoader 6.0.0"));
+        currentGrid.add(featureCard("Hibernate ORM", "8.0.0.CR2", "Reactive 5.1.0.CR3 + Models 1.3.5"));
+        currentGrid.add(featureCard("GraphQL Java", "26.2", "Java DataLoader 6.0.0"));
         currentGrid.add(featureCard("Guice", "7.x", "Latest DI framework"));
         currentGrid.add(featureCard("ClassGraph", "6.0.2", "Java 25+ scanner"));
         currentContent.add(currentGrid);

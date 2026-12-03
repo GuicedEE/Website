@@ -13,6 +13,8 @@ The Apache Commons CSV library provides a simple interface for reading and writi
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
 - `org.apache.commons:commons-csv`; scope `compile`; optional.
+- `commons-io:commons-io`; scope `compile`.
+- `commons-codec:commons-codec`; scope `compile`.
 
 ## JPMS descriptor
 
@@ -21,7 +23,8 @@ module org.apache.commons.csv {
     exports org.apache.commons.csv;
 
     requires static java.sql;
-    requires static org.apache.commons.io;
+    requires org.apache.commons.io;
+    requires org.apache.commons.codec;
 }
 ```
 

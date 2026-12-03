@@ -122,6 +122,18 @@ def main():
     source_line = pom(ROOT / 'GuicedEE/bom/pom.xml').findtext('version')
     if not source_line:
         raise SystemExit('The Guiced BOM must declare its source version')
+    versioner = ROOT / 'GuicedEE/bom/Versioner/pom.xml'
+    read(versioner)
+    versions = pom(versioner).find('properties')
+    stack = [
+        ('Hibernate Reactive', 'maven.hibernate.reactive.version'),
+        ('Hibernate ORM', 'maven.hibernate.version'),
+        ('Jakarta Persistence', 'jakarta.persistence.api.version'),
+        ('Vert.x', 'vertx.version'),
+        ('Mutiny', 'smallrye.mutiny.version'),
+        ('SmallRye Mutiny Vert.x bindings', 'smallrye.reactive.version'),
+    ]
+    managed = ', '.join(f'{name} `{versions.find(key).text}`' for name, key in stack)
     paths = modules()
     repos = sorted(source_repositories(ROOT, paths, read), key=lambda repo: -len(repo[0].parts))
     tracked = {path: tracked_files(path) for path in paths}
@@ -220,6 +232,7 @@ def main():
         f'The {source_line} source reference covers all {len(inventory)} components in the Guiced release reactor. '
         'Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, '
         'and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.\n\n'
+        f'The [Guiced Versioner]({source_url(versioner)}) manages {managed}.\n\n'
         '## Maven and Gradle repositories\n\n'
         f'Import `guiced.net:bom:{source_line}` in Maven dependency management or as a Gradle platform. '
         'Use current module names such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client`, and `guiced.net:web-services`.\n\n'
@@ -248,7 +261,9 @@ def main():
         index += '\n## ' + title + '\n\n' + '\n'.join(sorted(links)) + '\n'
     index += (
         '\n## Examples and project tooling\n\n'
-        '- [Examples](https://github.com/GuicedEE/Examples): Runnable JVM and jlink examples for individual integrations.\n'
+        '- [Guiced skills](https://github.com/GuicedEE/ai-rules/blob/main/skills.md): Task guides for discovery, persistence, EntityAssist queries and ActivityMaster.\n'
+        '- [Examples](https://github.com/GuicedEE/Examples): Runnable integration examples and native workload verification.\n'
+        f'- [Native provider evidence]({DEV_SUITE}/blob/master/docs/native-image/metadata-ownership.md): Tested runtime paths, metadata owners and limits.\n'
         '- [IntelliJ plugin](https://github.com/GuicedEE/GuicedEEIntelliJPlugin): Project generation, Java and Kotlin templates, and build configuration.\n'
         '- [MCP server](https://github.com/GuicedEE/mcp): Model Context Protocol tooling with its own setup and version requirements.\n'
         '- [Benchmarks](https://github.com/GuicedEE/benchmarks): Reproducible runtime, build, CDI and persistence measurements.\n'
@@ -266,7 +281,7 @@ def main():
     output['llms.txt'] = index
     output['llms-full.txt'] = (
         '# Guiced complete reference\n\n'
-        f'This source reference uses `guiced.net:bom:{source_line}`.\n\n'
+        f'This source reference uses `guiced.net:bom:{source_line}`. Managed versions are {managed}.\n\n'
         + overview + '\n\n' + '\n\n---\n\n'.join(all_docs)
     )
     for file in (SITE / 'tools/sync-crawler-docs.py', SITE / 'tools/ExtractApi.java'):

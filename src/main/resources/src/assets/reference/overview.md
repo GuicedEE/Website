@@ -70,6 +70,10 @@ The class-based runner reads application annotation defaults, registers the JPMS
 
 The CDI module bridges supported Jakarta CDI annotations and scopes into Guice. It is an optional compatibility integration. The runtime is not a Servlet container, and applications do not need a CDI XML deployment model. See the CDI module for producers, qualifiers, events, scopes, and BeanManager support and limitations.
 
+For JVM scanning, register application and companion module anchors with `IGuiceContext.registerModule(MyApp.class)` before injection. In SPI discovery mode, list concrete REST resources and model classes in `IGuiceDiscovery`. Register the provider in JPMS and in the classpath service file for applications supporting both launch modes. [Scan scope](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md)
+
+The CDI bridge supports explicit business-method interception through `CdiAroundInvoke.bind(binder, beanClass, interceptorClass)`. Register the concrete bean and a Jakarta interceptor with one directly declared `@AroundInvoke` callback.
+
 ## HTTP, REST and event-driven code
 
 `vertx` owns the reactive runtime and event-bus integration. `web` configures HTTP/HTTPS routing and server lifecycle. `rest` binds Jakarta REST resources and parameters. `rest-client` supplies typed outbound clients, endpoint configuration and authentication strategies. `websockets` integrates socket receivers, actions and connection lifecycle. `web-services` provides SOAP through Apache CXF. GraphQL includes schema providers, data loaders, HTTP/WebSocket endpoints and optional registry-based schema composition.
@@ -89,6 +93,8 @@ Health supplies liveness, readiness and startup checks. Metrics supports instrum
 Persistence integrates Hibernate Reactive and Vert.x SQL clients, plus MongoDB, Cassandra and Redis integrations. Supported SQL paths include PostgreSQL, MySQL, SQL Server, Oracle and DB2; availability and configuration depend on the selected driver. Configure a database module and persistence unit, entity scanning/registration, and the reactive session factory. Use explicit transactions for writes. Stateless sessions require explicit insert/update/delete operations; they do not provide stateful dirty checking or automatic cascade behavior.
 
 JSON, XML and Excel representations are separate artifacts. EntityAssist is a related project for entities and a reactive query DSL; it is not a replacement name for the persistence module. See the module docs for exact session, query and serialization APIs.
+
+Use EntityAssist `exists()` for a filtered yes/no check before pagination, `getCount()` for a total, and `getOrNull()` for an optional row. A grouped count returns the number of result groups. For a typed optional projection use `getOrNull(Value.class)`. Database errors propagate. [EntityAssist query guide](https://github.com/Entity-Assist/EntityAssistReactive#optional-single-row-lookups)
 
 ## Messaging, caching and service discovery
 
@@ -115,6 +121,8 @@ Preserve upstream module names where supplied. A wrapper's artifact name is not 
 Clean compile and normal JVM packaging describe the developer edit/build cycle. Application jlink packages the application and its complete named-module dependency graph with a trimmed Java runtime. It remains a JVM application. Native-Image creates a native executable and needs the relevant reachability metadata, resources and service registrations.
 
 Validate the generated application's entire module path. For jlink, run the linked application and exercise ServiceLoader providers and selected integrations. For Native-Image, execute the compiled application and make representative integration calls; a successful image build alone does not prove network or SDK behavior. Emulator/fixture tests and real cloud-service tests have different coverage and credential requirements.
+
+Inside a native executable, Guiced Persistence defaults `hibernate.accessor.strategy` to `reflection` and honors explicit overrides. The packaged ORM and Reactive service modules supply provider metadata. For changes to those modules, verify the built executable against PostgreSQL. The published evidence records a committed insert and readback from a separate SQL connection. [Native provider workloads](https://github.com/GuicedEE/DevelopmentSuite/blob/master/docs/native-image/metadata-ownership.md)
 
 ## Benchmarks
 

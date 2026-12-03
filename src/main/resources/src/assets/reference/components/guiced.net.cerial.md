@@ -75,6 +75,7 @@ module com.guicedee.cerial {
             CerialPortsBindings;
     provides IGuicePreDestroy with
             CerialPreDestroy;
+    uses IGuiceModule;
 }
 ```
 
@@ -704,6 +705,16 @@ public CerialPortsBindings();
 ```java
 @Override public void onDestroy();
 @Override public Integer sortOrder();
+```
+
+## CerialTracing
+
+[Java source](https://github.com/GuicedEE/Cerial/blob/master/src/main/java/com/guicedee/cerial/implementations/CerialTracing.java)
+
+### CerialTracing
+
+```java
+public static boolean isAvailable();
 ```
 
 ## CerialWriteTracer

@@ -296,6 +296,16 @@ public static <T> T getBean(Class<T> beanType, String qualifier);
 public static <T> boolean containsBean(Class<T> beanType);
 ```
 
+## CdiAroundInvoke
+
+[Java source](https://github.com/GuicedEE/GuicedCDI/blob/master/src/main/java/com/guicedee/cdi/CdiAroundInvoke.java)
+
+### CdiAroundInvoke
+
+```java
+public static void bind(Binder binder, Class<?> bean, Class<?> interceptor);
+```
+
 ## GuiceCDIBeanManager
 
 [Java source](https://github.com/GuicedEE/GuicedCDI/blob/master/src/main/java/com/guicedee/cdi/GuiceCDIBeanManager.java)

@@ -13,6 +13,7 @@ Guice JNDI
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
 - `guiced.net.services:guice`; scope `compile`.
+- `jakarta.inject:jakarta.inject-api`; scope `compile`.
 - `com.google.inject.extensions:guice-jndi`; scope `compile`; optional.
 
 ## JPMS descriptor

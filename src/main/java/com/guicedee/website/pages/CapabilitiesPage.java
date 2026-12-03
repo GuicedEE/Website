@@ -1020,7 +1020,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
         grid.add(featureCard(
-                "Hibernate Reactive 4.5 and ORM 7.4", "Fully async persistence with Mutiny.SessionFactory.", null));
+                "Hibernate Reactive 5.1 CR3 and ORM 8 CR2", "Fully async persistence with Mutiny.SessionFactory.", null));
         grid.add(featureCard("Multi-database", "PostgreSQL, MySQL, SQL Server, Oracle, and DB2.", null));
         grid.add(featureCard(
                 "MongoDB",
