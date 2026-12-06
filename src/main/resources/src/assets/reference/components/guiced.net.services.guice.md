@@ -54,6 +54,7 @@ module com.google.guice {
 
     uses InjectionPointProvider;
     uses BindScopeProvider;
+    uses ProviderAdapter;
     uses ScopeAnnotationProvider;
     uses BindingAnnotationProvider;
     uses NamedAnnotationProvider;
@@ -95,6 +96,20 @@ and naming � without forking Guice internals themselves.
   separate `guice-multibindings` artifact needed)
 - **Drop-in replacement** � all public Guice APIs remain unchanged; existing `@Inject`, `@Provides`, `@Singleton`,
   `bind()` EDSL code works as-is
+
+## After-injection callbacks
+
+A type listener can call `TypeEncounter.bindArgumentScope(marker, factory)` to scope individual arguments of an injected constructor or initializer. Guice opens a fresh `InjectionArgumentScope` for each marked parameter and supplies the original Guice key and resolver. The scopes close in reverse order when the invocation finishes or argument resolution fails. Private and final initializers use this same injection path.
+
+A type listener can register an `InjectionListener` together with a set of zero-argument initializer methods through `TypeEncounter.register(listener, initializers)`. These methods retain their Guice injection-point metadata. The listener takes responsibility for invoking them after ordinary member injection. Guiced CDI uses this to wrap a managed bean's initialization with lifecycle interceptors.
+
+## Constructor interception
+
+A Guice `TypeListener` can call `encounter.bindConstructorInterceptor(constructor, interceptor)` inside `hear`. Supply the Java constructor of the encountered type and an AOP Alliance `ConstructorInterceptor`. Guice runs the interceptors registered for the constructor it selects, in registration order. This works for final classes and with Guice bytecode generation disabled.
+
+Guice resolves the constructor arguments before entering the chain. An interceptor can inspect or replace entries in `getArguments()`. Calling `proceed()` invokes the next interceptor and ultimately constructs the target through the existing Guice construction proxy. `getThis()` exposes the new target after construction. Guice performs member injection after the interceptor chain returns. The Jakarta binding and callback adapter lives in `guiced.net:cdi`.
+
+To keep method-interceptor state on one target, register a method interceptor through `TypeEncounter.bindInterceptor`. In the constructor interceptor, call `InterceptedConstruction.setMethodInterceptor(registered, replacement)` before proceeding to allocation. Guice substitutes the matching callback by identity in that target’s AOP proxy. Other targets retain their own callbacks and other interceptors keep their position in the method chain.
 
 ## Installation
 
@@ -601,6 +616,7 @@ public Collection<Message> getErrorMessages();
 
 ```java
 List<Class<? extends Annotation>> getBindingAnnotations();
+default Annotation atInjectionPoint(Annotation qualifier, AnnotatedElement point);
 static List<Class<? extends Annotation>> getAllBindingAnnotations();
 ```
 
@@ -802,6 +818,7 @@ public static String annotationInstanceClassString(Class<? extends Annotation> a
 public static boolean isScopeAnnotation(Class<? extends Annotation> annotationType);
 public static void checkForMisplacedScopeAnnotations(Class<?> type, Object source, Errors errors);
 public static Key<?> getKey(TypeLiteral<?> type, Member member, Annotation[] annotations, Errors errors) throws ErrorsException;
+public static Key<?> getKey(TypeLiteral<?> type, Member member, Annotation[] annotations, Errors errors, AnnotatedElement point) throws ErrorsException;
 public static Annotation findBindingAnnotation(Errors errors, Member member, Annotation[] annotations);
 public static boolean isBindingAnnotation(Class<? extends Annotation> annotationType);
 public static Annotation canonicalizeIfNamed(Annotation annotation);
@@ -2707,7 +2724,10 @@ void addError(Message message);
 <T> MembersInjector<T> getMembersInjector(Class<T> type);
 void register(MembersInjector<? super I> membersInjector);
 void register(InjectionListener<? super I> listener);
+default void register(InjectionListener<? super I> listener, Set<Method> initializers);
 void bindInterceptor(Matcher<? super Method> methodMatcher, MethodInterceptor... interceptors);
+default void bindArgumentScope(Class<? extends Annotation> marker, Supplier<? extends InjectionArgumentScope> factory);
+default void bindConstructorInterceptor(Constructor<?> constructor, ConstructorInterceptor interceptor);
 ```
 
 ## TypeListener

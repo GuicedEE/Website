@@ -76,7 +76,17 @@ The CDI module bridges supported Jakarta CDI annotations and scopes into Guice. 
 
 For JVM scanning, register application and companion module anchors with `IGuiceContext.registerModule(MyApp.class)` before injection. In SPI discovery mode, list concrete REST resources and model classes in `IGuiceDiscovery`. Register the provider in JPMS and in the classpath service file for applications supporting both launch modes. [Scan scope](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md)
 
-The CDI bridge supports explicit business-method interception through `CdiAroundInvoke.bind(binder, beanClass, interceptorClass)`. Register the concrete bean and a Jakarta interceptor with one directly declared `@AroundInvoke` callback.
+Guiced CDI discovers priority-enabled `@AroundConstruct` interceptors using the Guiced module scan or `IGuiceDiscovery`. Direct constructor bindings override matching class bindings. The Guice type-encounter hook runs the callback chain with resolved constructor parameters before member injection. [CDI module guide](https://github.com/GuicedEE/GuicedCDI#constructor-interception)
+
+Guiced CDI resolves interceptor bindings from bean stereotypes and composed binding annotations. `BeanContainer.resolveInterceptors()` returns the enabled interceptors in the same priority order used by Guice invocation. [Interceptor binding resolution](https://github.com/GuicedEE/GuicedCDI#resolving-interceptor-bindings)
+
+Guiced CDI supplies constructor arguments from discovered `@Produces` methods and their declared Guice keys. It registers priority-enabled `@AroundInvoke` callbacks through Guice AOP. Each managed target keeps its interceptor instance across construction and later business-method calls. A managed bean can also declare its own `@AroundInvoke` callback. Target callbacks run on the bean, superclass first, after any matching external interceptors. [Producer methods and interception](https://github.com/GuicedEE/GuicedCDI#producer-methods)
+
+Guiced CDI runs managed-bean initialization after member injection. The same per-bean interceptor can wrap initialization, business methods and destruction. Explicit CDI destruction and Guiced shutdown consume the same pre-destroy registration. [Bean lifecycle callbacks](https://github.com/GuicedEE/GuicedCDI#bean-lifecycle-callbacks)
+
+Guiced CDI gives each injector its own application context. A held `@ApplicationScoped` proxy shares the current Guice singleton target across threads. Explicit destruction releases that target, and the next call creates a replacement. Guiced shutdown closes the context. [Application scope](https://github.com/GuicedEE/GuicedCDI#application-scope)
+
+Guiced CDI maps `@RequestScoped` to the existing Guiced call. A longer-lived bean can hold the injected client proxy. Each method call resolves the target from the active request. Explicit destruction or outermost call exit runs the target’s callbacks, and the same proxy resolves a fresh target on its next call in an active request. [Request scope](https://github.com/GuicedEE/GuicedCDI#request-scope)
 
 ## HTTP, REST and event-driven code
 
@@ -6651,6 +6661,7 @@ module com.google.guice {
 
     uses InjectionPointProvider;
     uses BindScopeProvider;
+    uses ProviderAdapter;
     uses ScopeAnnotationProvider;
     uses BindingAnnotationProvider;
     uses NamedAnnotationProvider;
@@ -6692,6 +6703,20 @@ and naming � without forking Guice internals themselves.
   separate `guice-multibindings` artifact needed)
 - **Drop-in replacement** � all public Guice APIs remain unchanged; existing `@Inject`, `@Provides`, `@Singleton`,
   `bind()` EDSL code works as-is
+
+## After-injection callbacks
+
+A type listener can call `TypeEncounter.bindArgumentScope(marker, factory)` to scope individual arguments of an injected constructor or initializer. Guice opens a fresh `InjectionArgumentScope` for each marked parameter and supplies the original Guice key and resolver. The scopes close in reverse order when the invocation finishes or argument resolution fails. Private and final initializers use this same injection path.
+
+A type listener can register an `InjectionListener` together with a set of zero-argument initializer methods through `TypeEncounter.register(listener, initializers)`. These methods retain their Guice injection-point metadata. The listener takes responsibility for invoking them after ordinary member injection. Guiced CDI uses this to wrap a managed bean's initialization with lifecycle interceptors.
+
+## Constructor interception
+
+A Guice `TypeListener` can call `encounter.bindConstructorInterceptor(constructor, interceptor)` inside `hear`. Supply the Java constructor of the encountered type and an AOP Alliance `ConstructorInterceptor`. Guice runs the interceptors registered for the constructor it selects, in registration order. This works for final classes and with Guice bytecode generation disabled.
+
+Guice resolves the constructor arguments before entering the chain. An interceptor can inspect or replace entries in `getArguments()`. Calling `proceed()` invokes the next interceptor and ultimately constructs the target through the existing Guice construction proxy. `getThis()` exposes the new target after construction. Guice performs member injection after the interceptor chain returns. The Jakarta binding and callback adapter lives in `guiced.net:cdi`.
+
+To keep method-interceptor state on one target, register a method interceptor through `TypeEncounter.bindInterceptor`. In the constructor interceptor, call `InterceptedConstruction.setMethodInterceptor(registered, replacement)` before proceeding to allocation. Guice substitutes the matching callback by identity in that target’s AOP proxy. Other targets retain their own callbacks and other interceptors keep their position in the method chain.
 
 ## Installation
 
@@ -7198,6 +7223,7 @@ public Collection<Message> getErrorMessages();
 
 ```java
 List<Class<? extends Annotation>> getBindingAnnotations();
+default Annotation atInjectionPoint(Annotation qualifier, AnnotatedElement point);
 static List<Class<? extends Annotation>> getAllBindingAnnotations();
 ```
 
@@ -7399,6 +7425,7 @@ public static String annotationInstanceClassString(Class<? extends Annotation> a
 public static boolean isScopeAnnotation(Class<? extends Annotation> annotationType);
 public static void checkForMisplacedScopeAnnotations(Class<?> type, Object source, Errors errors);
 public static Key<?> getKey(TypeLiteral<?> type, Member member, Annotation[] annotations, Errors errors) throws ErrorsException;
+public static Key<?> getKey(TypeLiteral<?> type, Member member, Annotation[] annotations, Errors errors, AnnotatedElement point) throws ErrorsException;
 public static Annotation findBindingAnnotation(Errors errors, Member member, Annotation[] annotations);
 public static boolean isBindingAnnotation(Class<? extends Annotation> annotationType);
 public static Annotation canonicalizeIfNamed(Annotation annotation);
@@ -9304,7 +9331,10 @@ void addError(Message message);
 <T> MembersInjector<T> getMembersInjector(Class<T> type);
 void register(MembersInjector<? super I> membersInjector);
 void register(InjectionListener<? super I> listener);
+default void register(InjectionListener<? super I> listener, Set<Method> initializers);
 void bindInterceptor(Matcher<? super Method> methodMatcher, MethodInterceptor... interceptors);
+default void bindArgumentScope(Class<? extends Annotation> marker, Supplier<? extends InjectionArgumentScope> factory);
+default void bindConstructorInterceptor(Constructor<?> constructor, ConstructorInterceptor interceptor);
 ```
 
 ## TypeListener
@@ -19665,6 +19695,8 @@ config-core
 
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
+- `org.ow2.asm:asm`; scope `compile`.
+- `jakarta.enterprise:jakarta.enterprise.cdi-api`; scope `compile`.
 - `jakarta.annotation:jakarta.annotation-api`; scope `compile`.
 - `guiced.net:client`; scope `compile`.
 - `io.smallrye.config:smallrye-config-core`; scope `compile`; optional.
@@ -19690,8 +19722,11 @@ module io.smallrye.config.core {
     requires io.smallrye.common.classloader;
     requires com.guicedee.client;
     requires jakarta.annotation;
+    requires jakarta.cdi;
     requires org.jboss.logging;
     requires io.smallrye.common.constraint;
+    requires io.smallrye.common.expression;
+    requires org.objectweb.asm;
 
     exports org.eclipse.microprofile.context;
     exports org.eclipse.microprofile.context.spi;
@@ -19714,6 +19749,7 @@ module io.smallrye.config.core {
     uses io.smallrye.config.SecretKeysHandler;
     uses io.smallrye.config.SecretKeysHandlerFactory;
     uses io.smallrye.config.ConfigValidator;
+    uses io.smallrye.config.ConfigMappingHandler;
 
     provides io.smallrye.config.ConfigSourceFactory with
             io.smallrye.config.PropertiesLocationConfigSourceFactory;
@@ -20208,6 +20244,7 @@ module com.guicedee.modules.services.health {
     requires java.logging;
 
     exports org.eclipse.microprofile.health;
+    opens org.eclipse.microprofile.health; // HealthCheckResponse is deserialized by client JSON mappers.
     exports org.eclipse.microprofile.health.spi;
 
     uses org.eclipse.microprofile.health.spi.HealthCheckResponseProvider;
@@ -21638,22 +21675,15 @@ auditLog.info("User signed in");
 Guiced supports [explicit discovery through `IGuiceDiscovery`](https://github.com/GuicedEE/Client/blob/master/SPI_DISCOVERY.md), with the contract in `client`. Set `GUICEDEE_DISCOVERY_MODE=spi` for adapted core/Vert.x applications with complete registrations. ClassGraph remains the compatibility default for applications using automatic discovery or integrations that still require raw scan metadata.
 The scan scope is controlled through a set of SPI interfaces — implement them and register via `ServiceLoader` / JPMS `provides`.
 
-### Module & JAR filtering
+### Module inclusions
 
-| SPI Interface | Method | Purpose |
-|---|---|---|
-| `IGuiceScanModuleInclusions` | `includeModules()` | Modules to **include** in scanning |
-| `IGuiceScanModuleExclusions` | `excludeModules()` | Modules to **exclude** from scanning |
-| `IGuiceScanJarInclusions` | `includeJars()` | JAR filenames to **include** |
-| `IGuiceScanJarExclusions` | `excludeJars()` | JAR filenames to **exclude** |
+Register application modules before injection with `IGuiceContext.registerModule(Main.class)`. Libraries can contribute resolved module names through the inclusion SPI.
 
 ```java
-public class MyModuleExclusions
-        implements IGuiceScanModuleExclusions<MyModuleExclusions> {
-
+public class OrdersModuleInclusions implements IGuiceScanModuleInclusions<OrdersModuleInclusions> {
     @Override
-    public Set<String> excludeModules() {
-        return Set.of("java.sql", "jdk.crypto.ec");
+    public Set<String> includeModules() {
+        return Set.of("com.example.orders");
     }
 }
 ```
@@ -21800,6 +21830,7 @@ Map<String, Object> properties();
 Map<String, IGuiceContext> contexts;
 Set<String> registerModuleForScanning;
 Set<Class<?>> scanRoots;
+Set<java.lang.Module> scanModules;
 List<com.google.inject.Module> modules;
 Map<Class<?>, Set<?>> allLoadedServices;
 static Map<Class<?>, Set<?>> getAllLoadedServices();
@@ -21807,6 +21838,7 @@ static IGuiceContext getContext();
 static IGuiceContext instance();
 Future<Void> getLoadingFinished();
 Injector inject();
+default Injector injectorForLookup();
 default java.util.Optional<Injector> existingInjector();
 IGuiceConfig<?> getConfig();
 void destroy();
@@ -21824,6 +21856,7 @@ boolean dontInject, ServiceLoader<T> serviceLoader);
 boolean isBuildingInjector();
 static void registerModule(String javaModuleName);
 static void registerModule(Class<?> applicationClass);
+static void registerModule(java.lang.Module module);
 static void registerModule(com.google.inject.Module module);
 Set<IGuicePreDestroy> loadPreDestroyServices();
 Set<IGuicePreStartup> loadPreStartupServices();
@@ -22090,16 +22123,16 @@ boolean isVerbose();
 J setVerbose(boolean verbose);
 boolean isClasspathScanning();
 J setClasspathScanning(boolean classpathScanning);
-boolean isExcludeModulesAndJars();
-J setExcludeModulesAndJars(boolean excludeModulesAndJars);
+@Deprecated default boolean isExcludeModulesAndJars();
+@Deprecated @SuppressWarnings("unchecked") default J setExcludeModulesAndJars(boolean excludeModulesAndJars);
 boolean isExcludePaths();
 J setExcludePaths(boolean excludePaths);
 boolean isAllowPaths();
 J setAllowPaths(boolean allowedPaths);
 boolean isIgnoreClassVisibility();
 J setIgnoreClassVisibility(boolean ignoreClassVisibility);
-boolean isIncludeModuleAndJars();
-J setIncludeModuleAndJars(boolean includeModuleAndJars);
+@Deprecated default boolean isIncludeModuleAndJars();
+@Deprecated @SuppressWarnings("unchecked") default J setIncludeModuleAndJars(boolean includeModuleAndJars);
 boolean isPathScanning();
 J setPathScanning(boolean pathScanning);
 @SuppressWarnings("unused") boolean isExcludeParentModules();
@@ -22373,6 +22406,7 @@ public static List<Package> registeredPackages();
 public static List<Class<?>> annotatedClasses(Class<? extends Annotation> annotation);
 public static List<Class<?>> classesWithMethodAnnotation(Class<? extends Annotation> annotation);
 public static List<Class<?>> classesWithFieldAnnotation(Class<? extends Annotation> annotation);
+public static List<Class<?>> classesWithParameterAnnotation(Class<? extends Annotation> annotation);
 public static List<Class<?>> implementations(Class<?> service);
 public static boolean isConcrete(Class<?> type);
 public static <A extends Annotation> List<A> registeredAnnotations(Class<A> annotation);
@@ -22532,15 +22566,10 @@ module com.guicedee.guicedinjection {
     uses IGuicePostStartup;
     uses IPathContentsScanner;
     uses IPathContentsRejectListScanner;
-    uses IGuiceScanModuleExclusions;
     uses IGuiceScanModuleInclusions;
     uses IPackageRejectListScanner;
-    uses IGuiceScanJarExclusions;
-    uses IGuiceScanJarInclusions;
     uses Log4JConfigurator;
 
-    provides IGuiceScanJarExclusions with
-            com.guicedee.guicedinjection.implementations.GuiceDefaultModuleExclusions;
     provides IGuiceModule with
             com.guicedee.guicedinjection.injections.ContextBinderGuice;
     provides IGuiceProvider with
@@ -22699,11 +22728,11 @@ All pools are shut down automatically via `IGuicePreDestroy` when the context te
 
 ## 🔍 Classpath Scanner Configuration
 
-`GuiceContext` uses [ClassGraph 6.0.2](https://github.com/classgraph/classgraph/releases/tag/classgraph-6.0.2), requiring Java 25 or newer. See [application scan boundaries and module layers](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md) for exact source selection, executing-module mode and compatibility overrides.
+`GuiceContext` uses [ClassGraph 6.0.2](https://github.com/classgraph/classgraph/releases/tag/classgraph-6.0.2), requiring Java 25 or newer. See [application scan boundaries and module layers](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md) for registration and launch defaults.
 
 Core/Vert.x applications can opt into `GUICEDEE_DISCOVERY_MODE=spi` with complete `IGuiceDiscovery` registrations from `client`. This bypasses ClassGraph even when a legacy configurator enables scan flags. Scanning remains the compatibility default; raw scan consumers must be adapted before opting in. See `client/SPI_DISCOVERY.md` in the sibling module and [the measured comparison](https://github.com/GuicedEE/GuicedInjection/blob/master/benchmarks/SPI_DISCOVERY_RESULTS.md).
-The scanner explicitly enables the classpath and non-system modules. Metadata collection remains controlled by `GuiceConfig`;
-visibility options also enable the metadata they require. Package configuration reads directly declared annotations, while
+The scanner selects the included named modules. `GuiceConfig` controls metadata collection. Its
+visibility options enable the metadata they require. Package configuration reads directly declared annotations, while
 implementation and subclass discovery uses the transitive `getAll...` queries.
 
 ClassGraph 6 does not load classes. Use `com.guicedee.client.utils.ClassLoading.loadClass(classInfo)` to resolve a boot-layer
@@ -22717,22 +22746,15 @@ See the [upstream porting guide](https://github.com/classgraph/classgraph/wiki/P
 for the renamed metadata APIs and behavior changes.
 Control the scan scope with SPI interfaces — implement and register via `ServiceLoader` / JPMS `provides`:
 
-### Module & JAR filtering
+### Module inclusions
 
-| SPI Interface | Method | Purpose |
-|---|---|---|
-| `IGuiceScanModuleInclusions` | `includeModules()` | Modules to **include** |
-| `IGuiceScanModuleExclusions` | `excludeModules()` | Modules to **exclude** |
-| `IGuiceScanJarInclusions` | `includeJars()` | JAR filenames to **include** |
-| `IGuiceScanJarExclusions` | `excludeJars()` | JAR filenames to **exclude** |
+Register application modules before injection with `IGuiceContext.registerModule(Main.class)`. Libraries can contribute resolved module names through the inclusion SPI.
 
 ```java
-public class MyExclusions
-        implements IGuiceScanModuleExclusions<MyExclusions> {
-
+public class OrdersModuleInclusions implements IGuiceScanModuleInclusions<OrdersModuleInclusions> {
     @Override
-    public Set<String> excludeModules() {
-        return Set.of("java.sql", "jdk.crypto.ec");
+    public Set<String> includeModules() {
+        return Set.of("com.example.orders");
     }
 }
 ```
@@ -22793,15 +22815,13 @@ IGuicePreStartup  →  ClassGraph scan  →  Injector created  →  IGuicePostSt
 | `IGuicePreStartup` | Runs before scanning and injector creation |
 | `IGuicePostStartup` | Runs after the injector is ready |
 | `IGuicePreDestroy` | Cleanup on shutdown (e.g. `JobService`) |
-
-`GuiceContext.destroy()` stops the context exactly once for both direct injection
-and `GuiceApplication` entry points. Concurrent callers wait for that cleanup;
-same-thread reentrant calls return. The existing injector remains available to
-cleanup hooks until they finish. Subsequent shutdown calls are harmless, and
-injection after shutdown is rejected instead of restarting closed services.
-Failed synchronous startup uses the same ordered, terminal cleanup path.
 | `IGuiceConfigurator` | Configures `GuiceConfig` before scanning |
 | `Log4JConfigurator` | Customizes Log4j2 appenders/patterns at startup |
+
+`GuiceContext.destroy()` runs pre-destroy hooks once per injector lifecycle. Cleanup hooks can resolve dependencies from the outgoing injector. Repeated shutdown calls are idempotent, and concurrent shutdown callers wait for cleanup.
+
+After `destroy()` returns, call `inject()` on the same context to start a fresh injector and recreate Guice-scoped singletons. Await `getLoadingFinished()` after each start. Ordinary `IGuiceContext.get(...)` lookups on a stopped context require an explicit restart. Shutdown clears scan roots and resets scan options, so reapply any per-run scan setup before restarting. Startup rollback follows the same cleanup path.
+
 
 ## 🗺️ Module Graph
 
@@ -22817,7 +22837,7 @@ flowchart LR
 
 Module name: **`com.guicedee.guicedinjection`**
 
-The module declares `uses` for every scanner and lifecycle SPI, and provides default implementations for module/jar exclusions, the Guice context provider, and JRT URL handling. Audited infrastructure exclusions are enabled by default; see [scan exclusions and overrides](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_EXCLUSIONS.md).
+The module declares `uses` for its scanner and lifecycle SPIs and supplies the Guice context provider and JRT URL handling.
 
 In non-JPMS environments, `META-INF/services` discovery still works.
 
@@ -22889,8 +22909,6 @@ public GuiceConfig();
 @Override @SuppressWarnings("unchecked") @org.jspecify.annotations.NonNull public J setVerbose(boolean verbose);
 @Override public boolean isClasspathScanning();
 @Override @SuppressWarnings("unchecked") @org.jspecify.annotations.NonNull public J setClasspathScanning(boolean classpathScanning);
-@Override public boolean isExcludeModulesAndJars();
-@Override @SuppressWarnings("unchecked") @org.jspecify.annotations.NonNull public J setExcludeModulesAndJars(boolean excludeModulesAndJars);
 @Override public boolean isExcludePaths();
 @Override @SuppressWarnings("unchecked") @org.jspecify.annotations.NonNull public J setExcludePaths(boolean excludePaths);
 @Override public String toString();
@@ -22898,8 +22916,6 @@ public GuiceConfig();
 @Override @org.jspecify.annotations.NonNull public J setAllowPaths(boolean allowedPaths);
 @Override public boolean isIgnoreClassVisibility();
 @Override @SuppressWarnings("unchecked") @org.jspecify.annotations.NonNull public J setIgnoreClassVisibility(boolean ignoreClassVisibility);
-@Override public boolean isIncludeModuleAndJars();
-@Override @org.jspecify.annotations.NonNull public J setIncludeModuleAndJars(boolean includeModuleAndJars);
 @Override public boolean isPathScanning();
 @Override @org.jspecify.annotations.NonNull public J setPathScanning(boolean pathScanning);
 @Override @SuppressWarnings("unused") public boolean isExcludeParentModules();
@@ -22915,7 +22931,7 @@ public GuiceConfig();
 ### GuiceContext
 
 ```java
-public static boolean buildingInjector;
+public static volatile boolean buildingInjector;
 public static void setConsoleLayout(ConsoleLayoutOption option);
 public static Level getDefaultLogLevel();
 public static void setDefaultLogLevel(Level level);
@@ -22923,10 +22939,12 @@ public static void setDefaultLogLevel(String levelName);
 public static GuiceContext<?> instance();
 @Override public Optional<Injector> existingInjector();
 public Injector inject();
+@Override public Injector injectorForLookup();
 @SuppressWarnings("unused") public void destroy();
 public ScanResult getScanResult();
 @SuppressWarnings("unused") public void setScanResult(ScanResult scanResult);
 public Future<Void> getLoadingFinished();
+public Set<IGuiceScanModuleInclusions> loadModuleInclusionScanners();
 @SuppressWarnings("unchecked") public <T extends IDefaultService<T>> Set<T> getLoader(Class<T> loaderType, @SuppressWarnings("unused")
 boolean dontInject, ServiceLoader<T> serviceLoader);
 @SuppressWarnings("unchecked") public <T extends IDefaultService<T>> Set<T> getLoader(Class<T> loaderType, ServiceLoader<T> serviceLoader);
@@ -22936,8 +22954,6 @@ boolean dontInject, ServiceLoader<T> serviceLoader);
 public GuiceConfig<?> getConfig();
 public Set<IGuicePostStartup<?>> loadPostStartupServices();
 public Set<IPathContentsRejectListScanner> loadPathRejectScanners();
-public Set<IGuiceScanJarExclusions> loadJarRejectScanners();
-public Set<IGuiceScanJarInclusions> loadJarInclusionScanners();
 public Set<IGuicePreStartup> loadPreStartupServices();
 public Set<IGuicePreDestroy> loadPreDestroyServices();
 public Set<IGuiceModule> loadIGuiceModules();
@@ -22963,17 +22979,6 @@ public static final ConsoleLayoutOption JSON;
 
 ```java
 @Override public IGuiceContext get();
-```
-
-## GuiceDefaultModuleExclusions
-
-[Java source](https://github.com/GuicedEE/GuicedInjection/blob/master/src/main/java/com/guicedee/guicedinjection/implementations/GuiceDefaultModuleExclusions.java)
-
-### GuiceDefaultModuleExclusions
-
-```java
-@Override public Set<String> excludeModules();
-@Override public Set<String> excludeJars();
 ```
 
 ## ContextBinderGuice
@@ -23113,8 +23118,7 @@ default J updateFrom(Object source);
 ### ScanScope
 
 ```java
-public static String mode();
-public static ClassGraph configure(ClassGraph graph, String mode, boolean inclusionsEnabled, Collection<String> modules, Collection<String> jars, Collection<Class<?>> anchors, boolean ignoreParents);
+public static ClassGraph configure(ClassGraph graph, Collection<String> includedModules, Collection<Module> modules, boolean ignoreParents);
 ```
 
 ## JrtUrlConnection
@@ -31937,6 +31941,7 @@ MicroProfile Config implementation for Guiced
 
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
+- `jakarta.enterprise:jakarta.enterprise.cdi-api`; scope `compile`.
 - `org.projectlombok:lombok`; scope `compile`.
 - `guiced.net:client`; scope `compile`.
 - `guiced.net:vertx`; scope `compile`.
@@ -31958,8 +31963,10 @@ module com.guicedee.microprofile.config {
 
     requires transitive io.smallrye.config.core;
     requires static lombok;
+    requires jakarta.cdi;
     requires transitive com.guicedee.vertx;
 
+    provides io.smallrye.config.ConfigMappingHandler with ConfigPropertiesMapping;
     provides IGuicePreStartup with
             MicroProfileConfigContext;
     provides IGuiceModule with
@@ -32020,7 +32027,7 @@ For JPMS applications, also declare `requires com.guicedee.microprofile.config;`
 
 ### SPI-only application discovery
 
-With `GUICEDEE_DISCOVERY_MODE=spi`, register classes containing `@ConfigProperty` fields through the client-owned `IGuiceDiscovery` SPI:
+With `GUICEDEE_DISCOVERY_MODE=spi`, register configuration beans and classes containing annotated injection points through the client-owned `IGuiceDiscovery` SPI:
 
 ```java
 public final class ApplicationDiscovery implements IGuiceDiscovery<ApplicationDiscovery> {
@@ -32030,16 +32037,16 @@ public final class ApplicationDiscovery implements IGuiceDiscovery<ApplicationDi
 
 Register the provider in `module-info.java` (`provides com.guicedee.client.services.IGuiceDiscovery with my.app.ApplicationDiscovery;`) and `META-INF/services/com.guicedee.client.services.IGuiceDiscovery`. Open the injected classes' packages to `com.google.guice` as usual.
 
-Config field discovery then uses registered classes; default property resources are loaded directly through the application classloader, without creating ClassGraph. Profile files remain paired with their own base resource, including resources in JARs. Custom `ConfigSource` and `Converter` implementations retain their standard MicroProfile service registrations. The default `scan` mode continues to support annotation discovery and ClassGraph-backed resource lookup.
+Discovery then uses the registered classes and default property resources are loaded directly through the application classloader, without creating ClassGraph. Profile files remain paired with their own base resource, including resources in JARs. Custom `ConfigSource` and `Converter` implementations retain their standard MicroProfile service registrations. The default `scan` mode continues to support annotation discovery and ClassGraph-backed resource lookup.
 
 ## ✨ Features
 
-- **CDI-style injection** — `@ConfigProperty(name = "key")` with automatic type conversion for `String`, `Boolean`, `Integer`, `Long`, `Double`, `Float`, and `Optional<T>` wrappers
+- **CDI-style injection** — `@ConfigProperty(name = "key")` with SmallRye conversion for scalar, optional, array, and collection values
 - **Standards-compliant** — implements `org.eclipse.microprofile.config` APIs and annotations via SmallRye Config
 - **Deterministic source ordering** — environment variables (highest), system properties, and classpath `META-INF/microprofile-config.properties` (lowest)
 - **Custom converters** — register `Converter<T>` implementations via `ServiceLoader` for application-specific types
 - **Profile support** — profile-specific properties (e.g. `%dev.key=value`) resolved by SmallRye Config
-- **Guice-native** — `SmallRyeConfig` is bound as a singleton via `SmallRyeConfigProvider`; `@ConfigProperty` fields are scanned and bound at startup
+- **Guice-native** — `SmallRyeConfig` is bound as a singleton via `SmallRyeConfigProvider`; `@ConfigProperty` injection points are discovered and bound at startup
 - **Vert.x-aware initialization** — config is built on a Vert.x worker thread to avoid blocking the event loop
 - **JPMS-ready** — named module with proper exports, provides, and opens directives
 
@@ -32083,7 +32090,7 @@ module my.app {
 }
 ```
 
-The `MicroProfileConfigContext` initializes SmallRye Config automatically during `IGuicePreStartup`, and `MicroProfileConfigBinder` scans for all `@ConfigProperty` fields and binds them into Guice.
+The `MicroProfileConfigContext` initializes SmallRye Config automatically during `IGuicePreStartup`, and `MicroProfileConfigBinder` binds discovered configuration fields and injection parameters into Guice.
 
 ## 📐 Architecture
 
@@ -32092,7 +32099,7 @@ flowchart TD
     n1["IGuiceContext.instance()"]
     n2["IGuiceConfigurator hooks"]
     n1 --> n2
-    n3["ScanConfig<br/>enables field, annotation, classpath scanning"]
+    n3["ScanConfig<br/>enables class and member scanning"]
     n2 --> n3
     n4["IGuicePreStartup hooks"]
     n1 --> n4
@@ -32112,9 +32119,9 @@ flowchart TD
     n10 --> n11
     n12["bind SmallRyeConfig via SmallRyeConfigProvider<br/>singleton"]
     n11 --> n12
-    n13["scan @ConfigProperty fields via ClassGraph"]
+    n13["discover configuration fields and parameters"]
     n11 --> n13
-    n14["bind each field type: String, Boolean, Integer, Long, Double, Float, Optional<T>"]
+    n14["bind typed providers using SmallRye converters"]
     n11 --> n14
     n15["InjectionPointProvider"]
     n1 --> n15
@@ -32184,24 +32191,16 @@ String value = config.getValue("messaging.enabled", String.class);
 
 ## 🔌 Supported Injection Types
 
-`MicroProfileConfigBinder` scans all classes with `@ConfigProperty`-annotated fields and creates Guice bindings for each:
+Guiced resolves `@ConfigProperty` on fields and injection parameters using the application's SmallRye Config converters. An omitted name on a field defaults to its declaring class's canonical name followed by a dot and the field name.
 
-| Field type | Binding |
+| Injection type | Value supplied |
 |---|---|
-| `String` | Direct value from config |
-| `boolean` / `Boolean` | Parsed via `Boolean.parseBoolean()` |
-| `int` / `Integer` | Parsed via `Integer.parseInt()` |
-| `long` / `Long` | Parsed via `Long.parseLong()` |
-| `double` / `Double` | Parsed via `Double.parseDouble()` |
-| `float` / `Float` | Parsed via `Float.parseFloat()` |
-| `Optional<String>` | Wrapped optional |
-| `Optional<Boolean>` | Wrapped optional |
-| `Optional<Integer>` | Wrapped optional |
-| `Optional<Long>` | Wrapped optional |
-| `Optional<Double>` | Wrapped optional |
-| `Optional<Float>` | Wrapped optional |
+| Scalars, arrays, `List<T>`, `Set<T>` | The converted property value |
+| `Optional<T>`, `OptionalInt`, `OptionalLong`, `OptionalDouble` | An optional value |
+| `jakarta.inject.Provider<T>`, `Supplier<T>` | The current property value on each `get()` |
+| `ConfigValue` | The property value and its source metadata |
 
-Default values are supported via `@ConfigProperty(defaultValue = "...")`.
+Use `@ConfigProperty(defaultValue = "...")` for an injection-site default. Use `@ConfigProperties(prefix = "...")` on a bean to map a group of properties, and supply a prefix at its injection point to override the bean's prefix.
 
 ## 🧩 Custom Converters
 
@@ -32244,8 +32243,8 @@ All SPIs are discovered via `ServiceLoader`. Register implementations with JPMS 
 | SPI | Purpose |
 |---|---|
 | `IGuicePreStartup` | `MicroProfileConfigContext` — builds the `SmallRyeConfig` instance |
-| `IGuiceModule` | `MicroProfileConfigBinder` — scans `@ConfigProperty` fields and binds to Guice |
-| `IGuiceConfigurator` | `ScanConfig` — enables classpath, annotation, and field scanning |
+| `IGuiceModule` | `MicroProfileConfigBinder` — binds discovered Config injection points |
+| `IGuiceConfigurator` | `ScanConfig` — enables class, field, and method scanning |
 | `InjectionPointProvider` | `InjectionPointProvision` — registers `@ConfigProperty` as an injection point |
 | `ConfigSource` (MicroProfile) | Add custom config sources with custom ordinals |
 | `Converter<T>` (MicroProfile) | Register custom type converters |
@@ -32267,10 +32266,10 @@ flowchart LR
 | Class | Package | Role |
 |---|---|---|
 | `MicroProfileConfigContext` | `config` | `IGuicePreStartup` — builds `SmallRyeConfig` on a Vert.x worker thread at startup |
-| `MicroProfileConfigBinder` | `implementations` | `IGuiceModule` — scans `@ConfigProperty` fields and creates Guice bindings per type |
+| `MicroProfileConfigBinder` | `implementations` | `IGuiceModule` — binds Config properties and prefixed configuration beans |
 | `SmallRyeConfigProvider` | `implementations` | Guice `Provider<SmallRyeConfig>` — returns the shared config instance |
 | `InjectionPointProvision` | `implementations` | `InjectionPointProvider` — registers `@ConfigProperty` for Guice injection point processing |
-| `ScanConfig` | `implementations` | `IGuiceConfigurator` — enables classpath, annotation, and field scanning |
+| `ScanConfig` | `implementations` | `IGuiceConfigurator` — enables class, field, and method scanning |
 
 ## 🧩 JPMS
 
@@ -32348,6 +32347,7 @@ public static void main(String[] args);
 
 ```java
 @Override public List<Class<? extends Annotation>> getBindingAnnotations();
+@Override public Annotation atInjectionPoint(Annotation qualifier, AnnotatedElement point);
 ```
 
 ## ConfigPropertyNamedProvider
@@ -34042,6 +34042,9 @@ MicroProfile Health for Guiced
 
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
+- `jakarta.enterprise:jakarta.enterprise.cdi-api`; scope `compile`.
+- `io.vertx:vertx-codegen-api`; scope `provided`.
+- `tools.jackson.core:jackson-databind`; scope `compile`.
 - `io.vertx:vertx-health-check`; scope `compile`.
 - `guiced.net.services:health-core`; scope `compile`.
 - `guiced.net:inject`; scope `compile`.
@@ -34072,6 +34075,9 @@ module com.guicedee.health {
     requires transitive com.guicedee.guicedinjection;
     requires transitive io.vertx.healthcheck;
     requires transitive io.vertx.web;
+    requires tools.jackson.databind;
+    requires jakarta.cdi;
+    requires static io.vertx.codegen.api;
     requires transitive com.guicedee.modules.services.health;
     requires com.guicedee.vertx.web;
     requires static com.guicedee.service.registry;
@@ -34091,7 +34097,11 @@ module com.guicedee.health {
 
     provides com.guicedee.client.services.lifecycle.IGuiceModule with
             com.guicedee.health.implementations.HealthModule;
+    provides com.guicedee.client.services.lifecycle.IGuiceConfigurator with
+            com.guicedee.health.implementations.HealthPreStartup;
     provides com.guicedee.client.services.lifecycle.IGuicePreStartup with
+            com.guicedee.health.implementations.HealthPreStartup;
+    provides com.guicedee.client.services.lifecycle.IGuicePreDestroy with
             com.guicedee.health.implementations.HealthPreStartup;
     provides com.guicedee.client.services.lifecycle.IGuicePostStartup with
             com.guicedee.health.implementations.HealthPreStartup;
@@ -34141,7 +34151,7 @@ implementation("guiced.net:health:2.7.0-SNAPSHOT")
 ## ✨ Features
 
 - **MicroProfile Health annotations** — `@Liveness`, `@Readiness`, `@Startup`, and the legacy `@Health` are all supported
-- **Automatic discovery** — `HealthPreStartup` scans for `HealthCheck` implementations via ClassGraph and registers them with the appropriate Vert.x `HealthChecks` instance
+- **Automatic discovery** — Guiced discovers `HealthCheck` implementations and CDI `@Produces` fields and methods that return a `HealthCheck`. Put the Health qualifier on the producer. In SPI-only mode, register its declaring class through `IGuiceDiscovery`.
 - **Four dedicated endpoints** — aggregated `/health`, plus `/health/live`, `/health/ready`, and `/health/started`
 - **Configurable paths** — use `@HealthOptions` on any class (or package) to override default endpoint paths
 - **Environment variable overrides** — `HEALTH_ENABLED`, `HEALTH_PATH`, `HEALTH_LIVENESS_PATH`, `HEALTH_READINESS_PATH`, `HEALTH_STARTUP_PATH` override annotation values
@@ -34208,21 +34218,19 @@ flowchart TD
     n1 --> n9
     n10["HealthPreStartup.postLoad()"]
     n9 --> n10
-    n11["Instantiate each discovered HealthCheck via Guice"]
+    n11["Resolve check classes, producer owners and method arguments via Guice"]
     n10 --> n11
     n12["Inspect @Liveness, @Readiness, @Startup annotations"]
     n10 --> n12
     n13["Register with corresponding HealthChecks instance(s)"]
     n10 --> n13
-    n14["Un-annotated checks register with the aggregated instance only"]
-    n10 --> n14
     n15["VertxWebServerPostStartup<br/>from web module"]
     n9 --> n15
     n16["HealthRouterConfigurator.builder()<br/>sortOrder = MIN_VALUE + 60"]
     n15 --> n16
     n17["Read @HealthOptions / env vars for paths"]
     n16 --> n17
-    n18["Mount HealthCheckHandler on each endpoint"]
+    n18["Mount the MicroProfile Health endpoints"]
     n16 --> n18
 ```
 
@@ -34272,22 +34280,6 @@ public class InitializerStartup implements HealthCheck {
     public HealthCheckResponse call() {
         return HealthCheckResponse.named("InitializerStartup")
                 .up()
-                .build();
-    }
-}
-```
-
-### Un-annotated (Generic)
-
-A `HealthCheck` implementation without any annotation is registered with the aggregated `/health` endpoint only.
-
-```java
-public class GenericCheck implements HealthCheck {
-    @Override
-    public HealthCheckResponse call() {
-        return HealthCheckResponse.named("GenericCheck")
-                .up()
-                .withData("version", "1.0")
                 .build();
     }
 }
@@ -34399,21 +34391,21 @@ HealthChecks startup = HealthPreStartup.getStartupChecks();
 
 ## 📋 Response Format
 
-Health endpoints return standard Vert.x health check JSON:
+Health endpoints return MicroProfile Health JSON. Each check supplies its response name and optional data.
 
 ```json
 {
   "status": "UP",
   "checks": [
     {
-      "id": "com.example.DatabaseLiveness",
+      "name": "DatabaseLiveness",
       "status": "UP",
       "data": {
         "connection": "stable"
       }
     },
     {
-      "id": "com.example.ServiceReadiness",
+      "name": "ServiceReadiness",
       "status": "UP"
     }
   ]
@@ -34427,7 +34419,7 @@ Health endpoints return standard Vert.x health check JSON:
 
 ### Default checks
 
-When no `HealthCheck` implementations are found on the classpath, four placeholder checks are registered automatically (`guicedee-health`, `guicedee-liveness`, `guicedee-readiness`, `guicedee-startup`) — all returning `Status.OK` — so the endpoints always respond.
+After startup, an endpoint with no registered checks returns HTTP 200 with `{"status":"UP","checks":[]}`.
 
 ## 🗺️ Module Graph
 
@@ -34461,7 +34453,7 @@ The module:
 | `HealthOptions` | Annotation — configures endpoint paths and enable/disable |
 | `HealthPreStartup` | `IGuicePreStartup` + `IGuicePostStartup` + `IGuicePreDestroy` — scans, registers, and manages health check lifecycle |
 | `HealthModule` | `IGuiceModule` — binds the `HealthChecks` instance into Guice |
-| `HealthRouterConfigurator` | `VertxRouterConfigurator` — mounts `HealthCheckHandler` on the Vert.x Router |
+| `HealthRouterConfigurator` | `VertxRouterConfigurator` — serves MicroProfile Health responses on the Vert.x Router |
 | `GuicedHealthCheckResponseProvider` | MicroProfile `HealthCheckResponseProvider` SPI — creates response builders |
 
 ## 🤝 Contributing
@@ -34521,6 +34513,7 @@ public HealthModule();
 public HealthPreStartup();
 @Override public List<Future<Boolean>> onStartup();
 @Override public List<Uni<Boolean>> postLoad();
+@Override public IGuiceConfig<?> configure(IGuiceConfig<?> config);
 public static HealthChecks getHealthChecks();
 public static HealthChecks getLivenessChecks();
 public static HealthChecks getReadinessChecks();
@@ -35758,10 +35751,15 @@ module com.guicedee.cdi {
     requires jakarta.cdi;
     requires jakarta.el;
 
+    provides com.guicedee.client.services.lifecycle.IOnCallScopeExit with com.guicedee.cdi.CdiRequestContext.OnExit;
     provides ICDIProvider with
             GuiceCDIProviderImpl;
+    provides com.guicedee.client.services.lifecycle.IGuiceConfigurator with GuiceCDIModule;
+    provides com.guicedee.client.services.lifecycle.IGuicePreDestroy with com.guicedee.cdi.CdiPreDestroy;
     provides IGuiceModule with
             GuiceCDIModule;
+    provides com.google.inject.gee.ProviderAdapter with
+            JakartaProviderAdapter;
     provides BindScopeProvider with
             BindScopeProvision;
     provides InjectionPointProvider with
@@ -35821,13 +35819,122 @@ implementation("guiced.net:cdi:2.7.0-SNAPSHOT")
 ## ✨ Features
 
 - **CDI → Guice annotation mapping** — `jakarta.inject.Inject`, `jakarta.inject.Named`, `jakarta.inject.Singleton`, and `jakarta.inject.Qualifier` are mapped to their Guice counterparts automatically
-- **Scope bridging** — `@jakarta.inject.Singleton` and `@jakarta.enterprise.context.ApplicationScoped` are bound to Guice's `SINGLETON` scope via `BindScopeProvision`
+- **Scope bridging** — `BindScopeProvision` binds Jakarta `@Singleton` to Guice's `SINGLETON`. CDI `@ApplicationScoped` uses Guice singleton providers for the client reference and its current target. The same provider maps `@Dependent` to `NO_SCOPE` for fresh instances and `@RequestScoped` to the active Guiced call
 - **`BeanManager` adapter** — `GuiceCDIBeanManagerAdapter` implements `jakarta.enterprise.inject.spi.BeanManager` and delegates to `IGuiceContext` for bean resolution
 - **`CDIProvider` registration** — `JakartaCDIProvider` is set as the Jakarta `CDI` provider on startup, so `CDI.current()` returns a Guice-backed `GuicedCDI` instance
 - **`GuiceCDIBeanManager`** — simplified bean lookup API with support for type, `@Named` qualifier, and annotation qualifier
-- **SPI-driven wiring** — five Guice SPI providers (`BindScopeProvider`, `InjectionPointProvider`, `BindingAnnotationProvider`, `NamedAnnotationProvider`, `InjectorAnnotationsProvider`) are registered via JPMS `provides`
+- **SPI-driven wiring** — Guiced CDI registers its annotation and provider adapters through JPMS and classpath services
 - **Automatic module loading** — `GuiceCDIModule` is discovered via `ServiceLoader` / JPMS; no manual installation required
 - **JPMS-first** — full `module-info.java` with proper `exports`, `requires`, `provides`, and `uses` directives
+
+## Application scope
+
+A Guice injection or CDI lookup of an `@ApplicationScoped` bean gives you a client proxy. Calls from different threads in the same injector share the active target. The first invocation creates it through Guice’s singleton scope. Qualified producers and unscoped Guice aliases use the binding that owns the target.
+
+Use `BeanContainer.getContext(ApplicationScoped.class).get(bean)` to inspect an existing instance without creating one. Calling `AlterableContext.destroy(bean)` runs its destruction callback and releases that target’s singleton provider. The next method call on the held proxy creates a replacement. Destroying an absent target has no effect. `Instance.destroy(reference)` and `Instance.Handle.destroy()` use the same context.
+
+During Guiced shutdown, a managed bean’s `@PreDestroy` callback can still call an existing application service. Guiced closes the application context after draining the managed callbacks. A later `inject()` starts a fresh application context. Invoking a proxy from the stopped injector raises `ContextNotActiveException`.
+
+## Request scope
+
+Guice injection, `BeanContainer.getReference` and `Instance<T>.get()` supply a client proxy for a request-scoped bean. You can hold the reference in a singleton. Each business call selects the target in the active Guiced call and runs that target's interceptors. Nested entries share the target until the outermost exit runs its destruction callbacks.
+
+`AlterableContext.destroy(bean)` removes the current target. The next method call on the same proxy creates a fresh target, including across separate Guiced calls. Obtaining a reference is lazy. Invoking a business method outside an active request raises `ContextNotActiveException`. To inspect the actual contextual instance, use `BeanContainer.getContext(RequestScoped.class).get(bean)`. This lookup returns null until creation.
+
+Class references require Guice bytecode generation and a non-private zero-argument constructor and overridable business methods. The enhancer calls that constructor to build the client reference. Keep initialization that needs injection in `@PostConstruct`. Access state through methods because Java field access bypasses the proxy. Interface references support interface-typed producers, including products with a final implementation. The runtime identifies its client references with `CdiClientProxy.isProxy(reference)`.
+
+## Dependent scope
+
+The dependent context is always active. Its one-argument `get(bean)` returns null. Supplying a creational context calls the bean's factory on every lookup.
+
+Guice records which dependent instances it provisions while constructing and injecting each bean. Destroying the owner runs its `@PreDestroy` callback, then releases those dependents recursively. A dependent obtained later from an injected `Instance<T>` belongs to that lookup. Calling `Instance.destroy(child)` early consumes the same registration. Guiced shutdown drains the remaining registrations. Application and request targets keep their own context lifetimes.
+
+For a managed `Bean.create(ctx)`, `ctx.release()` releases the bean’s dependents. For a dependent reference obtained with `BeanContainer.getReference(bean, type, ctx)`, releasing the context also destroys the reference’s target.
+
+### Transient references
+
+Annotate a constructor, initializer, or producer-method parameter with `@TransientReference` when the invocation is the last use of its dependent value. Guiced releases that argument as the call finishes, including on failure. Constructor cleanup runs before member injection resumes, and initializer cleanup runs before the next initializer or `@PostConstruct`. Ordinary dependent arguments stay with their owner. Application-scoped and singleton arguments retain their scope lifetime.
+
+For example, a producer can use `@TransientReference DraftReader reader` to read its input and an ordinary `Formatter formatter` to build its result. If both dependencies are dependent-scoped, the reader’s `@PreDestroy` runs on return and the formatter lives until product destruction. [CDI 4.0, section 2.5.4.2](https://jakarta.ee/specifications/cdi/4.0/jakarta-cdi-spec-4.0.html)
+
+## Producer methods
+
+Guiced discovers `@Produces` methods and fields on managed beans in the selected application modules or in `IGuiceDiscovery.classes()`. The Guice key uses the declared return or field type, including concrete generic arguments, and supports a single binding qualifier. Open packages containing non-public producers to `com.guicedee.cdi`.
+
+On lookup, Guice resolves the declaring bean, reads the field or injects the method arguments and calls the producer. A dependent declaring bean is destroyed when that operation finishes. Ordinary dependent method arguments belong to the produced instance. A scope on the producer controls reuse of the result. A custom scope is resolved on first use. Full CDI producer metadata remains open.
+
+## Observer and disposer callbacks
+
+Fire a synchronous event with `beanContainer.getEvent().select(OrderPlaced.class).fire(order)`. Guiced discovers `@Observes` parameters on managed beans in the selected modules or the SPI class index. It matches the event type and qualifiers and invokes observers in priority order. Each invocation obtains its receiver and ordinary parameters through the injector. Dependent arguments, including objects obtained from an injected `Instance<T>`, are released when the callback returns or throws.
+
+Declare a disposer on the producer’s bean class and mark one parameter with `@Disposes` and the product’s qualifier. The disposed parameter can appear anywhere in the signature. Destroying the product invokes the matching method with the produced value. Guiced releases the disposer’s dependent receiver and arguments, then the dependents owned by that production. Explicit destruction and Guiced shutdown use the same registration. Open packages containing non-public callback methods to `com.guicedee.cdi`.
+
+## Constructor interception
+
+Apply an `@InterceptorBinding` annotation to a scoped bean class or its injectable constructor. Annotate the interceptor with that binding, `@jakarta.interceptor.Interceptor` and `@Priority`. Guiced discovers enabled interceptors in the selected application modules. With SPI-only discovery, list the interceptor and the bean in `IGuiceDiscovery.classes()`. On JPMS, open packages containing non-public callbacks and binding members to `com.guicedee.cdi`, and open non-public injection sites to `com.google.guice`.
+
+```java
+@InterceptorBinding
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.TYPE, ElementType.CONSTRUCTOR})
+public @interface Audited {}
+
+@Interceptor
+@Audited
+@Priority(Interceptor.Priority.APPLICATION)
+public class ConstructionAudit {
+    @AroundConstruct
+    void construct(InvocationContext context) throws Exception {
+        var constructor = context.getConstructor();
+        context.proceed();
+        System.getLogger(constructor.getDeclaringClass().getName())
+                .log(System.Logger.Level.DEBUG, "Constructed {0}", context.getTarget().getClass());
+    }
+}
+
+@Dependent
+public class OrderService {
+    @Inject @Audited
+    public OrderService(OrderRepository repository) { /* initialize the service */ }
+}
+```
+
+Direct constructor bindings override the same binding type on the class. Matching ignores members marked `@Nonbinding`. Lower priority numbers run first. Inherited callbacks run from superclass to subclass, with overridden callbacks suppressed. Each construction has its own context data and obtains its interceptor instances through Guice. Use `getParameters()` and `setParameters(...)` to inspect and replace constructor arguments. `getTarget()` becomes available when the constructor returns. Member injection follows completion of the chain. Constructor arguments can come from discovered producer methods.
+
+### Resolving interceptor bindings
+
+A CDI stereotype can supply an interceptor binding, and that binding can carry further bindings. For example, a bean annotated with a stereotype that carries `@Audited` can trigger an interceptor requiring `@Logged` if `@Audited` is itself annotated with `@Logged`. Guiced expands these annotations on the classes supplied by module scanning or `IGuiceDiscovery`. A binding on the bean class takes precedence over the same binding supplied by a stereotype. Conflicting values that remain for a non-repeatable binding cause a deployment-time `DefinitionException`. Members marked `@Nonbinding` do not participate in that comparison.
+
+Use `BeanContainer.resolveInterceptors(InterceptionType.AROUND_INVOKE, binding)` to inspect the enabled interceptors in invocation order. The returned CDI descriptors come from the same injector-local list used for constructors, business methods and lifecycle callbacks. [CDI 4.0, interceptor resolution](https://jakarta.ee/specifications/cdi/4.0/jakarta-cdi-spec-4.0.html)
+
+## Business-method interception
+
+Put an interceptor binding on a managed bean class or an overridable business method. Guiced registers matching priority-enabled `@AroundInvoke` callbacks with Guice AOP. Each target receives its own interceptor instances during construction. An interceptor with both callbacks can keep state from `@AroundConstruct` and use it on subsequent method calls, including calls from another thread. Each call has a fresh `InvocationContext`. Business-method interception requires Guice bytecode generation and a proxyable class and method. For explicit bean/interceptor pairs outside automatic discovery, use `CdiAroundInvoke.bind(binder, beanClass, interceptorClass)`.
+
+A managed bean can also declare its own `@AroundInvoke` method. This works with just the bean registered for discovery. On a business call, matching external interceptors run first, followed by the target callbacks from superclass to subclass, then the business method. An override suppresses an inherited callback, including when the override is unannotated. Private callbacks on separate classes remain distinct. The discovered external and target callbacks share one `InvocationContext`, so argument replacements and context data reach the rest of the chain. If a callback catches an exception, calling `proceed()` again retries the remaining chain.
+
+```java
+@Dependent
+public class Greeting {
+    public String greet(String name) { return "Hello " + name; }
+
+    @AroundInvoke
+    private Object trimName(InvocationContext call) throws Exception {
+        if (call.getMethod().getName().equals("greet")) {
+            call.setParameters(new Object[]{((String) call.getParameters()[0]).strip()});
+        }
+        return call.proceed();
+    }
+}
+```
+
+For a non-public callback, open its declaring package to `com.guicedee.cdi` on JPMS.
+
+## Bean lifecycle callbacks
+
+A zero-argument `@PostConstruct` method is a Guice injection point. For discovered CDI beans the bridge runs these initializers after field and method injection. A priority-enabled interceptor can wrap initialization or destruction with a `@PostConstruct` or `@PreDestroy` method taking `InvocationContext`. Put the interceptor binding on the bean class to apply it to lifecycle events. Call `proceed()` to run the remaining interceptors and the target callbacks, superclass first. Open packages containing non-public callbacks to `com.guicedee.cdi`.
+
+After successful initialization, the injector retains beans that need destruction. Destroying a dependent reference through CDI runs its pre-destroy chain and removes that registration. At Guiced shutdown, the registered `IGuicePreDestroy` service drains the remaining callbacks. A subsequent `inject()` gets a fresh registry.
 
 ## 🚀 Quick Start
 
@@ -35904,7 +36011,7 @@ flowchart TD
     n4 --> n10
     n11["Guice SPI providers<br/>auto-registered via JPMS"]
     n2 --> n11
-    n12["BindScopeProvision         → @Singleton, @ApplicationScoped → SINGLETON"]
+    n12["BindScopeProvision → Guice singleton and CDI normal contexts"]
     n11 --> n12
     n13["InjectionPointProvision    → @Inject, @Named, @PostConstruct detection"]
     n11 --> n13
@@ -35914,6 +36021,8 @@ flowchart TD
     n11 --> n15
     n16["InjectorAnnotationsProvision → jakarta.inject.Inject recognition"]
     n11 --> n16
+    n11 --> n17["JakartaProviderAdapter → jakarta.inject.Provider"]
+    n11 --> n18["ScopeAnnotationProvision → Jakarta scope markers"]
 ```
 
 ### CDI Provider chain
@@ -35923,7 +36032,7 @@ CDI.current()
  → JakartaCDIProvider.getCDI()
    → GuicedCDI (singleton)
      → select(Class<T>)
-       → IGuiceContext.get(Class<T>)   ← Guice injector lookup
+       → Instance.get() resolves the selected CDI or explicit Guice binding
 ```
 
 ### BeanManager delegation
@@ -35931,18 +36040,22 @@ CDI.current()
 ```
 @Inject BeanManager beanManager
  → GuiceCDIBeanManagerAdapterImpl
-   → getReference(bean, type, ctx)     → IGuiceContext.get(type)
+   → getBeans(type, qualifiers)       → discovered managed beans
+   → resolve(beans)                   → selected bean
+   → getReference(bean, type, ctx)    → Guice lookup of the selected implementation
    → getInjectableReference(ip, ctx)   → IGuiceContext.get(ip.getType())
    → createCreationalContext(...)      → no-op implementation
 ```
 
 ## 🧩 SPI Providers
 
-The CDI module registers five Guice SPI providers that teach the Guice runtime how to handle Jakarta CDI annotations:
+The CDI module registers Guice services for Jakarta annotations and provider injection.
 
 | SPI Interface | Implementation | Purpose |
 |---|---|---|
-| `BindScopeProvider` | `BindScopeProvision` | Binds `@jakarta.inject.Singleton` and `@ApplicationScoped` to Guice's `SINGLETON` scope |
+| `BindScopeProvider` | `BindScopeProvision` | Binds Jakarta singleton, the alterable application context backed by Guice singletons, dependent scope and the active Guiced call |
+| `ProviderAdapter` | `JakartaProviderAdapter` | Injects `jakarta.inject.Provider<T>` for the qualified binding of `T` and resolves the instance on `get()` |
+| `ScopeAnnotationProvider` | `ScopeAnnotationProvision` | Recognizes `@jakarta.inject.Scope` and `@NormalScope` |
 | `InjectionPointProvider` | `InjectionPointProvision` | Detects `@Inject`, `@Named`, and `@PostConstruct` on annotated members |
 | `BindingAnnotationProvider` | `BindingAnnotationsProvision` | Registers `@Qualifier` as a Guice binding annotation marker |
 | `NamedAnnotationProvider` | `NamedAnnotationProvision` | Converts `jakarta.inject.Named` to `com.google.inject.name.Names.named()` |
@@ -36036,6 +36149,8 @@ public static void bind(Binder binder, Class<?> bean, Class<?> interceptor);
 ### GuiceCDIBeanManager
 
 ```java
+public GuiceCDIBeanManager();
+@com.google.inject.Inject public GuiceCDIBeanManager(Injector injector);
 public <T> T getBean(Class<T> beanType);
 public <T> T getBean(Class<T> beanType, String qualifier);
 public <T> T getBean(Class<T> beanType, Annotation qualifier);
@@ -36057,6 +36172,7 @@ public GuiceCDIBeanManagerAdapter(GuiceCDIBeanManager beanManager);
 public <T> Bean<T> getBean(Class<T> beanType, Annotation... qualifiers);
 public <T> Bean<T> getBean(TypeLiteral<T> beanType, Annotation... qualifiers);
 @Override public Set<Bean<?>> getBeans(Type beanType, Annotation... qualifiers);
+@Override public boolean isMatchingBean(Set<Type> types, Set<Annotation> qualifiers, Type required, Set<Annotation> bindings);
 @Override public Set<Bean<?>> getBeans(String name);
 @Override public <X> Bean<? extends X> resolve(Set<Bean<? extends X>> beans);
 @Override public void validate(InjectionPoint injectionPoint);
@@ -36064,7 +36180,7 @@ public void fireEvent(Object event, Annotation... qualifiers);
 @Override public Bean<?> getPassivationCapableBean(String id);
 @Override public <T> Set<ObserverMethod<? super T>> resolveObserverMethods(T event, Annotation... qualifiers);
 @Override public List<Decorator<?>> resolveDecorators(Set<Type> types, Annotation... qualifiers);
-@Override public List<Interceptor<?>> resolveInterceptors(InterceptionType type, Annotation... interceptorBindings);
+@Override public synchronized List<Interceptor<?>> resolveInterceptors(InterceptionType type, Annotation... interceptorBindings);
 @Override public boolean isScope(Class<? extends Annotation> annotationType);
 @Override public boolean isNormalScope(Class<? extends Annotation> annotationType);
 @Override public boolean isPassivatingScope(Class<? extends Annotation> annotationType);
@@ -36105,7 +36221,7 @@ public void fireEvent(Object event, Annotation... qualifiers);
 
 ```java
 public GuiceCDIBeanManagerAdapterImpl();
-@Override public boolean isMatchingBean(Set<Type> beanTypes, Set<Annotation> beanQualifiers, Type requiredType, Set<Annotation> requiredQualifiers);
+@com.google.inject.Inject public GuiceCDIBeanManagerAdapterImpl(GuiceCDIBeanManager manager);
 @Override public boolean isMatchingEvent(Type eventType, Set<Annotation> eventQualifiers, Type observedEventType, Set<Annotation> observedEventQualifiers);
 ```
 
@@ -36116,6 +36232,7 @@ public GuiceCDIBeanManagerAdapterImpl();
 ### GuiceCDIModule
 
 ```java
+@Override public IGuiceConfig<?> configure(IGuiceConfig<?> config);
 @Override protected void configure();
 @Override public Integer sortOrder();
 ```
@@ -36151,8 +36268,8 @@ public GuiceCDIProviderImpl();
 ```java
 public static GuicedCDI getInstance();
 @Override public BeanManager getBeanManager();
-@Override public <U extends Object> Instance<U> select(Class<U> subtype, Annotation... qualifiers);
-@Override public <U extends Object> Instance<U> select(TypeLiteral<U> subtype, Annotation... qualifiers);
+@Override public <U> Instance<U> select(Class<U> subtype, Annotation... qualifiers);
+@Override public <U> Instance<U> select(TypeLiteral<U> subtype, Annotation... qualifiers);
 @Override public Instance<Object> select(Annotation... qualifiers);
 @Override public boolean isUnsatisfied();
 @Override public boolean isAmbiguous();

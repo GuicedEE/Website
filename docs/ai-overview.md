@@ -72,7 +72,17 @@ The CDI module bridges supported Jakarta CDI annotations and scopes into Guice. 
 
 For JVM scanning, register application and companion module anchors with `IGuiceContext.registerModule(MyApp.class)` before injection. In SPI discovery mode, list concrete REST resources and model classes in `IGuiceDiscovery`. Register the provider in JPMS and in the classpath service file for applications supporting both launch modes. [Scan scope](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md)
 
-The CDI bridge supports explicit business-method interception through `CdiAroundInvoke.bind(binder, beanClass, interceptorClass)`. Register the concrete bean and a Jakarta interceptor with one directly declared `@AroundInvoke` callback.
+Guiced CDI discovers priority-enabled `@AroundConstruct` interceptors using the Guiced module scan or `IGuiceDiscovery`. Direct constructor bindings override matching class bindings. The Guice type-encounter hook runs the callback chain with resolved constructor parameters before member injection. [CDI module guide](https://github.com/GuicedEE/GuicedCDI#constructor-interception)
+
+Guiced CDI resolves interceptor bindings from bean stereotypes and composed binding annotations. `BeanContainer.resolveInterceptors()` returns the enabled interceptors in the same priority order used by Guice invocation. [Interceptor binding resolution](https://github.com/GuicedEE/GuicedCDI#resolving-interceptor-bindings)
+
+Guiced CDI supplies constructor arguments from discovered `@Produces` methods and their declared Guice keys. It registers priority-enabled `@AroundInvoke` callbacks through Guice AOP. Each managed target keeps its interceptor instance across construction and later business-method calls. A managed bean can also declare its own `@AroundInvoke` callback. Target callbacks run on the bean, superclass first, after any matching external interceptors. [Producer methods and interception](https://github.com/GuicedEE/GuicedCDI#producer-methods)
+
+Guiced CDI runs managed-bean initialization after member injection. The same per-bean interceptor can wrap initialization, business methods and destruction. Explicit CDI destruction and Guiced shutdown consume the same pre-destroy registration. [Bean lifecycle callbacks](https://github.com/GuicedEE/GuicedCDI#bean-lifecycle-callbacks)
+
+Guiced CDI gives each injector its own application context. A held `@ApplicationScoped` proxy shares the current Guice singleton target across threads. Explicit destruction releases that target, and the next call creates a replacement. Guiced shutdown closes the context. [Application scope](https://github.com/GuicedEE/GuicedCDI#application-scope)
+
+Guiced CDI maps `@RequestScoped` to the existing Guiced call. A longer-lived bean can hold the injected client proxy. Each method call resolves the target from the active request. Explicit destruction or outermost call exit runs the target’s callbacks, and the same proxy resolves a fresh target on its next call in an active request. [Request scope](https://github.com/GuicedEE/GuicedCDI#request-scope)
 
 ## HTTP, REST and event-driven code
 

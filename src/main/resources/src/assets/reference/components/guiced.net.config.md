@@ -12,6 +12,7 @@ MicroProfile Config implementation for Guiced
 
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
+- `jakarta.enterprise:jakarta.enterprise.cdi-api`; scope `compile`.
 - `org.projectlombok:lombok`; scope `compile`.
 - `guiced.net:client`; scope `compile`.
 - `guiced.net:vertx`; scope `compile`.
@@ -33,8 +34,10 @@ module com.guicedee.microprofile.config {
 
     requires transitive io.smallrye.config.core;
     requires static lombok;
+    requires jakarta.cdi;
     requires transitive com.guicedee.vertx;
 
+    provides io.smallrye.config.ConfigMappingHandler with ConfigPropertiesMapping;
     provides IGuicePreStartup with
             MicroProfileConfigContext;
     provides IGuiceModule with
@@ -95,7 +98,7 @@ For JPMS applications, also declare `requires com.guicedee.microprofile.config;`
 
 ### SPI-only application discovery
 
-With `GUICEDEE_DISCOVERY_MODE=spi`, register classes containing `@ConfigProperty` fields through the client-owned `IGuiceDiscovery` SPI:
+With `GUICEDEE_DISCOVERY_MODE=spi`, register configuration beans and classes containing annotated injection points through the client-owned `IGuiceDiscovery` SPI:
 
 ```java
 public final class ApplicationDiscovery implements IGuiceDiscovery<ApplicationDiscovery> {
@@ -105,16 +108,16 @@ public final class ApplicationDiscovery implements IGuiceDiscovery<ApplicationDi
 
 Register the provider in `module-info.java` (`provides com.guicedee.client.services.IGuiceDiscovery with my.app.ApplicationDiscovery;`) and `META-INF/services/com.guicedee.client.services.IGuiceDiscovery`. Open the injected classes' packages to `com.google.guice` as usual.
 
-Config field discovery then uses registered classes; default property resources are loaded directly through the application classloader, without creating ClassGraph. Profile files remain paired with their own base resource, including resources in JARs. Custom `ConfigSource` and `Converter` implementations retain their standard MicroProfile service registrations. The default `scan` mode continues to support annotation discovery and ClassGraph-backed resource lookup.
+Discovery then uses the registered classes and default property resources are loaded directly through the application classloader, without creating ClassGraph. Profile files remain paired with their own base resource, including resources in JARs. Custom `ConfigSource` and `Converter` implementations retain their standard MicroProfile service registrations. The default `scan` mode continues to support annotation discovery and ClassGraph-backed resource lookup.
 
 ## ✨ Features
 
-- **CDI-style injection** — `@ConfigProperty(name = "key")` with automatic type conversion for `String`, `Boolean`, `Integer`, `Long`, `Double`, `Float`, and `Optional<T>` wrappers
+- **CDI-style injection** — `@ConfigProperty(name = "key")` with SmallRye conversion for scalar, optional, array, and collection values
 - **Standards-compliant** — implements `org.eclipse.microprofile.config` APIs and annotations via SmallRye Config
 - **Deterministic source ordering** — environment variables (highest), system properties, and classpath `META-INF/microprofile-config.properties` (lowest)
 - **Custom converters** — register `Converter<T>` implementations via `ServiceLoader` for application-specific types
 - **Profile support** — profile-specific properties (e.g. `%dev.key=value`) resolved by SmallRye Config
-- **Guice-native** — `SmallRyeConfig` is bound as a singleton via `SmallRyeConfigProvider`; `@ConfigProperty` fields are scanned and bound at startup
+- **Guice-native** — `SmallRyeConfig` is bound as a singleton via `SmallRyeConfigProvider`; `@ConfigProperty` injection points are discovered and bound at startup
 - **Vert.x-aware initialization** — config is built on a Vert.x worker thread to avoid blocking the event loop
 - **JPMS-ready** — named module with proper exports, provides, and opens directives
 
@@ -158,7 +161,7 @@ module my.app {
 }
 ```
 
-The `MicroProfileConfigContext` initializes SmallRye Config automatically during `IGuicePreStartup`, and `MicroProfileConfigBinder` scans for all `@ConfigProperty` fields and binds them into Guice.
+The `MicroProfileConfigContext` initializes SmallRye Config automatically during `IGuicePreStartup`, and `MicroProfileConfigBinder` binds discovered configuration fields and injection parameters into Guice.
 
 ## 📐 Architecture
 
@@ -167,7 +170,7 @@ flowchart TD
     n1["IGuiceContext.instance()"]
     n2["IGuiceConfigurator hooks"]
     n1 --> n2
-    n3["ScanConfig<br/>enables field, annotation, classpath scanning"]
+    n3["ScanConfig<br/>enables class and member scanning"]
     n2 --> n3
     n4["IGuicePreStartup hooks"]
     n1 --> n4
@@ -187,9 +190,9 @@ flowchart TD
     n10 --> n11
     n12["bind SmallRyeConfig via SmallRyeConfigProvider<br/>singleton"]
     n11 --> n12
-    n13["scan @ConfigProperty fields via ClassGraph"]
+    n13["discover configuration fields and parameters"]
     n11 --> n13
-    n14["bind each field type: String, Boolean, Integer, Long, Double, Float, Optional<T>"]
+    n14["bind typed providers using SmallRye converters"]
     n11 --> n14
     n15["InjectionPointProvider"]
     n1 --> n15
@@ -259,24 +262,16 @@ String value = config.getValue("messaging.enabled", String.class);
 
 ## 🔌 Supported Injection Types
 
-`MicroProfileConfigBinder` scans all classes with `@ConfigProperty`-annotated fields and creates Guice bindings for each:
+Guiced resolves `@ConfigProperty` on fields and injection parameters using the application's SmallRye Config converters. An omitted name on a field defaults to its declaring class's canonical name followed by a dot and the field name.
 
-| Field type | Binding |
+| Injection type | Value supplied |
 |---|---|
-| `String` | Direct value from config |
-| `boolean` / `Boolean` | Parsed via `Boolean.parseBoolean()` |
-| `int` / `Integer` | Parsed via `Integer.parseInt()` |
-| `long` / `Long` | Parsed via `Long.parseLong()` |
-| `double` / `Double` | Parsed via `Double.parseDouble()` |
-| `float` / `Float` | Parsed via `Float.parseFloat()` |
-| `Optional<String>` | Wrapped optional |
-| `Optional<Boolean>` | Wrapped optional |
-| `Optional<Integer>` | Wrapped optional |
-| `Optional<Long>` | Wrapped optional |
-| `Optional<Double>` | Wrapped optional |
-| `Optional<Float>` | Wrapped optional |
+| Scalars, arrays, `List<T>`, `Set<T>` | The converted property value |
+| `Optional<T>`, `OptionalInt`, `OptionalLong`, `OptionalDouble` | An optional value |
+| `jakarta.inject.Provider<T>`, `Supplier<T>` | The current property value on each `get()` |
+| `ConfigValue` | The property value and its source metadata |
 
-Default values are supported via `@ConfigProperty(defaultValue = "...")`.
+Use `@ConfigProperty(defaultValue = "...")` for an injection-site default. Use `@ConfigProperties(prefix = "...")` on a bean to map a group of properties, and supply a prefix at its injection point to override the bean's prefix.
 
 ## 🧩 Custom Converters
 
@@ -319,8 +314,8 @@ All SPIs are discovered via `ServiceLoader`. Register implementations with JPMS 
 | SPI | Purpose |
 |---|---|
 | `IGuicePreStartup` | `MicroProfileConfigContext` — builds the `SmallRyeConfig` instance |
-| `IGuiceModule` | `MicroProfileConfigBinder` — scans `@ConfigProperty` fields and binds to Guice |
-| `IGuiceConfigurator` | `ScanConfig` — enables classpath, annotation, and field scanning |
+| `IGuiceModule` | `MicroProfileConfigBinder` — binds discovered Config injection points |
+| `IGuiceConfigurator` | `ScanConfig` — enables class, field, and method scanning |
 | `InjectionPointProvider` | `InjectionPointProvision` — registers `@ConfigProperty` as an injection point |
 | `ConfigSource` (MicroProfile) | Add custom config sources with custom ordinals |
 | `Converter<T>` (MicroProfile) | Register custom type converters |
@@ -342,10 +337,10 @@ flowchart LR
 | Class | Package | Role |
 |---|---|---|
 | `MicroProfileConfigContext` | `config` | `IGuicePreStartup` — builds `SmallRyeConfig` on a Vert.x worker thread at startup |
-| `MicroProfileConfigBinder` | `implementations` | `IGuiceModule` — scans `@ConfigProperty` fields and creates Guice bindings per type |
+| `MicroProfileConfigBinder` | `implementations` | `IGuiceModule` — binds Config properties and prefixed configuration beans |
 | `SmallRyeConfigProvider` | `implementations` | Guice `Provider<SmallRyeConfig>` — returns the shared config instance |
 | `InjectionPointProvision` | `implementations` | `InjectionPointProvider` — registers `@ConfigProperty` for Guice injection point processing |
-| `ScanConfig` | `implementations` | `IGuiceConfigurator` — enables classpath, annotation, and field scanning |
+| `ScanConfig` | `implementations` | `IGuiceConfigurator` — enables class, field, and method scanning |
 
 ## 🧩 JPMS
 
@@ -423,6 +418,7 @@ public static void main(String[] args);
 
 ```java
 @Override public List<Class<? extends Annotation>> getBindingAnnotations();
+@Override public Annotation atInjectionPoint(Annotation qualifier, AnnotatedElement point);
 ```
 
 ## ConfigPropertyNamedProvider

@@ -12,6 +12,9 @@ MicroProfile Health for Guiced
 
 Versions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.
 
+- `jakarta.enterprise:jakarta.enterprise.cdi-api`; scope `compile`.
+- `io.vertx:vertx-codegen-api`; scope `provided`.
+- `tools.jackson.core:jackson-databind`; scope `compile`.
 - `io.vertx:vertx-health-check`; scope `compile`.
 - `guiced.net.services:health-core`; scope `compile`.
 - `guiced.net:inject`; scope `compile`.
@@ -42,6 +45,9 @@ module com.guicedee.health {
     requires transitive com.guicedee.guicedinjection;
     requires transitive io.vertx.healthcheck;
     requires transitive io.vertx.web;
+    requires tools.jackson.databind;
+    requires jakarta.cdi;
+    requires static io.vertx.codegen.api;
     requires transitive com.guicedee.modules.services.health;
     requires com.guicedee.vertx.web;
     requires static com.guicedee.service.registry;
@@ -61,7 +67,11 @@ module com.guicedee.health {
 
     provides com.guicedee.client.services.lifecycle.IGuiceModule with
             com.guicedee.health.implementations.HealthModule;
+    provides com.guicedee.client.services.lifecycle.IGuiceConfigurator with
+            com.guicedee.health.implementations.HealthPreStartup;
     provides com.guicedee.client.services.lifecycle.IGuicePreStartup with
+            com.guicedee.health.implementations.HealthPreStartup;
+    provides com.guicedee.client.services.lifecycle.IGuicePreDestroy with
             com.guicedee.health.implementations.HealthPreStartup;
     provides com.guicedee.client.services.lifecycle.IGuicePostStartup with
             com.guicedee.health.implementations.HealthPreStartup;
@@ -111,7 +121,7 @@ implementation("guiced.net:health:2.7.0-SNAPSHOT")
 ## ✨ Features
 
 - **MicroProfile Health annotations** — `@Liveness`, `@Readiness`, `@Startup`, and the legacy `@Health` are all supported
-- **Automatic discovery** — `HealthPreStartup` scans for `HealthCheck` implementations via ClassGraph and registers them with the appropriate Vert.x `HealthChecks` instance
+- **Automatic discovery** — Guiced discovers `HealthCheck` implementations and CDI `@Produces` fields and methods that return a `HealthCheck`. Put the Health qualifier on the producer. In SPI-only mode, register its declaring class through `IGuiceDiscovery`.
 - **Four dedicated endpoints** — aggregated `/health`, plus `/health/live`, `/health/ready`, and `/health/started`
 - **Configurable paths** — use `@HealthOptions` on any class (or package) to override default endpoint paths
 - **Environment variable overrides** — `HEALTH_ENABLED`, `HEALTH_PATH`, `HEALTH_LIVENESS_PATH`, `HEALTH_READINESS_PATH`, `HEALTH_STARTUP_PATH` override annotation values
@@ -178,21 +188,19 @@ flowchart TD
     n1 --> n9
     n10["HealthPreStartup.postLoad()"]
     n9 --> n10
-    n11["Instantiate each discovered HealthCheck via Guice"]
+    n11["Resolve check classes, producer owners and method arguments via Guice"]
     n10 --> n11
     n12["Inspect @Liveness, @Readiness, @Startup annotations"]
     n10 --> n12
     n13["Register with corresponding HealthChecks instance(s)"]
     n10 --> n13
-    n14["Un-annotated checks register with the aggregated instance only"]
-    n10 --> n14
     n15["VertxWebServerPostStartup<br/>from web module"]
     n9 --> n15
     n16["HealthRouterConfigurator.builder()<br/>sortOrder = MIN_VALUE + 60"]
     n15 --> n16
     n17["Read @HealthOptions / env vars for paths"]
     n16 --> n17
-    n18["Mount HealthCheckHandler on each endpoint"]
+    n18["Mount the MicroProfile Health endpoints"]
     n16 --> n18
 ```
 
@@ -242,22 +250,6 @@ public class InitializerStartup implements HealthCheck {
     public HealthCheckResponse call() {
         return HealthCheckResponse.named("InitializerStartup")
                 .up()
-                .build();
-    }
-}
-```
-
-### Un-annotated (Generic)
-
-A `HealthCheck` implementation without any annotation is registered with the aggregated `/health` endpoint only.
-
-```java
-public class GenericCheck implements HealthCheck {
-    @Override
-    public HealthCheckResponse call() {
-        return HealthCheckResponse.named("GenericCheck")
-                .up()
-                .withData("version", "1.0")
                 .build();
     }
 }
@@ -369,21 +361,21 @@ HealthChecks startup = HealthPreStartup.getStartupChecks();
 
 ## 📋 Response Format
 
-Health endpoints return standard Vert.x health check JSON:
+Health endpoints return MicroProfile Health JSON. Each check supplies its response name and optional data.
 
 ```json
 {
   "status": "UP",
   "checks": [
     {
-      "id": "com.example.DatabaseLiveness",
+      "name": "DatabaseLiveness",
       "status": "UP",
       "data": {
         "connection": "stable"
       }
     },
     {
-      "id": "com.example.ServiceReadiness",
+      "name": "ServiceReadiness",
       "status": "UP"
     }
   ]
@@ -397,7 +389,7 @@ Health endpoints return standard Vert.x health check JSON:
 
 ### Default checks
 
-When no `HealthCheck` implementations are found on the classpath, four placeholder checks are registered automatically (`guicedee-health`, `guicedee-liveness`, `guicedee-readiness`, `guicedee-startup`) — all returning `Status.OK` — so the endpoints always respond.
+After startup, an endpoint with no registered checks returns HTTP 200 with `{"status":"UP","checks":[]}`.
 
 ## 🗺️ Module Graph
 
@@ -431,7 +423,7 @@ The module:
 | `HealthOptions` | Annotation — configures endpoint paths and enable/disable |
 | `HealthPreStartup` | `IGuicePreStartup` + `IGuicePostStartup` + `IGuicePreDestroy` — scans, registers, and manages health check lifecycle |
 | `HealthModule` | `IGuiceModule` — binds the `HealthChecks` instance into Guice |
-| `HealthRouterConfigurator` | `VertxRouterConfigurator` — mounts `HealthCheckHandler` on the Vert.x Router |
+| `HealthRouterConfigurator` | `VertxRouterConfigurator` — serves MicroProfile Health responses on the Vert.x Router |
 | `GuicedHealthCheckResponseProvider` | MicroProfile `HealthCheckResponseProvider` SPI — creates response builders |
 
 ## 🤝 Contributing
@@ -491,6 +483,7 @@ public HealthModule();
 public HealthPreStartup();
 @Override public List<Future<Boolean>> onStartup();
 @Override public List<Uni<Boolean>> postLoad();
+@Override public IGuiceConfig<?> configure(IGuiceConfig<?> config);
 public static HealthChecks getHealthChecks();
 public static HealthChecks getLivenessChecks();
 public static HealthChecks getReadinessChecks();

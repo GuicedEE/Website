@@ -285,22 +285,15 @@ auditLog.info("User signed in");
 Guiced supports [explicit discovery through `IGuiceDiscovery`](https://github.com/GuicedEE/Client/blob/master/SPI_DISCOVERY.md), with the contract in `client`. Set `GUICEDEE_DISCOVERY_MODE=spi` for adapted core/Vert.x applications with complete registrations. ClassGraph remains the compatibility default for applications using automatic discovery or integrations that still require raw scan metadata.
 The scan scope is controlled through a set of SPI interfaces — implement them and register via `ServiceLoader` / JPMS `provides`.
 
-### Module & JAR filtering
+### Module inclusions
 
-| SPI Interface | Method | Purpose |
-|---|---|---|
-| `IGuiceScanModuleInclusions` | `includeModules()` | Modules to **include** in scanning |
-| `IGuiceScanModuleExclusions` | `excludeModules()` | Modules to **exclude** from scanning |
-| `IGuiceScanJarInclusions` | `includeJars()` | JAR filenames to **include** |
-| `IGuiceScanJarExclusions` | `excludeJars()` | JAR filenames to **exclude** |
+Register application modules before injection with `IGuiceContext.registerModule(Main.class)`. Libraries can contribute resolved module names through the inclusion SPI.
 
 ```java
-public class MyModuleExclusions
-        implements IGuiceScanModuleExclusions<MyModuleExclusions> {
-
+public class OrdersModuleInclusions implements IGuiceScanModuleInclusions<OrdersModuleInclusions> {
     @Override
-    public Set<String> excludeModules() {
-        return Set.of("java.sql", "jdk.crypto.ec");
+    public Set<String> includeModules() {
+        return Set.of("com.example.orders");
     }
 }
 ```
@@ -447,6 +440,7 @@ Map<String, Object> properties();
 Map<String, IGuiceContext> contexts;
 Set<String> registerModuleForScanning;
 Set<Class<?>> scanRoots;
+Set<java.lang.Module> scanModules;
 List<com.google.inject.Module> modules;
 Map<Class<?>, Set<?>> allLoadedServices;
 static Map<Class<?>, Set<?>> getAllLoadedServices();
@@ -454,6 +448,7 @@ static IGuiceContext getContext();
 static IGuiceContext instance();
 Future<Void> getLoadingFinished();
 Injector inject();
+default Injector injectorForLookup();
 default java.util.Optional<Injector> existingInjector();
 IGuiceConfig<?> getConfig();
 void destroy();
@@ -471,6 +466,7 @@ boolean dontInject, ServiceLoader<T> serviceLoader);
 boolean isBuildingInjector();
 static void registerModule(String javaModuleName);
 static void registerModule(Class<?> applicationClass);
+static void registerModule(java.lang.Module module);
 static void registerModule(com.google.inject.Module module);
 Set<IGuicePreDestroy> loadPreDestroyServices();
 Set<IGuicePreStartup> loadPreStartupServices();
@@ -737,16 +733,16 @@ boolean isVerbose();
 J setVerbose(boolean verbose);
 boolean isClasspathScanning();
 J setClasspathScanning(boolean classpathScanning);
-boolean isExcludeModulesAndJars();
-J setExcludeModulesAndJars(boolean excludeModulesAndJars);
+@Deprecated default boolean isExcludeModulesAndJars();
+@Deprecated @SuppressWarnings("unchecked") default J setExcludeModulesAndJars(boolean excludeModulesAndJars);
 boolean isExcludePaths();
 J setExcludePaths(boolean excludePaths);
 boolean isAllowPaths();
 J setAllowPaths(boolean allowedPaths);
 boolean isIgnoreClassVisibility();
 J setIgnoreClassVisibility(boolean ignoreClassVisibility);
-boolean isIncludeModuleAndJars();
-J setIncludeModuleAndJars(boolean includeModuleAndJars);
+@Deprecated default boolean isIncludeModuleAndJars();
+@Deprecated @SuppressWarnings("unchecked") default J setIncludeModuleAndJars(boolean includeModuleAndJars);
 boolean isPathScanning();
 J setPathScanning(boolean pathScanning);
 @SuppressWarnings("unused") boolean isExcludeParentModules();
@@ -1020,6 +1016,7 @@ public static List<Package> registeredPackages();
 public static List<Class<?>> annotatedClasses(Class<? extends Annotation> annotation);
 public static List<Class<?>> classesWithMethodAnnotation(Class<? extends Annotation> annotation);
 public static List<Class<?>> classesWithFieldAnnotation(Class<? extends Annotation> annotation);
+public static List<Class<?>> classesWithParameterAnnotation(Class<? extends Annotation> annotation);
 public static List<Class<?>> implementations(Class<?> service);
 public static boolean isConcrete(Class<?> type);
 public static <A extends Annotation> List<A> registeredAnnotations(Class<A> annotation);
