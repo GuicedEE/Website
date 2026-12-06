@@ -40,6 +40,8 @@ Source: [README.md](https://github.com/GuicedEE/DevelopmentSuite/blob/master/Gui
 # Optional native-image support
 
 `guiced.net:native-image` supplies the explicitly enabled `com.guicedee.nativeimage.GuiceNativeFeature`.
+
+The Guiced 2.7.0-SNAPSHOT examples were verified on Linux x86-64 with GraalVM CE JDK 25.0.5.1. The verification report records native executable and jlink launcher hashes, fixture versions, runtime assertions and cleanup. [Cross-product verification report](https://github.com/GuicedEE/DevelopmentSuite/blob/master/docs/native-image/verification/cross-product.json)
 Guiced core has no dependency on this module or GraalVM. JVM applications keep ordinary Guice
 construction and interception.
 

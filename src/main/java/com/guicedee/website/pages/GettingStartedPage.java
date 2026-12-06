@@ -712,6 +712,13 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
         grid.add(nextStepLink(
                 featureCard(
+                        "Try WebAssembly",
+                        "Follow the pinned fixture guides to run a browser client in Chrome and Firefox or a standalone Guice probe in Wasmtime.",
+                        "/capabilities#webassembly"),
+                "/capabilities#webassembly"));
+
+        grid.add(nextStepLink(
+                featureCard(
                         "All modules",
                         "Health, Metrics, Telemetry, Config, WebSockets, RabbitMQ, "
                                 + "Kafka, IBM MQ, OpenAPI, Swagger UI, Fault Tolerance, and more.",
