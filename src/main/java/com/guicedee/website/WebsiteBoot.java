@@ -554,6 +554,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
             link.addAttribute("aria-current", "true");
         } else {
             link.addAttribute("href", url);
+            link.addAttribute("target", project.replace("-", ""));
         }
         WaImage<?> icon = new WaImage<>("/" + logo + "?v=project-links", "");
         icon.addClass("product-logo");
