@@ -68,6 +68,48 @@ The class-based runner reads application annotation defaults, registers the JPMS
 
 `client` defines context, lifecycle and discovery contracts; `inject` implements bootstrap and Guice integration. Module installers, startup/shutdown hooks, scanners and other services are discoverable via SPI. JPMS `provides ... with ...` and classpath `META-INF/services` declarations have different packaging roles; preserve both where required. SPI discovery can avoid classpath scanning when the application supplies the necessary registrations. Do not assume that turning off scanning automatically registers application resources or entities.
 
+### Restart in the same process
+
+Use the context API when the application owns startup, shutdown and retry. Start on an application-owned thread, await readiness and resolve fresh application bindings for each generation. Quiesce callers and finish or cancel their work before destroying the active generation. After `destroy()` returns, apply the next settings and call `inject()` explicitly on the same context.
+
+```java
+import com.guicedee.client.IGuiceContext;
+import java.util.concurrent.TimeUnit;
+
+static void runCycle(String profile) throws Exception {
+    var context = IGuiceContext.instance();
+    String previous = System.setProperty("MY_APP_PROFILE", profile);
+    try {
+        IGuiceContext.registerModule(Boot.class);
+        var injector = context.inject();
+        context.getLoadingFinished().toCompletionStage().toCompletableFuture()
+                .get(30, TimeUnit.SECONDS);
+        injector.getInstance(MyService.class).runToCompletion();
+    } finally {
+        try {
+            context.destroy();
+        } finally {
+            if (previous == null) {
+                System.clearProperty("MY_APP_PROFILE");
+            } else {
+                System.setProperty("MY_APP_PROFILE", previous);
+            }
+        }
+    }
+}
+
+// MyService reads MY_APP_PROFILE through Environment when the module binds it.
+// Call these in sequence from the same process.
+// runCycle("A");
+// runCycle("B");
+```
+
+Keep the restart sequence serialized. During teardown, cleanup hooks can still resolve dependencies from the outgoing injector. Repeated destroys are idempotent and concurrent destroy callers wait for cleanup. Close framework-owned resources before restart and keep caller-owned resources and durable data under the caller's control. Discard bindings and handles from the outgoing injector.
+
+Reapply per-cycle settings and scan registrations before each explicit start. Treat the process environment, JVM options and the supported discovery mode of the packaged application as process-level inputs. When readiness fails, destroy the failed generation before retrying. `GuiceApplication.run(...)` owns process exit on startup failure, so use the context API for controlled retries.
+
+The packaged acceptance fixture runs this sequence with an owned Vert.x consumer and verifies A and B in one process, including cleanup after a startup failure. The tested discovery modes are JVM scan, JVM SPI and Linux Native Image SPI. Browser-only targets have a separate runtime lifecycle. [Packaged reset acceptance](https://github.com/GuicedEE/DevelopmentSuite/issues/63)
+
 The CDI module bridges supported Jakarta CDI annotations and scopes into Guice. It is an optional compatibility integration. The runtime is not a Servlet container, and applications do not need a CDI XML deployment model. See the CDI module for producers, qualifiers, events, scopes, and BeanManager support and limitations.
 
 For JVM scanning, register application and companion module anchors with `IGuiceContext.registerModule(MyApp.class)` before injection. In SPI discovery mode, list concrete REST resources and model classes in `IGuiceDiscovery`. Register the provider in JPMS and in the classpath service file for applications supporting both launch modes. [Scan scope](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md)
