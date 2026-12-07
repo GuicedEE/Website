@@ -16,12 +16,14 @@ import com.jwebmp.core.base.angular.services.RouterOutlet;
 import com.jwebmp.core.base.html.DivSimple;
 import com.guicedee.website.App;
 import com.jwebmp.core.base.html.Link;
+import com.jwebmp.core.base.html.Span;
 import com.jwebmp.webawesome.components.PageSize;
 import com.jwebmp.webawesome.components.button.Appearance;
 import com.jwebmp.webawesome.components.button.WaButton;
 import com.jwebmp.webawesome.components.Variant;
 import com.jwebmp.webawesome.components.callout.WaCallout;
 import com.jwebmp.webawesome.components.icon.WaIcon;
+import com.jwebmp.webawesome.components.image.WaImage;
 import com.jwebmp.webawesomepro.components.toast.WaToastDataService;
 import com.jwebmp.webawesome.components.tooltip.WaTooltip;
 import com.jwebmp.webawesome.components.badge.WaBadge;
@@ -101,7 +103,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         nav.setTag("nav");
         nav.addClass("nav-products");
         nav.addClass("nav-products-full");
-        nav.addAttribute("aria-label", "DevSuite Products");
+        nav.addAttribute("aria-label", "DevSuite projects");
 
         // Primary product links
         DivSimple<?> primary = new DivSimple<>();
@@ -112,97 +114,16 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         DivSimple<?> cluster = new DivSimple<>();
         cluster.addClass("wa-cluster");
         cluster.addClass("wa-align-items-stretch");
-        cluster.addClass("wa-gap-0");
+        cluster.addClass("wa-gap-xs");
 
-        // Guiced — active product
-        WaButton<?> guicedeeBtn = new WaButton<>();
-        guicedeeBtn.addStyle("position", "relative");
-        guicedeeBtn.setAppearance(Appearance.Plain);
-        guicedeeBtn.setVariant(Variant.Brand);
-        guicedeeBtn.addAttribute("routerLink", "/home");
-        guicedeeBtn.addClass("product");
-        guicedeeBtn.addClass("product-guicedee");
-        guicedeeBtn.addClass("product-active");
-        guicedeeBtn.setID("product-guicedee");
-        guicedeeBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        var guicedeeLogo = new WaIcon<>();
-        guicedeeLogo.addClass("fak");
-        guicedeeLogo.addClass("fa-guicedee-logo");
-        guicedeeLogo.addClass("logo-icon");
-        guicedeeLogo.addClass("logo-guicedee");
-        guicedeeLogo.addAttribute("label", "Guiced");
-        guicedeeBtn.add(guicedeeLogo);
-        guicedeeBtn.setText("Guiced");
-        guicedeeBtn.setRenderTextBeforeChildren(false);
-        guicedeeBtn.add(createStatusBadge("guicedee-website"));
-        cluster.add(guicedeeBtn);
-        cluster.add(createStatusTooltip("product-guicedee", "guicedee-website"));
-
-        // JWebMP
-        WaButton<?> jwebmpBtn = new WaButton<>();
-        jwebmpBtn.addStyle("position", "relative");
-        jwebmpBtn.setAppearance(Appearance.Plain);
-        jwebmpBtn.setVariant(Variant.Brand);
-        jwebmpBtn.setAsLink("https://jwebmp.com", "jwebmp", null);
-        jwebmpBtn.addClass("product");
-        jwebmpBtn.addClass("product-jwebmp");
-        jwebmpBtn.setID("product-jwebmp");
-        jwebmpBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        var jwebmpLogo = new WaIcon<>();
-        jwebmpLogo.addClass("fak");
-        jwebmpLogo.addClass("fa-jwebmp-logo-green");
-        jwebmpLogo.addClass("logo-icon");
-        jwebmpLogo.addClass("logo-jwebmp");
-        jwebmpLogo.addAttribute("label", "JWebMP");
-        jwebmpBtn.add(jwebmpLogo);
-        jwebmpBtn.setRenderTextBeforeChildren(false);
-        jwebmpBtn.add(createStatusBadge("jwebmp-website"));
-        cluster.add(jwebmpBtn);
-        cluster.add(createStatusTooltip("product-jwebmp", "jwebmp-website"));
-
-        // Entity Assist
-        WaButton<?> entityBtn = new WaButton<>();
-        entityBtn.addStyle("position", "relative");
-        entityBtn.setAppearance(Appearance.Plain);
-        entityBtn.setVariant(Variant.Brand);
-        entityBtn.setAsLink("https://entityassist.com", "entityassist", null);
-        entityBtn.addClass("product");
-        entityBtn.addClass("product-entity-assist");
-        entityBtn.setID("product-entity-assist");
-        entityBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        var entityLogo = new WaIcon<>();
-        entityLogo.addClass("fak");
-        entityLogo.addClass("fa-entityassist-logo");
-        entityLogo.addClass("logo-icon");
-        entityLogo.addClass("logo-entity-assist");
-        entityLogo.addAttribute("label", "Entity Assist");
-        entityBtn.add(entityLogo);
-        entityBtn.setRenderTextBeforeChildren(false);
-        entityBtn.add(createStatusBadge("entity-assist-website"));
-        cluster.add(entityBtn);
-        cluster.add(createStatusTooltip("product-entity-assist", "entity-assist-website"));
-
-        // Activity Master
-        WaButton<?> activityBtn = new WaButton<>();
-        activityBtn.addStyle("position", "relative");
-        activityBtn.setAppearance(Appearance.Plain);
-        activityBtn.setVariant(Variant.Brand);
-        activityBtn.setAsLink("https://activity-master.com/", "activitymaster", null);
-        activityBtn.addClass("product");
-        activityBtn.addClass("product-activity-master");
-        activityBtn.setID("product-activity-master");
-        activityBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        var activityLogo = new WaIcon<>();
-        activityLogo.addClass("fak");
-        activityLogo.addClass("fa-activitymaster-logo");
-        activityLogo.addClass("logo-icon");
-        activityLogo.addClass("logo-activity-master");
-        activityLogo.addAttribute("label", "Activity Master");
-        activityBtn.add(activityLogo);
-        activityBtn.setRenderTextBeforeChildren(false);
-        activityBtn.add(createStatusBadge("activity-master-website"));
-        cluster.add(activityBtn);
-        cluster.add(createStatusTooltip("product-activity-master", "activity-master-website"));
+        addProjectLink(cluster, "guicedee", "Guiced", "guicedee-logo.svg",
+                null, "guicedee-website");
+        addProjectLink(cluster, "jwebmp", "JWebMP", "jwebmp-logo-green-full.svg",
+                "https://jwebmp.com/", "jwebmp-website");
+        addProjectLink(cluster, "entity-assist", "Entity Assist", "entityassist-logo.svg",
+                "https://entityassist.com/", "entity-assist-website");
+        addProjectLink(cluster, "activity-master", "Activity Master", "activitymaster-logo.svg",
+                "https://activity-master.com/", "activity-master-website");
 
         // ── Release badge ──
         var versionButton = new WaButton<>("2.7.0-SNAPSHOT", Variant.Brand);
@@ -621,6 +542,46 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         return item;
     }
 
+    private static Link<?> projectLink(String project, String name, String logo, String url) {
+        Link<?> link = new Link<>();
+        link.setTag("a");
+        link.setID("product-" + project);
+        link.addClass("product");
+        link.addClass("product-" + project);
+        if (url == null) {
+            link.addClass("product-active");
+            link.addAttribute("routerLink", "/home");
+            link.addAttribute("aria-current", "true");
+        } else {
+            link.addAttribute("href", url);
+        }
+        WaImage<?> icon = new WaImage<>("/" + logo + "?v=project-links", "");
+        icon.addClass("product-logo");
+        link.add(icon);
+        Span<?, ?, ?> label = new Span<>();
+        label.addClass("product-label");
+        label.setText(name);
+        link.add(label);
+        return link;
+    }
+
+    private static void addProjectLink(DivSimple<?> cluster, String project, String name,
+                                       String logo, String url, String service) {
+        Link<?> link = projectLink(project, name, logo, url);
+        link.add(createStatusBadge(service));
+        String statusDescriptionId = "product-status-" + project;
+        String health = "statusService.getHealthTooltip('" + service + "')";
+        link.addAttribute("aria-describedby", statusDescriptionId);
+        link.addAttribute("[attr.title]", health);
+        cluster.add(link);
+
+        Span<?, ?, ?> statusDescription = new Span<>();
+        statusDescription.setID(statusDescriptionId);
+        statusDescription.addAttribute("hidden", "");
+        statusDescription.addAttribute("[textContent]", health);
+        cluster.add(statusDescription);
+    }
+
     /**
      * Creates a small status badge dot that reflects the health status of a service.
      * Uses Angular attribute binding to dynamically set the variant based on status.
@@ -630,18 +591,18 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         badge.setPill(true);
         badge.addAttribute("[attr.variant]", "statusService.getStatusVariant('" + serviceName + "')");
         badge.addStyle("position", "absolute");
-        badge.addStyle("top", "10px");
-        badge.addStyle("right", "10px");
-        badge.addStyle("transform", "translate(50%, -50%)");
+        badge.addStyle("top", "3px");
+        badge.addStyle("right", "3px");
         badge.addStyle("z-index", "10");
-        badge.addStyle("width", "12px");
-        badge.addStyle("height", "12px");
+        badge.addStyle("width", "9px");
+        badge.addStyle("height", "9px");
         badge.addStyle("padding", "0");
         badge.addStyle("display", "flex");
         badge.addStyle("align-items", "center");
         badge.addStyle("justify-content", "center");
         badge.addStyle("font-size", "10px");
         badge.setID("status-badge-" + serviceName);
+        badge.addAttribute("aria-hidden", "true");
         badge.addStyle("cursor", "help");
 
         WaIcon<?> tick = new WaIcon<>("check");
@@ -668,20 +629,6 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         badge.add(quest);
 
         return badge;
-    }
-
-    /**
-     * Creates a tooltip for a product button that shows the health status from the StatusService.
-     * The tooltip targets the button's ID rather than the small badge, ensuring reliable display.
-     */
-    private static WaTooltip<?> createStatusTooltip(String buttonId, String serviceName) {
-        WaTooltip<?> tooltip = new WaTooltip<>();
-        tooltip.setForId(buttonId);
-        tooltip.addAttribute("placement", "bottom");
-        tooltip.addAttribute("distance", "8");
-        tooltip.addAttribute("hoist", "");
-        tooltip.setText("{{statusService.getHealthTooltip('" + serviceName + "')}}");
-        return tooltip;
     }
 
     @Override

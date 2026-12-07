@@ -1,16 +1,8 @@
 @layer wa-utils {
-    /*  products nav */
-    .nav-products .product {
-        border-radius: var(--wa-border-radius-s) var(--wa-border-radius-s) 0 0;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-    }
-
     /* full sized */
     .wrapper-nav-products {
         background-color: var(--nav-products-bg, var(--wa-color-surface-lowered));
-        padding-block-start: var(--wa-space-xs);
+        padding-block: var(--wa-space-xs);
         padding-inline: var(--wa-space-xs);
         inline-size: 100%;
         transition: background-color var(--wa-transition-slow) var(--wa-transition-easing);
@@ -31,46 +23,87 @@
         }
     }
 
-    .nav-products-full {
-        .product {
-            /*padding-block: var(--wa-space-m);*/
-            padding-inline: var(--wa-space-3xs);
-        }
+    .nav-products-full .product {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: 2.75rem;
+        min-block-size: 2.75rem;
+        padding-inline: 0.625rem;
+        border: 1px solid color-mix(in srgb, var(--project-color) 45%, var(--wa-color-surface-border, #80808066));
+        border-radius: 999px;
+        background: var(--wa-color-surface-default, transparent);
+        color: var(--wa-color-text-normal, inherit);
+        font-size: var(--wa-font-size-s, 0.875rem);
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+    }
 
-        /* Tighten wa-button internal spacing for product icon buttons */
-        wa-button.product::part(base) {
-            padding-inline: var(--wa-space-2xs);
-            gap: var(--wa-space-3xs);
-            align-items: center;
-        }
+    .nav-products-full .product:is(:hover, :focus-visible, .product-active) {
+        border-color: var(--project-color);
+        background: color-mix(in srgb, var(--project-color) 18%, var(--wa-color-surface-default, transparent));
+    }
 
-        wa-button.product::part(label) {
-            display: flex;
-            align-items: center;
-            gap: var(--wa-space-3xs);
-        }
+    .nav-products-full .product:focus-visible {
+        outline: 2px solid var(--wa-focus-ring-color, currentColor);
+        outline-offset: 2px;
+    }
 
-        /* Vertically center icons inside product buttons */
-        wa-button.product wa-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-            vertical-align: middle;
-        }
+    .nav-products-full .product-logo {
+        width: 1.375rem;
+        height: 1.375rem;
+        flex: none;
+        object-fit: contain;
+    }
 
-        .logo-icon {
-            font-size: 1.75rem; /* ~ 28px for product icons in the nav bar */
-        }
+    .nav-products-full .product-label {
+        max-inline-size: 0;
+        margin-inline-start: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-inline-size 220ms ease, margin-inline-start 220ms ease, opacity 160ms ease;
+    }
 
-        wa-button.product wa-icon.logo-icon {
-            font-size: 1.75rem;
-        }
+    .nav-products-full .product:is(.product-active, :focus-visible) .product-label {
+        max-inline-size: 8rem;
+        margin-inline-start: 0.375rem;
+        opacity: 1;
+    }
 
-        .product-active .logo-icon,
-        wa-button.product-active wa-icon.logo-icon {
-            font-size: 2rem; /* slightly larger for the current-product logo */
+    @media (hover: hover) {
+        .nav-products-full .product:hover .product-label {
+            max-inline-size: 8rem;
+            margin-inline-start: 0.375rem;
+            opacity: 1;
         }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .nav-products-full .product-label {
+            transition: none;
+        }
+    }
+
+    .nav-products-full .product-guicedee {
+        --project-color: #e066a3;
+    }
+
+    .nav-products-full .product-jwebmp {
+        --project-color: #10b981;
+    }
+
+    .nav-products-full .product-entity-assist {
+        --project-color: #418fde;
+    }
+
+    .nav-products-full .product-activity-master {
+        --project-color: #8b5cf6;
+    }
+
+    .nav-products-full wa-tooltip:not(:defined) {
+        display: none;
     }
 
     .nav-products-secondary .pseudo-product wa-icon {
@@ -145,15 +178,6 @@ wa-page[view='desktop'] > [slot='header'] .header-toggle-nav {
     display: none;
 }
 
-/* Mobile: hide the "JWebMP" text in the top-left product link, keep the icon */
-wa-page[view='mobile'] .product-jwebmp.product-active {
-    font-size: 0;        /* collapse the bare text node */
-}
-wa-page[view='mobile'] .product-jwebmp.product-active > .logo-jwebmp-svg {
-    font-size: 1rem;     /* reset so the mask-image span keeps its dimensions */
-}
-
-/* Keep the version button available in the compact header. */
 wa-page[view='mobile'] .product-star,
 wa-page[view='mobile'] .product-docs {
     display: none;
