@@ -108,6 +108,15 @@ Keep the restart sequence serialized. During teardown, cleanup hooks can still r
 
 Reapply per-cycle settings and scan registrations before each explicit start. Treat the process environment, JVM options and the supported discovery mode of the packaged application as process-level inputs. When readiness fails, destroy the failed generation before retrying. `GuiceApplication.run(...)` owns process exit on startup failure, so use the context API for controlled retries.
 
+Guarantees and limits for in-process restarts, as tested in the owning modules:
+
+- One generation is active per JVM. `destroy()` has no timeout: a cleanup hook that never returns blocks every concurrent `destroy()` caller and the JVM shutdown hook. `destroy()` takes no generation token, so a stale holder that calls it tears down the current generation.
+- Setup is not queued behind teardown. While a started generation is being destroyed, `inject()` and `IGuiceContext.get` return the outgoing injector, so wait for `destroy()` to return before starting again. Do not call `destroy()` or `inject()` from inside a startup hook or module.
+- Modules registered through `IGuiceContext.registerModule` and scan modules belong to the caller and survive `destroy()`. Re-register anything that must change between cycles.
+- Lifecycle reset is not a data reset. Destroy closes pools, session factories, consumers, listeners, timers and executors that GuicedEE created and leaves application data, caller-supplied pools, Vert.x instances, connections and clients untouched. No module truncates or drops data on destroy; schema creation or cleanup settings such as `hbm2ddl` stay an application decision.
+- Hooks that reset static state discard values an application set once before startup (for example the exception status mappings and the web service base URL), so set them again for each cycle. A `.env` file is read once per JVM.
+- Optional modules that were not verified against a vendor fixture or a live endpoint are listed in the ownership inventory as gaps and are not claimed as supported.
+
 The packaged acceptance fixture runs this sequence with an owned Vert.x consumer and verifies A and B in one process, including cleanup after a startup failure. The tested discovery modes are JVM scan, JVM SPI and Linux Native Image SPI. Browser-only targets have a separate runtime lifecycle. [Packaged reset acceptance](https://github.com/GuicedEE/DevelopmentSuite/issues/63)
 
 The CDI module bridges supported Jakarta CDI annotations and scopes into Guice. It is an optional compatibility integration. The runtime is not a Servlet container, and applications do not need a CDI XML deployment model. See the CDI module for producers, qualifiers, events, scopes, and BeanManager support and limitations.
