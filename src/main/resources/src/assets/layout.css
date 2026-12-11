@@ -1,3 +1,22 @@
+@layer wa-theme-overrides {
+    /* GuicedEE's custom brand values from its previous Web Awesome kit. */
+    :root {
+        --wa-color-brand-05: #320017;
+        --wa-color-brand-10: #460023;
+        --wa-color-brand-20: #6a003c;
+        --wa-color-brand-30: #821d50;
+        --wa-color-brand-40: #973362;
+        --wa-color-brand-50: #b9517f;
+        --wa-color-brand-60: #dc719e;
+        --wa-color-brand-70: #f88ab7;
+        --wa-color-brand-80: #ffaad0;
+        --wa-color-brand-90: #ffd4e9;
+        --wa-color-brand-95: #ffe8f5;
+        --wa-color-brand: var(--wa-color-brand-50);
+        --wa-color-brand-on: var(--wa-color-brand-10);
+    }
+}
+
 @layer wa-utils {
     :root {
         /* max-width for fixed width app-based pages

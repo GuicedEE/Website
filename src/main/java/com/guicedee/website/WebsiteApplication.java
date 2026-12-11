@@ -18,10 +18,14 @@ public class WebsiteApplication extends NGApplication<WebsiteApplication> {
                 .setTag("link")
                 .addAttribute("rel", "stylesheet")
                 .addAttribute("href", "/webawesome/styles/webawesome.css"));
+        getHead().add(new Link<>()
+                .setTag("link")
+                .addAttribute("rel", "stylesheet")
+                .addAttribute("href", "/webawesome/styles/color/palettes/rudimentary.css"));
         getHead().add(new Script<>("/webawesome-icons.js", "module"));
         getOptions().setTitle("Guiced — E2E Modular Java, Reactive by Nature");
         addAttribute("lang", "en");
-        addAttribute("class", "wa-dark");
+        addAttribute("class", "wa-dark wa-palette-rudimentary wa-brand-pink");
         getBody().addClass("wa-dark");
         getHead().add(new Meta().addAttribute("name", "color-scheme").addAttribute("content", "dark"));
         String description =
