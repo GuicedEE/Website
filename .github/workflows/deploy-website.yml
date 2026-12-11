@@ -80,14 +80,15 @@ jobs:
           test -s "$assets/webawesome/styles/webawesome.css"
 
       # The published snapshot predates the plugin's JPMS module layer.
-      - name: Check out the JPMS-aware Angular Maven plugin
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: GuicedEE/DevelopmentSuite
-          ref: 51b2b0e55c248812a36c9d18d93b6e34a59ef17e
-          path: .website-build-inputs
-          sparse-checkout: JWebMP/plugins/angular-maven-plugin
-          persist-credentials: false
+      - name: Fetch the JPMS-aware Angular Maven plugin
+        run: |
+          plugin_commit=51b2b0e55c248812a36c9d18d93b6e34a59ef17e
+          source_dir="$RUNNER_TEMP/website-angular-plugin"
+          git init --quiet "$source_dir"
+          git -C "$source_dir" fetch --quiet --depth=1 \
+            https://github.com/GuicedEE/DevelopmentSuite.git "$plugin_commit"
+          git -C "$source_dir" archive "$plugin_commit" JWebMP/plugins/angular-maven-plugin |
+            tar -x -C "$source_dir"
 
       - name: Generate Angular project
         env:
@@ -97,7 +98,7 @@ jobs:
           : "${MAVEN_PACKAGES_USERNAME:?Set the MAVEN_PACKAGES_USERNAME repository variable}"
           : "${MAVEN_PACKAGES_TOKEN:?Set the MAVEN_PACKAGES_TOKEN production environment secret}"
           mvn -B -ntp --settings .github/maven-settings.xml \
-            -f .website-build-inputs/JWebMP/plugins/angular-maven-plugin/pom.xml \
+            -f "$RUNNER_TEMP/website-angular-plugin/JWebMP/plugins/angular-maven-plugin/pom.xml" \
             -DskipTests install
           mvn -B -ntp -nsu --settings .github/maven-settings.xml \
             -Dwebsite.angular.build=false -Djwebmp.angular.docker=false install
