@@ -35,7 +35,7 @@ public class MarkdownClipboardButton extends DivSimple<MarkdownClipboardButton>
         btn.addClass("markdown-copy-btn");
 
         var icon = new WaIcon<>();
-        icon.addAttribute("[name]", "copied ? 'check-lg' : 'clipboard'");
+        icon.addAttribute("[name]", "copied ? 'check' : 'clipboard'");
         btn.add(icon);
 
         add(btn);

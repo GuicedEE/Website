@@ -64,6 +64,21 @@ jobs:
           tar -xzf "$archive"
           echo "$RUNNER_TEMP/apache-maven-4.0.0-rc-7/bin" >> "$GITHUB_PATH"
 
+      - name: Restore Web Awesome assets from the pinned website image
+        env:
+          ASSET_IMAGE: ${{ vars.WEBAWESOME_ASSET_IMAGE }}
+        run: |
+          [[ "$ASSET_IMAGE" =~ ^docker\.io/gedmarc/guicedee-website@sha256:[a-f0-9]{64}$ ]]
+          docker pull "$ASSET_IMAGE"
+          container=$(docker create "$ASSET_IMAGE")
+          trap 'docker rm "$container" >/dev/null' EXIT
+          assets=src/main/resources/src/assets
+          for entry in webawesome webawesome-icons; do
+            docker cp "$container:/usr/share/nginx/html/$entry" "$assets/$entry"
+          done
+          test -s "$assets/webawesome/webawesome.loader.js"
+          test -s "$assets/webawesome/styles/webawesome.css"
+
       - name: Generate Angular project
         env:
           MAVEN_PACKAGES_USERNAME: ${{ vars.MAVEN_PACKAGES_USERNAME }}
@@ -99,8 +114,11 @@ jobs:
           trap 'docker stop "$container" >/dev/null' EXIT
           address=$(docker port "$container" 80/tcp)
           for route in / /releases; do
-            curl -fsS --retry 5 --retry-connrefused --max-time 10 "http://$address$route" |
-              grep -F "src=\"$bundle\"" >/dev/null
+            page=$(curl -fsS --retry 5 --retry-connrefused --max-time 10 "http://$address$route")
+            grep -F "src=\"$bundle\"" <<<"$page" >/dev/null
+            grep -F 'src="/webawesome/webawesome.loader.js' <<<"$page" >/dev/null
+            grep -F 'href="/webawesome/styles/webawesome.css"' <<<"$page" >/dev/null
+            if grep -F 'kit.webawesome.com' <<<"$page"; then exit 1; fi
           done
           served_sha256=$(curl -fsS --max-time 15 "http://$address/$bundle" | sha256sum | cut -d ' ' -f 1)
           test "$served_sha256" = "$bundle_sha256"
@@ -176,7 +194,14 @@ jobs:
           curl -fsS --retry 6 --retry-all-errors --max-time 20 "$SITE_URL/releases" -o "$RUNNER_TEMP/releases.html"
           for page in home releases; do
             grep -F "src=\"$BUNDLE\"" "$RUNNER_TEMP/$page.html" >/dev/null
+            grep -F 'src="/webawesome/webawesome.loader.js' "$RUNNER_TEMP/$page.html" >/dev/null
+            grep -F 'href="/webawesome/styles/webawesome.css"' "$RUNNER_TEMP/$page.html" >/dev/null
+            if grep -F 'kit.webawesome.com' "$RUNNER_TEMP/$page.html"; then exit 1; fi
           done
+          curl -fsS --retry 6 --retry-all-errors --max-time 20 "$SITE_URL/webawesome/webawesome.loader.js" |
+            grep -F './chunks/' >/dev/null
+          curl -fsS --retry 6 --retry-all-errors --max-time 20 "$SITE_URL/webawesome/styles/webawesome.css" |
+            grep -F '@import' >/dev/null
           served_sha256=$(curl -fsS --max-time 30 "$SITE_URL/$BUNDLE" | sha256sum | cut -d ' ' -f 1)
           test "$served_sha256" = "$BUNDLE_SHA256"
           for alias in guiced.net www.guiced.net; do

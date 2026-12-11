@@ -378,3 +378,14 @@ claim a Kotlin native-image executable or live cloud-service calls. Nothing is d
 Run `tools/verify-kotlin-builder.cjs` with `PLAYWRIGHT_MODULE` pointing to your Playwright installation,
 then Maven 4 `verify` / Gradle 9.4.1 `build` in `target/kotlin-generated` using JDK 25.
 Before the snapshots are published, install the `2.7.0-SNAPSHOT` artifacts locally; Gradle validation uses a local-repository init script.
+
+## Web Awesome build assets
+
+Before generating Angular, place the licensed Web Awesome Pro 3.15.0 `dist-cdn` browser files in
+`src/main/resources/src/assets/webawesome/`. The directory must contain `webawesome.loader.js`
+and `styles/webawesome.css`. Angular copies the bundle to `/webawesome/` in the published site.
+
+Supply the site’s licensed SVGs under `src/main/resources/src/assets/webawesome-icons/`.
+
+The production workflow restores these assets from the site image pinned in the
+`WEBAWESOME_ASSET_IMAGE` production environment variable.

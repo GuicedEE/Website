@@ -47,5 +47,8 @@ javadoc.zip
 node_modules/
 .angular/
 .nx/
-src/main/resources/src/assets/webawesome
 rules/
+
+# Licensed browser assets supplied at build time
+/src/main/resources/src/assets/webawesome/
+/src/main/resources/src/assets/webawesome-icons/

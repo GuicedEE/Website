@@ -10,7 +10,6 @@ import com.jwebmp.core.base.references.CSSReference;
 import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
 import com.jwebmp.plugins.fontawesome5pro.FontAwesome5ProPageConfigurator;
-import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
 
 @NgStyleSheet(value = "public/base.css", name = "GuicedEEBase", sortOrder = 200)
 @NgStyleSheet(value = "public/layout.css", name = "GuicedEELayout", sortOrder = 201)
@@ -38,10 +37,7 @@ public class WebsitePageConfigurator
         page.addCssReference(new CSSReference("GuicedEEComponents", 1.0, "/components.css"));
         page.addCssReference(new CSSReference("GuicedEEFeatures", 1.0, "/features.css"));
         page.addCssReference(new CSSReference("GuicedEECode", 1.0, "/code.css"));
-        WebAwesomePageConfigurator.setWaKitCode("6ea54e8336d3409b");
         Page<?> p = (Page<?>) page;
-        // The hosted kit loads WebAwesome; this site does not ship a local loader.
-        p.getJavascriptReferences().removeIf(reference -> "webawesome.loader.js".equals(reference.getLocalReference()));
         FontAwesome5ProPageConfigurator.setKitCode("3f59d88b7f");
         p.getOptions().setFavIcon("/guicedee-logo.svg");
         p.getOptions().setIcon("/guicedee-logo.svg", "any");

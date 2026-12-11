@@ -12,6 +12,13 @@ import com.jwebmp.core.base.html.Script;
 @NgApp(value = "guicedee-website", bootComponent = WebsiteBoot.class)
 public class WebsiteApplication extends NGApplication<WebsiteApplication> {
     public WebsiteApplication() {
+        WebAwesomePageConfigurator.setBasePath("/webawesome/");
+        addAttribute("data-webawesome", "/webawesome/");
+        getHead().add(new Link<>()
+                .setTag("link")
+                .addAttribute("rel", "stylesheet")
+                .addAttribute("href", "/webawesome/styles/webawesome.css"));
+        getHead().add(new Script<>("/webawesome-icons.js", "module"));
         getOptions().setTitle("Guiced — E2E Modular Java, Reactive by Nature");
         addAttribute("lang", "en");
         addAttribute("class", "wa-dark");
@@ -44,7 +51,6 @@ public class WebsiteApplication extends NGApplication<WebsiteApplication> {
         getHead().add(new Script<>().addAttribute("type", "application/ld+json").setText("""
                 {"@context":"https://schema.org","@type":"WebSite","name":"Guiced","url":"https://guicedee.com/","inLanguage":"en","description":"Modular Java and Kotlin services with Guice and Vert.x"}
                 """));
-        WebAwesomePageConfigurator.setWaKitCode("6ea54e8336d3409b");
         IGuiceContext.get(EnvironmentModule.class).getEnvironmentOptions().setProduction(true);
     }
 }
