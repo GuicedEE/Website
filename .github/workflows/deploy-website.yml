@@ -85,7 +85,7 @@ jobs:
       # The published snapshot predates the plugin's JPMS module layer.
       - name: Fetch the JPMS-aware Angular Maven plugin
         run: |
-          plugin_commit=51b2b0e55c248812a36c9d18d93b6e34a59ef17e
+          plugin_commit=59def4a294644d287dea7365dd20db45bb102ea4
           source_dir="$RUNNER_TEMP/website-angular-plugin"
           git init --quiet "$source_dir"
           git -C "$source_dir" fetch --quiet --depth=1 \
@@ -227,5 +227,5 @@ jobs:
             alias_sha256=$(curl -fsS --max-time 30 "https://$alias/$BUNDLE" | sha256sum | cut -d ' ' -f 1)
             test "$alias_sha256" = "$BUNDLE_SHA256"
           done
-          redirect=$(curl -sS -o /dev/null --max-time 20 -w '%{redirect_url}' https://guiced.net/snapshots/guiced/net/bom/maven-metadata.xml)
-          test "$redirect" = "https://maven.guiced.net/snapshots/guiced/net/bom/maven-metadata.xml"
+          redirect=$(curl -sS -o /dev/null --max-time 20 -w '%{redirect_url}' https://guiced.net/snapshots/com/guicedee/bom/maven-metadata.xml)
+          test "$redirect" = "https://maven.guiced.net/snapshots/com/guicedee/bom/maven-metadata.xml"

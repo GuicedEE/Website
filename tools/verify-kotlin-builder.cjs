@@ -18,11 +18,11 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto(`http://127.0.0.1:${server.address().port}/builder`);
     await page.waitForFunction(() => customElements.get('wa-select') && customElements.get('wa-switch'));
     const versionButton = page.locator('wa-button#version-badge');
-    assert.equal((await versionButton.textContent()).trim(), '2.7.0-SNAPSHOT');
+    assert.equal((await versionButton.textContent()).trim(), '2.7.0');
     await versionButton.click();
-    const snapshotLink = page.locator('wa-popover[for="version-badge"] wa-button').filter({hasText:'Browse 2.7.0-SNAPSHOT'});
-    await snapshotLink.waitFor({state:'visible'});
-    assert.equal(await snapshotLink.getAttribute('href'), 'https://maven.guiced.net/snapshots/guiced/net/bom/2.7.0-SNAPSHOT/');
+    const releaseLink = page.locator('wa-popover[for="version-badge"] wa-button').filter({hasText:'Browse 2.7.0'});
+    await releaseLink.waitFor({state:'visible'});
+    assert.equal(await releaseLink.getAttribute('href'), 'https://repo.maven.apache.org/maven2/com/guicedee/bom/2.7.0/');
     await page.keyboard.press('Escape');
     await page.locator('wa-select[label="Language"]').click();
     await page.getByRole('option', {name:'Kotlin',exact:true}).click();
@@ -54,25 +54,22 @@ server.listen(0, '127.0.0.1', async () => {
       const build = await zip.file('my-service/' + (gradle ? 'build.gradle.kts' : 'pom.xml')).async('string');
       assert(build.includes('2.4.21'));
       assert(!build.includes('https://maven.pkg.github.com/guicedee/packages'));
-      assert(build.includes('https://maven.guiced.net/releases/'));
-      assert(build.includes('https://maven.guiced.net/snapshots/'));
+      assert(!build.includes('maven.guiced.net'));
+      assert(build.includes(gradle ? 'mavenCentral()' : 'https://repo.maven.apache.org/maven2/'));
       if (gradle) {
-        assert(build.includes('platform("guiced.net:bom:2.7.0-SNAPSHOT")'));
-        assert(build.includes('implementation("guiced.net:inject")'));
+        assert(build.includes('platform("com.guicedee:bom:2.7.0")'));
+        assert(build.includes('implementation("com.guicedee:inject")'));
         assert(!build.includes('environmentVariable("GITHUB_TOKEN")'));
-        assert(build.includes('releasesOnly()') && build.includes('snapshotsOnly()'));
       } else {
-        assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>bom<\/artifactId>/);
-        assert(build.includes('<guiced.version>2.7.0-SNAPSHOT</guiced.version>'));
+        assert.match(build, /<groupId>com\.guicedee<\/groupId>\s*<artifactId>bom<\/artifactId>/);
+        assert(build.includes('<guiced.version>2.7.0</guiced.version>'));
         assert.match(build, /<artifactId>bom<\/artifactId>\s*<version>\$\{guiced\.version\}<\/version>/);
-        assert.match(build, /<groupId>guiced\.net<\/groupId>\s*<artifactId>inject<\/artifactId>/);
-        assert.match(build, /guiced\.net\/releases\/<\/url>\s*<snapshots><enabled>false<\/enabled><\/snapshots>/);
-        assert.match(build, /guiced\.net\/snapshots\/<\/url>\s*<releases><enabled>false<\/enabled><\/releases>\s*<snapshots><enabled>true<\/enabled><\/snapshots>/);
+        assert.match(build, /<groupId>com\.guicedee<\/groupId>\s*<artifactId>inject<\/artifactId>/);
       }
       if (nativeSdk) {
         assert(zip.file('my-service/NativeBuild.java'));
         assert(build.includes('firebase-admin') && build.includes('commercetools'));
-        assert(build.includes(gradle ? 'guiced.net.services:firebase-admin' : '<groupId>guiced.net.services</groupId>'));
+        assert(build.includes(gradle ? 'com.guicedee.services:firebase-admin' : '<groupId>com.guicedee.services</groupId>'));
         assert((await zip.file('my-service/src/main/kotlin/com/example/myservice/Boot.kt').async('string')).includes('GUICEDEE_DISCOVERY_MODE'));
       }
       const out = path.resolve(__dirname, '../target/kotlin-generated', (gradle ? 'gradle' : 'maven') + (nativeSdk ? '-native-sdk' : ''));

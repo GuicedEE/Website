@@ -352,7 +352,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         copy.addClass("benchmark-copy");
         copy.add(captionText("07 / WEBASSEMBLY").addClass("hero-eyebrow"));
         var status = new WaCluster<>();
-        status.add(buildTag("2.7.0-SNAPSHOT", Variant.Neutral));
+        status.add(buildTag("2.7.0", Variant.Neutral));
         copy.add(status);
         copy.add(headingText("h2", "xl", "Run Guice in WebAssembly"));
         copy.add(bodyText(
@@ -382,7 +382,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                 "m",
                 "m"));
         panel.add(progress);
-        slide.add(showcaseScroller(panel, "WebAssembly support in Guiced 2.7.0-SNAPSHOT"));
+        slide.add(showcaseScroller(panel, "WebAssembly support in Guiced 2.7.0"));
         return slide;
     }
 
@@ -1761,9 +1761,9 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         <dependencyManagement>
                             <dependencies>
                                 <dependency>
-                                    <groupId>guiced.net</groupId>
+                                    <groupId>com.guicedee</groupId>
                                     <artifactId>bom</artifactId>
-                                    <version>2.7.0-SNAPSHOT</version>
+                                    <version>2.7.0</version>
                                     <type>pom</type>
                                     <scope>import</scope>
                                 </dependency>
@@ -1773,11 +1773,11 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                         <!-- Then just add what you need — no versions required -->
                         <dependencies>
                             <dependency>
-                                <groupId>guiced.net</groupId>
+                                <groupId>com.guicedee</groupId>
                                 <artifactId>rest</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>guiced.net</groupId>
+                                <groupId>com.guicedee</groupId>
                                 <artifactId>persistence</artifactId>
                             </dependency>
                         </dependencies>""".replace("@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.stripTrailing()),
@@ -1786,11 +1786,11 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
                         // Import the BOM — all versions aligned
                         dependencies {
-                            implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
+                            implementation(platform("com.guicedee:bom:2.7.0"))
 
                             // Then just add what you need — no versions required
-                            implementation("guiced.net:rest")
-                            implementation("guiced.net:persistence")
+                            implementation("com.guicedee:rest")
+                            implementation("com.guicedee:persistence")
                         }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()),
                 "kotlin"));
 

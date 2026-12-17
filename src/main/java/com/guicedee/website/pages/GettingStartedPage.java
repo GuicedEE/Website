@@ -331,7 +331,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         content.setGap(PageSize.Medium);
 
         var desc = bodyText(
-                "Start with the Guiced BOM and REST module. The build file includes the public Guiced repositories.",
+                "Start with the Guiced BOM and REST module. Both are available from Maven Central.",
                 "m");
         desc.setWaColorText("quiet");
         content.add(desc);
@@ -352,7 +352,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
                             <properties>
                                 <maven.compiler.release>25</maven.compiler.release>
-                                <guiced.version>2.7.0-SNAPSHOT</guiced.version>
+                                <guiced.version>2.7.0</guiced.version>
                             </properties>
 
                         @MAVEN_REPOSITORIES@
@@ -360,7 +360,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                             <dependencyManagement>
                                 <dependencies>
                                     <dependency>
-                                        <groupId>guiced.net</groupId>
+                                        <groupId>com.guicedee</groupId>
                                         <artifactId>bom</artifactId>
                                         <version>${guiced.version}</version>
                                         <type>pom</type>
@@ -371,7 +371,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
                             <dependencies>
                                 <dependency>
-                                    <groupId>guiced.net</groupId>
+                                    <groupId>com.guicedee</groupId>
                                     <artifactId>rest</artifactId>
                                 </dependency>
                             </dependencies>
@@ -396,8 +396,8 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         }
 
                         dependencies {
-                            implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
-                            implementation("guiced.net:rest")
+                            implementation(platform("com.guicedee:bom:2.7.0"))
+                            implementation("com.guicedee:rest")
                         }
 
                         tasks.jar {

@@ -180,9 +180,9 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                         <dependencyManagement>
                             <dependencies>
                                 <dependency>
-                                    <groupId>guiced.net</groupId>
+                                    <groupId>com.guicedee</groupId>
                                     <artifactId>bom</artifactId>
-                                    <version>2.7.0-SNAPSHOT</version>
+                                    <version>2.7.0</version>
                                     <type>pom</type>
                                     <scope>import</scope>
                                 </dependency>
@@ -191,23 +191,23 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
 
                         <dependencies>
                             <dependency>
-                                <groupId>guiced.net</groupId>
+                                <groupId>com.guicedee</groupId>
                                 <artifactId>rest</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>guiced.net</groupId>
+                                <groupId>com.guicedee</groupId>
                                 <artifactId>health</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>guiced.net</groupId>
+                                <groupId>com.guicedee</groupId>
                                 <artifactId>config</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>guiced.net</groupId>
+                                <groupId>com.guicedee</groupId>
                                 <artifactId>rest-client</artifactId>
                             </dependency>
                             <dependency>
-                                <groupId>guiced.net</groupId>
+                                <groupId>com.guicedee</groupId>
                                 <artifactId>persistence</artifactId>
                             </dependency>
                         </dependencies>""".replace("@MAVEN_REPOSITORIES@", ProjectRepositories.MAVEN.stripTrailing()),
@@ -215,13 +215,13 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                         @GRADLE_REPOSITORIES@
 
                         dependencies {
-                            implementation(platform("guiced.net:bom:2.7.0-SNAPSHOT"))
+                            implementation(platform("com.guicedee:bom:2.7.0"))
 
-                            implementation("guiced.net:rest")
-                            implementation("guiced.net:health")
-                            implementation("guiced.net:config")
-                            implementation("guiced.net:rest-client")
-                            implementation("guiced.net:persistence")
+                            implementation("com.guicedee:rest")
+                            implementation("com.guicedee:health")
+                            implementation("com.guicedee:config")
+                            implementation("com.guicedee:rest-client")
+                            implementation("com.guicedee:persistence")
                         }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()),
                 "kotlin"));
 

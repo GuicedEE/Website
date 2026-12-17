@@ -10,47 +10,13 @@ The linked module documents contain source README instructions, dependencies, mo
 
 ## Artifact repositories
 
-Use `https://maven.guiced.net/releases/` for release versions and `https://maven.guiced.net/snapshots/` for versions ending in `-SNAPSHOT`. Both endpoints are public. Use the version listed in the component inventory for the development checkout and confirm package availability before targeting a remote build.
-
-Add these entries to the Maven project's `<repositories>`:
-
-```xml
-<repository>
-    <id>guicednet-releases</id>
-    <url>https://maven.guiced.net/releases/</url>
-    <snapshots><enabled>false</enabled></snapshots>
-</repository>
-<repository>
-    <id>guicednet-snapshots</id>
-    <url>https://maven.guiced.net/snapshots/</url>
-    <releases><enabled>false</enabled></releases>
-    <snapshots><enabled>true</enabled></snapshots>
-</repository>
-```
-
-In Gradle Kotlin DSL, keep Maven Central for upstream dependencies and add both public repositories for `guiced.net` groups:
-
-```kotlin
-repositories {
-    mavenCentral()
-    maven {
-        url = uri("https://maven.guiced.net/releases/")
-        mavenContent { releasesOnly() }
-        content { includeGroupByRegex("guiced[.]net([.].*)?") }
-    }
-    maven {
-        url = uri("https://maven.guiced.net/snapshots/")
-        mavenContent { snapshotsOnly() }
-        content { includeGroupByRegex("guiced[.]net([.].*)?") }
-    }
-}
-```
+Guiced 2.7.0 is [available on Maven Central](https://repo.maven.apache.org/maven2/com/guicedee/bom/2.7.0/). Maven uses Central by default. For Gradle, add `mavenCentral()` to the repositories block. Import `com.guicedee:bom:2.7.0` for managed dependency versions.
 
 ## Start an application
 
 Use JDK 25. The [App Builder](https://guicedee.com/builder) and [IntelliJ plugin](https://plugins.jetbrains.com/plugin/31112) generate Java or Kotlin applications with Maven or Gradle, module descriptors, selected integrations, and packaging configuration. Choose JVM, application jlink, or GraalVM Native Image according to the deployment target. The [end-to-end guide](https://guicedee.com/guides/end-to-end.md) and [integration examples](https://github.com/GuicedEE/Examples) show how to wire the modules into an application.
 
-Import `guiced.net:bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client` or `guiced.net:web-services`. An unpublished checkout can also be installed into a local Maven repository. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
+Import `com.guicedee:bom` in Maven dependency management or as a Gradle platform. Add the modules you directly use, such as `com.guicedee:inject`, `com.guicedee:telemetry`, `com.guicedee:mail-client` or `com.guicedee:web-services`. An unpublished checkout can also be installed into a local Maven repository. Keep the application on the module path. A `module-info.java` declares the required modules and opens application packages to the actual reflection consumers; opening to Guice does not transfer access to Hibernate or other modules.
 
 ```java
 import com.guicedee.guicedinjection.GuiceApplication;
@@ -116,17 +82,17 @@ Service Registry manages named services, resolution and health. Service Discover
 
 ## Kotlin
 
-`guiced.net:kotlin` provides coroutine integration over the normal Guiced lifecycle. `GuicedCoroutines.future { ... }` bridges suspending code to Vert.x `Future`; optional Kotlin/Mutiny adapters are separate artifacts. Java and Kotlin share the same Guice injector, REST annotations, JPMS model and integrations. A `suspend` function is not automatically a registered REST endpoint: use the documented adapter boundary. The Kotlin sources list public extension functions and coroutine helpers.
+`com.guicedee:kotlin` provides coroutine integration over the normal Guiced lifecycle. `GuicedCoroutines.future { ... }` bridges suspending code to Vert.x `Future`; optional Kotlin/Mutiny adapters are separate artifacts. Java and Kotlin share the same Guice injector, REST annotations, JPMS model and integrations. A `suspend` function is not automatically a registered REST endpoint: use the documented adapter boundary. The Kotlin sources list public extension functions and coroutine helpers.
 
 ## Firebase, Commercetools and modular library services
 
-`guiced.net.services:firebase-admin` exposes `firebase.admin`: Firebase Auth, Messaging and Firestore APIs in a grouped JPMS module. `guiced.net.services:commercetools` exposes `commercetools.sdk.java.api`: commerce API and GraphQL models, RMF and HTTP integration. Use upstream client APIs with externalized credentials and documented lifecycle cleanup.
+`com.guicedee.services:firebase-admin` exposes `firebase.admin`: Firebase Auth, Messaging and Firestore APIs in a grouped JPMS module. `com.guicedee.services:commercetools` exposes `commercetools.sdk.java.api`: commerce API and GraphQL models, RMF and HTTP integration. Use upstream client APIs with externalized credentials and documented lifecycle cleanup.
 
 The Commercetools path uses Jackson 3 core/databind; do not add Jackson 2 core/databind to fix resolution. Zstd JNI and Okio services provide corrected modular dependencies. Services also cover Guice extensions, Apache Commons/CXF/POI, database drivers, Hibernate, caching, JNI, Jakarta, security, messaging, MicroProfile, and Vert.x adapters. The library-service inventory lists every selected reactor artifact and its upstream dependencies.
 
 Preserve upstream module names where supplied. A wrapper's artifact name is not necessarily its JPMS name. Native resources, service providers and reflection metadata are part of runtime compatibility; compilation alone does not verify them.
 
-## WebAssembly in 2.7.0-SNAPSHOT
+## WebAssembly in 2.7.0
 
 The browser fixture loads a TeaVM Wasm GC module and its JavaScript runtime. Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 passed synchronous Guice scopes, typed Fetch, WebSocket reconnection, Bootstrap badge and collapse, and a Wasm-backed Angular button. Database, broker, SMTP, cluster and inbound-server operations run on the JVM.
 

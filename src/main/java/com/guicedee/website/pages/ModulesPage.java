@@ -196,8 +196,8 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
 
         var coords = new WaCluster<>();
         coords.setGap(PageSize.Small);
-        coords.add(coordinateBlock("guiced.net:inject"));
-        coords.add(coordinateBlock("guiced.net:client"));
+        coords.add(coordinateBlock("com.guicedee:inject"));
+        coords.add(coordinateBlock("com.guicedee:client"));
         footer.add(coords);
 
         var buttons = new com.jwebmp.webawesome.components.WaCluster<>();
@@ -239,7 +239,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Vert.x Core",
                 "@Verticle annotation, VerticleBuilder, EventBus codecs, deployment options. "
                         + "Threading models, HA, worker pool configuration.",
-                "guiced.net:vertx",
+                "com.guicedee:vertx",
                 "vertx",
                 "Vertx/Basic"));
 
@@ -247,7 +247,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Web Server",
                 "HTTP/HTTPS auto-start, Router, BodyHandler, 3 SPI hooks "
                         + "(VertxHttpServerOptionsConfigurator, VertxHttpServerConfigurator, VertxRouterConfigurator).",
-                "guiced.net:web",
+                "com.guicedee:web",
                 "web",
                 "Web/Basic"));
 
@@ -255,7 +255,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "HTTP Proxy",
                 "Vert.x 5 reverse proxy. ProxyModule abstract class, ProxyConnectionInfo config, "
                         + "interceptors via Guice, response caching, WebSocket forwarding, @Named multi-proxy.",
-                "guiced.net:vertx + io.vertx:vertx-http-proxy",
+                "com.guicedee:vertx + io.vertx:vertx-http-proxy",
                 "vertx",
                 "Vertx/HttpProxy"));
 
@@ -263,7 +263,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "REST Services",
                 "Jakarta REST (JAX-RS) adapter. @Path, @GET, @POST, all parameter annotations, "
                         + "reactive returns, @Cors, @RolesAllowed, ExceptionMapper, RestInterceptor SPI.",
-                "guiced.net:rest",
+                "com.guicedee:rest",
                 "rest",
                 "Rest/Basic"));
 
@@ -271,7 +271,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "REST Client",
                 "@Endpoint annotation, typed RestClient<S,R>, path parameters, "
                         + "Bearer/JWT/Basic/ApiKey auth, env-var secrets, RestClientConfigurator SPI.",
-                "guiced.net:rest-client",
+                "com.guicedee:rest-client",
                 "rest-client",
                 "RestClient/Basic"));
 
@@ -279,7 +279,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "WebSockets",
                 "RFC 6455 with call-scoped connections, action-based message routing, "
                         + "group join/leave/broadcast, per-message compression (RFC 7692).",
-                "guiced.net:websockets",
+                "com.guicedee:websockets",
                 "websockets",
                 "WebSockets/Basic"));
 
@@ -290,7 +290,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                         + "from services in the service registry with environment-filtered discovery. "
                         + "The shaded com.graphqljava module strips GraphQL-Java's embedded Guava and "
                         + "reuses the canonical com.google.common — no duplicate, no stale CVEs.",
-                "guiced.net:graphql",
+                "com.guicedee:graphql",
                 "graphql",
                 "GraphQL/Basic"));
 
@@ -311,7 +311,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Persistence",
                 "Hibernate Reactive 5.1 CR3 and ORM 8 CR2 with Mutiny. DatabaseModule, ConnectionBaseInfo, "
                         + "env-var driven config, multi-database support, reactive sessions.",
-                "guiced.net:persistence",
+                "com.guicedee:persistence",
                 "persistence",
                 "Persistence/Basic"));
 
@@ -319,28 +319,28 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "JSON Representation",
                 "IJsonRepresentation adds toJson() and fromJson() helpers to your objects. "
                         + "Shared Jackson 3 ObjectMapper bindings keep JSON serialization consistent across DTOs and messages.",
-                "guiced.net.representations:json-representation",
+                "com.guicedee.representations:json-representation",
                 "json-representation"));
 
         grid.add(moduleCard(
                 "Excel Representation",
                 "Read XLSX worksheets into typed objects with IExcelRepresentation.fromExcel() and ExcelReader. "
                         + "The first row supplies field names for mapping spreadsheet records.",
-                "guiced.net.representations:excel-representation",
+                "com.guicedee.representations:excel-representation",
                 "excel-representation"));
 
         grid.add(moduleCard(
                 "XML Representation",
                 "IXmlRepresentation provides toXml() and fromXml() helpers through Jakarta XML Binding (JAXB). "
                         + "Cached JAXB contexts support repeated object serialization and parsing.",
-                "guiced.net.representations:xml-representation",
+                "com.guicedee.representations:xml-representation",
                 "xml-representation"));
 
         grid.add(moduleCard(
                 "CSV — Apache Commons",
                 "Read and write delimited records with CSVFormat, CSVParser and CSVPrinter. "
                         + "CSV support comes from the modular Apache Commons CSV service library.",
-                "guiced.net.services:commons-csv",
+                "com.guicedee.services:commons-csv",
                 "commons-csv"));
 
         return buildSection(
@@ -360,7 +360,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Health",
                 "MicroProfile Health — @Liveness, @Readiness, @Startup. Auto-discovered checks, "
                         + "configurable paths, 2-second timeout, Kubernetes-ready.",
-                "guiced.net:health",
+                "com.guicedee:health",
                 "health",
                 "Health/Basic"));
 
@@ -368,7 +368,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Metrics",
                 "MicroProfile Metrics — @Counted, @Timed, @Gauge. "
                         + "Prometheus and Graphite reporting. Automatic endpoint registration.",
-                "guiced.net:metrics",
+                "com.guicedee:metrics",
                 "metrics",
                 "Metrics/Basic"));
 
@@ -376,7 +376,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Telemetry",
                 "@Trace, @SpanAttribute, @TelemetryOptions. OpenTelemetry with OTLP export "
                         + "to Tempo/Jaeger. Log4j2 appender for trace-correlated logs.",
-                "guiced.net:telemetry",
+                "com.guicedee:telemetry",
                 "telemetry",
                 "Telemetry/Basic"));
 
@@ -384,7 +384,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Fault Tolerance",
                 "MicroProfile Fault Tolerance — @Retry, @CircuitBreaker, @Timeout, "
                         + "@Bulkhead, @Fallback. Guice AOP interception.",
-                "guiced.net:fault-tolerance",
+                "com.guicedee:fault-tolerance",
                 "fault-tolerance",
                 "FaultTolerance/Basic"));
 
@@ -392,7 +392,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Config",
                 "MicroProfile Config with SmallRye — @ConfigProperty, "
                         + "env vars → system props → properties files. Type conversion.",
-                "guiced.net:config",
+                "com.guicedee:config",
                 "config",
                 "Config/Basic"));
 
@@ -413,7 +413,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "RabbitMQ",
                 "Annotation-driven message queues and exchanges. Auto-recovery, "
                         + "Vert.x RabbitMQ client, @RabbitConnectionOptions.",
-                "guiced.net:rabbitmq",
+                "com.guicedee:rabbitmq",
                 "rabbitmq",
                 "RabbitMQ/Basic"));
 
@@ -422,7 +422,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Annotation-driven Apache Kafka integration. @KafkaConnectionOptions, "
                         + "@KafkaTopicDefinition, consumers, publishers, admin client, "
                         + "worker threads, and call-scoped message handling via Vert.x Kafka Client.",
-                "guiced.net:kafka",
+                "com.guicedee:kafka",
                 "kafka",
                 "Kafka/Basic"));
 
@@ -431,7 +431,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Annotation-driven IBM MQ integration via JMS client. "
                         + "@IBMMQConnectionOptions, @IBMMQQueueDefinition, consumers, "
                         + "publishers, and environment variable overrides.",
-                "guiced.net:ibmmq",
+                "com.guicedee:ibmmq",
                 "ibmmq",
                 "IBMMQ/Basic"));
 
@@ -439,21 +439,21 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "OpenAPI",
                 "Auto-generated OpenAPI 3.x specification from @Path annotations. "
                         + "Served at /openapi. Runtime schema generation.",
-                "guiced.net:openapi",
+                "com.guicedee:openapi",
                 "openapi",
                 "OpenAPI/Basic"));
 
         grid.add(moduleCard(
                 "Swagger UI",
                 "Interactive API browser at /swagger/. Auto-configured from " + "the OpenAPI specification.",
-                "guiced.net:swagger-ui",
+                "com.guicedee:swagger-ui",
                 "swagger-ui",
                 "OpenAPI/Basic"));
 
         grid.add(moduleCard(
                 "Web Services",
                 "Apache CXF SOAP integration. WSDL-first or code-first " + "web services with Guice injection.",
-                "guiced.net:web-services",
+                "com.guicedee:web-services",
                 "webservices",
                 "WebServices/Basic"));
 
@@ -461,7 +461,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Cerial",
                 "Modular serial port communications in Java. @Named port injection, "
                         + "auto-reconnect, idle monitoring, and health reporting.",
-                "guiced.net:cerial",
+                "com.guicedee:cerial",
                 "cerial",
                 "Cerial/Basic"));
 
@@ -469,7 +469,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Mail Client",
                 "Annotation-driven SMTP mail client with @MailConnectionOptions, "
                         + "MailService, and session pooling.",
-                "guiced.net:mail-client",
+                "com.guicedee:mail-client",
                 "mail-client",
                 "MailClient/Basic"));
 
@@ -477,7 +477,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Hazelcast",
                 "Explicit Vert.x cluster activation, owned members/clients and JCache. "
                         + "Shared maps and cross-node events; dependency presence alone stays unclustered.",
-                "guiced.net:hazelcast",
+                "com.guicedee:hazelcast",
                 "hazelcast",
                 "Hazelcast/Basic"));
 
@@ -486,7 +486,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Named service registry with health-aware resolution. @RegisteredService annotations, "
                         + "auto-constructed URLs from cloud DNS, periodic health monitoring, OpenAPI spec merge, "
                         + "GraphQL schema stitching, and environment-filtered discovery.",
-                "guiced.net:service-registry",
+                "com.guicedee:service-registry",
                 "service-registry",
                 "ServiceRegistry/Basic"));
 
@@ -495,7 +495,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Vert.x Service Resolver integration. Client-side service discovery via "
                         + "Kubernetes endpoints or DNS SRV records, pluggable IServiceResolverProvider SPI, "
                         + "round-robin load balancing, and environment-driven configuration.",
-                "guiced.net:service-discovery",
+                "com.guicedee:service-discovery",
                 "service-discovery",
                 "ServiceDiscovery/Basic"));
 
@@ -504,7 +504,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "HashiCorp Consul integration for Guiced. Annotation-driven @ConsulOptions for connection "
                         + "configuration, automatic service registration with health checks, "
                         + "deregistration on shutdown, ACL token support, and KV config prefix.",
-                "guiced.net:consul",
+                "com.guicedee:consul",
                 "consul"));
 
         grid.add(moduleCard(
@@ -512,7 +512,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Consul-based address resolver for the service-discovery module. Provides "
                         + "IServiceResolverProvider SPI implementation that queries Consul's health API "
                         + "for healthy service instances — enabling client-side load balancing via Consul.",
-                "guiced.net:consul-service-resolver",
+                "com.guicedee:consul-service-resolver",
                 "consul-service-resolver"));
 
         grid.add(moduleCard(
@@ -520,7 +520,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Cloud runtime detection SPI. Auto-detects Azure Container Apps, AWS ECS/Lambda, "
                         + "GCP Cloud Run, DigitalOcean App Platform, and Kubernetes — populates service name, "
                         + "hostname, port, region, and replica identity for all Guiced modules.",
-                "guiced.net:runtime-autoconfigure",
+                "com.guicedee:runtime-autoconfigure",
                 "runtime-autoconfigure"));
 
         return buildSection(
@@ -541,7 +541,7 @@ public class ModulesPage extends WebsitePage<ModulesPage> implements INgComponen
                 "Jakarta CDI compatibility layer for projects migrating from CDI-based frameworks. "
                         + "Maps @ApplicationScoped, @RequestScoped, @Dependent, and BeanManager to Guice equivalents. "
                         + "Not a foundation component — new projects should use Guice annotations directly.",
-                "guiced.net:cdi",
+                "com.guicedee:cdi",
                 "cdi",
                 "CDI/Basic"));
 

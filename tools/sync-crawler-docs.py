@@ -23,18 +23,18 @@ BASE = 'https://guicedee.com'
 DEV_SUITE = 'https://github.com/GuicedEE/DevelopmentSuite'
 PROFILES = ('guicedee-boms', 'services', 'guicedee', 'guicedee-native')
 COMPONENT_DESCRIPTIONS = {
-    'guiced.net:jwt': 'Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.',
-    'guiced.net:cdi': 'Optional Jakarta CDI compatibility bridge for the Guice runtime.',
-    'guiced.net:runtime-autoconfigure': 'Detects the deployment platform and supplies runtime defaults.',
-    'guiced.net:service-registry': 'Registers and resolves named services with health-aware selection.',
-    'guiced.net.services:apache-poi': 'Modular Apache POI APIs for Microsoft Office documents.',
-    'guiced.net.services:cloudevents': 'JPMS wrapper for the CloudEvents Java SDK.',
-    'guiced.net.services:ehcache': 'Modular Ehcache provider for JCache.',
-    'guiced.net.services:guice': 'Guiced fork of Google Guice with JPMS support and extension SPIs.',
-    'guiced.net.services:hazelcast-hibernate': 'Hazelcast integration for Hibernate caching.',
-    'guiced.net.services:hibernate-core': 'Modular Hibernate ORM with native-image metadata.',
-    'guiced.net.services:hibernate-jcache': 'Modular Hibernate integration for JCache.',
-    'guiced.net.services:hibernate-validator': 'Modular Hibernate Validator for Jakarta Bean Validation.',
+    'com.guicedee:jwt': 'Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.',
+    'com.guicedee:cdi': 'Optional Jakarta CDI compatibility bridge for the Guice runtime.',
+    'com.guicedee:runtime-autoconfigure': 'Detects the deployment platform and supplies runtime defaults.',
+    'com.guicedee:service-registry': 'Registers and resolves named services with health-aware selection.',
+    'com.guicedee.services:apache-poi': 'Modular Apache POI APIs for Microsoft Office documents.',
+    'com.guicedee.services:cloudevents': 'JPMS wrapper for the CloudEvents Java SDK.',
+    'com.guicedee.services:ehcache': 'Modular Ehcache provider for JCache.',
+    'com.guicedee.services:guice': 'Guiced fork of Google Guice with JPMS support and extension SPIs.',
+    'com.guicedee.services:hazelcast-hibernate': 'Hazelcast integration for Hibernate caching.',
+    'com.guicedee.services:hibernate-core': 'Modular Hibernate ORM with native-image metadata.',
+    'com.guicedee.services:hibernate-jcache': 'Modular Hibernate integration for JCache.',
+    'com.guicedee.services:hibernate-validator': 'Modular Hibernate Validator for Jakarta Bean Validation.',
 }
 
 
@@ -181,7 +181,7 @@ def main():
         row = {'groupId': group, 'artifactId': artifact, 'version': version, 'packaging': packaging, 'jpmsModule': module_name, 'source': source_url(path / 'pom.xml'), 'document': BASE + '/' + doc_path}
         inventory.append(row)
         sections[section].append(f'- [{group}:{artifact}]({row["document"]}): {description}')
-        doc = f'# {group}:{artifact}\n\n{description}\n\n- Version line: `{version}` (verify publication separately).\n- Packaging: `{packaging}`.\n- JPMS module: ' + (f'`{module_name}`.' if module_name else 'not declared in this source POM/directory; inspect the build configuration.') + f'\n- [Source POM]({row["source"]}).\n- [Reference guide]({BASE}/reference/overview.md).\n\n'
+        doc = f'# {group}:{artifact}\n\n{description}\n\n- Version line: `{version}`.\n- Packaging: `{packaging}`.\n- JPMS module: ' + (f'`{module_name}`.' if module_name else 'not declared in this source POM/directory; inspect the build configuration.') + f'\n- [Source POM]({row["source"]}).\n- [Reference guide]({BASE}/reference/overview.md).\n\n'
         deps = model.findall('dependencies/dependency')
         if deps:
             doc += '## Direct dependency declarations\n\nVersions may be supplied by the BOM or properties in the linked POM; this is not a flattened dependency lock.\n\n'
@@ -234,13 +234,13 @@ def main():
         'and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.\n\n'
         f'The [Guiced Versioner]({source_url(versioner)}) manages {managed}.\n\n'
         '## Maven and Gradle repositories\n\n'
-        f'Import `guiced.net:bom:{source_line}` in Maven dependency management or as a Gradle platform. '
-        'Use current module names such as `guiced.net:inject`, `guiced.net:telemetry`, `guiced.net:mail-client`, and `guiced.net:web-services`.\n\n'
-        '- [Guiced releases](https://maven.guiced.net/releases/): Public Maven repository for release versions.\n'
+        f'Import `com.guicedee:bom:{source_line}` in Maven dependency management or as a Gradle platform. '
+        'Use current module names such as `com.guicedee:inject`, `com.guicedee:telemetry`, `com.guicedee:mail-client`, and `com.guicedee:web-services`.\n\n'
+        '- [Guiced releases](https://repo.maven.apache.org/maven2/com/guicedee/): Guiced releases on Maven Central.\n'
         '- [Guiced snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.\n'
         f'- [Maven and Gradle setup]({BASE}/reference/overview.md#artifact-repositories): Public repository filters and BOM import.\n\n'
         '## Start here\n\n'
-        f'- [WebAssembly support]({BASE}/reference/overview.md#webassembly-in-270-snapshot): Guiced 2.7.0-SNAPSHOT browser and standalone WASI checks.\n'
+        f'- [WebAssembly support]({BASE}/reference/overview.md#webassembly-in-270): Guiced 2.7.0 browser and standalone WASI checks.\n'
         f'- [Developer reference]({BASE}/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.\n'
         f'- [Getting started]({BASE}/getting-started.md): Build and run a modular application with Maven or Gradle.\n'
         f'- [End-to-end guide]({BASE}/guides/end-to-end.md): Walk through a complete application.\n'
@@ -282,7 +282,7 @@ def main():
     output['llms.txt'] = index
     output['llms-full.txt'] = (
         '# Guiced complete reference\n\n'
-        f'This source reference uses `guiced.net:bom:{source_line}`. Managed versions are {managed}.\n\n'
+        f'This source reference uses `com.guicedee:bom:{source_line}`. Managed versions are {managed}.\n\n'
         + overview + '\n\n' + '\n\n---\n\n'.join(all_docs)
     )
     for file in (SITE / 'tools/sync-crawler-docs.py', SITE / 'tools/ExtractApi.java'):

@@ -97,7 +97,7 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 "Azure Container Apps",
                 "Auto-detects CONTAINER_APP_ENV_DNS_SUFFIX to construct sibling service URLs. "
                         + "Self-registers with region, revision, and replica metadata.",
-                "guiced.net:runtime-autoconfigure"));
+                "com.guicedee:runtime-autoconfigure"));
         platformContent.add(featureCard(
                 "Kubernetes",
                 "Register services with explicit cluster URLs like "
@@ -403,11 +403,11 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
         installContent.add(mavenGradleCodeBlock("Maven / Gradle", """
                 <dependency>
-                  <groupId>guiced.net</groupId>
+                  <groupId>com.guicedee</groupId>
                   <artifactId>service-registry</artifactId>
                 </dependency>
                 """, """
-                implementation("guiced.net:service-registry:2.7.0-SNAPSHOT")
+                implementation("com.guicedee:service-registry:2.7.0")
                 """));
 
         installContent.add(codeBlock("""

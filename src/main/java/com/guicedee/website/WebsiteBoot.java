@@ -126,11 +126,11 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                 "https://activity-master.com/", "activity-master-website");
 
         // ── Release badge ──
-        var versionButton = new WaButton<>("2.7.0-SNAPSHOT", Variant.Brand);
+        var versionButton = new WaButton<>("2.7.0", Variant.Brand);
         versionButton.addClass("version-badge");
         versionButton.setSize(com.jwebmp.webawesome.components.Size.Small);
         versionButton.setAppearance(Appearance.Outlined);
-        versionButton.addAttribute("aria-label", "Guiced 2.7.0-SNAPSHOT details");
+        versionButton.addAttribute("aria-label", "Guiced 2.7.0 details");
         versionButton.setID("version-badge");
         cluster.add(versionButton);
 
@@ -148,7 +148,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         popoverContent.setPadding(WaSpaceToken.SpaceM);
 
         var popoverTitle = new WaDiv<>().setTag("strong");
-        popoverTitle.setText("Guiced 2.7.0-SNAPSHOT");
+        popoverTitle.setText("Guiced 2.7.0");
         popoverTitle.addStyle("display", "block");
         popoverTitle.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
         popoverTitle.setFontSize(WaTypographyToken.FontSizeM);
@@ -157,13 +157,13 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         var releaseStatus = new WaDiv<>().setTag("p");
         releaseStatus.setFontSize(WaTypographyToken.FontSizeS);
         releaseStatus.setText(
-                "Development snapshot for JDK 25. Import guiced.net:bom:2.7.0-SNAPSHOT and add modules such as guiced.net:inject and guiced.net:telemetry.");
+                "Available on Maven Central for JDK 25. Import com.guicedee:bom:2.7.0 and add modules such as com.guicedee:inject and com.guicedee:telemetry.");
         popoverContent.add(releaseStatus);
 
-        var snapshotLink = new WaButton<>("Browse 2.7.0-SNAPSHOT", Variant.Brand);
-        snapshotLink.setSize(com.jwebmp.webawesome.components.Size.Small);
-        snapshotLink.setAsLink("https://maven.guiced.net/snapshots/guiced/net/bom/2.7.0-SNAPSHOT/", null, null);
-        popoverContent.add(snapshotLink);
+        var releaseLink = new WaButton<>("Browse 2.7.0", Variant.Brand);
+        releaseLink.setSize(com.jwebmp.webawesome.components.Size.Small);
+        releaseLink.setAsLink("https://repo.maven.apache.org/maven2/com/guicedee/bom/2.7.0/", null, null);
+        popoverContent.add(releaseLink);
 
         var popoverDesc = new WaDiv<>().setTag("p");
         popoverDesc.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
@@ -171,7 +171,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         popoverDesc.addStyle("color", "var(--wa-color-neutral-700)");
         popoverDesc.addAttribute(
                 "[innerText]",
-                "app.useGradle() ? 'Repository setup for build.gradle.kts' : 'Repository setup for pom.xml'");
+                "app.useGradle() ? 'Repository setup for build.gradle.kts' : 'Maven Central is enabled by default in Maven.'");
         popoverContent.add(popoverDesc);
 
         var mavenMd = new Markdown<>("```xml\n" + ProjectRepositories.MAVEN + "```");
@@ -213,7 +213,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         guiceCoreBanner.addStyle("padding", "0");
         guiceCoreBanner.addStyle("background", "transparent");
 
-        Link<?> guiceCoreLink = new Link<>("/reference/components/guiced.net.services.guice.md");
+        Link<?> guiceCoreLink = new Link<>("/reference/components/com.guicedee.services.guice.md");
         guiceCoreLink.addAttribute("target", "_blank");
         guiceCoreLink.addClass("wa-justify-content-center");
         guiceCoreLink.addClass("wa-gap-2xs");

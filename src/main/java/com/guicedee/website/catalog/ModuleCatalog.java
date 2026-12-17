@@ -94,13 +94,13 @@ public final class ModuleCatalog {
             };
             String bootClass = String.format("com.guicedee.%s.Boot", toPascalCase(id));
             boolean representation = id.endsWith("-representation");
-            String groupId = representation ? "guiced.net.representations" : "guiced.net";
+            String groupId = representation ? "com.guicedee.representations" : "com.guicedee";
             String artifactId = switch (id) {
                 case "mailclient" -> "mail-client";
                 case "webservices" -> "web-services";
                 default -> id;
             };
-            String version = "2.7.0-SNAPSHOT";
+            String version = "2.7.0";
             String modulePath = representation ? "representations/" + id.replace("-representation", "") : id;
             String readmePath = "GuicedEE/" + modulePath + "/README.md";
             String rulesPath = "GuicedEE/" + modulePath + "/rules";
@@ -115,8 +115,8 @@ public final class ModuleCatalog {
 
     // Static list of Guiced services; avoids IO-based discovery as per requirements
     private static List<ServiceDefinition> buildStaticServices() {
-        String version = "2.7.0-SNAPSHOT";
-        String groupId = "guiced.net.services";
+        String version = "2.7.0";
+        String groupId = "com.guicedee.services";
 
         List<ServiceDefinition> services = new ArrayList<>();
 

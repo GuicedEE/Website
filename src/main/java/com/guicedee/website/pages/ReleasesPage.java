@@ -295,7 +295,7 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         var currentGrid = new WaGrid<>();
         currentGrid.setMinColumnSize("14rem");
         currentGrid.setGap(PageSize.Small);
-        currentGrid.add(featureCard("Version", "2.7.0-SNAPSHOT", "Public Guiced snapshot repository"));
+        currentGrid.add(featureCard("Version", "2.7.0", "Maven Central"));
         currentGrid.add(featureCard("Java baseline", "JDK 25+", "Latest LTS target"));
         currentGrid.add(featureCard("MicroProfile Config", "3.1.2", "Actionable source diagnostics"));
         currentGrid.add(featureCard("Vert.x", "5.2.3", "Mutiny 3.3.2"));
@@ -306,13 +306,13 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         currentGrid.add(featureCard("ClassGraph", "6.0.2", "Java 25+ scanner"));
         currentContent.add(currentGrid);
         currentContent.add(richText(
-                "[WebAssembly support in this snapshot](/capabilities#webassembly) covers browser Wasm GC in Chrome and Firefox and five standalone Guice compiler probes in Wasmtime. The support matrix records the tested versions and links to both hosted runs.",
+                "[WebAssembly support in this release](/capabilities#webassembly) covers browser Wasm GC in Chrome and Firefox and five standalone Guice compiler probes in Wasmtime. The support matrix records the tested versions and links to both hosted runs.",
                 "m"));
 
         layout.add(buildSection(
-                "Development snapshot",
-                "2.7.0-SNAPSHOT",
-                "Import guiced.net:bom and use short module names such as inject, telemetry, mail-client and web-services.",
+                "Maven Central release",
+                "2.7.0",
+                "Import com.guicedee:bom and use short module names such as inject, telemetry, mail-client and web-services.",
                 true,
                 currentContent));
 

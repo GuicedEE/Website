@@ -109,7 +109,7 @@ to the versions they describe. Regenerate the Angular site from its Java sources
 The capabilities page documents explicit cluster activation, lifecycle ownership, separate member/event-bus endpoints,
 owner-local STOMP commands, private replies/storage, broadcast fan-out, bounded socket cleanup and reconnect recovery.
 The environment reference includes the activation gates and Hazelcast member settings. The application builder uses
-`guiced.net:hazelcast` / `com.guicedee.guicedhazelcast` and `guiced.net:websockets` / `com.guicedee.vertx.sockets`.
+`com.guicedee:hazelcast` / `com.guicedee.guicedhazelcast` and `com.guicedee:websockets` / `com.guicedee.vertx.sockets`.
 The release changelog describes the production capabilities shipped with Guiced.
 
 The Application Builder offers separate **Hazelcast** (cache-only) and **Vert.x clustering (Hazelcast)**
@@ -119,7 +119,7 @@ Clustering generates explicit TCP membership and advertised event-bus endpoints,
 Load the environment examples explicitly into separate processes; they are not automatically read.
 The generated `Boot` uses `GuiceApplication.run(Runnable)` and enables scanning in its preparation callback.
 Generated Maven projects pin Compiler Plugin 3.15.0 for Java 25 bytecode support. The Guiced BOM manages
-the current `guiced.net:hazelcast` coordinate so clustering selections need no dependency version override.
+the current `com.guicedee:hazelcast` coordinate so clustering selections need no dependency version override.
 
 Regenerate from Java and build the production front end locally, without creating a Docker image:
 
@@ -236,11 +236,7 @@ revision is ready and that the public homepage and `/releases` serve the built
 JavaScript bundle.
 
 The workflow pins GitHub Actions by commit SHA, Maven by release and checksum,
-and nginx by image digest. It resolves Guiced build dependencies and plugins from
-`maven.guiced.net` and resolves JWebMP from GitHub Packages. The snapshot-enabled
-repositories are defined in `.github/maven-settings.xml`. Publish the Guiced
-`2.7.0-SNAPSHOT` and JWebMP `2.0.3-SNAPSHOT` dependencies before starting the
-production workflow.
+and nginx by image digest. It resolves Guiced 2.7.0 from Maven Central and JWebMP 2.0.3-SNAPSHOT from GitHub Packages.
 
 Configure the repository variables and `production` environment secrets in
 [GitHub Actions settings](https://github.com/GuicedEE/Website/settings/secrets/actions).
@@ -322,11 +318,11 @@ Use subscription `aee3c089-49a8-472c-8d40-5bf568a1ff55` (Pay-As-You-Go), tenant 
 
 ## 2.6.0 content
 
-The Releases and Capabilities pages preview the modular Firebase/Commercetools SDKs, external modular dependencies, Jackson 3 policy for Commercetools, SDK Javadocs and full application jlink validation. See the [release notes](../RELEASE-2.6.0.md). The live guide examples and version badge target `2.7.0-SNAPSHOT`.
+The Releases and Capabilities pages preview the modular Firebase/Commercetools SDKs, external modular dependencies, Jackson 3 policy for Commercetools, SDK Javadocs and full application jlink validation. See the [release notes](../RELEASE-2.6.0.md). The live guide examples and version badge target `2.7.0`.
 
 ## Homepage benchmark carousel
 
-The final carousel item, Getting Started and the 2.7.0-SNAPSHOT release notes link to
+The final carousel item, Getting Started and the 2.7.0 release notes link to
 [WebAssembly support](https://guicedee.com/capabilities#webassembly). The section
 describes the tested browser and standalone operations, identifies JVM services,
 and links to the pinned component matrix, reproduction guides and hosted results.
@@ -377,7 +373,7 @@ real JVM builds/tests, including Firebase and Commercetools with native starter 
 claim a Kotlin native-image executable or live cloud-service calls. Nothing is deployed by these checks.
 Run `tools/verify-kotlin-builder.cjs` with `PLAYWRIGHT_MODULE` pointing to your Playwright installation,
 then Maven 4 `verify` / Gradle 9.4.1 `build` in `target/kotlin-generated` using JDK 25.
-Before the snapshots are published, install the `2.7.0-SNAPSHOT` artifacts locally; Gradle validation uses a local-repository init script.
+Before the snapshots are published, install the `2.7.0` artifacts locally; Gradle validation uses a local-repository init script.
 
 ## Web Awesome build assets
 

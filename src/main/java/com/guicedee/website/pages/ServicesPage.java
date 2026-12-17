@@ -91,7 +91,7 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
         usageContent.add(codeBlockWithTitle(
                 "Using a service module",
                 "<!-- Just add the dependency — version comes from the BOM -->\n" + "<dependency>\n"
-                        + "    <groupId>guiced.net.services</groupId>\n"
+                        + "    <groupId>com.guicedee.services</groupId>\n"
                         + "    <artifactId>postgresql</artifactId>\n"
                         + "</dependency>"));
 
