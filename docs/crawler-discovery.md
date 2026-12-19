@@ -3,7 +3,7 @@
 The site publishes `/llms.txt` as a focused Markdown index, `/llms-full.txt` as
 the complete reference, `/reference/overview.md` as a developer guide, and
 individual documents under `/reference/components/`. The inventory covers all
-127 components in the current Guiced Maven release profiles, including 111
+130 components in the current Guiced Maven release profiles, including 112
 JARs with verified JPMS names. It includes library services, application modules,
 Kotlin adapters, representations, native-image support, BOMs and build parents.
 Tooling and related projects are linked separately with their own version scope.
@@ -16,7 +16,7 @@ Java API declarations. Kotlin adapters include their source. SDK wrappers expose
 upstream APIs; the reference identifies the upstream dependencies and does not
 invent wrapper methods. Java inherited and generated members are not expanded.
 
-The website build additionally exports all ten documentation routes as Markdown
+The website build additionally exports all 28 documentation routes as Markdown
 (`/modules.md`, `/services.md`, `/getting-started.md`, etc.) from their Java
 component trees and appends them to the full reference. This includes annotation,
 configuration and environment-variable documentation. Interactive charts remain
@@ -71,7 +71,7 @@ browser navigation. It requires Docker and Python Playwright with Chromium.
 
 - `robots.txt` allows public pages and their rendering assets and advertises the
   canonical sitemap. No special crawler exclusions are imposed.
-- The sitemap contains the ten primary HTTPS routes, without query strings,
+- The sitemap contains the 28 primary HTTPS routes, without query strings,
   fragments, named aside outlets, or fabricated modification dates.
 - nginx supplies route-specific canonical and Markdown alternate links before
   JavaScript runs. HTML responses also advertise the index and Markdown alternate

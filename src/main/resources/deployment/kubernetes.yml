@@ -1,0 +1,20 @@
+      - name: Publish to GHCR
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$SERVICE:$TAG"
+          docker tag "$SERVICE:$TAG" "$image"
+          docker push "$image"
+          sed "s|IMAGE_URI|$image|g" infra/kubernetes.yaml > "$RUNNER_TEMP/app.yaml"
+      - name: Apply and verify rollout
+        env:
+          CONFIG: ${{ secrets.KUBE_CONFIG_BASE64 }}
+          NAMESPACE: ${{ vars.KUBE_NAMESPACE }}
+        run: |
+          umask 077
+          export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          trap 'rm -f "$KUBECONFIG"' EXIT
+          echo "$CONFIG" | base64 --decode > "$KUBECONFIG"
+          kubectl -n "${NAMESPACE:?}" apply -f "$RUNNER_TEMP/app.yaml"
+          kubectl -n "$NAMESPACE" rollout status "deployment/$SERVICE" --timeout=5m

@@ -12,17 +12,12 @@ import com.jwebmp.core.base.html.Script;
 @NgApp(value = "guicedee-website", bootComponent = WebsiteBoot.class)
 public class WebsiteApplication extends NGApplication<WebsiteApplication> {
     public WebsiteApplication() {
-        WebAwesomePageConfigurator.setBasePath("/webawesome/");
-        addAttribute("data-webawesome", "/webawesome/");
-        getHead().add(new Link<>()
-                .setTag("link")
-                .addAttribute("rel", "stylesheet")
-                .addAttribute("href", "/webawesome/styles/webawesome.css"));
-        getHead().add(new Link<>()
-                .setTag("link")
-                .addAttribute("rel", "stylesheet")
-                .addAttribute("href", "/webawesome/styles/color/palettes/rudimentary.css"));
-        getHead().add(new Script<>("/webawesome-icons.js", "module"));
+        WebAwesomePageConfigurator.setWaKitCode("6ea54e8336d3409b");
+        // Keep the default Web Awesome theme and site palette when the kit adds its preset.
+        getHead().add(new Script<>().addAttribute("type", "module").setText("""
+                document.documentElement.classList.remove('wa-theme-active');
+                document.getElementById('wa-custom-style')?.remove();
+                """));
         getOptions().setTitle("Guiced — E2E Modular Java, Reactive by Nature");
         addAttribute("lang", "en");
         addAttribute("class", "wa-dark wa-palette-rudimentary wa-brand-pink");

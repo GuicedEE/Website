@@ -2,6 +2,9 @@
 
 This directory catalogues the architecture and system-flow diagrams that ground the Guiced Website. Every diagram is stored as Mermaid source so diagrams stay textual, traceable, and editable.
 
+[Home navigation and page design](../home-navigation.md) covers reading order, page length and the shared guide layout.
+[Card and dialog styling](../styling.md) covers reusable example dialogs and the two independent header preferences.
+
 ## Diagrams
 - Context & Scope — `c4-context.md`
 - Containers & Responsibilities — `c4-container.md`

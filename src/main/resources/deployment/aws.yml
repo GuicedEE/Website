@@ -1,0 +1,19 @@
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Publish to ECR and deploy Fargate
+        env:
+          CLUSTER: ${{ vars.ECS_CLUSTER }}
+          EXECUTION_ROLE: ${{ vars.ECS_EXECUTION_ROLE_ARN }}
+          SUBNETS: ${{ vars.ECS_SUBNETS }}
+          GROUP: ${{ vars.ECS_SECURITY_GROUP }}
+        run: |
+          repo=$(aws ecr describe-repositories --repository-names "$SERVICE" --query 'repositories[0].repositoryUri' --output text)
+          aws ecr get-login-password | docker login --username AWS --password-stdin "${repo%%/*}"
+          image="$repo:$TAG"
+          docker tag "$SERVICE:$TAG" "$image"
+          docker push "$image"
+          aws cloudformation deploy --stack-name "$SERVICE" --template-file infra/ecs.yaml \
+            --parameter-overrides Image="$image" Cluster="$CLUSTER" ExecutionRole="$EXECUTION_ROLE" \
+              Subnets="$SUBNETS" SecurityGroup="$GROUP"

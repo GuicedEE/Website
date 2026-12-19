@@ -203,21 +203,19 @@ def main():
                             assert label_bounds['ticks'] == 4 and label_bounds['widest'] <= label_bounds['available'], (width, label_bounds)
                             page.locator('.showcase-navigation wa-button').filter(has_text='CDI').click()
                             cdi = page.locator('.cdi-setup')
-                            cdi.locator('[part="header"]').first.click()
+                            assert cdi.evaluate('e => e.open')
                             service = cdi.locator('.code-details').filter(has_text='Guiced CDI service')
-                            if not service.evaluate('e => e.open'):
-                                service.locator('[part="header"]').click()
+                            assert service.evaluate('e => e.open')
                             service.locator('pre').wait_for(state='visible')
                             excerpt = service.locator('pre').inner_text()
                             assert '@Verticle' not in excerpt and '@Inject' not in excerpt
                             assert '@ConfigProperty(name = "bench.upstream")' in excerpt
                             assert abs(page.locator('.performance-carousel').bounding_box()['height'] - heights[0]) < 2
-                            # Collapse details before repeating at another viewport size.
-                            cdi.locator('[part="header"]').first.click()
                             page.locator('.showcase-navigation wa-button').filter(has_text='Persistence').click()
                             example = page.locator('.persistence-example')
                             example.scroll_into_view_if_needed()
-                            assert 'withStatelessSession' in example.inner_text() and 'withTransaction' in example.inner_text()
+                            snippet = example.locator('wa-code-highlighter').evaluate('e => e.code')
+                            assert 'withStatelessSession' in snippet and 'withTransaction' in snippet
                             scrolled = example.locator('xpath=ancestor::wa-scroller').evaluate("e => e.shadowRoot.querySelector('[part=content]').scrollTop")
                             assert scrolled > 0, (width, scrolled)
                             assert abs(page.locator('.performance-carousel').bounding_box()['height'] - heights[0]) < 2

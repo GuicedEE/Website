@@ -2,6 +2,7 @@
 target/
 build/
 dist/
+!src/main/resources/src/assets/kotlin-formatter/*/dist/
 out/
 dependency-reduced-pom.xml
 *.flattened-pom.xml
@@ -49,6 +50,6 @@ node_modules/
 .nx/
 rules/
 
-# Licensed browser assets supplied at build time
+# Keep legacy licensed Web Awesome bundles out of source control
 /src/main/resources/src/assets/webawesome/
 /src/main/resources/src/assets/webawesome-icons/

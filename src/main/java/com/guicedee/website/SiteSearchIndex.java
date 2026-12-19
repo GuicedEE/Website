@@ -14,8 +14,18 @@ import java.util.function.Supplier;
 final class SiteSearchIndex {
     record Page(String route, String title, Supplier<WebsitePage<?>> create) {}
 
-    static final List<Page> PAGES = List.of(
-            new Page("home", "Home", HomePage::new),
+    static final List<Page> PAGES = pages();
+
+    private static List<Page> pages() {
+        var pages = new ArrayList<Page>();
+        pages.add(new Page("home", "Home", HomePage::new));
+        for (var topic : PlatformTopic.values()) {
+            pages.add(new Page(topic.route, topic.title, topic.create));
+        }
+        for (var topic : ConnectionGuide.TOPICS) {
+            pages.add(new Page(topic.route(), topic.title(), topic.create()));
+        }
+        pages.addAll(List.of(
             new Page("releases", "Releases", ReleasesPage::new),
             new Page("builder", "App Builder", AppBuilderPage::new),
             new Page("getting-started", "Getting Started", GettingStartedPage::new),
@@ -24,7 +34,9 @@ final class SiteSearchIndex {
             new Page("modules", "Modules", ModulesPage::new),
             new Page("services", "Services", ServicesPage::new),
             new Page("cloud", "Cloud", CloudPage::new),
-            new Page("environment-variables", "Environment Variables", EnvironmentVariablesPage::new));
+            new Page("environment-variables", "All Properties", EnvironmentVariablesPage::new)));
+        return List.copyOf(pages);
+    }
 
     private static final class Entry {
         final String anchor, title;
@@ -58,13 +70,20 @@ final class SiteSearchIndex {
     }
 
     private static void markdown(ComponentHierarchyBase<?, ?, ?, ?, ?> node, StringBuilder output) {
-        if (List.of("wa-dialog", "wa-tooltip", "wa-popover", "wa-chart", "wa-data-grid")
+        // Keep local code examples in the exported guide, including its build dependencies.
+        if (node.getTag().equals("wa-dialog") && !node.getClasses().contains("usage-dialog")) return;
+        if (node.getClasses().contains("usage-trigger")) return;
+        if (List.of("footer", "wa-tooltip", "wa-popover", "wa-chart", "wa-data-grid")
                 .contains(node.getTag())) return;
+        if (node instanceof CodeSample sample) {
+            output.append(sample.markdown()).append("\n\n");
+            return;
+        }
         String value = node instanceof Markdown<?> md ? md.getMarkdownContent() : node.getText();
         if (value != null && !value.isBlank()) {
             String text = node instanceof Markdown<?>
                     ? value
-                    : StringEscapeUtils.unescapeHtml4(value.replaceAll("<[^>]*>", " "));
+                    : plainText(value);
             text = text.replaceAll("\\{\\{.*?}}", "").strip();
             if (!text.isBlank()) {
                 String tag = node.getTag();
@@ -82,16 +101,25 @@ final class SiteSearchIndex {
             if (child instanceof ComponentHierarchyBase<?, ?, ?, ?, ?> component) markdown(component, output);
     }
 
+    // Optional line breaks and inline code boundaries must not split searchable coordinates.
+    private static String plainText(String html) {
+        return StringEscapeUtils.unescapeHtml4(html.replace("<wbr>", "")
+                .replaceAll("</?code(?: [^>]*)?>", "")
+                .replaceAll("<[^>]*>", " "));
+    }
+
     private static void collect(ComponentHierarchyBase<?, ?, ?, ?, ?> node, List<Entry> entries) {
         // Remote README dialogs are not page content, and their contents are not shipped locally.
-        if (List.of("wa-dialog", "wa-tooltip", "wa-popover").contains(node.getTag())) return;
+        if (List.of("footer", "wa-dialog", "wa-tooltip", "wa-popover").contains(node.getTag())) return;
         // Search must not change builder selections or the Maven/Gradle preference to reveal a hit.
-        if (node instanceof NgIf<?>) return;
+        // The examples picker can reveal these four snippets by their original search anchors.
+        if (node instanceof NgIf<?> && !node.getClasses().contains("example-quick-start")) return;
         if (node.getClasses().contains("hero-eyebrow")) return;
         String anchor = node.getAttributes().get("data-search-anchor");
         if (anchor != null) entries.add(new Entry(anchor, plain(node.getText())));
         if (!entries.isEmpty()) {
-            String text = node instanceof Markdown<?> markdown ? markdown.getMarkdownContent() : node.getText();
+            String text = node instanceof CodeSample sample ? sample.markdown()
+                    : node instanceof Markdown<?> markdown ? markdown.getMarkdownContent() : node.getText();
             String clean = plain(text);
             if (!clean.isBlank()) entries.getLast().text.append(clean).append(' ');
         }
@@ -102,7 +130,7 @@ final class SiteSearchIndex {
 
     private static String plain(String text) {
         if (text == null) return "";
-        return StringEscapeUtils.unescapeHtml4(text.replaceAll("<[^>]*>", " "))
+        return plainText(text)
                 .replaceAll("\\{\\{.*?}}", " ")
                 .replaceAll("\\s+", " ")
                 .strip();

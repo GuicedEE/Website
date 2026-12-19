@@ -14,6 +14,7 @@ open module website {
     requires com.jwebmp.webawesomepro;
     requires static lombok;
     requires org.apache.commons.text;
+    requires tools.jackson.databind;
     requires com.jwebmp.plugins.fontawesome5pro;
 
     provides IPageConfigurator with

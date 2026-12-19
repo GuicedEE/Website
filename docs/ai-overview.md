@@ -34,9 +34,11 @@ The class-based runner reads application annotation defaults, registers the JPMS
 
 `client` defines context, lifecycle and discovery contracts; `inject` implements bootstrap and Guice integration. Module installers, startup/shutdown hooks, scanners and other services are discoverable via SPI. JPMS `provides ... with ...` and classpath `META-INF/services` declarations have different packaging roles; preserve both where required. SPI discovery can avoid classpath scanning when the application supplies the necessary registrations. Do not assume that turning off scanning automatically registers application resources or entities.
 
-The CDI module bridges supported Jakarta CDI annotations and scopes into Guice. It is an optional compatibility integration. The runtime is not a Servlet container, and applications do not need a CDI XML deployment model. See the CDI module for producers, qualifiers, events, scopes, and BeanManager support and limitations.
+Guiced runs on Google Guice and Vert.x. Guice creates and wires services. Vert.x handles reactive I/O. The optional CDI bridge lets you reuse components that rely on CDI scopes when migrating an application or sharing code across runtimes.
 
 For JVM scanning, register application and companion module anchors with `IGuiceContext.registerModule(MyApp.class)` before injection. In SPI discovery mode, list concrete REST resources and model classes in `IGuiceDiscovery`. Register the provider in JPMS and in the classpath service file for applications supporting both launch modes. [Scan scope](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md)
+
+## Optional CDI bridge for migration and portability
 
 Guiced CDI discovers priority-enabled `@AroundConstruct` interceptors using the Guiced module scan or `IGuiceDiscovery`. Direct constructor bindings override matching class bindings. The Guice type-encounter hook runs the callback chain with resolved constructor parameters before member injection. [CDI module guide](https://github.com/GuicedEE/GuicedCDI#constructor-interception)
 
@@ -94,9 +96,9 @@ Preserve upstream module names where supplied. A wrapper's artifact name is not 
 
 ## WebAssembly in 2.7.0
 
-The browser fixture loads a TeaVM Wasm GC module and its JavaScript runtime. Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 passed synchronous Guice scopes, typed Fetch, WebSocket reconnection, Bootstrap badge and collapse, and a Wasm-backed Angular button. Database, broker, SMTP, cluster and inbound-server operations run on the JVM.
+WebAssembly is a core GuicedEE capability. Follow the [step-by-step deployment guide](https://guicedee.com/platform/webassembly-deployment.md) or open the [WebAssembly examples](https://github.com/GuicedEE/Examples/tree/master/WebAssembly). The browser example loads a TeaVM Wasm GC module and its JavaScript runtime. Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 passed synchronous Guice scopes, typed Fetch, WebSocket reconnection, Bootstrap badge and collapse, and a Wasm-backed Angular button. Database, broker, SMTP, cluster and inbound-server operations run on the JVM.
 
-Standalone Wasmtime passed five Guice compiler probes, including constructor injection, scope isolation and interception of the build-time registered `GuiceProbe.Service.value()` method. The standalone workflow passed all 11 jobs. [Website guide](https://guicedee.com/capabilities#webassembly) · [Component support matrix and hosted results](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md)
+Standalone Wasmtime passed five Guice compiler probes, including constructor injection, scope isolation and interception of the build-time registered `GuiceProbe.Service.value()` method. The standalone workflow passed all 11 jobs. [Website guide](https://guicedee.com/capabilities#webassembly) · [Component support matrix and hosted results](https://github.com/GuicedEE/WebAssembly/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md)
 
 ## JVM, jlink and Native-Image
 

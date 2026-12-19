@@ -1,5 +1,5 @@
 @layer wa-theme-overrides {
-    /* GuicedEE's custom brand values from its previous Web Awesome kit. */
+    /* GuicedEE's custom brand values for the hosted Web Awesome kit. */
     :root {
         --wa-color-brand-05: #320017;
         --wa-color-brand-10: #460023;
@@ -129,6 +129,13 @@
     color: var(--wa-color-brand-normal, var(--wa-color-brand));
 }
 
+.home-heading > wa-icon {
+    color: var(--guide-accent, var(--wa-color-brand-on-quiet));
+    font-size: .88em;
+    margin-inline-end: .35em;
+    vertical-align: -.06em;
+}
+
 .hero-heading {
     max-width: 20ch;
     line-height: 1.1;
@@ -158,8 +165,161 @@
 /* #endregion */
 
 /* #region content sections */
+.section-divider, .platform-guide, .builder-native-dialog {
+    --section-rule: color-mix(in oklab, var(--wa-color-brand-normal, var(--wa-color-brand)), transparent 70%);
+}
+
 .section-divider {
-    --color: color-mix(in oklab, var(--wa-color-brand-normal, var(--wa-color-brand)), transparent 70%);
+    --color: var(--section-rule);
+}
+
+@media (max-width: 40rem) {
+    .platform-guide {
+        margin-inline: -1.5rem;
+        overflow-wrap: anywhere;
+    }
+    .platform-guide > .page-intro-banner {
+        --spacing: 1rem;
+    }
+}
+
+.platform-guide, .builder-native-dialog {
+    --guide-accent: var(--wa-color-brand-30);
+    --guide-glow: color-mix(in oklab, var(--wa-color-brand), transparent 85%);
+}
+
+.wa-dark .platform-guide, .wa-dark .builder-native-dialog {
+    --guide-accent: var(--wa-color-brand-70);
+}
+
+.platform-guide > .page-intro-banner,
+.builder-native-intro {
+    background:
+        radial-gradient(ellipse 80% 160% at right bottom, var(--section-rule), transparent 85%),
+        linear-gradient(115deg, var(--guide-glow), transparent 65%),
+        var(--wa-color-surface-default);
+    border-bottom: 1px solid var(--section-rule);
+}
+
+.platform-guide > .page-intro-banner h1 {
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.platform-guide > .page-intro-banner h2,
+.platform-guide > .wa-stack > h3 {
+    font-size: 1.1rem;
+    color: var(--guide-accent);
+    line-height: 1.4;
+}
+
+.platform-guide > .wa-stack > h3 {
+    margin-block-start: .5rem;
+}
+
+.platform-guide > .page-intro-banner p,
+.platform-guide > .wa-stack > p {
+    max-inline-size: var(--line-length-xl);
+    text-wrap: pretty;
+    line-height: 1.65;
+}
+
+.chapter-guide > [data-guide-chapter][hidden],
+:is(.chapter-guide, guicedee-guide-persistence) .content-section::before { display: none; }
+.chapter-guide .guide-module-group:not(:has(.module-choice:not([data-page-filter-hidden]))) { display: none; }
+.chapter-guide .guide-module-group::part(header) { font-weight: 600; }
+.chapter-guide .guide-module-group[open]::part(header) { color: var(--wa-color-brand-on-quiet); }
+.chapter-guide .guide-module-group .wa-grid { --min-column-size: min(16rem, 100%); }
+:is(.chapter-guide, guicedee-guide-persistence) .content-section { min-width: 0; overflow-wrap: anywhere; }
+.chapter-guide .content-section:focus { outline: none; }
+.chapter-guide .content-section:focus-visible > h2 {
+    outline: 2px solid var(--wa-color-brand-fill-loud);
+    outline-offset: .25rem;
+}
+.chapter-guide .wa-grid { min-width: 0; }
+.module-guide .module-status:empty,
+.module-guide .content-section[hidden],
+.module-guide [data-page-filter-hidden],
+.module-guide[data-filtering] :is(.code-details, footer, .content-section > markdown) { display: none; }
+.module-guide .module-card [slot=header] { min-height: 2.5rem; align-content: center; overflow-wrap: anywhere; }
+.module-guide .module-card [slot=footer] { min-width: 0; }
+.chapter-guide .usage-sample + .usage-sample { margin-block-start: var(--wa-space-m, 1rem); }
+.cloud-guide .mermaid-diagram markdown { display: block; min-width: 42rem; }
+.cloud-flow ol {
+    display: grid;
+    gap: var(--wa-space-m, 1rem);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: cloud-step;
+}
+.cloud-flow li {
+    position: relative;
+    padding-inline-start: 3rem;
+    counter-increment: cloud-step;
+    line-height: 1.6;
+}
+.cloud-flow li::before {
+    content: counter(cloud-step);
+    position: absolute;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--wa-color-brand-fill-quiet);
+    color: var(--wa-color-brand-on-quiet);
+    font-weight: 600;
+}
+.chapter-guide [data-guide-chapter]:first-of-type footer { justify-content: flex-end; }
+.chapter-guide .module-choice [slot=header] { overflow-wrap: anywhere; }
+
+/* Keep the divider on the heading so search links land on the section break. */
+.platform-guide > .wa-stack > h2,
+.platform-guide > .wa-stack > .wa-stack > h2,
+.builder-native-guide h2 {
+    position: relative;
+    isolation: isolate;
+    margin-block-start: 1rem;
+    padding-block-start: 1.25rem;
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+.platform-guide > .wa-stack > h2::before,
+.platform-guide > .wa-stack > .wa-stack > h2::before,
+.builder-native-guide h2::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 7rem;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--guide-accent), var(--guide-accent)) left top / 3.5rem 3px no-repeat,
+        linear-gradient(var(--section-rule), var(--section-rule)) left top / 100% 1px no-repeat,
+        radial-gradient(ellipse 80% 100% at 50% 0%, var(--guide-glow), transparent);
+}
+
+.services-catalog wa-details {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.services-catalog h3 {
+    margin: 0;
+}
+
+.platform-guide .code-details::part(header) {
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 600;
+    background: color-mix(in oklab, var(--wa-color-brand), transparent 94%);
 }
 
 .content-section {

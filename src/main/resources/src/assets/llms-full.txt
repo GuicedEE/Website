@@ -38,9 +38,11 @@ The class-based runner reads application annotation defaults, registers the JPMS
 
 `client` defines context, lifecycle and discovery contracts; `inject` implements bootstrap and Guice integration. Module installers, startup/shutdown hooks, scanners and other services are discoverable via SPI. JPMS `provides ... with ...` and classpath `META-INF/services` declarations have different packaging roles; preserve both where required. SPI discovery can avoid classpath scanning when the application supplies the necessary registrations. Do not assume that turning off scanning automatically registers application resources or entities.
 
-The CDI module bridges supported Jakarta CDI annotations and scopes into Guice. It is an optional compatibility integration. The runtime is not a Servlet container, and applications do not need a CDI XML deployment model. See the CDI module for producers, qualifiers, events, scopes, and BeanManager support and limitations.
+Guiced runs on Google Guice and Vert.x. Guice creates and wires services. Vert.x handles reactive I/O. The optional CDI bridge lets you reuse components that rely on CDI scopes when migrating an application or sharing code across runtimes.
 
 For JVM scanning, register application and companion module anchors with `IGuiceContext.registerModule(MyApp.class)` before injection. In SPI discovery mode, list concrete REST resources and model classes in `IGuiceDiscovery`. Register the provider in JPMS and in the classpath service file for applications supporting both launch modes. [Scan scope](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md)
+
+## Optional CDI bridge for migration and portability
 
 Guiced CDI discovers priority-enabled `@AroundConstruct` interceptors using the Guiced module scan or `IGuiceDiscovery`. Direct constructor bindings override matching class bindings. The Guice type-encounter hook runs the callback chain with resolved constructor parameters before member injection. [CDI module guide](https://github.com/GuicedEE/GuicedCDI#constructor-interception)
 
@@ -98,9 +100,9 @@ Preserve upstream module names where supplied. A wrapper's artifact name is not 
 
 ## WebAssembly in 2.7.0
 
-The browser fixture loads a TeaVM Wasm GC module and its JavaScript runtime. Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 passed synchronous Guice scopes, typed Fetch, WebSocket reconnection, Bootstrap badge and collapse, and a Wasm-backed Angular button. Database, broker, SMTP, cluster and inbound-server operations run on the JVM.
+WebAssembly is a core GuicedEE capability. Follow the [step-by-step deployment guide](https://guicedee.com/platform/webassembly-deployment.md) or open the [WebAssembly examples](https://github.com/GuicedEE/Examples/tree/master/WebAssembly). The browser example loads a TeaVM Wasm GC module and its JavaScript runtime. Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 passed synchronous Guice scopes, typed Fetch, WebSocket reconnection, Bootstrap badge and collapse, and a Wasm-backed Angular button. Database, broker, SMTP, cluster and inbound-server operations run on the JVM.
 
-Standalone Wasmtime passed five Guice compiler probes, including constructor injection, scope isolation and interception of the build-time registered `GuiceProbe.Service.value()` method. The standalone workflow passed all 11 jobs. [Website guide](https://guicedee.com/capabilities#webassembly) · [Component support matrix and hosted results](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md)
+Standalone Wasmtime passed five Guice compiler probes, including constructor injection, scope isolation and interception of the build-time registered `GuiceProbe.Service.value()` method. The standalone workflow passed all 11 jobs. [Website guide](https://guicedee.com/capabilities#webassembly) · [Component support matrix and hosted results](https://github.com/GuicedEE/WebAssembly/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md)
 
 ## JVM, jlink and Native-Image
 
@@ -193,7 +195,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -203,7 +205,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -497,7 +499,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -507,7 +509,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -801,7 +803,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -811,7 +813,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -1105,7 +1107,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -1115,7 +1117,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -1409,7 +1411,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -1419,7 +1421,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -1713,7 +1715,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -1723,7 +1725,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -2017,7 +2019,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -2027,7 +2029,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -2364,7 +2366,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -2374,7 +2376,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -2668,7 +2670,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -2678,7 +2680,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -2972,7 +2974,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -2982,7 +2984,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -3276,7 +3278,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -3286,7 +3288,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -3580,7 +3582,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -3590,7 +3592,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -3884,7 +3886,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -3894,7 +3896,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -4188,7 +4190,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -4198,7 +4200,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |
@@ -12245,45 +12247,7 @@ JCache is compatible with Java 6 to Java 11. We have tested building from Java 8
 
 See each module's README.md for build instructions.
 
-Please add the following to your settings.xml to enable the CDI RI to be sucked down from JBoss.
-
-    <profiles>
-            <profile>
-                <id>jboss-public-repository</id>
-                <repositories>
-                    <repository>
-                        <id>jboss-public-repository-group</id>
-                        <name>JBoss Public Maven Repository Group</name>
-                        <url>https://repository.jboss.org/nexus/content/groups/public-jboss/</url>
-                        <layout>default</layout>
-                        <releases>
-                            <enabled>true</enabled>
-                            <updatePolicy>never</updatePolicy>
-                        </releases>
-                        <snapshots>
-                            <enabled>true</enabled>
-                            <updatePolicy>never</updatePolicy>
-                        </snapshots>
-                    </repository>
-                </repositories>
-                <pluginRepositories>
-                    <pluginRepository>
-                        <id>jboss-public-repository-group</id>
-                        <name>JBoss Public Maven Repository Group</name>
-                        <url>https://repository.jboss.org/nexus/content/groups/public-jboss/</url>
-                        <layout>default</layout>
-                        <releases>
-                            <enabled>true</enabled>
-                            <updatePolicy>never</updatePolicy>
-                        </releases>
-                        <snapshots>
-                            <enabled>true</enabled>
-                            <updatePolicy>never</updatePolicy>
-                        </snapshots>
-                    </pluginRepository>
-                </pluginRepositories>
-            </profile>
-    </profiles>
+For the JCache CDI reference implementation, see the original README linked above for JBoss setup.
 
 
 
@@ -14886,7 +14850,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/f
 
 # Firebase Admin grouped module
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/RELEASE-2.6.0.md) for validation and publication status.
+Available on Maven Central with [Guiced 2.7.0](https://guicedee.com/releases#v2-7-0).
 
 `com.guicedee.services:firebase-admin` exposes the named module
 `firebase.admin`. Upstream Firebase Admin is managed in StandaloneBOM through
@@ -14957,7 +14921,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/o
 
 # Okio JPMS wrapper
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/RELEASE-2.6.0.md) for validation and publication status.
+Available on Maven Central with [Guiced 2.7.0](https://guicedee.com/releases#v2-7-0).
 
 `com.guicedee.services:okio` retains module name `okio`, exports the
 upstream packages and requires external `kotlin.stdlib`. Upstream `okio-jvm`
@@ -15289,7 +15253,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/c
 
 # Commercetools grouped JPMS module
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/RELEASE-2.6.0.md) for validation and publication status.
+Available on Maven Central with [Guiced 2.7.0](https://guicedee.com/releases#v2-7-0).
 
 Coordinates: `com.guicedee.services:commercetools`.
 Module: `commercetools.sdk.java.api` (the upstream API module name).
@@ -15457,7 +15421,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/z
 
 # Zstd JNI modular wrapper
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/RELEASE-2.6.0.md) for validation and publication status.
+Available on Maven Central with [Guiced 2.7.0](https://guicedee.com/releases#v2-7-0).
 
 Preserves module name `com.github.luben.zstd_jni`, package names and native library
 resources. Versioner/StandaloneBOM manages upstream `com.github.luben:zstd-jni`.
@@ -29135,7 +29099,6 @@ flowchart LR
     com_guicedee_vertx --> io_vertx_core["io.vertx.core<br/>Vert.x runtime"]
     com_guicedee_vertx --> io_vertx_auth_common["io.vertx.auth.common<br/>Authentication & Authorization"]
     com_guicedee_vertx --> io_smallrye_mutiny["io.smallrye.mutiny<br/>reactive streams"]
-    com_guicedee_vertx --> jakarta_cdi["jakarta.cdi<br/>annotation API compatibility"]
     com_guicedee_vertx --> io_github_classgraph["io.github.classgraph<br/>annotation scanning"]
 ```
 
@@ -29162,8 +29125,7 @@ wrappers; response-future completion alone does not prove physical closure.
 Reactive helpers expose `Uni` from `io.smallrye.mutiny`. Applications using
 `io.vertx.mutiny.*` wrapper types must declare the `vertx-mutiny` dependency and
 `requires io.vertx.mutiny` themselves; Guiced Vert.x does not require those bindings.
-The transitive `jakarta.cdi` API remains available for existing consumers, including
-access to `jakarta.inject` annotations. Its Maven dependency is declared directly.
+Guice manages injection for Vert.x services. Applications can use `com.google.inject.Inject` directly. Jakarta Inject annotations do not require the optional CDI bridge.
 
 ### MicroProfile Reactive Streams Operators
 
@@ -36156,7 +36118,7 @@ public static boolean shutdownExecutor();
 
 # com.guicedee:cdi
 
-Optional Jakarta CDI compatibility bridge for the Guice runtime.
+Optional Jakarta CDI bridge for migration and code portability on Guice.
 
 - Version line: `2.7.0`.
 - Packaging: `jar`.
@@ -36228,7 +36190,7 @@ Source: [README.md](https://github.com/GuicedEE/GuicedCDI/blob/master/README.md)
 
 # Guiced CDI
 
-> **⚠️ Migration & Compatibility Module** — This module is **not** part of the Guiced foundation. It exists solely to assist projects migrating from Jakarta CDI-based frameworks to the native Guice-first model. New projects should use Google Guice annotations and APIs directly. Guiced's foundation is **Guice**, not CDI.
+> **Migration and code portability** — Guiced runs on Google Guice and Vert.x. Guice creates and wires services. Vert.x handles reactive I/O. The optional CDI bridge lets you reuse components that rely on CDI scopes when migrating an application or sharing code across runtimes.
 
 [![Build](https://github.com/GuicedEE/GuicedCDI/actions/workflows/build.yml/badge.svg)](https://github.com/GuicedEE/Guiced-CDI/actions/workflows/build.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/com.guicedee/cdi)](https://central.sonatype.com/artifact/com.guicedee/cdi)
@@ -36237,10 +36199,10 @@ Source: [README.md](https://github.com/GuicedEE/GuicedCDI/blob/master/README.md)
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-green)
 ![Guice 7](https://img.shields.io/badge/Guice-7%2B-green)
 
-Lightweight **Jakarta CDI compatibility bridge** for [Guiced](https://github.com/GuicedEE) applications **migrating from CDI-based frameworks**.
-Maps CDI annotations (`@Inject`, `@Named`, `@ApplicationScoped`, `@Qualifier`) to their Guice equivalents, provides a `BeanManager` adapter backed by the Guice injector, and registers itself as the Jakarta `CDIProvider` — so existing CDI-annotated code runs seamlessly inside a Guice-managed container during migration.
+The **Jakarta CDI compatibility bridge** adds discovery, scope management and lifecycle processing for code that depends on CDI behavior.
+Guice supports `jakarta.inject.Inject` directly. The bridge adds support for `@ApplicationScoped`, `@RequestScoped` and supported `BeanManager` operations. Guice remains the injector.
 
-> **For new projects:** Use Google Guice annotations (`com.google.inject.Inject`, `@Singleton`, `@Provides`, etc.) directly. This module is intended as a transitional bridge, not a permanent dependency.
+You can use Guice annotations such as `com.google.inject.Inject`, `@Singleton` and `@Provides` alongside existing CDI components during migration.
 
 Built on [Google Guice](https://github.com/google/guice) · [Jakarta CDI](https://jakarta.ee/specifications/cdi/) · JPMS module `com.guicedee.cdi` · Java 25+
 

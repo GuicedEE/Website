@@ -94,9 +94,9 @@ Preserve upstream module names where supplied. A wrapper's artifact name is not 
 
 ## WebAssembly in 2.7.0
 
-The browser fixture loads a TeaVM Wasm GC module and its JavaScript runtime. Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 passed synchronous Guice scopes, typed Fetch, WebSocket reconnection, Bootstrap badge and collapse, and a Wasm-backed Angular button. Database, broker, SMTP, cluster and inbound-server operations run on the JVM.
+WebAssembly is a core GuicedEE capability. Follow the [step-by-step deployment guide](https://guicedee.com/platform/webassembly-deployment.md) or open the [WebAssembly examples](https://github.com/GuicedEE/Examples/tree/master/WebAssembly). The browser example loads a TeaVM Wasm GC module and its JavaScript runtime. Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 passed synchronous Guice scopes, typed Fetch, WebSocket reconnection, Bootstrap badge and collapse, and a Wasm-backed Angular button. Database, broker, SMTP, cluster and inbound-server operations run on the JVM.
 
-Standalone Wasmtime passed five Guice compiler probes, including constructor injection, scope isolation and interception of the build-time registered `GuiceProbe.Service.value()` method. The standalone workflow passed all 11 jobs. [Website guide](https://guicedee.com/capabilities#webassembly) · [Component support matrix and hosted results](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md)
+Standalone Wasmtime passed five Guice compiler probes, including constructor injection, scope isolation and interception of the build-time registered `GuiceProbe.Service.value()` method. The standalone workflow passed all 11 jobs. [Website guide](https://guicedee.com/capabilities#webassembly) · [Component support matrix and hosted results](https://github.com/GuicedEE/WebAssembly/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md)
 
 ## JVM, jlink and Native-Image
 

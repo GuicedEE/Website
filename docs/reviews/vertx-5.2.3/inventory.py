@@ -17,15 +17,15 @@ def add(key,module,path,line,mechanism):
 for module in modules:
  for p in sorted((root/'GuicedEE'/module/'src/main/java').rglob('*.java')):
   raw=p.read_text(encoding='utf-8');s=mask_comments(raw);codefiles.append((module,p,s))
-  for m in re.finditer(r'(?:getSystemPropertyOrEnvironment|getProperty|getenv)\(\s*"([A-Z][A-Z0-9_]+)"\s*[,)]',s):
+  for m in re.finditer(r'(?:getSystemPropertyOrEnvironment|getProperty|getenv|intOption|booleanOption|envEnum|applyListOption)\(\s*"([A-Z][A-Z0-9_]+)"\s*[,)]',s):
    add(m[1],module,p,s[:m.start()].count('\n')+1,'literal lookup')
   for m in re.finditer(r'resolve\([^\n]*?,\s*"((?:REDIS|GRPC)_[A-Z_]+)"',s):
    add(m[1],module,p,s[:m.start()].count('\n')+1,'annotation resolver')
-  for m in re.finditer(r'resolveOption\(address,\s*"(VERTX_EVENT_[A-Z_]+)"',s):
+  for m in re.finditer(r'resolveOption\(\s*address,\s*"(VERTX_EVENT_[A-Z_]+)"',s):
    line=s[:m.start()].count('\n')+1
    add(m[1],module,p,line,'global event option')
    add(m[1]+'_<ADDR>',module,p,line,'per-address system property / OS environment only')
-  prefixes=re.findall(r'getSystemPropertyOrEnvironment\("(VERTX_AUTH_[A-Z0-9_]*?)"\s*\+',s)
+  prefixes=re.findall(r'getSystemPropertyOrEnvironment\(\s*"(VERTX_AUTH_[A-Z0-9_]*?)"\s*\+',s)
   for prefix in set(prefixes):
    for m in re.finditer(r'\b(?:env|resolveString)\(\s*"([A-Z][A-Z0-9_]+)"\s*,',s):
     add(prefix+m[1],module,p,s[:m.start()].count('\n')+1,'provider prefix + suffix')
@@ -34,8 +34,10 @@ for module in modules:
   for m in re.finditer(r'resolveSignalEndpoint\(\s*"([A-Z_]+)"',s):
    add(m[1],module,p,s[:m.start()].count('\n')+1,'per-signal endpoint resolver')
   # Cross-provider use of the JWT resolver and indexed PEM keys.
-  for m in re.finditer(r'JwtAuthenticationProvider.env\("([A-Z_]+)"',s):add('VERTX_AUTH_JWT_'+m[1],module,p,s[:m.start()].count('\n')+1,'JWT provider resolver')
+  for m in re.finditer(r'JwtAuthenticationProvider.env\(\s*"([A-Z_]+)"',s):add('VERTX_AUTH_JWT_'+m[1],module,p,s[:m.start()].count('\n')+1,'JWT provider resolver')
   for m in re.finditer(r'env\("PUBSECKEY_"\s*\+\s*i\s*\+\s*"(_[A-Z_]+)"',s):add('VERTX_AUTH_PUBSECKEY_<INDEX>'+m[1],module,p,s[:m.start()].count('\n')+1,'indexed PEM override')
+  if 'String prefix = "PUBSECKEY_" + i' in s:
+   for m in re.finditer(r'env\(prefix\s*\+\s*"(_[A-Z_]+)"',s):add('VERTX_AUTH_PUBSECKEY_<INDEX>'+m[1],module,p,s[:m.start()].count('\n')+1,'indexed PEM override')
   if p.name=='VertxEventRegistry.java': add('VERTX_EVENT_ADDRESS_<ADDR>',module,p,101,'per-address system property / OS environment only')
   for ann in re.finditer(r'@interface\s+(\w+)\s*\{',s):
    start=ann.end();depth=1;end=start

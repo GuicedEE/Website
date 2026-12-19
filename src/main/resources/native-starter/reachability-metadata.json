@@ -1,6 +1,14 @@
 {
   "reflection": [
     {
+      "type": "com.guicedee.rest.pathing.OperationRegistry",
+      "methods": [{"name": "setPackageFilter", "parameterTypes": ["java.lang.String"]}]
+    },
+    {
+      "type": "com.guicedee.rest.implementations.GuicedRestRouterConfigurator",
+      "methods": [{"name": "setPackageFilter", "parameterTypes": ["java.lang.String"]}]
+    },
+    {
       "type": {
         "lambda": {
           "declaringClass": "com.guicedee.guicedinjection.injections.ContextBinderGuice",

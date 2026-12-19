@@ -25,7 +25,7 @@ for module in sorted(FRAMEWORK.iterdir()):
         # Keep quoted literals intact while excluding documentation examples and comments.
         text = re.sub(r'"(?:\\.|[^"\\])*"|/\*.*?\*/|//[^\n]*',
                       lambda m: m[0] if m[0].startswith('"') else ' ', text, flags=re.S)
-        declaration = re.search(r'@interface\s+(\w+)', text)
+        declaration = re.search(r'(?<!private )@interface\s+(\w+)', text)
         if not declaration:
             continue
         members = re.findall(r'\bString(\s*\[\s*\])?\s+(\w+)\s*\(\s*\)\s*(?:default\s+[^;]+)?;', text)
@@ -65,7 +65,8 @@ for module, count in modules.items():
     status = 'Shared lookup at consumers' if count else 'No owned String annotation members'
     if module == 'inject': status += '; three reserved logger hints'
     if module == 'client': status += '; EnvironmentProperty.name is a literal key'
-    java.append('        {' + ', '.join(json.dumps(v) for v in [module, str(count), status]) + '},')
+    names = ', '.join('@' + name.split('/')[1] for name in annotations if name.startswith(module + '/'))
+    java.append('        {' + ', '.join(json.dumps(v) for v in [module, names or 'No annotation equivalent', str(count), status]) + '},')
 java += ['    }; }', '}', '']
 write('src/main/java/com/guicedee/website/pages/AnnotationTextCatalog.java', '\n'.join(java))
 print(('Verified' if CHECK else 'Generated') + f' {len(rows)} text members in {len(annotations)} annotations across {len(modules)} runtime modules')

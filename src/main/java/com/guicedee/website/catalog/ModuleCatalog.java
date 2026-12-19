@@ -279,7 +279,7 @@ public final class ModuleCatalog {
 
     private static String displayName(String id) {
         return switch (id) {
-            case "cdi" -> "CDI Bridge";
+            case "cdi" -> "Optional CDI bridge";
             case "cerial" -> "Cerial (Serial Ports)";
             case "client" -> "Client API";
             case "config" -> "MicroProfile Config";

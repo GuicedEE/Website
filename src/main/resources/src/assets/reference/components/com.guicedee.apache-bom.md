@@ -70,7 +70,7 @@ dependencies {
 ## 🚀 Features
 
 - **Single import** — one `<scope>import</scope>` declaration manages versions for the entire Guiced platform
-- **Ecosystem-wide alignment** — core, CDI, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
+- **Ecosystem-wide alignment** — core, optional CDI bridge, persistence, Vert.x, REST, messaging, and third-party wrappers all move in lockstep
 - **No version conflicts** — guarantees that all Guiced modules are compiled and tested together
 - **Includes nested BOMs** — automatically imports `apache-bom`, `fasterxml-bom`, `standalone-bom`, `jakarta-bom`, `google-bom`, and `tests-bom`
 - **Works with JWebMP** — designed to be imported alongside `jwebmp-bom` for full-stack UI projects
@@ -80,7 +80,7 @@ dependencies {
 ### Core Platform
 | GroupId | ArtifactId | Description |
 |---------|-----------|-------------|
-| `com.guicedee` | `inject` | Guice injection — core CDI/IoC integration |
+| `com.guicedee` | `inject` | Google Guice bootstrap, dependency injection and lifecycle |
 | `com.guicedee` | `client` | Client SPI — contracts, component model interfaces |
 | `com.guicedee` | `cerial` | Serialisation framework |
 | `com.guicedee` | `vertx` | Vert.x HTTP server connector |

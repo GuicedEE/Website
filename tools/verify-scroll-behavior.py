@@ -69,7 +69,7 @@ def main():
         # Measure from the actual click event, excluding Playwright's actionability wait.
         page.goto(base + '/releases', wait_until='domcontentloaded')
         timings = []
-        for anchor in ['v2-4-0', 'v2-6-0', 'v2-4-0']:
+        for anchor in ['v2-4-1', 'v2-7-0', 'v2-6-0', 'v2-4-1']:
             link = page.locator(f'[slot="menu"] a[href="/releases#{anchor}"]')
             link.evaluate('''(e, id) => {
                 window.sectionTiming = null;

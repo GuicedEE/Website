@@ -6,102 +6,16 @@
 
 This repository powers the **public Guiced website** hosted at `https://guicedee.com`, presenting the entire Guiced ecosystem with the documentation, samples, and builder tools consumers expect.
 
+## Runtime and optional integrations
+
+Guiced runs on Google Guice and Vert.x. Guice creates and wires services. Vert.x handles reactive I/O. The optional CDI bridge lets you reuse components that rely on CDI scopes when migrating an application or sharing code across runtimes.
+
 ## AI documentation and crawler discovery
 
 The build publishes `llms.txt`, a complete `llms-full.txt`, individual references
-for 127 Maven components, Markdown versions of all documentation routes, robots
+for 130 Maven components, Markdown versions of all documentation routes, robots
 and a sitemap. See [crawler discovery](docs/crawler-discovery.md) for coverage,
 source refresh, nginx behavior, verification commands and the live-site audit.
-
-## Current website deployment
-
-The homepage, builder and crawler-documentation updates are live at
-[guicedee.com](https://guicedee.com/home). Revision
-`guicedee-website--v260-20261116-eb67f07` is healthy and serves 100% of traffic.
-All 298 public assets match the verified build. Runtime target sits beside
-Language, and Service Discovery is grouped under Cloud SDKs. Release highlights
-from 2.6.0 through 2.4.0 use aligned, responsive card grids. The homepage selector
-reads Developer, and the Native-Image comparison names Guiced, Quarkus and
-Micronaut alongside their chart and table values. The site also serves the complete
-AI reference, robots and sitemap. Page section links sit beneath their page in
-the desktop menu and mobile drawer. Only one branch stays expanded, and page
-navigation opens the matching branch. The right sidebar has been removed;
-Modules, Services and Environment Variables retain their filters in the page.
-Releases lists 15 documented versions, newest first. Capabilities nests its 23
-section links within five groups: Core & configuration, Web & security, Data &
-messaging, Cloud & deployment, and Observability & resilience. Only one group
-stays open; section links, search and browser history reveal the matching group.
-Home's Explore the platform branch includes an Overview link and all 13 platform
-sections. From Foundations onward, each section opens independently and uses
-the full width of the main content area. Menu links, bookmarks, and search
-results still reveal their destinations below the fixed header.
-The 2.6.0 release highlights now include the public benchmark suite, developer
-builds, native runtime and reactive persistence results. Measurements are dated
-15–16 November 2026 and link to the retained benchmark revision `f5770f2`.
-The site always uses dark mode, including the initial HTML and browser controls,
-regardless of system settings or saved theme preferences. The theme toggle is
-removed and the header star uses the lighter brand pink at full opacity.
-Carousel scrolling continues onto the page at either end of a slide, including
-slides that need no internal scrolling. Section links no longer include a fixed
-750 ms pause; they wait only for the required rendering or component transitions.
-Compile and JVM package now show both Guiced modular JAR discovery modes,
-SPI and scanner, labelled `java -m`, alongside Quarkus and Micronaut. The chart
-labels fit on mobile and match the complete build grid.
-The App Builder groups its module options into two columns when space permits,
-with the preview alongside on large screens and below on smaller screens. Phones
-use one option column. Selections and generated project downloads work across both
-columns, including nested Service Discovery options under Cloud SDKs.
-Environment reference tables use compact rows and predictable column widths.
-Each table has a Wrap text switch; full values also appear on hover. The tables
-remain semantic HTML, with their complete text available to search and readers.
-Data & persistence lists JSON, Excel and XML representations alongside Apache
-Commons CSV, with actual module coordinates and individual reference documents.
-The Excel summary describes worksheet-to-object reading; CSV uses the Commons
-CSV service module and its upstream API.
-The homepage carousel has pink previous and next arrows beside its eight dots.
-The controls preserve slide width and stay synchronized with the top selectors,
-including keyboard navigation and mobile layouts.
-The builder preview now occupies the page aside on wide screens; module groups
-start collapsed and clustering guidance appears when selected. Getting Started
-includes working next-step cards, a build-tool action and a readable lifecycle graph.
-The carousel also has slide-edge arrows and a native runtime results table.
-Java examples use a midnight-style syntax palette. A back-to-top button appears
-after scrolling, and the IntelliJ Marketplace card sits in the home-page aside.
-Capabilities compares the JVM architecture with the browser Wasm GC and standalone WASI hosts and
-describes both ClassGraph and SPI discovery.
-Getting Started also uses the page aside for its Marketplace display. Introductory
-banners have a bottom-centred radial glow. Capabilities includes a REST client
-registry example, a darker configuration graph and responsive SDK cards.
-The builder previews generated project files in a dialog using the same ZIP
-contents as the download; native-image setup has its own information dialog.
-Selecting a page in navigation returns to the top.
-The project file tree uses compact rows. The Releases menu shows five recent
-versions and a link to the next older release.
-Project previews compact single-folder paths and show the selected build file.
-Generated projects omit the empty application module and its service entry.
-Getting Started includes a Hello World file browser and modular launch commands;
-its Maven and Gradle examples returned the greeting in local runtime checks.
-Home examples precede their feature cards, and lifecycle and scope descriptions
-have been refined.
-See the
-[deployment record](docs/website-publication-2026-11-16.md) for the source revision,
-immutable image and validation details.
-
-## Historical Guiced 2.5.0 website deployment
-
-Revision `guicedee-website--v250-20261102` served 100% of traffic before the update above.
-Its image was `docker.io/gedmarc/guicedee-website@sha256:0f2aa357fd405c2ba514740686577260c59329b2dc49ec033c320aa585a6f3fe`.
-All 94 public HTML/JavaScript/CSS assets matched that production build, and
-six SPA routes returned the matching index. Release notes, catalog versions
-and application examples targeted 2.5.0. The separate backend was not redeployed.
-Evidence: `target/release-2.5.0-website-public-verification.json` in DevSuite.
-
-## Guiced 2.4.2 website content
-
-The version badge, module and service catalogs, dependency examples, and Maven/Gradle application downloads target
-Guiced 2.4.2. The release page covers the refreshed reactive runtime, official Swagger Core 3 integration (including
-its pinned upstream snapshot), and Maven 4 model 4.1.0. Historical release notes and deployment records remain dated
-to the versions they describe. Regenerate the Angular site from its Java sources using the commands below before deployment.
 
 ## ✨ Site Vision
 ## Clustering and WebSocket continuity
@@ -146,7 +60,7 @@ browser output. Keep generated TypeScript untouched and fix its Java owners. Pub
 - Define the primary navigation and page structure using WebAwesome’s `WaPage`/`WaMenu` paradigms: a `Home` page that narrates the platform story, a `Capabilities` page for features breakdown, a `Services` catalog page, the App Builder page, and supporting destinations for releases, media, and onboarding resources.
 
 ## 🧩 Module Catalog (everything under `GuicedEE/`)
-- `cdi` *(migration and compatibility — not a foundation module)*
+- `cdi` *(optional support for migration and code portability)*
 - `cerial`
 - `client`
 - `config`
@@ -318,12 +232,12 @@ Use subscription `aee3c089-49a8-472c-8d40-5bf568a1ff55` (Pay-As-You-Go), tenant 
 
 ## 2.6.0 content
 
-The Releases and Capabilities pages preview the modular Firebase/Commercetools SDKs, external modular dependencies, Jackson 3 policy for Commercetools, SDK Javadocs and full application jlink validation. See the [release notes](../RELEASE-2.6.0.md). The live guide examples and version badge target `2.7.0`.
+The Releases and Capabilities pages describe the modular Firebase/Commercetools SDKs, external modular dependencies, Jackson 3 policy for Commercetools, SDK Javadocs and full application jlink validation. See the [release notes](../RELEASE-2.6.0.md). The live guide examples and version badge target `2.7.0`.
 
 ## Homepage benchmark carousel
 
 The final carousel item, Getting Started and the 2.7.0 release notes link to
-[WebAssembly support](https://guicedee.com/capabilities#webassembly). The section
+[WebAssembly deployment](https://guicedee.com/platform/webassembly-deployment). WebAssembly is a core GuicedEE capability. The guide
 describes the tested browser and standalone operations, identifies JVM services,
 and links to the pinned component matrix, reproduction guides and hosted results.
 
@@ -373,15 +287,96 @@ real JVM builds/tests, including Firebase and Commercetools with native starter 
 claim a Kotlin native-image executable or live cloud-service calls. Nothing is deployed by these checks.
 Run `tools/verify-kotlin-builder.cjs` with `PLAYWRIGHT_MODULE` pointing to your Playwright installation,
 then Maven 4 `verify` / Gradle 9.4.1 `build` in `target/kotlin-generated` using JDK 25.
-Before the snapshots are published, install the `2.7.0` artifacts locally; Gradle validation uses a local-repository init script.
+Generated projects resolve Guiced 2.7.0 from Maven Central.
 
-## Web Awesome build assets
+## Hosted Web Awesome
 
-Before generating Angular, place the licensed Web Awesome Pro 3.15.0 `dist-cdn` browser files in
-`src/main/resources/src/assets/webawesome/`. The directory must contain `webawesome.loader.js`
-and `styles/webawesome.css`. Angular copies the bundle to `/webawesome/` in the published site.
+`WebsiteApplication` selects the hosted Web Awesome kit. The browser needs access to
+the kit and its CDN. Keep the old `webawesome/` and `webawesome-icons/` directories
+out of the Angular assets when building from an older checkout.
 
-Supply the site’s licensed SVGs under `src/main/resources/src/assets/webawesome-icons/`.
 
-The production workflow restores these assets from the site image pinned in the
-`WEBAWESOME_ASSET_IMAGE` production environment variable.
+
+## Website content
+
+See the [Home navigation and page design guide](docs/home-navigation.md) for page splits, reading length, styling and checks before adapting other categories.
+Use the [card and dialog styling guide](docs/styling.md) for shared example components, header preferences and browser checks.
+
+<details>
+<summary>LLM Release Highlights</summary>
+Runtime target sits beside Language in the App Builder. Release highlights
+from 2.7.0 through 2.4.0 use aligned, responsive card grids. The homepage selector
+reads Developer, and the Native-Image comparison names Guiced, Quarkus and
+Micronaut alongside their chart and table values. The site also serves the complete
+AI reference, robots and sitemap. Page section links sit beneath their page in
+the desktop menu and mobile drawer. All branches stay expanded, with guide lines
+for nested links and a brand marker on the current section. The right sidebar has been removed;
+Modules, Services and Environment Variables retain their filters in the page.
+Releases lists 16 documented versions, newest first. Capabilities nests its 22
+section links within five groups: Core & configuration, Web & security, Data &
+messaging, Cloud & deployment, and Observability & resilience. Only one group
+stays open; section links, search and browser history reveal the matching group.
+Home keeps highlights, benchmarks, How it works and the IntelliJ plugin. Its menu
+links to 18 standalone platform guides, including Module categories and the
+filterable Full module catalog and Full services catalog. Each guide has a title and previous or next links.
+`PlatformTopic` defines their order for the navigation, search and Markdown export.
+Old Home section links and the Capabilities catalog link redirect to the new pages.
+The 2.6.0 release highlights now include the public benchmark suite, developer
+builds, native runtime and reactive persistence results. Measurements are dated
+15–16 November 2026 and link to the retained benchmark revision `f5770f2`.
+The site always uses dark mode, including the initial HTML and browser controls,
+regardless of system settings or saved theme preferences. The theme toggle is
+removed and the header star uses the lighter brand pink at full opacity.
+Carousel scrolling continues onto the page at either end of a slide, including
+slides that need no internal scrolling. Section links no longer include a fixed
+750 ms pause; they wait only for the required rendering or component transitions.
+Compile and JVM package now show both Guiced modular JAR discovery modes,
+SPI and scanner, labelled `java -m`, alongside Quarkus and Micronaut. The chart
+labels fit on mobile and match the complete build grid.
+The App Builder groups its module options into two columns when space permits,
+with the preview alongside on large screens and below on smaller screens. Phones
+use one option column. Selections and generated project downloads work across both
+columns. Service Discovery groups the five Guiced discovery and runtime modules.
+Services offers Firebase Admin and Commercetools SDK as independent options.
+Documents & Reports covers Apache POI, POI OOXML and OpenPDF. Data & Files
+includes CSV, JSON, Okio and Zstandard. Utilities includes Commons Collections
+and Math. Serial offers Cerial, jSerialComm and nrjavaserial. The generated
+build pins jSerialComm to the version used by Cerial because the imported
+Guiced BOM does not manage the direct dependency. Azure Identity appears in
+Authentication and CloudEvents in Messaging.
+Environment reference tables use compact rows and predictable column widths.
+Each table has a Wrap text switch; full values also appear on hover. The tables
+remain semantic HTML, with their complete text available to search and readers.
+Data & persistence lists JSON, Excel and XML representations alongside Apache
+Commons CSV, with actual module coordinates and individual reference documents.
+The Excel summary describes worksheet-to-object reading; CSV uses the Commons
+CSV service module and its upstream API.
+The homepage carousel has pink previous and next arrows beside its eight dots.
+The controls preserve slide width and stay synchronized with the top selectors,
+including keyboard navigation and mobile layouts.
+The builder preview now occupies the page aside on wide screens; module groups
+start collapsed and clustering guidance appears when selected. Getting Started
+includes working next-step cards, a build-tool action and a readable lifecycle graph.
+The carousel also has slide-edge arrows and a native runtime results table.
+Java examples use a midnight-style syntax palette. A back-to-top button appears
+after scrolling, and the IntelliJ Marketplace card sits in the home-page aside.
+Capabilities compares the JVM architecture with the browser Wasm GC and standalone WASI hosts and
+describes both ClassGraph and SPI discovery.
+Getting Started also uses the page aside for its Marketplace display. Introductory
+banners have a bottom-centred radial glow. Capabilities includes a REST client
+registry example, a darker configuration graph and responsive SDK cards.
+The builder previews generated project files in a dialog using the same ZIP
+contents as the download; native-image setup has its own information dialog.
+Selecting a page in navigation returns to the top.
+The project file tree uses compact rows. The Releases menu shows five recent
+versions and a link to the next older release.
+Project previews compact single-folder paths and show the selected build file.
+Generated projects omit the empty application module and its service entry.
+Getting Started includes a Hello World file browser and modular launch commands;
+its Maven and Gradle examples returned the greeting in local runtime checks.
+Home examples precede their feature cards, and lifecycle and scope descriptions
+have been refined.
+See the
+[deployment record](docs/website-publication-2026-11-16.md) for the source revision,
+immutable image and validation details.
+</details>

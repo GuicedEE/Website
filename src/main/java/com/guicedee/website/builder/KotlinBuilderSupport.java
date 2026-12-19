@@ -10,7 +10,8 @@ public final class KotlinBuilderSupport {
 
     public static List<String> fields() {
         return List.of(
-                "language = 'java';",
+                "get language(): string { return this.app.useKotlin() ? 'kotlin' : 'java'; }",
+                "set language(value: string) { this.app.useKotlin.set(value === 'kotlin'); localStorage.setItem('guicedee-language', value); }",
                 "mavenWrapperUnix = atob('" + encoded("mvnw.txt") + "');",
                 "mavenWrapperWindows = atob('" + encoded("mvnw.cmd.txt") + "');",
                 "mavenWrapperProperties = atob('" + encoded("maven-wrapper.properties") + "');",
@@ -19,9 +20,17 @@ public final class KotlinBuilderSupport {
     }
 
     private static String encoded(String name) {
+        return Base64.getEncoder().encodeToString(resource(name));
+    }
+
+    public static String template(String name) {
+        return new String(resource(name), java.nio.charset.StandardCharsets.UTF_8).replace("\r\n", "\n");
+    }
+
+    private static byte[] resource(String name) {
         try (var input = KotlinBuilderSupport.class.getResourceAsStream("/kotlin-starter/" + name)) {
             if (input == null) throw new IllegalStateException("Missing Kotlin starter: " + name);
-            return Base64.getEncoder().encodeToString(input.readAllBytes());
+            return input.readAllBytes();
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
@@ -33,14 +42,14 @@ public final class KotlinBuilderSupport {
 
                 getKotlinPomDeps(): string {
                     return this.isKotlin() ? `
-                        <dependency><groupId>com.guicedee</groupId><artifactId>kotlin</artifactId><version>2.7.0</version></dependency>
+                        <dependency><groupId>com.guicedee</groupId><artifactId>kotlin</artifactId><version>${this.app.guicedVersion()}</version></dependency>
                         <dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><version>5.24.0</version><scope>test</scope></dependency>
                         <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>6.0.3</version><scope>test</scope></dependency>` : '';
                 }
 
                 getKotlinGradleDeps(): string {
                     return this.isKotlin() ? `
-                    implementation("com.guicedee:kotlin:2.7.0")
+                    implementation("com.guicedee:kotlin:${this.app.guicedVersion()}")
                     testImplementation("org.junit.jupiter:junit-jupiter:6.0.3")
                     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.3")` : '';
                 }
@@ -66,34 +75,20 @@ public final class KotlinBuilderSupport {
                 `;
                 }
 
-                getKotlinAppModule(): string {
-                    return `package ${this.packageName}
-
-                import com.google.inject.AbstractModule
-                import com.guicedee.client.services.lifecycle.IGuiceModule
-
-                open class AppModule : AbstractModule(), IGuiceModule<AppModule> {
-                    override fun configure() {
-                        // Bind your services here.
-                    }
-                }
-                `;
-                }
-
-                addKotlinFiles(zip: any, base: string, pkgPath: string) {
+                addKotlinFiles(zip: any, base: string, pkgPath: string, appBase = base) {
                     if (!this.isKotlin()) return;
                     if (!this.app.useGradle()) {
                         zip.file(base + '/mvnw', this.mavenWrapperUnix, {unixPermissions: 0o755});
                         zip.file(base + '/mvnw.cmd', this.mavenWrapperWindows);
                         zip.file(base + '/.mvn/wrapper/maven-wrapper.properties', this.mavenWrapperProperties);
                     }
-                    zip.file(base + '/src/test/java/module-info.java', `module ${this.artifactId.replace(/-/g, '.')}.test {
+                    zip.file(appBase + '/src/test/java/module-info.java', `module ${this.artifactId.replace(/-/g, '.')}.test {
                         requires ${this.artifactId.replace(/-/g, '.')};
                         requires kotlin.stdlib;
                         requires org.junit.jupiter.api;
                         opens ${this.packageName}.test to org.junit.platform.commons;
                     }`);
-                    zip.file(base + '/src/test/kotlin/' + pkgPath + '/test/BootTest.kt', `package ${this.packageName}.test
+                    zip.file(appBase + '/src/test/kotlin/' + pkgPath + '/test/BootTest.kt', `package ${this.packageName}.test
 
                 import ${this.packageName}.Boot
                 import org.junit.jupiter.api.Assertions.assertNotNull

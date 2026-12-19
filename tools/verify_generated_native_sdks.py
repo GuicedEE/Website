@@ -131,7 +131,7 @@ def metadata():
         jar = library / entry['name']
         if sha(jar) != entry['sha256']:
             raise RuntimeError('SDK changed after tracing: ' + str(jar))
-        artifact = jar.name.removesuffix('-2.6.0.jar')
+        artifact = jar.name.removesuffix('-2.7.0.jar')
         dest = repository / 'com/guicedee/services' / artifact / '2.7.0' / jar.name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(jar, dest)

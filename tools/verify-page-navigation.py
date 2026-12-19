@@ -4,9 +4,69 @@ import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-COUNTS = {'home': 17, 'releases': 6, 'builder': 0, 'getting-started': 8,
-          'guides/end-to-end': 15, 'capabilities': 23, 'modules': 6,
-          'services': 15, 'cloud': 9, 'environment-variables': 27}
+COUNTS = {'home': 24, 'builder': 0, 'releases': 6, 'getting-started': 9,
+          'guides/end-to-end': 21, 'capabilities': 26, 'modules': 13,
+          'services': 15, 'cloud': 17, 'environment-variables': 30}
+
+
+def verify_getting_started(page, base):
+    page.goto(base + '/getting-started', wait_until='domcontentloaded')
+    page.wait_for_function("!!customElements.get('wa-details')")
+    chapters = page.locator('main .chapter-guide > [data-guide-chapter]:visible')
+    links = page.locator('[slot="menu"] [data-navigation-route="getting-started"] .navigation-section > a')
+    assert links.count() == 9
+    for index in range(9):
+        anchor = links.nth(index).get_attribute('href').split('#')[1]
+        if index:
+            chapters.locator('footer a').last.click()
+        chapters.locator('#' + anchor).wait_for()
+        assert chapters.count() == 1
+        assert chapters.locator('wa-details').evaluate_all('items => items.every(el => el.open)')
+    chapters.locator('footer a').first.click()
+    chapters.locator('#what-just-happened').wait_for()
+    links.nth(3).click()
+    chapters.locator('#step-2').wait_for()
+    page.reload(wait_until='domcontentloaded')
+    chapters.locator('#step-2').wait_for()
+    builder = '#jetbrains-plugin-widget + wa-button'
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.locator('main ' + builder).wait_for()
+    page.set_viewport_size({'width': 1440, 'height': 1100})
+    page.locator('[slot="aside"] ' + builder).click()
+    page.wait_for_url(base + '/builder')
+    print('Checked Getting Started chapters and responsive App Builder link', flush=True)
+
+
+def verify_properties(page, base):
+    page.goto(base + '/environment-variables', wait_until='domcontentloaded')
+    root = page.locator('guicedee-environment-variables')
+    root.locator('#rest-cors table').wait_for(state='attached')
+    sections = root.locator('.content-section').evaluate_all('items => items.map(item => item.id)')
+    assert len(sections) == COUNTS['environment-variables']
+    assert sections[-2:] == ['configuration-search-order', 'annotation-text-across-modules']
+    for slot in ['menu', 'navigation']:
+        branch = page.locator(f'[slot="{slot}"] [data-navigation-route="environment-variables"]')
+        assert 'All Properties' in branch.locator(':scope > a').text_content()
+        links = branch.locator('a[href*="#"]').evaluate_all('items => items.map(a => a.hash.slice(1))')
+        assert links == sections, links
+
+    tables = root.locator('table').evaluate_all("""tables => tables.map(table =>
+        Array.from(table.rows, row => Array.from(row.cells, cell => cell.textContent.trim())))""")
+    assert tables
+    mappings = {}
+    for headings, *rows in tables:
+        column = headings.index('Annotation equivalent')
+        assert rows
+        for row in rows:
+            assert len(row) == len(headings), row
+            assert row[column].startswith('@') or row[column] == 'No annotation equivalent', row
+            mappings[row[0]] = row[column]
+    for key, member in [('ENABLED', 'enabled'), ('ALLOWED_ORIGINS', 'allowedOrigins'),
+                        ('ALLOWED_METHODS', 'allowedMethods'), ('ALLOWED_HEADERS', 'allowedHeaders'),
+                        ('ALLOW_CREDENTIALS', 'allowCredentials'), ('MAX_AGE', 'maxAgeSeconds')]:
+        assert mappings['REST_CORS_' + key] == '@Cors.' + member
+    assert mappings['JSON_MAX_STRING_LENGTH'] == 'No annotation equivalent'
+    print('Checked', len(tables), 'property tables and', sum(len(t)-1 for t in tables), 'rows', flush=True)
 
 
 def main():
@@ -25,21 +85,21 @@ def main():
         def node(route, slot='menu'):
             return page.locator(f'[slot="{slot}"] .page-navigation[data-navigation-route="{route}"]')
 
-        def expanded(route):
-            expected = [route] if COUNTS.get(route, 0) else []
-            page.wait_for_function('''expected => ['menu', 'navigation'].every(slot => {
-                const nodes = [...document.querySelectorAll(`[slot="${slot}"] .page-navigation`)];
-                return nodes.length === 10 && JSON.stringify(nodes.filter(e => e.expanded && e.querySelector('.navigation-section'))
-                    .map(e => e.dataset.navigationRoute)) === JSON.stringify(expected);
-            })''', arg=expected)
+        def all_expanded():
+            page.wait_for_function('''() => ['menu', 'navigation'].every(slot => {
+                const tree = document.querySelector(`[slot="${slot}"] .site-navigation-tree`);
+                const branches = tree?.querySelectorAll('wa-tree-item:has(> wa-tree-item)');
+                return tree?.querySelectorAll('.page-navigation').length === 10
+                    && branches.length > 10 && [...branches].every(item => item.expanded);
+            })''')
 
         def active(route):
-            expanded(route)
+            all_expanded()
             page.wait_for_function('''route => ['menu','navigation'].every(slot => {
                 const links = [...document.querySelectorAll(`[slot="${slot}"] .page-navigation > a[aria-current="page"]`)];
                 return links.length === 1 && links[0].getAttribute('routerlink') === '/' + route;
             })''', arg=route)
-            if route not in {'builder', 'getting-started'}:
+            if route not in {'builder', 'getting-started', 'guides/end-to-end', 'capabilities', 'modules', 'cloud'}:
                 assert page.locator('wa-page > [slot="aside"]:visible, .page-aside:visible').count() == 0
             assert '(aside:' not in page.url
             page.wait_for_function('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -54,8 +114,8 @@ def main():
             header_bottom = page.locator('wa-page > [slot="header"]').bounding_box()
             minimum = header_bottom['y'] + header_bottom['height'] if header_bottom else 0
             assert box['y'] >= minimum - 2 and box['y'] < page.viewport_size['height'] - 30, (route, anchor, box, minimum)
-            if target.evaluate('e => e.matches(".home-platform-section")'):
-                assert target.evaluate('e => e.open'), anchor
+        verify_properties(page, base)
+        verify_getting_started(page, base)
 
         # Every old aside link exists exactly once in its page, with matching menus.
         for route, count in COUNTS.items():
@@ -66,170 +126,147 @@ def main():
             hrefs = links.evaluate_all('es => es.map(e => e.getAttribute("href"))')
             assert node(route, 'navigation').locator('.navigation-section > a').evaluate_all('es => es.map(e => e.getAttribute("href"))') == hrefs
             for href in hrefs:
+                if href.startswith('/guides/') and '#' not in href:
+                    assert route == 'guides/end-to-end'
+                    continue
+                if href.startswith('/platform/'):
+                    assert route == 'home'
+                    continue
                 anchor = href.split('#')[1]
                 assert page.locator(f'wa-page > main [id="{anchor}"]').count() == 1, (route, anchor)
             if count:
-                for index in sorted({0, count // 2, count - 1}):
+                anchors = [i for i, href in enumerate(hrefs) if '#' in href]
+                for index in sorted({anchors[0], anchors[len(anchors) // 2], anchors[-1]}):
                     anchor = hrefs[index].split('#')[1]
                     link = links.nth(index)
-                    group = link.locator('xpath=ancestor::wa-tree-item[contains(@class, "navigation-group")]')
-                    if group.count() and not group.evaluate('e => e.expanded'):
-                        group.locator(':scope > .navigation-group-label').click()
                     link.click()
                     destination(route, anchor)
             evidence.append({'route': route, 'sectionLinks': count})
             print('Checked', route, count, flush=True)
 
-        # Home's platform destinations open their own sections before scrolling/focusing.
-        def explore(slot='menu'):
-            return node('home', slot).locator('[data-navigation-group="home:explore-platform"]')
-
-        def expanded_explore():
-            expanded('home')
-            page.wait_for_function('''() => ['menu','navigation'].every(slot => {
-                const groups = [...document.querySelectorAll(`[slot="${slot}"] .navigation-group`)];
-                const opened = groups.filter(e => e.expanded);
-                return opened.length === 1 && opened[0].dataset.navigationGroup === 'home:explore-platform';
-            })''')
+        def topic(path):
+            page.wait_for_url(base + '/' + path)
+            all_expanded()
+            page.wait_for_function("""path => document.querySelectorAll('main footer.platform-footer').length === 1
+                && document.querySelectorAll('.page-navigation a[aria-current="page"][href="/' + path + '"]').length === 2
+                && document.documentElement.scrollWidth <= innerWidth + 1""", arg=path)
+            assert page.locator('main h1').first.is_visible()
+            assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://guicedee.com/' + path
 
         page.goto(base + '/home', wait_until='domcontentloaded')
         active('home')
-        assert not explore().evaluate('e => e.expanded')
-        explore().locator(':scope > .navigation-group-label').click()
-        expanded_explore()
-        assert page.url == base + '/home'
-        page.wait_for_function("() => Boolean(customElements.get('wa-details'))")
-        platform_sections = page.locator('.home-platform-section')
-        assert platform_sections.count() == 12
-        assert platform_sections.locator('xpath=ancestor::wa-details').count() == 0
-        assert page.locator('#explore-platform').get_by_role('heading', name='Explore the platform').is_visible()
-        assert page.locator('#ai-skills').is_visible()
-        assert page.locator('.home-platform-section[open]').count() == 0
-        for anchor, title in [('foundations', 'What makes Guiced different'),
-                              ('modular-by-design', 'Ship only what you need')]:
-            page.locator(f'#{anchor}').get_by_text(title, exact=True).click()
-            page.wait_for_function('id => document.getElementById(id).open', arg=anchor)
-        assert page.locator('.home-platform-section[open]').count() == 2
-        page.locator('#foundations').get_by_text('What makes Guiced different', exact=True).click()
-        page.wait_for_function("!document.getElementById('foundations').open")
-        assert page.locator('#modular-by-design').evaluate('e => e.open')
-        links = explore().locator('.navigation-section > a')
-        assert links.count() == 14
-        for index in range(links.count()):
-            anchor = links.nth(index).get_attribute('href').split('#')[1]
-            links.nth(index).click()
-            destination('home', anchor)
-            expanded_explore()
-        page.goto(base + '/home#rest-services', wait_until='domcontentloaded')
-        destination('home', 'rest-services')
-        expanded_explore()
-        page.reload(wait_until='domcontentloaded')
-        destination('home', 'rest-services')
-        expanded_explore()
-        page.locator('#rest-services').evaluate('e => e.open = false')
-        explore().locator('a[href="/home#rest-services"]').click()
-        destination('home', 'rest-services')
-        search = page.locator('[slot="menu"] .site-search')
-        search.locator('wa-input input').fill('One env var switches')
-        result = search.locator('[data-search-destination^="home#"]').first
-        result.wait_for(state='visible')
-        search_anchor = result.get_attribute('data-search-destination').split('#')[1]
-        result.click()
-        page.wait_for_function('id => document.activeElement.id === id', arg=search_anchor)
-        assert page.locator('#cloud-aware-logging').evaluate('e => e.open')
-        expanded_explore()
+        topics = node('home').locator('a[href^="/platform/"]').evaluate_all('links => links.map(a => a.pathname.slice(1))')
+        assert len(set(topics)) == 23
+        for slot in ('menu', 'navigation'):
+            group = node('home', slot).locator('[data-navigation-group="home:rest-services"]')
+            assert group.locator('a').evaluate_all('links => links.map(a => a.pathname)') == [
+                '/platform/rest-' + slug for slug in ('services', 'orders', 'retries', 'extensions', 'client', 'cors')]
+        assert topics[topics.index('platform/full-module-catalog') + 1] == 'platform/full-services-catalog'
+        assert not page.locator('main .home-platform-section').count()
+        for slug, anchor in [('orders', 'build-an-orders-api'), ('retries', 'handle-retried-orders'),
+                             ('extensions', 'choose-a-rest-extension'), ('client', 'call-an-inventory-service'),
+                             ('cors', 'allow-browser-requests')]:
+            page.goto(base + '/platform/rest-services#find-' + anchor, wait_until='domcontentloaded')
+            page.wait_for_url(base + '/platform/rest-' + slug + '#find-' + anchor)
+            page.wait_for_function('id => document.activeElement.id === id', arg='find-' + anchor)
+        page.goto(base + '/home', wait_until='domcontentloaded')
+        active('home')
+        for slot in ('menu', 'navigation'):
+            routes = page.locator(f'[slot="{slot}"] .page-navigation').evaluate_all(
+                'nodes => nodes.map(node => node.dataset.navigationRoute)')
+            assert routes[:3] == ['home', 'builder', 'releases'], routes
+        node('builder').locator(':scope > a').click()
+        page.wait_for_url(base + '/builder')
+        active('builder')
+        assert page.locator('.page-navigation a[aria-current="page"][href="/builder"]').count() == 2
         page.go_back()
-        destination('home', 'rest-services')
-        expanded_explore()
-        print('Checked all Explore links, independent sections, reload, search and history', flush=True)
+        active('home')
+        for path in topics:
+            node('home').locator(f'a[href="/{path}"]').click()
+            topic(path)
+        page.goto(base + '/capabilities#full-module-catalog', wait_until='domcontentloaded')
+        topic('platform/full-module-catalog')
+        modules = page.locator('main wa-details')
+        assert modules.count() > 0 and modules.evaluate_all('es => es.every(e => e.open === false)')
+        assert modules.last.get_attribute('summary') == 'Optional CDI bridge'
+        field = page.locator('main .page-filter input')
+        field.fill('com.guicedee:rabbitmq')
+        page.locator('main [data-page-filter-hidden]').first.wait_for(state='attached')
+        rabbit = page.locator('main wa-details[summary*="RabbitMQ"]').first
+        rabbit.locator('[part~=header]').click()
+        rabbit.get_by_text('View Docs', exact=True).wait_for(state='visible')
+        page.locator('main footer a[href="/platform/module-categories"]').click()
+        topic('platform/module-categories')
+        page.go_back()
+        topic('platform/full-module-catalog')
+        page.locator('main footer a[href="/platform/full-services-catalog"]').click()
+        topic('platform/full-services-catalog')
+        services = page.locator('main .services-catalog wa-details')
+        assert services.count() > 0 and services.evaluate_all('es => es.every(e => e.open === false)')
+        field = page.locator('main .page-filter input')
+        field.fill('org.postgresql.jdbc')
+        page.wait_for_function("document.querySelectorAll('main .services-catalog wa-details:not([data-page-filter-hidden])').length === 1")
+        postgres = page.locator('main wa-details[summary="postgresql"]')
+        postgres.locator('h3').click()
+        postgres.get_by_text('org.postgresql.jdbc', exact=True).wait_for(state='visible')
+        page.locator('main footer a[href="/platform/configuration"]').click()
+        topic('platform/configuration')
+        print('Checked platform pages, catalog filter, footer links and history', flush=True)
 
-        platform_widths = []
-        for width, height in [(1920,1100), (1440,1100), (1024,1000), (390,844)]:
-            page.set_viewport_size({'width':width,'height':height})
-            page.goto(base + f'/home?viewport={width}#rest-services', wait_until='domcontentloaded')
-            destination('home', 'rest-services')
-            expanded_explore()
-            panel = page.locator('#rest-services').bounding_box()
-            layout = page.locator('.home-page-layout').bounding_box()
-            assert abs(panel['x'] - layout['x']) < 2, (width, panel, layout)
-            assert abs(panel['width'] - layout['width']) < 2, (width, panel, layout)
-            platform_widths.append(panel['width'])
-            page.screenshot(path=str(args.output / f'home-platform-{width}.png'))
-            if page.locator('wa-page').get_attribute('view') == 'mobile':
-                page.locator('[slot="navigation-toggle"] wa-button').click()
-                explore('navigation').locator('a[href="/home#for-developers"]').click()
-                destination('home', 'for-developers')
-                assert not page.locator('wa-page').evaluate('e => e.navOpen')
-        assert platform_widths == sorted(set(platform_widths), reverse=True), platform_widths
-        page.set_viewport_size({'width':1440,'height':1100})
-        print('Checked homepage platform widths', platform_widths, flush=True)
-
-        # Capability groups are exclusive, including keyboard and search navigation.
+        # All groups remain open through keyboard and search navigation.
         page.goto(base + '/capabilities', wait_until='domcontentloaded')
         active('capabilities')
         def group(key, slot='menu'):
             return node('capabilities', slot).locator(f'[data-navigation-group="capabilities:{key}"]')
 
-        def expanded_group(key):
-            expected = ['capabilities:' + key] if key else []
-            page.wait_for_function('''expected => ['menu','navigation'].every(slot => JSON.stringify(
-                [...document.querySelectorAll(`[slot="${slot}"] .navigation-group`)].filter(e => e.expanded)
-                .map(e => e.dataset.navigationGroup)) === JSON.stringify(expected))''', arg=expected)
-            expanded('capabilities')
-
         assert node('capabilities').locator(':scope > .navigation-group').count() == 5
         assert node('capabilities').locator('.navigation-group-label').all_text_contents() == [
-            'Core & configuration', 'Web & security', 'Data & messaging', 'Cloud & deployment', 'Observability & resilience']
-        expanded_group('')
-        for key in ['core', 'web', 'data', 'cloud', 'operations']:
-            group(key).locator(':scope > .navigation-group-label').click()
-            expanded_group(key)
-        group('operations').focus()
-        group('operations').press('Enter')
-        expanded_group('')
-        group('operations').press(' ')
-        expanded_group('operations')
-        group('web').locator('[part="expand-button"]').first.click()
-        expanded_group('web')
+            'Core & configuration', 'Web & security', 'REST APIs', 'Security',
+            'Data & messaging', 'Messaging', 'Cloud & deployment',
+            'Runtime topology', 'Deployment targets', 'Observability & resilience']
+        group('operations').press('ArrowLeft')
+        all_expanded()
+        assert group('operations').locator('.navigation-section').first.is_visible()
         group('web').locator('a[href="/capabilities#http-server"]').click()
         destination('capabilities', 'http-server')
-        expanded_group('web')
         page.goto(base + '/capabilities#modular-sdks', wait_until='domcontentloaded')
         destination('capabilities', 'modular-sdks')
-        expanded_group('data')
         page.reload(wait_until='domcontentloaded')
         destination('capabilities', 'modular-sdks')
-        expanded_group('data')
         search = page.locator('[slot="menu"] .site-search')
-        search.locator('wa-input input').fill('Production resilience')
+        search.locator('wa-combobox input[role=combobox]').fill('Production resilience')
         result = search.locator('[data-search-destination^="capabilities#"]').first
         result.wait_for(state='visible')
         search_anchor = result.get_attribute('data-search-destination').split('#')[1]
         result.click()
         page.wait_for_function('id => document.activeElement.id === id', arg=search_anchor)
-        expanded_group('operations')
+        all_expanded()
         page.go_back()
         destination('capabilities', 'modular-sdks')
-        expanded_group('data')
         page.goto(base + '/releases', wait_until='domcontentloaded')
         active('releases')
-        assert node('releases').locator('.navigation-section > a').all_text_contents() == [
-            'v2.6.0', 'v2.5.1', 'v2.5.0', 'v2.4.2', 'v2.4.1', '…']
-        print('Checked release versions, nested groups, keyboard, deep links and search expansion', flush=True)
+        for slot in ('menu', 'navigation'):
+            links = node('releases', slot).locator('.navigation-section > a')
+            assert links.all_text_contents() == [
+                'v2.8.0-SNAPSHOT', 'v2.7.0', 'v2.6.0', 'v2.5.1', 'v2.5.0', '…']
+            assert links.first.get_attribute('href') == '/releases#v2-8-0'
+        preview = page.locator('#v2-8-0')
+        assert preview.locator('.hero-eyebrow').text_content().strip() == 'v2.8.0-SNAPSHOT'
+        assert 'com.guicedee:bom:2.8.0-SNAPSHOT' in preview.inner_text()
+        assert 'Jakarta Data' in preview.inner_text()
+        preview.locator('a[href="/guides/end-to-end#persistence"]').wait_for()
+        assert 'Restart in the same JVM' in page.locator('#v2-7-0').inner_text()
+        assert page.locator('#v2-7-0').count() == 1
+        assert 'com.guicedee:bom:2.7.0' in page.locator('#v2-7-0').inner_text()
+        print('Checked release versions, nested groups, keyboard, deep links and search navigation', flush=True)
 
-        # Opening a different branch collapses its sibling without changing pages.
+        # Page and group headings stay open when using the keyboard.
         page.goto(base + '/home', wait_until='domcontentloaded')
         active('home')
-        for route in ['modules', 'services', 'cloud', 'getting-started', 'home']:
-            node(route).locator('[part="expand-button"]').first.click()
-            expanded(route)
-            assert page.url == base + '/home'
-        node('home').locator('[part="expand-button"]').first.click()
-        expanded('')
-        node('home').locator(':scope > a').click()
-        active('home')
-        node('services').locator('[part="expand-button"]').first.click()
-        expanded('services')
+        for route in ['home', 'services', 'getting-started']:
+            node(route).press('ArrowLeft')
+            all_expanded()
+            assert node(route).locator('.navigation-section').first.is_visible()
         node('services').locator('a[href="/services#hibernate"]').press('Enter')
         destination('services', 'hibernate')
         page.reload(wait_until='domcontentloaded')
@@ -242,7 +279,7 @@ def main():
         node('services').locator('a[href="/services#hibernate"]').click()
         page.wait_for_function("document.querySelector('#hibernate').getBoundingClientRect().top < 250")
 
-        print('Checked exclusive expansion, keyboard and history', flush=True)
+        print('Checked fully expanded navigation, keyboard and history', flush=True)
 
         # The removed sidebar filters remain usable and section links clear filtering.
         for route, query, anchor in [('modules', 'RabbitMQ', 'core-modules'),
@@ -281,9 +318,22 @@ def main():
             if mobile:
                 page.locator('[slot="navigation-toggle"] wa-button').click()
                 page.wait_for_timeout(400)
+            for branch in ('home', 'services'):
+                assert node(branch, slot).evaluate('''item => {
+                    const children = item.shadowRoot.querySelector('[part~="children"]');
+                    const line = getComputedStyle(children);
+                    return parseFloat(line.borderInlineStartWidth) > 0 && children.clientHeight > 0;
+                }'''), (branch, width)
+            node('services', slot).locator('a[href="/services#hibernate"]').scroll_into_view_if_needed()
             page.screenshot(path=str(args.output / f'services-{width}.png'))
-            node('cloud', slot).locator('[part="expand-button"]').first.click()
-            expanded('cloud')
+            footer = page.locator(f'[slot="{slot}"] .navigation-footer')
+            footer.locator('.nav-developer-profile').scroll_into_view_if_needed()
+            assert footer.locator('h2').all_text_contents() == ['Built on', 'About the Author']
+            assert footer.locator('h2').evaluate_all('''headings => headings.every(h => {
+                const style = getComputedStyle(h);
+                return style.borderTopWidth === '1px' && style.borderTopStyle === 'solid';
+            })''')
+            page.screenshot(path=str(args.output / f'footer-{width}.png'))
             node('cloud', slot).locator('a[href="/cloud#configuration"]').click()
             destination('cloud', 'configuration')
             assert not page.locator('wa-page').evaluate('e => e.navOpen')
@@ -298,24 +348,21 @@ def main():
             node('environment-variables', slot).locator('a[href="/environment-variables#mcp"]').click()
             destination('environment-variables', 'mcp')
             page.goto(base + '/home#rest-services', wait_until='domcontentloaded')
-            destination('home', 'rest-services')
-            expanded_explore()
+            topic('platform/rest-services')
             if mobile:
                 page.locator('[slot="navigation-toggle"] wa-button').click()
                 page.wait_for_timeout(400)
             page.screenshot(path=str(args.output / f'explore-{width}.png'))
-            explore(slot).locator('a[href="/home#for-developers"]').click()
-            destination('home', 'for-developers')
+            node('home', slot).locator('a[href="/platform/for-developers"]').click()
+            topic('platform/for-developers')
             assert not page.locator('wa-page').evaluate('e => e.navOpen')
             page.goto(base + '/capabilities#modular-sdks', wait_until='domcontentloaded')
             destination('capabilities', 'modular-sdks')
-            expanded_group('data')
             if mobile:
                 page.locator('[slot="navigation-toggle"] wa-button').click()
                 page.wait_for_timeout(400)
+            group('cloud:targets', slot).scroll_into_view_if_needed()
             page.screenshot(path=str(args.output / f'capabilities-{width}.png'))
-            group('cloud', slot).locator(':scope > .navigation-group-label').click()
-            expanded_group('cloud')
             group('cloud', slot).locator('a[href="/capabilities#webassembly"]').click()
             destination('capabilities', 'webassembly')
             assert not page.locator('wa-page').evaluate('e => e.navOpen')
@@ -329,13 +376,13 @@ def main():
                 page.locator('[slot="navigation-toggle"] wa-button').click()
                 page.wait_for_timeout(400)
             page.screenshot(path=str(args.output / f'releases-{width}.png'))
-            node('releases', slot).locator('a[href="/releases#v2-4-0"]').click()
-            destination('releases', 'v2-4-0')
-            evidence.append({'width':width, 'slot':slot, 'singleOpenBranch':True})
+            node('releases', slot).locator('a[href="/releases#v2-7-0"]').click()
+            destination('releases', 'v2-7-0')
+            evidence.append({'width':width, 'slot':slot, 'allBranchesOpen':True})
             print('Checked viewport', width, flush=True)
         assert errors == [], errors
         (args.output / 'verification.json').write_text(json.dumps(evidence, indent=2) + '\n')
-        print(f'PASS: {len(COUNTS)} pages, {sum(COUNTS.values())} section links, exclusive expansion, '
+        print(f'PASS: {len(COUNTS) + len(topics)} pages, {sum(COUNTS.values()) - len(topics)} section links, fully expanded navigation, '
               'direct/repeat/search-compatible navigation, filters, legacy URLs, keyboard, reload/back and mobile drawer')
 
 

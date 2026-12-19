@@ -45,8 +45,8 @@ site are nested under their page in both menus, with one expanded branch and no
 right sidebar. Navigation automatically opens the destination page's branch.
 Releases includes version links, and Capabilities adds five exclusive nested
 groups that follow section links, search results and browser history.
-Home's Explore the platform branch also links to its 13 sections and overview,
-automatically opening the disclosure and revealing the requested section.
+Home retains the benchmark carousel, How it works and the IntelliJ plugin.
+Its navigation branch links to 18 standalone platform guides with reading-order footers.
 The 2.6.0 release section presents the public benchmark suite and measured
 developer, native runtime, persistence and jlink results. It uses the same
 dated datasets, links to the immutable `f5770f2` report and keeps the runtime

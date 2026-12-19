@@ -1,6 +1,6 @@
 # Guiced
 
-> Guiced is a Guice-first platform for modular Java 25 and Kotlin applications on Vert.x, with reactive persistence, HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and GraalVM Native Image support.
+> Guiced runs modular Java 25 and Kotlin applications on Google Guice and Vert.x, with reactive persistence, HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and GraalVM Native Image support.
 
 The 2.7.0 source reference covers all 130 components in the Guiced release reactor. Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, and declared APIs. Check the release notes for package availability. Library wrappers expose upstream APIs.
 
@@ -16,7 +16,7 @@ Import `com.guicedee:bom:2.7.0` in Maven dependency management or as a Gradle pl
 
 ## Start here
 
-- [WebAssembly support](https://guicedee.com/reference/overview.md#webassembly-in-270): Guiced 2.7.0 browser and standalone WASI checks.
+- [WebAssembly support](https://guicedee.com/reference/overview.md#webassembly-in-270): Core GuicedEE support for browser Wasm GC and standalone WASI.
 - [Developer reference](https://guicedee.com/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.
 - [Getting started](https://guicedee.com/getting-started.md): Build and run a modular application with Maven or Gradle.
 - [End-to-end guide](https://guicedee.com/guides/end-to-end.md): Walk through a complete application.
@@ -25,7 +25,35 @@ Import `com.guicedee:bom:2.7.0` in Maven dependency management or as a Gradle pl
 
 ## Website documentation
 
+- [Health checks](https://guicedee.com/guides/health-checks.md): Register a Vert.x check and decide when the orders API can accept traffic.
+- [Configuration](https://guicedee.com/guides/configuration.md): Read an order limit once and inject the same validated value into every handler.
+- [Persistence](https://guicedee.com/guides/persistence.md): Connect PostgreSQL, save an order and page through the results.
+- [Event bus](https://guicedee.com/guides/event-bus.md): Ask a consumer to look up an order and handle a missing reply.
+- [Service discovery](https://guicedee.com/guides/service-discovery.md): Resolve the payments API by name and check its availability before checkout.
 - [Overview and benchmarks](https://guicedee.com/home.md): Platform overview and performance context.
+- [AI skills](https://guicedee.com/platform/ai-skills.md): Guiced platform guide.
+- [For developers](https://guicedee.com/platform/for-developers.md): Guiced platform guide.
+- [Foundations](https://guicedee.com/platform/foundations.md): Guiced platform guide.
+- [Modular design](https://guicedee.com/platform/modular-design.md): Guiced platform guide.
+- [Module categories](https://guicedee.com/platform/module-categories.md): Guiced platform guide.
+- [Full module catalog](https://guicedee.com/platform/full-module-catalog.md): Guiced platform guide.
+- [Full services catalog](https://guicedee.com/platform/full-services-catalog.md): Guiced platform guide.
+- [Configuration](https://guicedee.com/platform/configuration.md): Guiced platform guide.
+- [Code examples](https://guicedee.com/platform/code-examples.md): Guiced platform guide.
+- [REST services](https://guicedee.com/platform/rest-services.md): Guiced platform guide.
+- [Orders API](https://guicedee.com/platform/rest-orders.md): Bind incoming requests to a service, restrict writes and validate list queries before they reach storage.
+- [Order retries](https://guicedee.com/platform/rest-retries.md): Extend the orders API so a checkout client can safely repeat a write after losing the first response.
+- [REST extensions](https://guicedee.com/platform/rest-extensions.md): Open a card to compare Java and Kotlin implementations and see how to test each one.
+- [REST client](https://guicedee.com/platform/rest-client.md): Call another service from the orders API and keep the request ID visible across both calls.
+- [Browser access (CORS)](https://guicedee.com/platform/rest-cors.md): Allow browser clients to send checkout requests and check the preflight response for each origin.
+- [Security](https://guicedee.com/platform/security.md): Guiced platform guide.
+- [Vert.x deployment](https://guicedee.com/platform/vertx-deployment.md): Guiced platform guide.
+- [MicroProfile](https://guicedee.com/platform/micro-profile.md): Guiced platform guide.
+- [Telemetry](https://guicedee.com/platform/telemetry.md): Guiced platform guide.
+- [JLink deployment](https://guicedee.com/platform/jlink-deployment.md): Guiced platform guide.
+- [Native Image deployment](https://guicedee.com/platform/native-image-deployment.md): Guiced platform guide.
+- [WebAssembly deployment](https://guicedee.com/platform/webassembly-deployment.md): Build, verify and deploy a browser application or a standalone command.
+- [Cloud-aware logging](https://guicedee.com/platform/cloud-logging.md): Guiced platform guide.
 - [Capabilities and annotations](https://guicedee.com/capabilities.md): Integration behavior and annotation examples.
 - [Module catalog](https://guicedee.com/modules.md): Guiced runtime modules and integrations.
 - [Library services](https://guicedee.com/services.md): JPMS wrappers and upstream library integrations.
@@ -40,7 +68,7 @@ Import `com.guicedee:bom:2.7.0` in Maven dependency management or as a Gradle pl
 - [com.guicedee.representations:xml-representation](https://guicedee.com/reference/components/com.guicedee.representations.xml-representation.md): XML Representation
 - [com.guicedee.services:mutiny-kotlin](https://guicedee.com/reference/components/com.guicedee.services.mutiny-kotlin.md): Unrelocated upstream coroutine adapters, excluding split-package convenience functions and their dependent builder.
 - [com.guicedee.services:vertx-lang-kotlin-coroutines](https://guicedee.com/reference/components/com.guicedee.services.vertx-lang-kotlin-coroutines.md): Unrelocated Vert.x Kotlin coroutine classes with an explicit JPMS descriptor.
-- [com.guicedee:cdi](https://guicedee.com/reference/components/com.guicedee.cdi.md): Optional Jakarta CDI compatibility bridge for the Guice runtime.
+- [com.guicedee:cdi](https://guicedee.com/reference/components/com.guicedee.cdi.md): Optional Jakarta CDI bridge for migration and code portability on Guice.
 - [com.guicedee:cerial](https://guicedee.com/reference/components/com.guicedee.cerial.md): Guiced serial-port utility exposing CRTP-fluent CerialPortConnection APIs on top of jSerialComm.
 - [com.guicedee:client](https://guicedee.com/reference/components/com.guicedee.client.md): Guiced Client
 - [com.guicedee:config](https://guicedee.com/reference/components/com.guicedee.config.md): MicroProfile Config implementation for Guiced
@@ -179,8 +207,7 @@ Import `com.guicedee:bom:2.7.0` in Maven dependency management or as a Gradle pl
 - [Native provider evidence](https://github.com/GuicedEE/DevelopmentSuite/blob/master/docs/native-image/metadata-ownership.md): Tested runtime paths, metadata owners and limits.
 - [IntelliJ plugin](https://github.com/GuicedEE/GuicedEEIntelliJPlugin): Project generation, Java and Kotlin templates, and build configuration.
 - [MCP server](https://github.com/GuicedEE/mcp): Model Context Protocol tooling with its own setup and version requirements.
-- [Benchmarks](https://github.com/GuicedEE/benchmarks): Reproducible runtime, build, CDI and persistence measurements.
-- [MicroProfile and Jakarta TCKs](https://github.com/GuicedEE/MicroProfile-TCK): Compatibility harness, supported test suites and reports.
+- [Benchmarks](https://github.com/GuicedEE/benchmarks): Runtime, build and persistence measurements plus optional CDI bridge checks.
 - [Shared workflows](https://github.com/GuicedEE/Workflows): Build and release automation.
 - [Website frontend](https://github.com/GuicedEE/Website): Source for the public site, guides and application builder UI.
 - [Website backend](https://github.com/GuicedEE/WebsiteBackend): Backend supporting the website and its build services.

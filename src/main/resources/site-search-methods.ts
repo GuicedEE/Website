@@ -3,12 +3,10 @@ private searchWords(value: string): string[] {
 }
 
 updateSiteSearch(value: string) {
-    this.searchQuery = value || '';
-    const terms = this.searchWords(this.searchQuery).slice(0, 12);
-    this.searchExpanded = !!this.searchQuery.trim();
+    const query = value.trim();
+    const terms = this.searchWords(query).slice(0, 12);
     if (!terms.length) {
         this.searchResults = [];
-        this.searchResultCount = 0;
         return;
     }
     const ranked = this.searchEntries.map(entry => {
@@ -18,64 +16,29 @@ updateSiteSearch(value: string) {
         const score = terms.reduce((sum, term) => sum + (title.includes(term) ? 8 : 1), 0)
             + (title === terms.join(' ') ? 20 : 0)
             + (text.includes(terms.join(' ')) ? 20 : 0);
-        const body = entry.text.toLowerCase();
-        const phrasePosition = body.indexOf(this.searchQuery.trim().toLowerCase());
+        const preview = entry.text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+        const body = preview.toLowerCase();
+        const phrasePosition = body.indexOf(query.toLowerCase());
         const longestTerm = [...terms].sort((a, b) => b.length - a.length)[0];
         const position = phrasePosition >= 0 ? phrasePosition : body.indexOf(longestTerm);
-        const start = Math.max(0, position - (this.searchQuery.trim().length > 24 ? 0 : 25));
-        const excerpt = entry.text.slice(start, start + 150);
-        return {...entry, score, snippet: (start ? '…' : '') + excerpt + (start + 150 < entry.text.length ? '…' : '')};
+        const start = Math.max(0, position - (query.length > 24 ? 0 : 25));
+        const excerpt = preview.slice(start, start + 150);
+        return {...entry, score, snippet: (start ? '…' : '') + excerpt + (start + 150 < preview.length ? '…' : '')};
     }).filter((entry): entry is NonNullable<typeof entry> => entry !== null)
       .sort((a, b) => b.score - a.score || a.page.localeCompare(b.page) || a.title.localeCompare(b.title));
-    this.searchResultCount = ranked.length;
     this.searchResults = ranked.slice(0, 12);
 }
 
-dismissSiteSearch(event: Event) {
-    if (!event.composedPath().some(node => node instanceof HTMLElement && node.classList.contains('site-search'))) {
-        this.searchExpanded = false;
-    }
-}
-
-closeSiteSearch(event: Event) {
-    event.preventDefault();
-    event.stopPropagation();
-    this.searchExpanded = false;
-    const input = (event.target as HTMLElement)?.closest('.site-search')?.querySelector('wa-input') as any;
-    input?.focus();
-    // Focus can reopen the list; Escape explicitly dismisses it.
-    this.searchExpanded = false;
-}
-
-openFirstSearchResult(event: Event) {
-    event.preventDefault();
-    if (this.searchResults[0]) void this.openSearchResult(this.searchResults[0]);
-}
-
-focusSearchResults(event: Event) {
-    const result = (event.target as HTMLElement)?.closest('.site-search')?.querySelector('.site-search-result') as any;
-    if (result) { event.preventDefault(); result.focus(); }
-}
-
-onSearchResultsKey(event: KeyboardEvent) {
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-    const container = (event.target as HTMLElement).closest('.site-search-results');
-    const buttons = Array.from(container?.querySelectorAll('.site-search-result') || []) as any[];
-    const current = buttons.indexOf((event.target as HTMLElement).closest('.site-search-result'));
-    if (current < 0 || !buttons.length) return;
-    event.preventDefault();
-    if (event.key === 'ArrowUp' && current === 0) {
-        (container?.closest('.site-search')?.querySelector('wa-input') as any)?.focus();
-        return;
-    }
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
-        : Math.max(0, Math.min(buttons.length - 1, current + (event.key === 'ArrowDown' ? 1 : -1)));
-    buttons[next].focus();
+selectSiteSearch(input: {value: string | null; inputValue: string}) {
+    const result = this.searchResults.find(item => item.route + '#' + item.anchor === input.value);
+    if (!result) return;
+    input.value = null;
+    input.inputValue = '';
+    this.searchResults = [];
+    void this.openSearchResult(result);
 }
 
 async openSearchResult(result: {route: string; anchor: string}) {
-    this.searchExpanded = false;
-    this.expandedNavigation.set(result.route);
     const page = this.document.querySelector('wa-page') as any;
     if (page) page.navOpen = false;
     const tree = this.router.createUrlTree(['/' + result.route], {fragment: result.anchor});
@@ -101,6 +64,14 @@ async revealSearchFragment(url: string) {
     // Wait for rendering, rather than delaying every link by a fixed interval.
     const nextFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
     await nextFrame();
+    const main = this.document.querySelector('wa-page > main');
+    const filtered = main?.querySelector<HTMLElement>('.module-guide[data-filtering]');
+    if (filtered) this.showModuleResults(filtered, '');
+    if (main) this.selectGuideChapter(main);
+    if (route === 'platform/code-examples') {
+        this.document.querySelector('.example-workspace')?.dispatchEvent(
+            new CustomEvent('reveal-example', {detail: parsed.fragment}));
+    }
     let target: HTMLElement | null = null;
     for (let attempt = 0; attempt < 90; attempt++) {
         if (token !== this.searchRevealToken) return;
@@ -121,8 +92,6 @@ async revealSearchFragment(url: string) {
             shell.navOpen = false;
         });
     }
-    if (token !== this.searchRevealToken) return;
-    await this.revealNavigationGroup(route, target);
     if (token !== this.searchRevealToken) return;
     // Section links and search results must remain reachable after filtering a page.
     const content = target.closest('.website-content');
@@ -187,9 +156,17 @@ async revealSearchFragment(url: string) {
     }
     if (token !== this.searchRevealToken || !target.isConnected) return;
     if (!navigationSection) target.classList.add('site-search-target');
-    target.scrollIntoView({block: navigationSection ? 'start' : 'center', behavior: 'auto'});
+    // A centred section title can leave the preceding branch at the scroll threshold.
+    const guideHeading = this.isGuideHeading(target) || target.matches('.content-section h2[data-search-anchor]');
+    if (guideHeading) {
+        const header = this.document.querySelector('wa-page > [slot="header"]');
+        target.style.scrollMarginTop = ((header?.getBoundingClientRect().bottom || 0) + 16) + 'px';
+    }
+    target.scrollIntoView({block: navigationSection || guideHeading ? 'start' : 'center', behavior: 'auto'});
     if (navigationSection && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({preventScroll: true});
+    // A second link near the end of a guide may not trigger another scroll event.
+    if (guideHeading || navigationSection) this.scheduleNavigationScroll();
     clearTimeout(this.searchHighlightTimer);
     this.searchHighlightTimer = setTimeout(() => target?.classList.remove('site-search-target'), 6500);
 }

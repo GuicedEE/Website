@@ -32,13 +32,13 @@ public final class NativeBuilderSupport {
 
                 getNativePomDeps(): string {
                     return this.isNative() ? `
-                        <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>2.7.0</version></dependency>
+                        <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>${this.app.guicedVersion()}</version></dependency>
                         <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>` : '';
                 }
 
                 getNativeGradleDeps(): string {
                     return this.isNative() ? `
-                    implementation("com.guicedee:native-image:2.7.0")
+                    implementation("com.guicedee:native-image:${this.app.guicedVersion()}")
                     compileOnly("org.graalvm.sdk:nativeimage:25.0.4.1")` : '';
                 }
 
@@ -95,8 +95,11 @@ public final class NativeBuilderSupport {
                         .replaceAll('@MAIN@', this.packageName + '.Boot');
                 }
 
-                getNativeDialogGuide(): string {
-                    return this.getNativeGuide().split('\\n').slice(2).join('\\n');
+                // Keep the dialog and downloaded NATIVE.md in sync, including project-specific commands.
+                getNativeDialogBlocks() {
+                    return this.getNativeGuide().split('\\n').slice(2).join('\\n')
+                        .split(/^```sh\\r?\\n([\\s\\S]*?)\\r?\\n```\\r?$/gm)
+                        .map((text, index) => ({ text: text.trim(), shell: index % 2 === 1 }));
                 }
 
                 addNativeFiles(zip: any, base: string, pkgPath: string) {

@@ -130,45 +130,7 @@ JCache is compatible with Java 6 to Java 11. We have tested building from Java 8
 
 See each module's README.md for build instructions.
 
-Please add the following to your settings.xml to enable the CDI RI to be sucked down from JBoss.
-
-    <profiles>
-            <profile>
-                <id>jboss-public-repository</id>
-                <repositories>
-                    <repository>
-                        <id>jboss-public-repository-group</id>
-                        <name>JBoss Public Maven Repository Group</name>
-                        <url>https://repository.jboss.org/nexus/content/groups/public-jboss/</url>
-                        <layout>default</layout>
-                        <releases>
-                            <enabled>true</enabled>
-                            <updatePolicy>never</updatePolicy>
-                        </releases>
-                        <snapshots>
-                            <enabled>true</enabled>
-                            <updatePolicy>never</updatePolicy>
-                        </snapshots>
-                    </repository>
-                </repositories>
-                <pluginRepositories>
-                    <pluginRepository>
-                        <id>jboss-public-repository-group</id>
-                        <name>JBoss Public Maven Repository Group</name>
-                        <url>https://repository.jboss.org/nexus/content/groups/public-jboss/</url>
-                        <layout>default</layout>
-                        <releases>
-                            <enabled>true</enabled>
-                            <updatePolicy>never</updatePolicy>
-                        </releases>
-                        <snapshots>
-                            <enabled>true</enabled>
-                            <updatePolicy>never</updatePolicy>
-                        </snapshots>
-                    </pluginRepository>
-                </pluginRepositories>
-            </profile>
-    </profiles>
+For the JCache CDI reference implementation, see the original README linked above for JBoss setup.
 
 
 

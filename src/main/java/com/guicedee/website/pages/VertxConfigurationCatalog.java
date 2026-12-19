@@ -1593,7 +1593,7 @@ final class VertxConfigurationCatalog {
                         "implemented. Web module; HTTP/HTTPS enable flags control listeners. Body/upload fields configure BodyHandler."
                     },
                     {
-                        "Status: environment-only",
+                        "No annotation equivalent",
                         "HTTPS_KEYSTORE",
                         "String",
                         "none",
@@ -1601,7 +1601,7 @@ final class VertxConfigurationCatalog {
                         "environment-only. Keystore path; format inferred from extension unless HTTPS_KEYSTORE_TYPE is set."
                     },
                     {
-                        "Status: environment-only",
+                        "No annotation equivalent",
                         "HTTPS_KEYSTORE_PASSWORD",
                         "String",
                         "none",
@@ -1609,7 +1609,7 @@ final class VertxConfigurationCatalog {
                         "environment-only. Keystore password; configure externally."
                     },
                     {
-                        "Status: environment-only",
+                        "No annotation equivalent",
                         "HTTPS_KEYSTORE_TYPE",
                         "String",
                         "none",
@@ -1671,8 +1671,8 @@ final class VertxConfigurationCatalog {
                         "@MetricsOptions.registryName",
                         "METRICS_REGISTRY_NAME",
                         "String",
-                        "\"vertx\"",
-                        "\"vertx\"",
+                        "MetricsOptionsDefaults.VERTX_NAME",
+                        "MetricsOptionsDefaults.VERTX_NAME",
                         "implemented. Metrics module; exporter flags control JMX, Graphite and Prometheus. Environment-only configuration supported."
                     },
                     {
@@ -1687,16 +1687,16 @@ final class VertxConfigurationCatalog {
                         "@MetricsOptions.jmxDomain",
                         "METRICS_JMX_DOMAIN",
                         "String",
-                        "\"vertx\"",
-                        "\"vertx\"",
+                        "MetricsOptionsDefaults.VERTX_NAME",
+                        "MetricsOptionsDefaults.VERTX_NAME",
                         "implemented. Metrics module; exporter flags control JMX, Graphite and Prometheus. Environment-only configuration supported."
                     },
                     {
                         "@MetricsOptions.baseName",
                         "METRICS_BASE_NAME",
                         "String",
-                        "\"vertx\"",
-                        "\"vertx\"",
+                        "MetricsOptionsDefaults.VERTX_NAME",
+                        "MetricsOptionsDefaults.VERTX_NAME",
                         "implemented. Metrics module; exporter flags control JMX, Graphite and Prometheus. Environment-only configuration supported."
                     },
                     {
@@ -1999,7 +1999,7 @@ final class VertxConfigurationCatalog {
                         "implemented. Telemetry module; TelemetryOptions takes priority over the Telemetry alias; environment-only configuration supported."
                     },
                     {
-                        "Status: environment-only",
+                        "No annotation equivalent",
                         "HOSTNAME",
                         "String",
                         "none",
@@ -2007,7 +2007,7 @@ final class VertxConfigurationCatalog {
                         "environment-only. OpenTelemetry host.name resource attribute."
                     },
                     {
-                        "Status: environment-only",
+                        "No annotation equivalent",
                         "OTEL_EXPORTER_OTLP_ENDPOINT",
                         "String",
                         "none",
@@ -2015,7 +2015,7 @@ final class VertxConfigurationCatalog {
                         "environment-only. Shared OTLP base URL; overrides TELEMETRY_OTLP_ENDPOINT."
                     },
                     {
-                        "Status: environment-only",
+                        "No annotation equivalent",
                         "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT",
                         "String",
                         "none",
@@ -2023,7 +2023,7 @@ final class VertxConfigurationCatalog {
                         "environment-only. Complete logs URL; precedes TELEMETRY_LOGS_ENDPOINT, then shared base + /v1/logs."
                     },
                     {
-                        "Status: environment-only",
+                        "No annotation equivalent",
                         "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
                         "String",
                         "none",
@@ -2035,8 +2035,8 @@ final class VertxConfigurationCatalog {
                 new String[][] {
                     {
                         "io.vertx.core.VertxOptions.setAddressResolverOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2044,7 +2044,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setBlockedThreadCheckInterval",
                         "@VertX.blockedThreadCheckInterval",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2052,7 +2052,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setBlockedThreadCheckIntervalUnit",
                         "@VertX.blockedThreadCheckIntervalTimeUnit",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2060,15 +2060,15 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setDisableTCCL",
                         "@VertX.disableTCCL",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.VertxOptions.setEventBusOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2076,15 +2076,15 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setEventLoopPoolSize",
                         "@VertX.eventLoopPoolSize",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.VertxOptions.setFileSystemOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2092,7 +2092,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setHAEnabled",
                         "@VertX.haEnabled",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2100,7 +2100,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setHAGroup",
                         "@VertX.haGroup",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2108,7 +2108,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setInternalBlockingPoolSize",
                         "@VertX.internalBlockingPoolSize",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2116,7 +2116,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setMaxEventLoopExecuteTime",
                         "@VertX.maxEventLoopExecuteTime",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2124,7 +2124,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setMaxEventLoopExecuteTimeUnit",
                         "@VertX.maxEventLoopExecuteTimeUnit",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2132,7 +2132,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setMaxWorkerExecuteTime",
                         "@VertX.maxWorkerExecuteTime",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2140,15 +2140,15 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setMaxWorkerExecuteTimeUnit",
                         "@VertX.maxWorkerExecuteTimeUnit",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.VertxOptions.setMetricsOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2156,7 +2156,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setPreferNativeTransport",
                         "@VertX.preferNativeTransport",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2164,15 +2164,15 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setQuorumSize",
                         "@VertX.quorumSize",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.VertxOptions.setTracingOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2180,7 +2180,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setUseDaemonThread",
                         "@VertX.useDaemonThreads",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2188,7 +2188,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setWarningExceptionTime",
                         "@VertX.warningExceptionTime",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2196,7 +2196,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setWarningExceptionTimeUnit",
                         "@VertX.warningExceptionTimeUnit",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2204,7 +2204,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.VertxOptions.setWorkerPoolSize",
                         "@VertX.workerPoolSize",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2212,7 +2212,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setAcceptBacklog",
                         "@EventBusOptions.acceptBacklog",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2220,15 +2220,15 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setClientAuth",
                         "@EventBusOptions.clientAuth",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setClusterNodeMetadata",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2236,7 +2236,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setClusterPingInterval",
                         "@EventBusOptions.clusterPingInterval",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2244,7 +2244,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setClusterPingReplyInterval",
                         "@EventBusOptions.clusterPingReplyInterval",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2252,7 +2252,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setClusterPublicHost",
                         "@EventBusOptions.clusterPublicHost",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2260,7 +2260,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setClusterPublicPort",
                         "@EventBusOptions.clusterPublicPort",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2268,15 +2268,15 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setConnectTimeout",
                         "@EventBusOptions.connectTimeout",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setEnabledSecureTransportProtocols",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2284,39 +2284,39 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setHost",
                         "@EventBusOptions.host",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setIdleTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setIdleTimeoutUnit",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setKeyCertOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setLogActivity",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2324,23 +2324,23 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setPort",
                         "@EventBusOptions.port",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setReadIdleTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setReceiveBufferSize",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2348,7 +2348,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setReconnectAttempts",
                         "@EventBusOptions.reconnectAttempts",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2356,127 +2356,127 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setReconnectInterval",
                         "@EventBusOptions.reconnectInterval",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setReuseAddress",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setReusePort",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setSendBufferSize",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setSoLinger",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setSsl",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setSslEngineOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setSslHandshakeTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setSslHandshakeTimeoutUnit",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTcpCork",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTcpFastOpen",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTcpKeepAlive",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTcpNoDelay",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTcpQuickAck",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTcpUserTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTrafficClass",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2484,31 +2484,31 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTrustAll",
                         "@EventBusOptions.trustAll",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setTrustOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setUseAlpn",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.eventbus.EventBusOptions.setWriteIdleTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2516,7 +2516,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setCacheMaxTimeToLive",
                         "@AddressResolverOptions.cacheMaxTimeToLive",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2524,7 +2524,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setCacheMinTimeToLive",
                         "@AddressResolverOptions.cacheMinTimeToLive",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2532,7 +2532,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setCacheNegativeTimeToLive",
                         "@AddressResolverOptions.cacheNegativeTimeToLive",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2540,7 +2540,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setHostsPath",
                         "@AddressResolverOptions.hostsPath",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2548,7 +2548,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setHostsRefreshPeriod",
                         "@AddressResolverOptions.hostsRefreshPeriod",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2556,15 +2556,15 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setHostsRefreshPeriodUnit",
                         "@AddressResolverOptions.hostsRefreshPeriodUnit",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setHostsValue",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2572,7 +2572,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setMaxQueries",
                         "@AddressResolverOptions.maxQueries",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2580,7 +2580,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setNdots",
                         "@AddressResolverOptions.ndots",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2588,7 +2588,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setOptResourceEnabled",
                         "@AddressResolverOptions.optResourceEnabled",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2596,7 +2596,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setQueryTimeout",
                         "@AddressResolverOptions.queryTimeout",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2604,7 +2604,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setRdFlag",
                         "@AddressResolverOptions.rdFlag",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2612,7 +2612,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setRotateServers",
                         "@AddressResolverOptions.rotateServers",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2620,7 +2620,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setRoundRobinInetAddress",
                         "@AddressResolverOptions.roundRobinInetAddress",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2628,7 +2628,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setSearchDomains",
                         "@AddressResolverOptions.searchDomains",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2636,7 +2636,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.dns.AddressResolverOptions.setServers",
                         "@AddressResolverOptions.servers",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2644,7 +2644,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.file.FileSystemOptions.setClassPathResolvingEnabled",
                         "@FileSystemOptions.classPathResolvingEnabled",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2652,7 +2652,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.file.FileSystemOptions.setFileCacheDir",
                         "@FileSystemOptions.fileCacheDir",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2660,7 +2660,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.file.FileSystemOptions.setFileCacheDirAsExactPath",
                         "@FileSystemOptions.fileCacheDirAsExactPath",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
@@ -2668,23 +2668,23 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.file.FileSystemOptions.setFileCachingEnabled",
                         "@FileSystemOptions.fileCachingEnabled",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxConfigurator.options(VertxOptions)"
                     },
                     {
                         "io.vertx.core.DeploymentOptions.setClassLoader",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
                     },
                     {
                         "io.vertx.core.DeploymentOptions.setConfig",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
@@ -2692,7 +2692,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.DeploymentOptions.setHa",
                         "@Verticle.ha",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
@@ -2700,7 +2700,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.DeploymentOptions.setInstances",
                         "@Verticle.defaultInstances",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
@@ -2708,7 +2708,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.DeploymentOptions.setMaxWorkerExecuteTime",
                         "@Verticle.maxWorkerExecuteTime",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
@@ -2716,7 +2716,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.DeploymentOptions.setMaxWorkerExecuteTimeUnit",
                         "@Verticle.maxWorkerExecuteTimeUnit",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
@@ -2724,7 +2724,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.DeploymentOptions.setThreadingModel",
                         "@Verticle.threadingModel",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
@@ -2732,7 +2732,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.DeploymentOptions.setWorkerPoolName",
                         "@Verticle.value",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
@@ -2740,63 +2740,63 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.DeploymentOptions.setWorkerPoolSize",
                         "@Verticle.workerPoolSize",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "Programmatic Vertx.deployVerticle with DeploymentOptions"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setAcceptBacklog",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setAcceptUnmaskedFrames",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setActivityLogDataFormat",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setAlpnVersions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setClientAuth",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setCompression",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setCompressionContentSizeThreshold",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2804,7 +2804,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setCompressionLevel",
                         "@HttpServerOptions.compressionLevel",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2812,23 +2812,23 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setCompressionSupported",
                         "@HttpServerOptions.compressionEnabled",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setCompressors",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setDecoderInitialBufferSize",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2836,23 +2836,23 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setDecompressionSupported",
                         "@HttpServerOptions.decompressionEnabled",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setEnabledSecureTransportProtocols",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setHandle100ContinueAutomatically",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2860,7 +2860,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setHost",
                         "@HttpServerOptions.host",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2868,55 +2868,55 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setHttp2ClearTextEnabled",
                         "@HttpServerOptions.http2ClearTextEnabled",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setHttp2ConnectionWindowSize",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setHttp2MaxSmallContinuationFrames",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setHttp2MultiplexImplementation",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setHttp2RstFloodMaxRstFramePerWindow",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setHttp2RstFloodWindowDuration",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setHttp2RstFloodWindowDurationTimeUnit",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2924,39 +2924,39 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setIdleTimeout",
                         "@HttpServerOptions.idleTimeout",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setIdleTimeoutUnit",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setInitialSettings",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setKeyCertOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setLogActivity",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2964,7 +2964,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setMaxChunkSize",
                         "@HttpServerOptions.maxChunkSize",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2972,15 +2972,15 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setMaxFormAttributeSize",
                         "@HttpServerOptions.maxFormAttributeSize",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setMaxFormBufferedBytes",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2988,7 +2988,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setMaxFormFields",
                         "@HttpServerOptions.maxFormFields",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -2996,7 +2996,7 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setMaxHeaderSize",
                         "@HttpServerOptions.maxHeaderSize",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -3004,47 +3004,47 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setMaxInitialLineLength",
                         "@HttpServerOptions.maxInitialLineLength",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setMaxWebSocketFrameSize",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setMaxWebSocketMessageSize",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setMetricsName",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setPerFrameWebSocketCompressionSupported",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setPerMessageWebSocketCompressionSupported",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -3052,151 +3052,151 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setPort",
                         "@HttpServerOptions.port",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setProxyProtocolTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setProxyProtocolTimeoutUnit",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setReadIdleTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setReceiveBufferSize",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setRegisterWebSocketWriteHandlers",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setRegisterWriteHandler",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setReuseAddress",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setReusePort",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setSendBufferSize",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setSni",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setSoLinger",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setSsl",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setSslEngineOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setSslHandshakeTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setSslHandshakeTimeoutUnit",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setStrictThreadMode",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTcpCork",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTcpFastOpen",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
@@ -3204,135 +3204,135 @@ final class VertxConfigurationCatalog {
                     {
                         "io.vertx.core.http.HttpServerOptions.setTcpKeepAlive",
                         "@HttpServerOptions.tcpKeepAlive",
-                        "Vert.x 5.2.3 API",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTcpNoDelay",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTcpQuickAck",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTcpUserTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTracingPolicy",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTrafficClass",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTrafficShapingOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setTrustOptions",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setUseAlpn",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setUseProxyProtocol",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setUseSemicolonAsQueryParamDelimiter",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setWebSocketAllowServerNoContext",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setWebSocketClosingTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setWebSocketCompressionLevel",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setWebSocketPreferredClientNoContext",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setWebSocketSubProtocols",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"
                     },
                     {
                         "io.vertx.core.http.HttpServerOptions.setWriteIdleTimeout",
-                        "(programmatic only)",
-                        "Vert.x 5.2.3 API",
+                        "No annotation equivalent",
+                        "Vert.x 5.2.5 API",
                         "upstream default",
                         "upstream default",
                         "VertxHttpServerOptionsConfigurator.builder(HttpServerOptions)"

@@ -371,7 +371,7 @@ Source: [README.md](https://github.com/GuicedEE/Services/blob/master/Libraries/f
 
 # Firebase Admin grouped module
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](https://github.com/GuicedEE/DevelopmentSuite/blob/master/GuicedEE/RELEASE-2.6.0.md) for validation and publication status.
+Available on Maven Central with [Guiced 2.7.0](https://guicedee.com/releases#v2-7-0).
 
 `com.guicedee.services:firebase-admin` exposes the named module
 `firebase.admin`. Upstream Firebase Admin is managed in StandaloneBOM through

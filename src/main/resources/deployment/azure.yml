@@ -1,0 +1,21 @@
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Publish to ACR and deploy Container Apps
+        env:
+          ACR: ${{ vars.ACR_NAME }}
+          GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          ENV_ID: ${{ vars.AZURE_ENVIRONMENT_ID }}
+          IDENTITY: ${{ vars.AZURE_PULL_IDENTITY_ID }}
+          LOCATION: ${{ vars.AZURE_LOCATION }}
+        run: |
+          az acr login --name "$ACR"
+          registry=$(az acr show --name "$ACR" --query loginServer -o tsv)
+          image="$registry/$SERVICE:$TAG"
+          docker tag "$SERVICE:$TAG" "$image"
+          docker push "$image"
+          az deployment group create --resource-group "$GROUP" --template-file infra/azure.bicep \
+            --parameters name="$SERVICE" location="$LOCATION" environmentId="$ENV_ID" \
+              identityId="$IDENTITY" registry="$registry" image="$image"

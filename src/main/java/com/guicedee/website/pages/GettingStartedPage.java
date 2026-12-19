@@ -1,14 +1,15 @@
 package com.guicedee.website.pages;
 
+import com.guicedee.website.builder.KotlinBuilderSupport;
 import com.guicedee.website.builder.ProjectRepositories;
 import com.guicedee.website.App;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.references.NgComponentReference;
 import com.jwebmp.core.base.angular.client.annotations.references.NgImportReference;
+import com.jwebmp.core.base.angular.client.annotations.typescript.TsDependency;
 import com.jwebmp.core.base.angular.client.annotations.routing.NgRoutable;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
 import com.jwebmp.core.base.angular.components.NgIf;
-import com.jwebmp.core.base.angular.components.NgFor;
 import com.jwebmp.core.base.html.DivSimple;
 import com.jwebmp.core.base.html.Link;
 import com.jwebmp.webawesome.components.PageSize;
@@ -22,13 +23,13 @@ import com.jwebmp.webawesome.components.WaStack;
 import com.jwebmp.webawesome.components.button.Appearance;
 import com.jwebmp.webawesome.components.button.WaButton;
 import com.jwebmp.webawesome.components.card.WaCard;
-import com.jwebmp.webawesome.components.details.WaDetails;
-import com.jwebmp.webawesome.components.dialog.WaDialog;
 
 @NgComponent("guicedee-getting-started")
 @NgRoutable(path = "getting-started")
 @NgImportReference(value = "inject", reference = "@angular/core")
 @NgComponentReference(App.class)
+@TsDependency(value = "jszip", version = "^3.10.1")
+@NgImportReference(value = "JSZip", reference = "jszip", wrapValueInBraces = false)
 public class GettingStartedPage extends WebsitePage<GettingStartedPage> implements INgComponent<GettingStartedPage> {
     public GettingStartedPage() {
         buildGettingStartedPage();
@@ -38,32 +39,32 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
     public List<String> fields() {
         var fields = new ArrayList<>(super.fields());
         fields.add("private marketplaceAsideCleanup?: () => void;");
-        fields.add(
-                "helloDialogOpen = false; helloSelected = ''; helloContent = ''; helloFiles: Array<{name: string; path: string; depth: number; directory: boolean; content: string}> = [];");
+        fields.add(ProjectFilesDialog.previewFields());
         return fields;
     }
 
     @Override
     public List<String> methods() {
         var methods = new ArrayList<>(super.methods());
+        methods.add(ProjectFilesDialog.previewMethods());
         methods.add("""
                 openHelloExample() {
-                    const read = (id: string) => document.querySelector('#' + id + ' pre code')?.textContent || '';
+                    const read = (id: string) => {
+                        const sample = document.querySelector<HTMLElement & {code: string, fullSource?: () => string}>('#' + id + ' wa-code-highlighter');
+                        return sample?.fullSource?.() ?? sample?.code ?? '';
+                    };
                     const build = this.app.useGradle() ? 'build.gradle.kts' : 'pom.xml';
-                    this.helloFiles = [
-                        {name: build, path: build, depth: 0, directory: false, content: read('step-1')},
-                        {name: 'src/main/java', path: 'src/main/java', depth: 0, directory: true, content: ''},
-                        {name: 'module-info.java', path: 'src/main/java/module-info.java', depth: 1, directory: false, content: read('step-2')},
-                        {name: 'com/example/hello', path: 'src/main/java/com/example/hello', depth: 1, directory: true, content: ''},
-                        {name: 'Boot.java', path: 'src/main/java/com/example/hello/Boot.java', depth: 2, directory: false, content: read('step-3')},
-                        {name: 'HelloResource.java', path: 'src/main/java/com/example/hello/HelloResource.java', depth: 2, directory: false, content: read('step-4')}
-                    ];
-                    this.selectHelloFile(this.helloFiles[0]);
-                    this.helloDialogOpen = true;
-                }
-                selectHelloFile(file: {path: string; content: string}) {
-                    this.helloSelected = file.path;
-                    this.helloContent = file.content;
+                    const language = this.app.useKotlin() ? 'kotlin' : 'java';
+                    const extension = this.app.useKotlin() ? '.kt' : '.java';
+                    const folder = 'src/main/' + language + '/com/example/hello';
+                    const zip = new JSZip();
+                    const name = 'hello-guicedee';
+                    const project = zip.folder(name)!;
+                    project.file(build, read('step-1'));
+                    project.file('src/main/java/module-info.java', read('step-2'));
+                    project.file(folder + '/Boot' + extension, read('step-3'));
+                    project.file(folder + '/HelloResource' + extension, read('step-4'));
+                    return this.openProjectFiles(zip, name);
                 }
                 """);
         methods.add("""
@@ -82,7 +83,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                 (() => {
                     this.marketplaceAsideCleanup?.();
                     const home = document.querySelector('guicedee-getting-started .getting-started-widget-home');
-                    const widget = home?.querySelector('#jetbrains-plugin-widget');
+                    const widget = home?.querySelector('.getting-started-marketplace-widget');
                     const aside = document.querySelector('wa-page > [slot="aside"]');
                     if (home && widget && aside) {
                         const place = () => (window.innerWidth >= 1100 ? aside : home).appendChild(widget);
@@ -109,6 +110,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
     public List<String> onDestroy() {
         var lifecycle = new ArrayList<>(super.onDestroy());
         lifecycle.add("this.marketplaceAsideCleanup?.();");
+        lifecycle.add(ProjectFilesDialog.CLEANUP);
         return lifecycle;
     }
 
@@ -118,16 +120,20 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         getMain().add(layout);
 
         layout.add(buildIntro());
-        layout.add(buildQuickestStart());
-        layout.add(buildPrerequisites());
-        layout.add(buildStep1Project());
-        layout.add(buildStep2ModuleInfo());
-        layout.add(buildStep3Bootstrap());
-        layout.add(buildStep4Endpoint());
-        layout.add(buildStep5Run());
-        layout.add(buildWhatsHappening());
-        layout.add(buildNextSteps());
-        add(buildHelloDialog());
+        layout.addClass("chapter-guide");
+        addChapters(layout,
+                new Topic("IntelliJ plugin", buildQuickestStart()),
+                new Topic("Prerequisites", buildPrerequisites()),
+                new Topic("Step 1: Create the project", buildStep1Project()),
+                new Topic("Step 2: Module descriptor", buildStep2ModuleInfo()),
+                new Topic("Step 3: Bootstrap", buildStep3Bootstrap()),
+                new Topic("Step 4: REST endpoint", buildStep4Endpoint()),
+                new Topic("Step 5: Run it", buildStep5Run()),
+                new Topic("What just happened?", buildWhatsHappening()),
+                new Topic("Next steps", buildNextSteps()));
+        layout.add(buildStarterLinks());
+        add(new ProjectFilesDialog("hello-world-files-dialog",
+                "Hello World · {{ app.useKotlin() ? 'Kotlin' : 'Java' }} · {{ app.useGradle() ? 'Gradle' : 'Maven' }}"));
     }
 
     // ── Intro ─────────────────────────────────────────
@@ -140,8 +146,8 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
         var intro = bodyText(
                 "Get a reactive REST endpoint running in under 5 minutes. "
-                        + "The quickest way is to use the IntelliJ plugin — or follow the manual steps below. "
-                        + "Either way: one endpoint, zero XML, zero configuration files. Just Java.",
+                        + "The quickest way is to use the IntelliJ plugin — or follow the manual steps starting with Prerequisites. "
+                        + "Write your first endpoint in Java or Kotlin. Choose your language and build tool in the header.",
                 "l");
         intro.setWaColorText("quiet");
         content.add(intro);
@@ -150,11 +156,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         tags.setGap(PageSize.Small);
         tags.add(buildTag("5 minutes", Variant.Brand));
         tags.add(buildTag("Zero XML", Variant.Warning));
-        var helloButton = new WaButton<>("Hello World", Variant.Success);
-        helloButton.setAppearance(Appearance.Outlined);
+        var helloButton = new WaButton<>("Browse Project", Variant.Brand);
+        helloButton.setAppearance(Appearance.Filled);
         helloButton.setSize(com.jwebmp.webawesome.components.Size.Small);
         helloButton.addAttribute("(click)", "openHelloExample()");
-        helloButton.addAttribute("aria-label", "View Hello World project files");
+        helloButton.addAttribute("aria-label", "Browse Project files for Hello World");
         tags.add(helloButton);
         content.add(tags);
 
@@ -165,49 +171,22 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         return card;
     }
 
-    private WaDialog<?> buildHelloDialog() {
-        var dialog = new WaDialog<>("hello-world-files-dialog");
-        dialog.setLabel("Hello World project files");
-        dialog.setLightDismiss(true);
-        dialog.setScrolling(true);
-        dialog.addAttribute("[open]", "helloDialogOpen");
-        dialog.addAttribute("(wa-after-hide)", "helloDialogOpen = false");
-        dialog.addStyle("--width", "min(94vw, 76rem)");
-        var browser = new DivSimple<>();
-        browser.addClass("builder-file-browser");
-        var tree = new DivSimple<>();
-        tree.addClass("builder-file-tree");
-        tree.addAttribute("aria-label", "Hello World project files");
-        var rows = new NgFor<>("file", "helloFiles", "file.path");
-        var row = new WaButton<>();
-        row.setVariant(Variant.Neutral);
-        row.setAppearance(Appearance.Plain);
-        row.setSize(com.jwebmp.webawesome.components.Size.Small);
-        row.addClass("builder-file-row");
-        row.addAttribute("[style.padding-inline-start.px]", "file.depth * 10");
-        row.addAttribute("[attr.aria-current]", "helloSelected === file.path ? 'true' : null");
-        row.addAttribute("[disabled]", "file.directory");
-        row.addAttribute("(click)", "selectHelloFile(file)");
-        row.setText("{{ file.directory ? '📁 ' + file.name : file.name }}");
-        rows.add(row);
-        tree.add(rows);
-        browser.add(tree);
-        var view = new DivSimple<>();
-        view.addClass("builder-file-content");
-        var path = new DivSimple<>();
-        path.addClass("builder-file-path");
-        path.setText("{{ helloSelected }}");
-        view.add(path);
-        var code = new DivSimple<>();
-        code.setTag("pre");
-        code.addAttribute("[textContent]", "helloContent");
-        view.add(code);
-        browser.add(view);
-        dialog.add(browser);
-        return dialog;
-    }
-
     // ── Quickest Start: IntelliJ Plugin ─────────────────
+
+    private DivSimple<?> buildStarterLinks() {
+        var home = new DivSimple<>();
+        home.addClass("getting-started-widget-home");
+        var links = new WaStack<>();
+        links.addClass("getting-started-marketplace-widget");
+        links.setGap(PageSize.Medium);
+        var widget = new DivSimple<>();
+        widget.setID("jetbrains-plugin-widget");
+        widget.addStyle("display:flex;justify-content:center");
+        links.add(widget);
+        links.add(buildCta("App Builder", "/builder", Variant.Brand, Appearance.Outlined));
+        home.add(links);
+        return home;
+    }
 
     private WaStack<?> buildQuickestStart() {
         var content = new WaStack<>();
@@ -221,16 +200,6 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                 "m");
         desc.setWaColorText("quiet");
         content.add(desc);
-
-        // JetBrains Marketplace plugin widget
-        var widgetWrapper = new DivSimple<>();
-        widgetWrapper.setID("jetbrains-plugin-widget");
-        widgetWrapper.addClass("getting-started-marketplace-widget");
-        widgetWrapper.addStyle("display:flex;justify-content:center");
-        var widgetHome = new DivSimple<>();
-        widgetHome.addClass("getting-started-widget-home");
-        widgetHome.add(widgetWrapper);
-        content.add(widgetHome);
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
@@ -331,14 +300,12 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         content.setGap(PageSize.Medium);
 
         var desc = bodyText(
-                "Start with the Guiced BOM and REST module. Both are available from Maven Central.",
+                "Start with the Guiced BOM and REST module. Selecting Kotlin adds the compiler plugin and Guiced Kotlin support.",
                 "m");
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(mavenGradleCodeBlock(
-                "Project build file",
-                """
+        String mavenTemplate = """
                         <?xml version="1.0" encoding="UTF-8"?>
                         <project xmlns="http://maven.apache.org/POM/4.0.0"
                                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -354,8 +321,6 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                                 <maven.compiler.release>25</maven.compiler.release>
                                 <guiced.version>2.7.0</guiced.version>
                             </properties>
-
-                        @MAVEN_REPOSITORIES@
 
                             <dependencyManagement>
                                 <dependencies>
@@ -374,14 +339,12 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                                     <groupId>com.guicedee</groupId>
                                     <artifactId>rest</artifactId>
                                 </dependency>
-                            </dependencies>
-                        </project>""".replace(
-                                "@MAVEN_REPOSITORIES@",
-                                ProjectRepositories.MAVEN.indent(4).stripTrailing()),
-                """
+                        %s    </dependencies>
+                        %s</project>""";
+        String gradleTemplate = """
                         // build.gradle.kts
                         plugins {
-                            java
+                            %s
                         }
 
                         group = "com.example"
@@ -397,7 +360,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
                         dependencies {
                             implementation(platform("com.guicedee:bom:2.7.0"))
-                            implementation("com.guicedee:rest")
+                            implementation("com.guicedee:rest")%s
                         }
 
                         tasks.jar {
@@ -407,18 +370,34 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         tasks.register<Copy>("copyRuntimeDependencies") {
                             from(configurations.runtimeClasspath)
                             into(layout.buildDirectory.dir("runtime-libs"))
-                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing()),
-                "kotlin"));
+                        }""".replace("@GRADLE_REPOSITORIES@", ProjectRepositories.GRADLE.stripTrailing());
+        String maven = mavenTemplate.formatted("", "");
+        String kotlinMaven = mavenTemplate.formatted("""
+                        <dependency>
+                            <groupId>com.guicedee</groupId>
+                            <artifactId>kotlin</artifactId>
+                            <version>${guiced.version}</version>
+                        </dependency>
+                """, "    <build>\n        <plugins>\n"
+                + KotlinBuilderSupport.template("maven-plugins.xml.txt").indent(12)
+                + "        </plugins>\n    </build>\n");
+        String gradle = gradleTemplate.formatted("java", "");
+        String kotlinGradle = gradleTemplate.formatted("kotlin(\"jvm\") version \"2.4.21\"",
+                "\n    implementation(\"com.guicedee:kotlin:2.7.0\")")
+                + "\n\n" + KotlinBuilderSupport.template("gradle-tasks.txt").split("tasks.test", 2)[0]
+                        .replace("@MODULE@", "hello.guicedee").stripTrailing();
+        content.add(languageChoice("Project build file",
+                buildToolSamples(maven, gradle, "xml", "kotlin"),
+                buildToolSamples(kotlinMaven, kotlinGradle, "xml", "kotlin")));
 
-        var tip = new WaDetails<>();
-        tip.setSummary("Why just one dependency?");
+        var tip = pageDetails("What does the REST module include?");
         tip.add("The rest module transitively brings in inject (" + brandCode("Guice") + " + " + brandCode("ClassGraph")
                 + ") and web (" + brandCode("Vert.x") + " HTTP server). "
                 + "The BOM aligns all versions. You only declare what you directly use.");
         content.add(tip);
 
         return buildSection(
-                "Step 1", "Create the project", "One BOM, one dependency. That's the entire pom.xml.", true, content);
+                "Step 1", "Create the project", "Use the Guiced BOM to align your dependencies.", true, content);
     }
 
     // ── Step 2: Module descriptor ─────────────────────
@@ -434,12 +413,14 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         desc.setWaColorText("quiet");
         content.add(desc);
 
-        content.add(codeBlockWithTitle("src/main/java/module-info.java", """
+        String descriptor = """
                         module hello.guicedee {
                             requires transitive com.guicedee.rest;
                             requires com.guicedee.guicedinjection;
                             opens com.example.hello to com.google.guice, com.guicedee.rest;
-                        }"""));
+                        }""";
+        String title = "src/main/java/module-info.java";
+        content.add(moduleExample(title, descriptor));
 
         var explain = bodyTextHtml(
                 "The module descriptor reads the REST and injection modules. " + brandCode("opens") + " lets "
@@ -451,7 +432,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         return buildSection(
                 "Step 2",
                 "Create the module descriptor",
-                "Three lines. Explicit, safe, and JLink-ready.",
+                "Explicit, safe, and JLink-ready.",
                 false,
                 content);
     }
@@ -462,7 +443,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("Boot.java", """
+        content.add(sourceExample("Boot.java", """
                         package com.example.hello;
 
                         import com.guicedee.client.IGuiceContext;
@@ -473,6 +454,19 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                                 GuiceApplication.run(() -> {
                                     IGuiceContext.registerModule("hello.guicedee");
                                 });
+                            }
+                        }""", """
+                        package com.example.hello
+
+                        import com.guicedee.client.IGuiceContext
+                        import com.guicedee.guicedinjection.GuiceApplication
+
+                        object Boot {
+                            @JvmStatic
+                            fun main(args: Array<String>) {
+                                GuiceApplication.run {
+                                    IGuiceContext.registerModule("hello.guicedee")
+                                }
                             }
                         }"""));
 
@@ -496,7 +490,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("HelloResource.java", """
+        content.add(sourceExample("HelloResource.java", """
                         package com.example.hello;
 
                         import jakarta.ws.rs.GET;
@@ -520,10 +514,34 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                             public String greet(@PathParam("name") String name) {
                                 return "Hello, " + name + "!";
                             }
+                        }""", """
+                        package com.example.hello
+
+                        import jakarta.ws.rs.GET
+                        import jakarta.ws.rs.Path
+                        import jakarta.ws.rs.PathParam
+                        import jakarta.ws.rs.Produces
+                        import jakarta.ws.rs.core.MediaType
+
+                        @Path("/hello")
+                        class HelloResource {
+
+                            @GET
+                            @Produces(MediaType.TEXT_PLAIN)
+                            fun hello(): String {
+                                return "Hello, Guiced!"
+                            }
+
+                            @GET
+                            @Path("/{name}")
+                            @Produces(MediaType.TEXT_PLAIN)
+                            fun greet(@PathParam("name") name: String): String {
+                                return "Hello, " + name + "!"
+                            }
                         }"""));
 
         var explain = bodyTextHtml(
-                "Standard Jakarta REST annotations. " + brandCode("ClassGraph") + " finds this class at startup, "
+                "Place the bootstrap and resource in com/example/hello under src/main/java or src/main/kotlin. Use standard Jakarta REST annotations. " + brandCode("ClassGraph") + " finds this class at startup, "
                         + "the REST module maps it to " + brandCode("Vert.x")
                         + " routes, and it's live. No registration code.",
                 "m");
@@ -540,13 +558,16 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(mavenGradleCodeBlock("Build and run", """
+        var commands = pageDetails("Build and run");
+        commands.addClass("code-details");
+        commands.add(buildToolSamples("""
                         mvn clean package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
                         java --module-path "target/hello-guicedee-1.0.0-SNAPSHOT.jar:target/dependency" \\
                              --module hello.guicedee/com.example.hello.Boot""", """
                         gradle clean build copyRuntimeDependencies
                         java --module-path "build/libs/hello-guicedee-1.0.0-SNAPSHOT.jar:build/runtime-libs" \\
-                             --module hello.guicedee/com.example.hello.Boot"""));
+                             --module hello.guicedee/com.example.hello.Boot""", "bash", "bash"));
+        content.add(commands);
 
         content.add(bodyText(
                 "The module path includes the application JAR and its runtime dependencies. On Windows, replace the colon between the two paths with a semicolon; run the command on one line in PowerShell.",
@@ -557,14 +578,12 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
                         # => Hello, Guiced!
 
                         curl http://localhost:8080/hello/World
-                        # => Hello, World!"""));
+                        # => Hello, World!""", "bash"));
 
         var congrats = bodyTextHtml(
                 "That's it. A reactive REST service running on " + brandCode("Vert.x 5") + ", " + "with "
                         + brandCode("Guice") + " DI, JPMS modules, and zero configuration files. "
-                        + "The entire project is 4 files: "
-                        + brandCode("pom.xml") + ", " + brandCode("module-info.java") + ", " + brandCode("Boot.java")
-                        + ", " + brandCode("HelloResource.java") + ".",
+                        + "The four files are the build script, module descriptor, bootstrap and REST resource.",
                 "m");
         content.add(congrats);
 
@@ -712,10 +731,10 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
         grid.add(nextStepLink(
                 featureCard(
-                        "Try WebAssembly",
-                        "Follow the pinned fixture guides to run a browser client in Chrome and Firefox or a standalone Guice probe in Wasmtime.",
-                        "/capabilities#webassembly"),
-                "/capabilities#webassembly"));
+                        "Deploy WebAssembly",
+                        "Build and serve a Java browser example or run a Guice command on Wasmtime. Follow each step and check the expected output.",
+                        "/platform/webassembly-deployment"),
+                "/platform/webassembly-deployment"));
 
         grid.add(nextStepLink(
                 featureCard(
@@ -745,6 +764,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
     private Link<?> nextStepLink(WaCard<?> card, String destination) {
         var link = new Link<>(destination);
+        var route = destination.split("#", 2);
+        link.addAttribute("routerLink", route[0]);
+        if (route.length == 2) {
+            link.addAttribute("fragment", route[1]);
+        }
         link.addClass("next-step-card-link");
         link.add(card);
         return link;

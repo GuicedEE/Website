@@ -43,17 +43,17 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
                 "l");
         intro.setWaColorText("quiet");
         introContent.add(intro);
-        introContent.add(bodyText(
-                "New in 2.6.0: Firebase Admin and Commercetools SDK modules, plus modular Zstd and Okio support. "
+   /*     introContent.add(bodyText(
+                "Guiced 2.7.0 includes Firebase Admin and Commercetools SDK modules, plus modular Zstd and Okio support. "
                         + "Choose Firebase and Commercetools independently in the App Builder or IntelliJ wizard. "
                         + "Commercetools includes a GraphQL client; server-side GraphQL remains a separate option.",
-                "m"));
+                "m"));*/
 
         var tags = new WaCluster<>();
         tags.setGap(PageSize.Small);
         tags.add(buildTag("50+ services", Variant.Brand));
         tags.add(buildTag("JPMS Level 3", Variant.Neutral));
-        tags.add(buildTag("Version aligned", Variant.Success));
+        tags.add(buildTag("Native Image", Variant.Neutral));
         introContent.add(tags);
 
         var introCard = new WaCard<>();
@@ -95,7 +95,7 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
                         + "    <artifactId>postgresql</artifactId>\n"
                         + "</dependency>"));
 
-        usageContent.add(codeBlockWithTitle(
+        usageContent.add(moduleExample(
                 "In your module-info.java",
                 "module my.app {\n" + "    requires com.guicedee.guicedinjection;\n"
                         + "    // Service modules export their JPMS packages\n"

@@ -20,6 +20,7 @@ import java.util.List;
 @NgRoutable(path = "environment-variables")
 public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPage>
         implements INgComponent<EnvironmentVariablesPage> {
+    private static final String NO_ANNOTATION = "No annotation equivalent";
     private int tableSequence;
 
     public EnvironmentVariablesPage() {
@@ -52,10 +53,10 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         // Intro
         var introContent = new WaStack<>();
         introContent.setGap(PageSize.Medium);
-        introContent.add(headingText("h1", "xl", "Annotations & Environment Variables"));
+        introContent.add(headingText("h1", "xl", "All Properties"));
         var intro = bodyText(
-                "Every Guiced module supports environment variable overrides for deploy-time configuration. "
-                        + "The Vert.x configuration tables below are generated from the Guiced annotation and runtime lookup inventory for Vert.x 5.2.3.",
+                "Find environment keys, their annotation equivalents and defaults across Guiced modules. "
+                        + "The Vert.x configuration tables below are generated from the Guiced annotation and runtime lookup inventory for Vert.x 5.2.5.",
                 "l");
         intro.setWaColorText("quiet");
         introContent.add(intro);
@@ -72,10 +73,8 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         introCard.addClass("page-intro-banner");
         introCard.add(introContent);
         layout.add(introCard);
-        layout.add(pageFilter("Filter variables", ".content-section"));
+        layout.add(pageFilter("Filter properties", ".content-section"));
 
-        layout.add(configurationOrderSection());
-        layout.add(moduleAnnotationTextSection());
         layout.add(buildInjectSection());
         layout.add(buildJsonSection());
         layout.add(buildWebSection());
@@ -105,7 +104,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         layout.add(
                 configurationSection(
                         "Programmatic Options",
-                        "Complete declared setter inventory for the six reviewed Vert.x 5.2.3 core option classes. Entries without an annotation remain programmatic; they have no implied environment key. Nested option objects are available through VertxConfigurator.options. Inherited and integration-specific APIs are outside this declared-method inventory."));
+                        "Complete declared setter inventory for the six reviewed Vert.x 5.2.5 core option classes. Entries without an annotation remain programmatic; they have no implied environment key. Nested option objects are available through VertxConfigurator.options. Inherited and integration-specific APIs are outside this declared-method inventory."));
         layout.add(buildRabbitMQSection());
         layout.add(buildGraphQLSection());
         layout.add(buildKafkaSection());
@@ -116,6 +115,8 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         layout.add(buildServiceRegistrySection());
         layout.add(buildConsulSection());
         layout.add(buildMcpSection());
+        layout.add(configurationOrderSection());
+        layout.add(moduleAnnotationTextSection());
     }
 
     private WaStack<?> configurationOrderSection() {
@@ -137,11 +138,11 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 "Module option annotations work on classes and packages. SPI mode requires their declaring class or package in IGuiceDiscovery; scanner mode requires the application module/package to be scanned. Singleton configurations reject duplicates. VertxConfigurator.options and HTTP server configurators run after declarative options and can deliberately override them.",
                 "m"));
         content.add(bodyText(
-                "The tables separate annotation defaults from behavior without an annotation. Guiced orchestration controls and intentional defaults are distinguished from raw Vert.x 5.2.3 options. Reserved event metadata has no built-in runtime effect. Complex options, callbacks, classloaders and transport objects remain programmatic SPI settings.",
+                "The tables separate annotation defaults from behavior without an annotation. Guiced orchestration controls and intentional defaults are distinguished from raw Vert.x 5.2.5 options. Reserved event metadata has no built-in runtime effect. Complex options, callbacks, classloaders and transport objects remain programmatic SPI settings.",
                 "m"));
         return section(
                 "Configuration Search Order",
-                "Vert.x 5.2.3 configuration contract",
+                "Vert.x 5.2.5 configuration contract",
                 "Annotations, sources, activation and extension points",
                 content);
     }
@@ -159,6 +160,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 "Module annotation text coverage",
                 AnnotationTextCatalog.rows(),
                 "Module",
+                "Annotation equivalent",
                 "Text members",
                 "Resolution / scope"));
         return section(
@@ -171,16 +173,17 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
     private WaStack<?> configurationSection(String group, String description) {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
+        boolean programmatic = "Programmatic Options".equals(group);
         content.add(envTable(
-                "Annotation and environment contract",
+                programmatic ? "Vert.x setters and extension points" : "Annotation and environment contract",
                 VertxConfigurationCatalog.rows(group),
-                "Annotation / attribute",
-                "Environment key",
+                programmatic ? "Vert.x setter" : "Annotation equivalent",
+                programmatic ? "Annotation equivalent" : "Environment key",
                 "Type / unit",
                 "Annotation default",
                 "Without annotation",
                 "Application / status"));
-        return section(group, "Vert.x 5.2.3", description, content);
+        return section(group, "Vert.x 5.2.5", description, content);
     }
 
     // ── Inject ──────────────────────────────────────────
@@ -190,21 +193,21 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
 
         content.add(envTable("Logging & Runtime", new String[][] {
-            {"GUICEDEE_LOG_LEVEL", "@GuiceOptions.logLevel; log level for Guiced internals", "INFO"},
+            {"GUICEDEE_LOG_LEVEL", "@GuiceOptions.logLevel", "Log level for Guiced internals", "INFO"},
             {
-                "GUICEDEE_DISCOVERY_MODE",
-                "@GuiceOptions.discoveryMode; scan or spi. Register the application before bootstrap",
+                "GUICEDEE_DISCOVERY_MODE", "@GuiceOptions.discoveryMode",
+                "scan or spi. Register the application before bootstrap",
                 "scan"
             },
             {
-                "GUICEDEE_STARTUP_TIMEOUT_SECONDS",
+                "GUICEDEE_STARTUP_TIMEOUT_SECONDS", NO_ANNOTATION,
                 "Startup wait timeout; GuiceApplication.run supplies 300 seconds, lower-level context startup uses 60",
                 "300 / 60"
             },
-            {"LOG_LEVEL", "Global application log level", "INFO"},
-            {"DEBUG", "Enable debug logging (set to true; also: guicedee.debug)", "false"},
-            {"TRACE", "Enable trace logging (set to true; also: guicedee.trace)", "false"},
-            {"CLOUD", "Switch log layout to compact JSON for log aggregators", "false"},
+            {"LOG_LEVEL", NO_ANNOTATION, "Global application log level", "INFO"},
+            {"DEBUG", NO_ANNOTATION, "Enable debug logging (set to true; also: guicedee.debug)", "false"},
+            {"TRACE", NO_ANNOTATION, "Enable trace logging (set to true; also: guicedee.trace)", "false"},
+            {"CLOUD", NO_ANNOTATION, "Switch log layout to compact JSON for log aggregators", "false"},
         }));
 
         return section(
@@ -221,7 +224,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
 
         content.add(envTable("JSON Serialization", new String[][] {
-            {"JSON_MAX_STRING_LENGTH", "Maximum JSON string length for Jackson ObjectMapper (bytes)", "262144000"},
+            {"JSON_MAX_STRING_LENGTH", NO_ANNOTATION, "Maximum JSON string length for Jackson ObjectMapper (bytes)", "262144000"},
         }));
 
         return section(
@@ -262,36 +265,36 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
         content.add(envTable("Activation and membership", new String[][] {
             {
-                "VERTX_CLUSTER_ENABLED",
+                "VERTX_CLUSTER_ENABLED", "@HazelcastServerOptions.clustered",
                 "Explicit true/false override; absent uses intentional server configuration, not dependency presence",
                 "intentional config"
             },
             {
-                "HAZELCAST_CLIENT_ENABLED",
+                "HAZELCAST_CLIENT_ENABLED", NO_ANNOTATION,
                 "Independent client gate; absent starts only an intentionally configured client",
                 "intentional config"
             },
             {
-                "HAZELCAST_CLUSTER_NAME",
+                "HAZELCAST_CLUSTER_NAME", "@HazelcastServerOptions.clusterName",
                 "Server annotation cluster name override; isolate application/environment",
                 "annotation / guicedee-local"
             },
             {
-                "HAZELCAST_START_LOCAL",
+                "HAZELCAST_START_LOCAL", "@HazelcastServerOptions.startLocal",
                 "Request an externally owned embedded member; independent of event-bus cluster activation",
                 "annotation / false"
             },
-            {"HAZELCAST_PORT", "Membership listen port", "5701"},
+            {"HAZELCAST_PORT", "@HazelcastServerOptions.port", "Membership listen port", "5701"},
             {
-                "HAZELCAST_PORT_AUTO_INCREMENT",
+                "HAZELCAST_PORT_AUTO_INCREMENT", "@HazelcastServerOptions.portAutoIncrement",
                 "Allow an alternate membership port; use false for explicit node examples",
                 "true"
             },
-            {"HAZELCAST_PUBLIC_ADDRESS", "Membership endpoint advertised to peers (host:port)", "annotation / empty"},
-            {"HAZELCAST_INTERFACES", "Comma-separated bind interfaces", "annotation / empty"},
-            {"HAZELCAST_INTERFACES_ENABLED", "Apply membership interface filtering", "false"},
-            {"HAZELCAST_JOIN_TYPE", "Server annotation discovery: TCP, MULTICAST, KUBERNETES or NONE", "annotation"},
-            {"HAZELCAST_TCP_MEMBERS", "Comma-separated membership endpoints for TCP join", "annotation / empty"}
+            {"HAZELCAST_PUBLIC_ADDRESS", "@HazelcastServerOptions.publicAddress", "Membership endpoint advertised to peers (host:port)", "annotation / empty"},
+            {"HAZELCAST_INTERFACES", "@HazelcastServerOptions.interfaces", "Comma-separated bind interfaces", "annotation / empty"},
+            {"HAZELCAST_INTERFACES_ENABLED", "@HazelcastServerOptions.interfacesEnabled", "Apply membership interface filtering", "false"},
+            {"HAZELCAST_JOIN_TYPE", "@HazelcastServerOptions.joinType", "Server annotation discovery: TCP, MULTICAST, KUBERNETES or NONE", "annotation"},
+            {"HAZELCAST_TCP_MEMBERS", "@HazelcastServerOptions.tcpMembers", "Comma-separated membership endpoints for TCP join", "annotation / empty"}
         }));
         content.add(bodyText(
                 "Server network overrides require @HazelcastServerOptions; use a server configuration SPI "
@@ -332,66 +335,66 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
 
         content.add(envTable("Authentication Type", new String[][] {
             {
-                "REST_CLIENT_AUTH_TYPE_<name>",
+                "REST_CLIENT_AUTH_TYPE_<name>", "@EndpointSecurity.value",
                 "Override auth type (None, Bearer, JWT, Basic, ApiKey, OAuth2, MutualTLS)",
                 "None"
             },
         }));
 
         content.add(envTable("Bearer / JWT Security", new String[][] {
-            {"REST_CLIENT_TOKEN_<name>", "Override Bearer/JWT token", "—"},
+            {"REST_CLIENT_TOKEN_<name>", "@EndpointSecurity.token", "Override Bearer/JWT token", "—"},
         }));
 
         content.add(envTable("Basic Auth Security", new String[][] {
-            {"REST_CLIENT_USERNAME_<name>", "Override Basic username", "—"},
-            {"REST_CLIENT_PASSWORD_<name>", "Override Basic password", "—"},
+            {"REST_CLIENT_USERNAME_<name>", "@EndpointSecurity.username", "Override Basic username", "—"},
+            {"REST_CLIENT_PASSWORD_<name>", "@EndpointSecurity.password", "Override Basic password", "—"},
         }));
 
         content.add(envTable("API Key Security", new String[][] {
-            {"REST_CLIENT_API_KEY_<name>", "Override API key value", "—"},
-            {"REST_CLIENT_API_KEY_HEADER_<name>", "Override API key header name", "X-API-Key"},
+            {"REST_CLIENT_API_KEY_<name>", "@EndpointSecurity.apiKey", "Override API key value", "—"},
+            {"REST_CLIENT_API_KEY_HEADER_<name>", "@EndpointSecurity.apiKeyHeader", "Override API key header name", "X-API-Key"},
         }));
 
         content.add(envTable("OAuth2 / OIDC Security", new String[][] {
-            {"REST_CLIENT_OAUTH2_TOKEN_URL_<name>", "OAuth2 token endpoint URL", "—"},
-            {"REST_CLIENT_OAUTH2_CLIENT_ID_<name>", "OAuth2 client ID", "—"},
-            {"REST_CLIENT_OAUTH2_CLIENT_SECRET_<name>", "OAuth2 client secret", "—"},
-            {"REST_CLIENT_OAUTH2_SCOPES_<name>", "OAuth2 scopes (space-separated)", "—"},
-            {"REST_CLIENT_OAUTH2_GRANT_TYPE_<name>", "OAuth2 grant type", "client_credentials"},
+            {"REST_CLIENT_OAUTH2_TOKEN_URL_<name>", "@EndpointSecurity.oauth2TokenUrl", "OAuth2 token endpoint URL", "—"},
+            {"REST_CLIENT_OAUTH2_CLIENT_ID_<name>", "@EndpointSecurity.oauth2ClientId", "OAuth2 client ID", "—"},
+            {"REST_CLIENT_OAUTH2_CLIENT_SECRET_<name>", "@EndpointSecurity.oauth2ClientSecret", "OAuth2 client secret", "—"},
+            {"REST_CLIENT_OAUTH2_SCOPES_<name>", "@EndpointSecurity.oauth2Scopes", "OAuth2 scopes (space-separated)", "—"},
+            {"REST_CLIENT_OAUTH2_GRANT_TYPE_<name>", "@EndpointSecurity.oauth2GrantType", "OAuth2 grant type", "client_credentials"},
         }));
 
         content.add(envTable("Mutual TLS (mTLS) Security", new String[][] {
-            {"REST_CLIENT_CLIENT_CERT_PATH_<name>", "Client certificate keystore path", "—"},
-            {"REST_CLIENT_CLIENT_CERT_PASSWORD_<name>", "Client certificate keystore password", "—"},
-            {"REST_CLIENT_CLIENT_CERT_TYPE_<name>", "Client certificate keystore type (JKS, PKCS12)", "PKCS12"},
+            {"REST_CLIENT_CLIENT_CERT_PATH_<name>", "@EndpointSecurity.clientCertPath", "Client certificate keystore path", "—"},
+            {"REST_CLIENT_CLIENT_CERT_PASSWORD_<name>", "@EndpointSecurity.clientCertPassword", "Client certificate keystore password", "—"},
+            {"REST_CLIENT_CLIENT_CERT_TYPE_<name>", "@EndpointSecurity.clientCertType", "Client certificate keystore type (JKS, PKCS12)", "PKCS12"},
         }));
 
         content.add(envTable("Connection Overrides", new String[][] {
-            {"REST_CLIENT_URL_<name>", "Override endpoint URL", "—"},
-            {"REST_CLIENT_METHOD_<name>", "Override HTTP method", "—"},
-            {"REST_CLIENT_PROTOCOL_<name>", "Override protocol (HTTP / HTTP2)", "—"},
-            {"REST_CLIENT_CONTENT_TYPE_<name>", "Override default content type", "application/json"},
-            {"REST_CLIENT_ACCEPT_<name>", "Override default Accept header", "application/json"},
-            {"REST_CLIENT_CONNECT_TIMEOUT_<name>", "Override connect timeout (ms)", "0"},
-            {"REST_CLIENT_IDLE_TIMEOUT_<name>", "Override idle timeout (ms)", "0"},
-            {"REST_CLIENT_READ_TIMEOUT_<name>", "Override read/response timeout (ms)", "0"},
-            {"REST_CLIENT_TRUST_ALL_<name>", "Override trust-all flag (dev only)", "false"},
-            {"REST_CLIENT_VERIFY_HOST_<name>", "Override hostname verification", "true"},
-            {"REST_CLIENT_SSL_<name>", "Override SSL flag", "false"},
-            {"REST_CLIENT_MAX_POOL_SIZE_<name>", "Override connection pool size", "0"},
-            {"REST_CLIENT_KEEP_ALIVE_<name>", "Override keep-alive flag", "true"},
-            {"REST_CLIENT_DECOMPRESSION_<name>", "Override response decompression", "true"},
-            {"REST_CLIENT_FOLLOW_REDIRECTS_<name>", "Override follow-redirects flag", "true"},
-            {"REST_CLIENT_MAX_REDIRECTS_<name>", "Override max redirect hops", "0"},
-            {"REST_CLIENT_USER_AGENT_<name>", "Override User-Agent header", "GuicedEE-RestClient/2.0"},
-            {"REST_CLIENT_PIPELINING_<name>", "Enable HTTP pipelining", "false"},
-            {"REST_CLIENT_MAX_WAIT_QUEUE_SIZE_<name>", "Max queued requests when pool is full", "0"},
-            {"REST_CLIENT_MAX_WS_FRAME_SIZE_<name>", "Max WebSocket frame size (bytes)", "0"},
+            {"REST_CLIENT_URL_<name>", "@Endpoint.url", "Override endpoint URL", "—"},
+            {"REST_CLIENT_METHOD_<name>", "@Endpoint.method", "Override HTTP method", "—"},
+            {"REST_CLIENT_PROTOCOL_<name>", "@Endpoint.protocol", "Override protocol (HTTP / HTTP2)", "—"},
+            {"REST_CLIENT_CONTENT_TYPE_<name>", "@EndpointOptions.defaultContentType", "Override default content type", "application/json"},
+            {"REST_CLIENT_ACCEPT_<name>", "@EndpointOptions.defaultAccept", "Override default Accept header", "application/json"},
+            {"REST_CLIENT_CONNECT_TIMEOUT_<name>", "@EndpointOptions.connectTimeout", "Override connect timeout (ms)", "0"},
+            {"REST_CLIENT_IDLE_TIMEOUT_<name>", "@EndpointOptions.idleTimeout", "Override idle timeout (ms)", "0"},
+            {"REST_CLIENT_READ_TIMEOUT_<name>", "@EndpointOptions.readTimeout", "Override read/response timeout (ms)", "0"},
+            {"REST_CLIENT_TRUST_ALL_<name>", "@EndpointOptions.trustAll", "Override trust-all flag (dev only)", "false"},
+            {"REST_CLIENT_VERIFY_HOST_<name>", "@EndpointOptions.verifyHost", "Override hostname verification", "true"},
+            {"REST_CLIENT_SSL_<name>", "@EndpointOptions.ssl", "Override SSL flag", "false"},
+            {"REST_CLIENT_MAX_POOL_SIZE_<name>", "@EndpointOptions.maxPoolSize", "Override connection pool size", "0"},
+            {"REST_CLIENT_KEEP_ALIVE_<name>", "@EndpointOptions.keepAlive", "Override keep-alive flag", "true"},
+            {"REST_CLIENT_DECOMPRESSION_<name>", "@EndpointOptions.decompression", "Override response decompression", "true"},
+            {"REST_CLIENT_FOLLOW_REDIRECTS_<name>", "@EndpointOptions.followRedirects", "Override follow-redirects flag", "true"},
+            {"REST_CLIENT_MAX_REDIRECTS_<name>", "@EndpointOptions.maxRedirects", "Override max redirect hops", "0"},
+            {"REST_CLIENT_USER_AGENT_<name>", "@EndpointOptions.userAgent", "Override User-Agent header", "GuicedEE-RestClient/2.0"},
+            {"REST_CLIENT_PIPELINING_<name>", "@EndpointOptions.pipelining", "Enable HTTP pipelining", "false"},
+            {"REST_CLIENT_MAX_WAIT_QUEUE_SIZE_<name>", "@EndpointOptions.maxWaitQueueSize", "Max queued requests when pool is full", "0"},
+            {"REST_CLIENT_MAX_WS_FRAME_SIZE_<name>", "@EndpointOptions.maxWebSocketFrameSize", "Max WebSocket frame size (bytes)", "0"},
         }));
 
         content.add(envTable("Resilience", new String[][] {
-            {"REST_CLIENT_RETRY_ATTEMPTS_<name>", "Number of retry attempts on failure (0 = none)", "0"},
-            {"REST_CLIENT_RETRY_DELAY_<name>", "Delay between retries (ms)", "1000"},
+            {"REST_CLIENT_RETRY_ATTEMPTS_<name>", "@EndpointOptions.retryAttempts", "Number of retry attempts on failure (0 = none)", "0"},
+            {"REST_CLIENT_RETRY_DELAY_<name>", "@EndpointOptions.retryDelay", "Delay between retries (ms)", "1000"},
         }));
 
         return section(
@@ -405,16 +408,16 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
 
         content.add(envTable("CORS Configuration", new String[][] {
-            {"REST_CORS_ENABLED", "Enable CORS handler on REST endpoints", "false"},
-            {"REST_CORS_ALLOWED_ORIGINS", "Comma-separated allowed origins", "*"},
+            {"REST_CORS_ENABLED", "@Cors.enabled", "Enable CORS handler on REST endpoints", "false (true with @Cors)"},
+            {"REST_CORS_ALLOWED_ORIGINS", "@Cors.allowedOrigins", "Comma-separated allowed origins", "*"},
             {
-                "REST_CORS_ALLOWED_METHODS",
+                "REST_CORS_ALLOWED_METHODS", "@Cors.allowedMethods",
                 "Comma-separated allowed HTTP methods",
-                "GET,POST,PUT,DELETE,PATCH,OPTIONS,HEAD"
+                "GET,POST,PUT,DELETE,PATCH,OPTIONS"
             },
-            {"REST_CORS_ALLOWED_HEADERS", "Comma-separated allowed request headers", "Content-Type,Authorization,..."},
-            {"REST_CORS_ALLOW_CREDENTIALS", "Allow credentials in CORS requests", "true"},
-            {"REST_CORS_MAX_AGE", "Preflight cache max age (seconds)", "3600"},
+            {"REST_CORS_ALLOWED_HEADERS", "@Cors.allowedHeaders", "Comma-separated allowed request headers", "Content-Type,Authorization,..."},
+            {"REST_CORS_ALLOW_CREDENTIALS", "@Cors.allowCredentials", "Allow credentials in CORS requests", "true"},
+            {"REST_CORS_MAX_AGE", "@Cors.maxAgeSeconds", "Preflight cache max age (seconds)", "3600"},
         }));
 
         return section(
@@ -439,12 +442,12 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
 
         content.add(envTable("Health Endpoints", new String[][] {
-            {"HEALTH_ENABLED", "Enable health endpoints", "true"},
-            {"HEALTH_PATH", "Root health endpoint path", "/health"},
-            {"HEALTH_LIVENESS_PATH", "Liveness probe path", "/health/live"},
-            {"HEALTH_READINESS_PATH", "Readiness probe path", "/health/ready"},
-            {"HEALTH_STARTUP_PATH", "Startup probe path", "/health/started"},
-            {"HEALTH_DOWNSTREAM_ENABLED", "Enable downstream service health aggregation in readiness checks", "true"},
+            {"HEALTH_ENABLED", "@HealthOptions.enabled", "Enable health endpoints", "true"},
+            {"HEALTH_PATH", "@HealthOptions.path", "Root health endpoint path", "/health"},
+            {"HEALTH_LIVENESS_PATH", "@HealthOptions.livenessPath", "Liveness probe path", "/health/live"},
+            {"HEALTH_READINESS_PATH", "@HealthOptions.readinessPath", "Readiness probe path", "/health/ready"},
+            {"HEALTH_STARTUP_PATH", "@HealthOptions.startupPath", "Startup probe path", "/health/started"},
+            {"HEALTH_DOWNSTREAM_ENABLED", NO_ANNOTATION, "Enable downstream service health aggregation in readiness checks", "true"},
         }));
 
         return section(
@@ -482,48 +485,48 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 "s"));
 
         content.add(envTable("Connection (@RabbitConnectionOptions)", new String[][] {
-            {"RABBITMQ_{name}_HOST / RABBITMQ_HOST", "RabbitMQ host", "localhost"},
-            {"RABBITMQ_{name}_PORT / RABBITMQ_PORT", "RabbitMQ port", "5672"},
-            {"RABBITMQ_{name}_USER / RABBITMQ_USER", "Username", "guest"},
-            {"RABBITMQ_{name}_PASSWORD / RABBITMQ_PASSWORD", "Password", "guest"},
-            {"RABBITMQ_{name}_URI / RABBITMQ_URI", "Full AMQP URI", "—"},
-            {"RABBITMQ_{name}_VIRTUAL_HOST / RABBITMQ_VIRTUAL_HOST", "Virtual host", "/"},
-            {"RABBITMQ_{name}_ADDRESSES / RABBITMQ_ADDRESSES", "Comma-separated host:port pairs", "—"},
-            {"RABBITMQ_{name}_CONNECTION_TIMEOUT", "Connection timeout (ms)", "—"},
-            {"RABBITMQ_{name}_REQUESTED_HEARTBEAT", "Requested heartbeat (seconds)", "—"},
-            {"RABBITMQ_{name}_HANDSHAKE_TIMEOUT", "Handshake timeout (ms)", "—"},
-            {"RABBITMQ_{name}_REQUESTED_CHANNEL_MAX", "Max channels per connection", "—"},
-            {"RABBITMQ_{name}_NETWORK_RECOVERY_INTERVAL", "Network recovery interval (ms)", "—"},
-            {"RABBITMQ_{name}_AUTOMATIC_RECOVERY_ENABLED", "Enable automatic recovery", "—"},
-            {"RABBITMQ_{name}_RECONNECT_ATTEMPTS", "Max reconnect attempts", "—"},
-            {"RABBITMQ_{name}_RECONNECT_INTERVAL", "Reconnect interval (ms)", "—"},
-            {"RABBITMQ_{name}_USE_NIO", "Use NIO transport", "—"},
-            {"RABBITMQ_{name}_CONFIRM_PUBLISHES", "Enable publisher confirms", "—"},
+            {"RABBITMQ_{name}_HOST / RABBITMQ_HOST", "@RabbitConnectionOptions.host", "RabbitMQ host", "localhost"},
+            {"RABBITMQ_{name}_PORT / RABBITMQ_PORT", "@RabbitConnectionOptions.port", "RabbitMQ port", "5672"},
+            {"RABBITMQ_{name}_USER / RABBITMQ_USER", "@RabbitConnectionOptions.user", "Username", "guest"},
+            {"RABBITMQ_{name}_PASSWORD / RABBITMQ_PASSWORD", "@RabbitConnectionOptions.password", "Password", "guest"},
+            {"RABBITMQ_{name}_URI / RABBITMQ_URI", "@RabbitConnectionOptions.uri", "Full AMQP URI", "—"},
+            {"RABBITMQ_{name}_VIRTUAL_HOST / RABBITMQ_VIRTUAL_HOST", "@RabbitConnectionOptions.virtualHost", "Virtual host", "/"},
+            {"RABBITMQ_{name}_ADDRESSES / RABBITMQ_ADDRESSES", "@RabbitConnectionOptions.addresses", "Comma-separated host:port pairs", "—"},
+            {"RABBITMQ_{name}_CONNECTION_TIMEOUT", "@RabbitConnectionOptions.connectionTimeout", "Connection timeout (ms)", "—"},
+            {"RABBITMQ_{name}_REQUESTED_HEARTBEAT", "@RabbitConnectionOptions.requestedHeartbeat", "Requested heartbeat (seconds)", "—"},
+            {"RABBITMQ_{name}_HANDSHAKE_TIMEOUT", "@RabbitConnectionOptions.handshakeTimeout", "Handshake timeout (ms)", "—"},
+            {"RABBITMQ_{name}_REQUESTED_CHANNEL_MAX", "@RabbitConnectionOptions.requestedChannelMax", "Max channels per connection", "—"},
+            {"RABBITMQ_{name}_NETWORK_RECOVERY_INTERVAL", "@RabbitConnectionOptions.networkRecoveryInterval", "Network recovery interval (ms)", "—"},
+            {"RABBITMQ_{name}_AUTOMATIC_RECOVERY_ENABLED", "@RabbitConnectionOptions.automaticRecoveryEnabled", "Enable automatic recovery", "—"},
+            {"RABBITMQ_{name}_RECONNECT_ATTEMPTS", "@RabbitConnectionOptions.reconnectAttempts", "Max reconnect attempts", "—"},
+            {"RABBITMQ_{name}_RECONNECT_INTERVAL", "@RabbitConnectionOptions.reconnectInterval", "Reconnect interval (ms)", "—"},
+            {"RABBITMQ_{name}_USE_NIO", "@RabbitConnectionOptions.useNio", "Use NIO transport", "—"},
+            {"RABBITMQ_{name}_CONFIRM_PUBLISHES", "@RabbitConnectionOptions.confirmPublishes", "Enable publisher confirms", "—"},
         }));
 
         content.add(envTable("Exchange (@QueueExchange)", new String[][] {
-            {"RABBITMQ_{name}_EXCHANGE_TYPE", "Exchange type (Direct, Fanout, Topic, Headers)", "—"},
-            {"RABBITMQ_{name}_EXCHANGE_DURABLE", "Exchange durability", "—"},
-            {"RABBITMQ_{name}_EXCHANGE_AUTO_DELETE", "Auto-delete exchange", "—"},
-            {"RABBITMQ_{name}_EXCHANGE_CREATE_DEAD_LETTER", "Create dead-letter exchange", "—"},
+            {"RABBITMQ_{name}_EXCHANGE_TYPE", "@QueueExchange.exchangeType", "Exchange type (Direct, Fanout, Topic, Headers)", "—"},
+            {"RABBITMQ_{name}_EXCHANGE_DURABLE", "@QueueExchange.durable", "Exchange durability", "—"},
+            {"RABBITMQ_{name}_EXCHANGE_AUTO_DELETE", "@QueueExchange.autoDelete", "Auto-delete exchange", "—"},
+            {"RABBITMQ_{name}_EXCHANGE_CREATE_DEAD_LETTER", "@QueueExchange.createDeadLetter", "Create dead-letter exchange", "—"},
         }));
 
         content.add(envTable("Queue Options (@QueueOptions)", new String[][] {
-            {"RABBITMQ_{name}_QUEUE_PRIORITY", "Queue priority", "—"},
-            {"RABBITMQ_{name}_QUEUE_FETCH_COUNT", "Prefetch count", "—"},
-            {"RABBITMQ_{name}_QUEUE_DURABLE", "Queue durability", "—"},
-            {"RABBITMQ_{name}_QUEUE_AUTO_ACK", "Auto-acknowledge messages", "—"},
-            {"RABBITMQ_{name}_QUEUE_TTL", "Message TTL (ms)", "—"},
-            {"RABBITMQ_{name}_QUEUE_SINGLE_CONSUMER", "Single consumer mode", "—"},
-            {"RABBITMQ_{name}_QUEUE_CONSUMER_EXCLUSIVE", "Exclusive consumer", "—"},
-            {"RABBITMQ_{name}_QUEUE_TRANSACTED", "Transacted channel", "—"},
-            {"RABBITMQ_{name}_QUEUE_CONSUMER_COUNT", "Consumer count", "—"},
-            {"RABBITMQ_{name}_QUEUE_DEDICATED_CHANNEL", "Dedicated channel per consumer", "—"},
-            {"RABBITMQ_{name}_QUEUE_DEDICATED_CONNECTION", "Dedicated connection per consumer", "—"},
+            {"RABBITMQ_{name}_QUEUE_PRIORITY", "@QueueOptions.priority", "Queue priority", "—"},
+            {"RABBITMQ_{name}_QUEUE_FETCH_COUNT", "@QueueOptions.fetchCount", "Prefetch count", "—"},
+            {"RABBITMQ_{name}_QUEUE_DURABLE", "@QueueOptions.durable", "Queue durability", "—"},
+            {"RABBITMQ_{name}_QUEUE_AUTO_ACK", "@QueueOptions.autoAck", "Auto-acknowledge messages", "—"},
+            {"RABBITMQ_{name}_QUEUE_TTL", "@QueueOptions.ttl", "Message TTL (ms)", "—"},
+            {"RABBITMQ_{name}_QUEUE_SINGLE_CONSUMER", "@QueueOptions.singleConsumer", "Single consumer mode", "—"},
+            {"RABBITMQ_{name}_QUEUE_CONSUMER_EXCLUSIVE", "@QueueOptions.consumerExclusive", "Exclusive consumer", "—"},
+            {"RABBITMQ_{name}_QUEUE_TRANSACTED", "@QueueOptions.transacted", "Transacted channel", "—"},
+            {"RABBITMQ_{name}_QUEUE_CONSUMER_COUNT", "@QueueOptions.consumerCount", "Consumer count", "—"},
+            {"RABBITMQ_{name}_QUEUE_DEDICATED_CHANNEL", "@QueueOptions.dedicatedChannel", "Dedicated channel per consumer", "—"},
+            {"RABBITMQ_{name}_QUEUE_DEDICATED_CONNECTION", "@QueueOptions.dedicatedConnection", "Dedicated connection per consumer", "—"},
         }));
 
         content.add(envTable("Module-Level", new String[][] {
-            {"RABBIT_MQ_PORT", "Global port override at module level", "5672"},
+            {"RABBIT_MQ_PORT", "@RabbitConnectionOptions.port", "Global port override at module level", "5672"},
         }));
 
         return section(
@@ -540,23 +543,23 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
 
         content.add(envTable("GraphQL Configuration", new String[][] {
-            {"GRAPHQL_HTTP_PATH", "HTTP endpoint path", "/graphql"},
-            {"GRAPHQL_WS_ENABLED", "Enable GraphQL over WebSocket", "true"},
-            {"GRAPHQL_WS_PATH", "WebSocket endpoint path", "/graphql"},
-            {"GRAPHIQL_ENABLED", "Enable GraphiQL IDE", "false"},
-            {"GRAPHIQL_PATH", "GraphiQL mount path", "/graphiql"},
-            {"GRAPHQL_BATCHING_ENABLED", "Enable query batching", "false"},
-            {"GRAPHQL_UPLOADS_ENABLED", "Enable multipart file uploads", "false"},
+            {"GRAPHQL_HTTP_PATH", NO_ANNOTATION, "HTTP endpoint path", "/graphql"},
+            {"GRAPHQL_WS_ENABLED", NO_ANNOTATION, "Enable GraphQL over WebSocket", "true"},
+            {"GRAPHQL_WS_PATH", NO_ANNOTATION, "WebSocket endpoint path", "/graphql"},
+            {"GRAPHIQL_ENABLED", NO_ANNOTATION, "Enable GraphiQL IDE", "false"},
+            {"GRAPHIQL_PATH", NO_ANNOTATION, "GraphiQL mount path", "/graphiql"},
+            {"GRAPHQL_BATCHING_ENABLED", NO_ANNOTATION, "Enable query batching", "false"},
+            {"GRAPHQL_UPLOADS_ENABLED", NO_ANNOTATION, "Enable multipart file uploads", "false"},
         }));
 
         content.add(envTable("GraphQL Gateway (Schema Stitching)", new String[][] {
-            {"GRAPHQL_GATEWAY_ENABLED", "Enable remote schema stitching from service registry", "false"},
+            {"GRAPHQL_GATEWAY_ENABLED", NO_ANNOTATION, "Enable remote schema stitching from service registry", "false"},
             {
-                "GRAPHQL_GATEWAY_ENVIRONMENT",
+                "GRAPHQL_GATEWAY_ENVIRONMENT", NO_ANNOTATION,
                 "Only merge services allowed in this environment (e.g. dev, int, prod)",
                 "(empty = all)"
             },
-            {"GRAPHQL_GATEWAY_TIMEOUT_MS", "Introspection timeout per remote service in milliseconds", "10000"},
+            {"GRAPHQL_GATEWAY_TIMEOUT_MS", NO_ANNOTATION, "Introspection timeout per remote service in milliseconds", "10000"},
         }));
 
         return section("graphql", "GraphQL", "GraphQL integration with Vert.x Web GraphQL.", content);
@@ -574,46 +577,46 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 "s"));
 
         content.add(envTable("Connection (@KafkaConnectionOptions)", new String[][] {
-            {"KAFKA_{name}_BOOTSTRAP_SERVERS / KAFKA_BOOTSTRAP_SERVERS", "Kafka bootstrap servers", "localhost:9092"},
-            {"KAFKA_{name}_GROUP_ID / KAFKA_GROUP_ID", "Consumer group ID", "—"},
-            {"KAFKA_{name}_CLIENT_ID / KAFKA_CLIENT_ID", "Client ID", "—"},
-            {"KAFKA_{name}_KEY_DESERIALIZER / KAFKA_KEY_DESERIALIZER", "Key deserializer class", "StringDeserializer"},
+            {"KAFKA_{name}_BOOTSTRAP_SERVERS / KAFKA_BOOTSTRAP_SERVERS", "@KafkaConnectionOptions.bootstrapServers", "Kafka bootstrap servers", "localhost:9092"},
+            {"KAFKA_{name}_GROUP_ID / KAFKA_GROUP_ID", "@KafkaConnectionOptions.groupId", "Consumer group ID", "—"},
+            {"KAFKA_{name}_CLIENT_ID / KAFKA_CLIENT_ID", "@KafkaConnectionOptions.clientId", "Client ID", "—"},
+            {"KAFKA_{name}_KEY_DESERIALIZER / KAFKA_KEY_DESERIALIZER", "@KafkaConnectionOptions.keyDeserializer", "Key deserializer class", "StringDeserializer"},
             {
-                "KAFKA_{name}_VALUE_DESERIALIZER / KAFKA_VALUE_DESERIALIZER",
+                "KAFKA_{name}_VALUE_DESERIALIZER / KAFKA_VALUE_DESERIALIZER", "@KafkaConnectionOptions.valueDeserializer",
                 "Value deserializer class",
                 "StringDeserializer"
             },
-            {"KAFKA_{name}_KEY_SERIALIZER / KAFKA_KEY_SERIALIZER", "Key serializer class", "StringSerializer"},
-            {"KAFKA_{name}_VALUE_SERIALIZER / KAFKA_VALUE_SERIALIZER", "Value serializer class", "StringSerializer"},
-            {"KAFKA_{name}_AUTO_OFFSET_RESET / KAFKA_AUTO_OFFSET_RESET", "Auto offset reset policy", "latest"},
-            {"KAFKA_{name}_ENABLE_AUTO_COMMIT / KAFKA_ENABLE_AUTO_COMMIT", "Enable auto commit", "true"},
-            {"KAFKA_{name}_AUTO_COMMIT_INTERVAL_MS / KAFKA_AUTO_COMMIT_INTERVAL_MS", "Auto commit interval (ms)", "5000"
+            {"KAFKA_{name}_KEY_SERIALIZER / KAFKA_KEY_SERIALIZER", "@KafkaConnectionOptions.keySerializer", "Key serializer class", "StringSerializer"},
+            {"KAFKA_{name}_VALUE_SERIALIZER / KAFKA_VALUE_SERIALIZER", "@KafkaConnectionOptions.valueSerializer", "Value serializer class", "StringSerializer"},
+            {"KAFKA_{name}_AUTO_OFFSET_RESET / KAFKA_AUTO_OFFSET_RESET", "@KafkaConnectionOptions.autoOffsetReset", "Auto offset reset policy", "latest"},
+            {"KAFKA_{name}_ENABLE_AUTO_COMMIT / KAFKA_ENABLE_AUTO_COMMIT", "@KafkaConnectionOptions.enableAutoCommit", "Enable auto commit", "true"},
+            {"KAFKA_{name}_AUTO_COMMIT_INTERVAL_MS / KAFKA_AUTO_COMMIT_INTERVAL_MS", "@KafkaConnectionOptions.autoCommitIntervalMs", "Auto commit interval (ms)", "5000"
             },
-            {"KAFKA_{name}_ACKS / KAFKA_ACKS", "Producer acknowledgment mode", "all"},
-            {"KAFKA_{name}_RETRIES / KAFKA_RETRIES", "Producer retry count", "0"},
-            {"KAFKA_{name}_LINGER_MS / KAFKA_LINGER_MS", "Producer linger time (ms)", "0"},
-            {"KAFKA_{name}_BATCH_SIZE / KAFKA_BATCH_SIZE", "Producer batch size (bytes)", "16384"},
-            {"KAFKA_{name}_BUFFER_MEMORY / KAFKA_BUFFER_MEMORY", "Producer buffer memory (bytes)", "33554432"},
-            {"KAFKA_{name}_REQUEST_TIMEOUT_MS / KAFKA_REQUEST_TIMEOUT_MS", "Request timeout (ms)", "30000"},
-            {"KAFKA_{name}_SESSION_TIMEOUT_MS / KAFKA_SESSION_TIMEOUT_MS", "Session timeout (ms)", "10000"},
-            {"KAFKA_{name}_MAX_POLL_RECORDS / KAFKA_MAX_POLL_RECORDS", "Max poll records per fetch", "500"},
+            {"KAFKA_{name}_ACKS / KAFKA_ACKS", "@KafkaConnectionOptions.acks", "Producer acknowledgment mode", "all"},
+            {"KAFKA_{name}_RETRIES / KAFKA_RETRIES", "@KafkaConnectionOptions.retries", "Producer retry count", "0"},
+            {"KAFKA_{name}_LINGER_MS / KAFKA_LINGER_MS", "@KafkaConnectionOptions.lingerMs", "Producer linger time (ms)", "0"},
+            {"KAFKA_{name}_BATCH_SIZE / KAFKA_BATCH_SIZE", "@KafkaConnectionOptions.batchSize", "Producer batch size (bytes)", "16384"},
+            {"KAFKA_{name}_BUFFER_MEMORY / KAFKA_BUFFER_MEMORY", "@KafkaConnectionOptions.bufferMemory", "Producer buffer memory (bytes)", "33554432"},
+            {"KAFKA_{name}_REQUEST_TIMEOUT_MS / KAFKA_REQUEST_TIMEOUT_MS", "@KafkaConnectionOptions.requestTimeoutMs", "Request timeout (ms)", "30000"},
+            {"KAFKA_{name}_SESSION_TIMEOUT_MS / KAFKA_SESSION_TIMEOUT_MS", "@KafkaConnectionOptions.sessionTimeoutMs", "Session timeout (ms)", "10000"},
+            {"KAFKA_{name}_MAX_POLL_RECORDS / KAFKA_MAX_POLL_RECORDS", "@KafkaConnectionOptions.maxPollRecords", "Max poll records per fetch", "500"},
         }));
 
         content.add(envTable("Topic Options", new String[][] {
-            {"KAFKA_{name}_TOPIC_NAME", "Override topic name", "—"},
-            {"KAFKA_{name}_TOPIC_AUTO_COMMIT", "Auto-commit for topic consumer", "—"},
-            {"KAFKA_{name}_TOPIC_WORKER", "Use worker thread for consumer", "false"},
-            {"KAFKA_{name}_TOPIC_CONSUMER_COUNT", "Number of consumers for topic", "1"},
-            {"KAFKA_{name}_TOPIC_PARTITION", "Partition assignment", "-1"},
-            {"KAFKA_{name}_TOPIC_MAX_POLL_INTERVAL_MS", "Max poll interval (ms)", "—"},
-            {"KAFKA_{name}_TOPIC_PAUSE_ON_START", "Pause consumer on startup", "false"},
+            {"KAFKA_{name}_TOPIC_NAME", "@KafkaTopicDefinition.value", "Override topic name", "—"},
+            {"KAFKA_{name}_TOPIC_AUTO_COMMIT", "@KafkaTopicOptions.autoCommit", "Auto-commit for topic consumer", "—"},
+            {"KAFKA_{name}_TOPIC_WORKER", "@KafkaTopicOptions.worker", "Use worker thread for consumer", "false"},
+            {"KAFKA_{name}_TOPIC_CONSUMER_COUNT", "@KafkaTopicOptions.consumerCount", "Number of consumers for topic", "1"},
+            {"KAFKA_{name}_TOPIC_PARTITION", "@KafkaTopicOptions.partition", "Partition assignment", "-1"},
+            {"KAFKA_{name}_TOPIC_MAX_POLL_INTERVAL_MS", "@KafkaTopicOptions.maxPollIntervalMs", "Max poll interval (ms)", "—"},
+            {"KAFKA_{name}_TOPIC_PAUSE_ON_START", "@KafkaTopicOptions.pauseOnStart", "Pause consumer on startup", "false"},
         }));
 
         content.add(envTable("Topic Creation (@KafkaTopicCreate)", new String[][] {
-            {"KAFKA_{name}_TOPIC_CREATE_NAME", "Override topic name for creation", "—"},
-            {"KAFKA_{name}_TOPIC_CREATE_PARTITIONS", "Number of partitions", "1"},
-            {"KAFKA_{name}_TOPIC_CREATE_REPLICATION_FACTOR", "Replication factor", "1"},
-            {"KAFKA_{name}_TOPIC_CREATE_IGNORE_IF_EXISTS", "Ignore errors if topic already exists", "true"},
+            {"KAFKA_{name}_TOPIC_CREATE_NAME", "@KafkaTopicCreate.value", "Override topic name for creation", "—"},
+            {"KAFKA_{name}_TOPIC_CREATE_PARTITIONS", "@KafkaTopicCreate.partitions", "Number of partitions", "1"},
+            {"KAFKA_{name}_TOPIC_CREATE_REPLICATION_FACTOR", "@KafkaTopicCreate.replicationFactor", "Replication factor", "1"},
+            {"KAFKA_{name}_TOPIC_CREATE_IGNORE_IF_EXISTS", "@KafkaTopicCreate.ignoreIfExists", "Ignore errors if topic already exists", "true"},
         }));
 
         return section(
@@ -632,39 +635,39 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 "s"));
 
         content.add(envTable("Connection (@IBMMQConnectionOptions)", new String[][] {
-            {"IBMMQ_{name}_HOST / IBMMQ_HOST", "IBM MQ host", "localhost"},
-            {"IBMMQ_{name}_PORT / IBMMQ_PORT", "IBM MQ listener port", "1414"},
-            {"IBMMQ_{name}_QUEUE_MANAGER / IBMMQ_QUEUE_MANAGER", "Queue manager name", "—"},
-            {"IBMMQ_{name}_CHANNEL / IBMMQ_CHANNEL", "Server connection channel", "—"},
-            {"IBMMQ_{name}_USER / IBMMQ_USER", "Username", "—"},
-            {"IBMMQ_{name}_PASSWORD / IBMMQ_PASSWORD", "Password", "—"},
-            {"IBMMQ_{name}_APPLICATION_NAME / IBMMQ_APPLICATION_NAME", "Application name", "—"},
-            {"IBMMQ_{name}_TRANSPORT_TYPE / IBMMQ_TRANSPORT_TYPE", "Transport type", "MQC.TRANSPORT_MQSERIES_CLIENT"},
-            {"IBMMQ_{name}_SSL_ENABLED / IBMMQ_SSL_ENABLED", "Enable SSL", "false"},
-            {"IBMMQ_{name}_SSL_CIPHER_SUITE / IBMMQ_SSL_CIPHER_SUITE", "SSL cipher suite", "—"},
-            {"IBMMQ_{name}_SSL_PEER_NAME / IBMMQ_SSL_PEER_NAME", "SSL peer name", "—"},
-            {"IBMMQ_{name}_CONNECTION_TIMEOUT / IBMMQ_CONNECTION_TIMEOUT", "Connection timeout (ms)", "—"},
-            {"IBMMQ_{name}_CCSID / IBMMQ_CCSID", "Coded character set ID", "—"},
-            {"IBMMQ_{name}_RECONNECT_ATTEMPTS / IBMMQ_RECONNECT_ATTEMPTS", "Max reconnect attempts", "—"},
-            {"IBMMQ_{name}_RECONNECT_INTERVAL_MS / IBMMQ_RECONNECT_INTERVAL_MS", "Reconnect interval (ms)", "—"},
-            {"IBMMQ_{name}_CLIENT_ID / IBMMQ_CLIENT_ID", "Client ID", "—"},
+            {"IBMMQ_{name}_HOST / IBMMQ_HOST", "@IBMMQConnectionOptions.host", "IBM MQ host", "localhost"},
+            {"IBMMQ_{name}_PORT / IBMMQ_PORT", "@IBMMQConnectionOptions.port", "IBM MQ listener port", "1414"},
+            {"IBMMQ_{name}_QUEUE_MANAGER / IBMMQ_QUEUE_MANAGER", "@IBMMQConnectionOptions.queueManager", "Queue manager name", "—"},
+            {"IBMMQ_{name}_CHANNEL / IBMMQ_CHANNEL", "@IBMMQConnectionOptions.channel", "Server connection channel", "—"},
+            {"IBMMQ_{name}_USER / IBMMQ_USER", "@IBMMQConnectionOptions.user", "Username", "—"},
+            {"IBMMQ_{name}_PASSWORD / IBMMQ_PASSWORD", "@IBMMQConnectionOptions.password", "Password", "—"},
+            {"IBMMQ_{name}_APPLICATION_NAME / IBMMQ_APPLICATION_NAME", "@IBMMQConnectionOptions.applicationName", "Application name", "—"},
+            {"IBMMQ_{name}_TRANSPORT_TYPE / IBMMQ_TRANSPORT_TYPE", "@IBMMQConnectionOptions.transportType", "Transport type", "MQC.TRANSPORT_MQSERIES_CLIENT"},
+            {"IBMMQ_{name}_SSL_ENABLED / IBMMQ_SSL_ENABLED", "@IBMMQConnectionOptions.sslEnabled", "Enable SSL", "false"},
+            {"IBMMQ_{name}_SSL_CIPHER_SUITE / IBMMQ_SSL_CIPHER_SUITE", "@IBMMQConnectionOptions.sslCipherSuite", "SSL cipher suite", "—"},
+            {"IBMMQ_{name}_SSL_PEER_NAME / IBMMQ_SSL_PEER_NAME", "@IBMMQConnectionOptions.sslPeerName", "SSL peer name", "—"},
+            {"IBMMQ_{name}_CONNECTION_TIMEOUT / IBMMQ_CONNECTION_TIMEOUT", "@IBMMQConnectionOptions.connectionTimeout", "Connection timeout (ms)", "—"},
+            {"IBMMQ_{name}_CCSID / IBMMQ_CCSID", "@IBMMQConnectionOptions.ccsid", "Coded character set ID", "—"},
+            {"IBMMQ_{name}_RECONNECT_ATTEMPTS / IBMMQ_RECONNECT_ATTEMPTS", "@IBMMQConnectionOptions.reconnectAttempts", "Max reconnect attempts", "—"},
+            {"IBMMQ_{name}_RECONNECT_INTERVAL_MS / IBMMQ_RECONNECT_INTERVAL_MS", "@IBMMQConnectionOptions.reconnectIntervalMs", "Reconnect interval (ms)", "—"},
+            {"IBMMQ_{name}_CLIENT_ID / IBMMQ_CLIENT_ID", "@IBMMQConnectionOptions.clientId", "Client ID", "—"},
         }));
 
         content.add(envTable("Queue Options", new String[][] {
-            {"IBMMQ_{name}_QUEUE_NAME", "Override queue name", "—"},
-            {"IBMMQ_{name}_QUEUE_CONNECTION", "Override queue connection name", "—"},
-            {"IBMMQ_{name}_QUEUE_AUTO_ACK", "Auto-acknowledge messages", "—"},
-            {"IBMMQ_{name}_QUEUE_WORKER", "Use worker thread for consumer", "false"},
-            {"IBMMQ_{name}_QUEUE_CONSUMER_COUNT", "Number of consumers", "1"},
-            {"IBMMQ_{name}_QUEUE_TRANSACTED", "Transacted session", "false"},
-            {"IBMMQ_{name}_QUEUE_AUTOBIND", "Auto-bind queue", "—"},
-            {"IBMMQ_{name}_QUEUE_RECEIVE_TIMEOUT_MS", "Receive timeout (ms)", "—"},
-            {"IBMMQ_{name}_QUEUE_TOPIC", "Treat as topic subscription", "false"},
-            {"IBMMQ_{name}_QUEUE_DURABLE_SUBSCRIPTION", "Durable subscription name", "—"},
-            {"IBMMQ_{name}_QUEUE_MESSAGE_SELECTOR", "JMS message selector", "—"},
-            {"IBMMQ_{name}_QUEUE_PERSISTENCE", "Message persistence level", "—"},
-            {"IBMMQ_{name}_QUEUE_PRIORITY", "Message priority", "—"},
-            {"IBMMQ_{name}_QUEUE_TIME_TO_LIVE", "Message time-to-live (ms)", "—"},
+            {"IBMMQ_{name}_QUEUE_NAME", "@IBMMQQueueDefinition.value", "Override queue name", "—"},
+            {"IBMMQ_{name}_QUEUE_CONNECTION", "@IBMMQQueueDefinition.connection", "Override queue connection name", "—"},
+            {"IBMMQ_{name}_QUEUE_AUTO_ACK", "@IBMMQQueueOptions.autoAck", "Auto-acknowledge messages", "—"},
+            {"IBMMQ_{name}_QUEUE_WORKER", "@IBMMQQueueOptions.worker", "Use worker thread for consumer", "false"},
+            {"IBMMQ_{name}_QUEUE_CONSUMER_COUNT", "@IBMMQQueueOptions.consumerCount", "Number of consumers", "1"},
+            {"IBMMQ_{name}_QUEUE_TRANSACTED", "@IBMMQQueueOptions.transacted", "Transacted session", "false"},
+            {"IBMMQ_{name}_QUEUE_AUTOBIND", "@IBMMQQueueOptions.autobind", "Auto-bind queue", "—"},
+            {"IBMMQ_{name}_QUEUE_RECEIVE_TIMEOUT_MS", "@IBMMQQueueOptions.receiveTimeoutMs", "Receive timeout (ms)", "—"},
+            {"IBMMQ_{name}_QUEUE_TOPIC", "@IBMMQQueueOptions.topic", "Treat as topic subscription", "false"},
+            {"IBMMQ_{name}_QUEUE_DURABLE_SUBSCRIPTION", "@IBMMQQueueOptions.durableSubscription", "Durable subscription name", "—"},
+            {"IBMMQ_{name}_QUEUE_MESSAGE_SELECTOR", "@IBMMQQueueOptions.messageSelector", "JMS message selector", "—"},
+            {"IBMMQ_{name}_QUEUE_PERSISTENCE", "@IBMMQQueueOptions.persistence", "Message persistence level", "—"},
+            {"IBMMQ_{name}_QUEUE_PRIORITY", "@IBMMQQueueOptions.priority", "Message priority", "—"},
+            {"IBMMQ_{name}_QUEUE_TIME_TO_LIVE", "@IBMMQQueueOptions.timeToLive", "Message time-to-live (ms)", "—"},
         }));
 
         return section(
@@ -686,9 +689,9 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 "s"));
 
         content.add(envTable("persistence.xml Placeholders", new String[][] {
-            {"DB_URL", "JDBC connection URL", "—"},
-            {"DB_USER", "Database username", "—"},
-            {"DB_PASSWORD", "Database password", "—"},
+            {"DB_URL", NO_ANNOTATION, "JDBC connection URL", "—"},
+            {"DB_USER", NO_ANNOTATION, "Database username", "—"},
+            {"DB_PASSWORD", NO_ANNOTATION, "Database password", "—"},
         }));
 
         return section(
@@ -709,13 +712,13 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
                 "s"));
 
         content.add(envTable("SOAP / CXF Configuration", new String[][] {
-            {"WS_BASE_ADDRESS", "Base HTTP address for SOAP services", "http://0.0.0.0:8080"},
-            {"WS_CONTEXT_PATH", "Root path for SOAP services", "/services"},
-            {"WS_SOAP_VERSION", "SOAP version (1.1 or 1.2)", "1.1"},
-            {"WS_LOGGING_ENABLED", "Enable CXF logging interceptors", "true"},
-            {"WS_MATOM_ENABLED", "Enable MTOM attachments", "false"},
-            {"WS_WSDL_LOCATION", "WSDL file location (for WSDL-first)", "—"},
-            {"WS_SECURITY_POLICY", "WS-Security policy file path", "—"},
+            {"WS_BASE_ADDRESS", NO_ANNOTATION, "Base HTTP address for SOAP services", "http://0.0.0.0:8080"},
+            {"WS_CONTEXT_PATH", NO_ANNOTATION, "Root path for SOAP services", "/services"},
+            {"WS_SOAP_VERSION", NO_ANNOTATION, "SOAP version (1.1 or 1.2)", "1.1"},
+            {"WS_LOGGING_ENABLED", NO_ANNOTATION, "Enable CXF logging interceptors", "true"},
+            {"WS_MATOM_ENABLED", NO_ANNOTATION, "Enable MTOM attachments", "false"},
+            {"WS_WSDL_LOCATION", NO_ANNOTATION, "WSDL file location (for WSDL-first)", "—"},
+            {"WS_SECURITY_POLICY", NO_ANNOTATION, "WS-Security policy file path", "—"},
         }));
 
         return section(
@@ -732,12 +735,12 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
 
         content.add(envTable("Service Resolver", new String[][] {
-            {"SERVICE_RESOLVER_TYPE", "Resolver type: kubernetes, kube, srv, dns, or empty to disable", "(disabled)"},
-            {"KUBERNETES_SERVICE_HOST", "Kubernetes API host", "from pod env"},
-            {"KUBERNETES_SERVICE_PORT", "Kubernetes API port", "443"},
-            {"KUBERNETES_NAMESPACE", "Kubernetes namespace", "from pod env"},
-            {"SRV_DNS_SERVER", "DNS server for SRV resolution", "(system default)"},
-            {"SRV_DNS_PORT", "DNS server port", "53"},
+            {"SERVICE_RESOLVER_TYPE", "@ServiceResolverOptions.type", "Resolver type: kubernetes, kube, srv, dns, or empty to disable", "(disabled)"},
+            {"KUBERNETES_SERVICE_HOST", "@ServiceResolverOptions.kubeHost", "Kubernetes API host", "from pod env"},
+            {"KUBERNETES_SERVICE_PORT", "@ServiceResolverOptions.kubePort", "Kubernetes API port", "443"},
+            {"KUBERNETES_NAMESPACE", "@ServiceResolverOptions.kubeNamespace", "Kubernetes namespace", "from pod env"},
+            {"SRV_DNS_SERVER", "@ServiceResolverOptions.srvHost", "DNS server for SRV resolution", "(system default)"},
+            {"SRV_DNS_PORT", "@ServiceResolverOptions.srvPort", "DNS server port", "53"},
         }));
 
         return section(
@@ -755,17 +758,17 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
 
         content.add(envTable("Service Registry", new String[][] {
             {
-                "CONTAINER_APP_ENV_DNS_SUFFIX",
+                "CONTAINER_APP_ENV_DNS_SUFFIX", NO_ANNOTATION,
                 "Azure Container Apps DNS suffix for auto-URL construction",
                 "(from Azure runtime)"
             },
-            {"SERVICE_REGISTRY_DNS_SUFFIX", "Fallback DNS suffix when no cloud provider is detected", "(empty)"},
+            {"SERVICE_REGISTRY_DNS_SUFFIX", NO_ANNOTATION, "Fallback DNS suffix when no cloud provider is detected", "(empty)"},
             {
-                "SERVICE_REGISTRY_HEALTH_PATH",
+                "SERVICE_REGISTRY_HEALTH_PATH", "@ServiceRegistryOptions.healthPath",
                 "Default service health path; overrides ServiceRegistryOptions.healthPath",
                 "/health/ready"
             },
-            {"HEALTH_DOWNSTREAM_ENABLED", "Enable downstream service health aggregation in readiness checks", "true"},
+            {"HEALTH_DOWNSTREAM_ENABLED", NO_ANNOTATION, "Enable downstream service health aggregation in readiness checks", "true"},
         }));
 
         return section(
@@ -783,22 +786,22 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
 
         content.add(envTable("Consul Connection", new String[][] {
-            {"CONSUL_HOST", "Consul agent host (global fallback)", "localhost"},
-            {"CONSUL_PORT", "Consul agent HTTP port (global fallback)", "8500"},
-            {"CONSUL_SSL", "Use SSL for Consul connection (global fallback)", "false"},
-            {"CONSUL_TOKEN", "Consul ACL token (global fallback)", "(empty)"},
-            {"CONSUL_DATACENTER", "Consul datacenter (global fallback)", "(empty)"},
-            {"CONSUL_{NAME}_HOST", "Named Consul host (overrides global)", "localhost"},
-            {"CONSUL_{NAME}_PORT", "Named Consul port (overrides global)", "8500"},
-            {"CONSUL_{NAME}_SSL", "Named Consul SSL (overrides global)", "false"},
-            {"CONSUL_{NAME}_TOKEN", "Named Consul ACL token (overrides global)", "(empty)"},
-            {"CONSUL_{NAME}_DATACENTER", "Named Consul datacenter (overrides global)", "(empty)"},
+            {"CONSUL_HOST", "@ConsulOptions.host", "Consul agent host (global fallback)", "localhost"},
+            {"CONSUL_PORT", "@ConsulOptions.port", "Consul agent HTTP port (global fallback)", "8500"},
+            {"CONSUL_SSL", "@ConsulOptions.ssl", "Use SSL for Consul connection (global fallback)", "false"},
+            {"CONSUL_TOKEN", "@ConsulOptions.token", "Consul ACL token (global fallback)", "(empty)"},
+            {"CONSUL_DATACENTER", "@ConsulOptions.datacenter", "Consul datacenter (global fallback)", "(empty)"},
+            {"CONSUL_{NAME}_HOST", "@ConsulOptions.host", "Named Consul host (overrides global)", "localhost"},
+            {"CONSUL_{NAME}_PORT", "@ConsulOptions.port", "Named Consul port (overrides global)", "8500"},
+            {"CONSUL_{NAME}_SSL", "@ConsulOptions.ssl", "Named Consul SSL (overrides global)", "false"},
+            {"CONSUL_{NAME}_TOKEN", "@ConsulOptions.token", "Named Consul ACL token (overrides global)", "(empty)"},
+            {"CONSUL_{NAME}_DATACENTER", "@ConsulOptions.datacenter", "Named Consul datacenter (overrides global)", "(empty)"},
         }));
 
         content.add(envTable("Consul Service Resolver", new String[][] {
-            {"CONSUL_RESOLVER_HOST", "Consul host for service resolver", "(from @ConsulOptions or localhost)"},
-            {"CONSUL_RESOLVER_PORT", "Consul port for service resolver", "(from @ConsulOptions or 8500)"},
-            {"CONSUL_RESOLVER_PASSING_ONLY", "Only resolve healthy/passing instances", "true"},
+            {"CONSUL_RESOLVER_HOST", "@ServiceResolverOptions.consulHost", "Consul host for service resolver", "(from @ConsulOptions or localhost)"},
+            {"CONSUL_RESOLVER_PORT", "@ServiceResolverOptions.consulPort", "Consul port for service resolver", "(from @ConsulOptions or 8500)"},
+            {"CONSUL_RESOLVER_PASSING_ONLY", "@ServiceResolverOptions.consulPassingOnly", "Only resolve healthy/passing instances", "true"},
         }));
 
         return section(
@@ -816,20 +819,20 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         content.setGap(PageSize.Medium);
 
         content.add(envTable("MCP Server Configuration", new String[][] {
-            {"MCP_PROTOCOL_REVISION", "MCP protocol revision target", "2025-11-25"},
-            {"MCP_TRANSPORT_MODE", "Transport mode (http, stdio, dual)", "http"},
-            {"MCP_STATEFUL_SESSIONS", "Enable stateful sessions", "true"},
-            {"MCP_HTTP_HOST", "HTTP listen host", "0.0.0.0"},
-            {"MCP_HTTP_PORT", "HTTP listen port", "8080"},
-            {"MCP_MAX_REQUEST_BYTES", "Maximum request body size (bytes)", "1048576"},
-            {"MCP_RATE_LIMIT_PER_MINUTE", "Rate limit per minute per client", "120"},
-            {"MCP_SESSION_TTL_SECONDS", "Session time-to-live (seconds)", "900"},
-            {"MCP_REQUEST_TIMEOUT_MS", "Request timeout (ms)", "10000"},
-            {"MCP_SSE_HEARTBEAT_SECONDS", "SSE heartbeat interval (seconds)", "15"},
-            {"MCP_HTTP_ALLOWED_HOSTS", "Comma-separated allowed hosts", "localhost,127.0.0.1"},
-            {"MCP_HTTP_ALLOWED_ORIGINS", "Comma-separated allowed CORS origins", "—"},
-            {"MCP_CURSOR_SECRET", "Secret for cursor signing", "dev-cursor-secret-change-me"},
-            {"MCP_MAX_LIST_LIMIT", "Maximum items per list response", "50"},
+            {"MCP_PROTOCOL_REVISION", NO_ANNOTATION, "MCP protocol revision target", "2025-11-25"},
+            {"MCP_TRANSPORT_MODE", NO_ANNOTATION, "Transport mode (http, stdio, dual)", "http"},
+            {"MCP_STATEFUL_SESSIONS", NO_ANNOTATION, "Enable stateful sessions", "true"},
+            {"MCP_HTTP_HOST", NO_ANNOTATION, "HTTP listen host", "0.0.0.0"},
+            {"MCP_HTTP_PORT", NO_ANNOTATION, "HTTP listen port", "8080"},
+            {"MCP_MAX_REQUEST_BYTES", NO_ANNOTATION, "Maximum request body size (bytes)", "1048576"},
+            {"MCP_RATE_LIMIT_PER_MINUTE", NO_ANNOTATION, "Rate limit per minute per client", "120"},
+            {"MCP_SESSION_TTL_SECONDS", NO_ANNOTATION, "Session time-to-live (seconds)", "900"},
+            {"MCP_REQUEST_TIMEOUT_MS", NO_ANNOTATION, "Request timeout (ms)", "10000"},
+            {"MCP_SSE_HEARTBEAT_SECONDS", NO_ANNOTATION, "SSE heartbeat interval (seconds)", "15"},
+            {"MCP_HTTP_ALLOWED_HOSTS", NO_ANNOTATION, "Comma-separated allowed hosts", "localhost,127.0.0.1"},
+            {"MCP_HTTP_ALLOWED_ORIGINS", NO_ANNOTATION, "Comma-separated allowed CORS origins", "—"},
+            {"MCP_CURSOR_SECRET", NO_ANNOTATION, "Secret for cursor signing", "dev-cursor-secret-change-me"},
+            {"MCP_MAX_LIST_LIMIT", NO_ANNOTATION, "Maximum items per list response", "50"},
         }));
 
         return section(
@@ -864,7 +867,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
         wrap.addAttribute("(wa-change)", "setTableWrap('" + tableId + "', $event)");
         toolbar.add(wrap);
         wrapper.add(toolbar);
-        if (headings.length == 0) headings = new String[] {"Variable", "Purpose", "Default"};
+        if (headings.length == 0) headings = new String[] {"Environment key", "Annotation equivalent", "Purpose", "Default"};
         var tableDiv = new DivSimple<>();
         tableDiv.addClass("environment-table-scroll");
         tableDiv.addAttribute("id", tableId);
@@ -887,6 +890,7 @@ public class EnvironmentVariablesPage extends WebsitePage<EnvironmentVariablesPa
             html.append("<th scope=\"col\">").append(escapeAngular(heading)).append("</th>");
         html.append("</tr></thead><tbody>");
         for (String[] row : rows) {
+            if (row.length != headings.length) throw new IllegalArgumentException("Incorrect column count in " + label);
             html.append("<tr>");
             for (String value : row)
                 html.append("<td><span title=\"")

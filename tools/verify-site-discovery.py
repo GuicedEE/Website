@@ -87,7 +87,7 @@ def main():
         sitemap, headers = fetch('/sitemap.xml')
         assert headers.get_content_type() == 'application/xml'
         routes = [urllib.parse.urlsplit(node.text).path for node in ET.fromstring(sitemap).findall('{*}url/{*}loc')]
-        assert len(routes) == len(set(routes)) == 10
+        assert len(routes) == len(set(routes)) == 38
         for route in routes:
             html, headers = fetch(route)
             head = Head(html)
@@ -135,8 +135,10 @@ def main():
             documents[name] = body
         index = documents['llms.txt']
         full = documents['llms-full.txt']
-        assert index.startswith('# Guiced\n\n> ')
         assert index.encode('utf-8') == (ASSETS / 'llms.txt').read_bytes()
+        index = index.replace('\r\n', '\n')
+        full = full.replace('\r\n', '\n')
+        assert index.startswith('# Guiced\n\n> ')
         snapshot = (ASSETS / 'llms-full.txt').read_text(encoding='utf-8')
         assert full.startswith(snapshot) and '# Website documentation' in full[len(snapshot):]
         paths = {urllib.parse.urlsplit(url).path for url in re.findall(r'\]\((https://guicedee.com/[^)]+)\)', index)}
@@ -144,7 +146,7 @@ def main():
         for path in sorted(paths - {'/llms-full.txt', '/reference/inventory.json'}):
             markdown, headers = fetch(path)
             assert headers.get_content_type() == 'text/markdown', path
-            assert markdown.startswith('# ') and markdown.strip() in full, path
+            assert markdown.startswith('# ') and markdown.replace('\r\n', '\n').strip() in full, path
         inventory = json.loads(fetch('/reference/inventory.json')[0])
         expected_documents = {urllib.parse.urlsplit(item['document']).path for item in inventory['components']}
         indexed_documents = {path for path in paths if path.startswith('/reference/components/')}
@@ -171,7 +173,7 @@ def main():
             page.wait_for_function("document.title === 'Modules | Guiced'")
             assert page.locator('link[rel=canonical]').count() == 1
             assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://guicedee.com/modules'
-            page.locator('wa-button[routerlink="/home"]').first.click()
+            page.locator('[slot="menu"] .page-navigation > a[href="/home"]').click()
             page.wait_for_function("document.title === 'Home | Guiced'")
             assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://guicedee.com/home'
             assert page.locator('link[rel=alternate]').get_attribute('href') == 'https://guicedee.com/home.md'

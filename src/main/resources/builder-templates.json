@@ -1,0 +1,923 @@
+{
+  "revision": "ce1aee03633c1a04eca04930a98a22a6c2aafe13",
+  "license": "                                 Apache License\r\n                           Version 2.0, January 2004\r\n                        http://www.apache.org/licenses/\r\n\r\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\r\n\r\n   1. Definitions.\r\n\r\n      \"License\" shall mean the terms and conditions for use, reproduction,\r\n      and distribution as defined by Sections 1 through 9 of this document.\r\n\r\n      \"Licensor\" shall mean the copyright owner or entity authorized by\r\n      the copyright owner that is granting the License.\r\n\r\n      \"Legal Entity\" shall mean the union of the acting entity and all\r\n      other entities that control, are controlled by, or are under common\r\n      control with that entity. For the purposes of this definition,\r\n      \"control\" means (i) the power, direct or indirect, to cause the\r\n      direction or management of such entity, whether by contract or\r\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\r\n      outstanding shares, or (iii) beneficial ownership of such entity.\r\n\r\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\r\n      exercising permissions granted by this License.\r\n\r\n      \"Source\" form shall mean the preferred form for making modifications,\r\n      including but not limited to software source code, documentation\r\n      source, and configuration files.\r\n\r\n      \"Object\" form shall mean any form resulting from mechanical\r\n      transformation or translation of a Source form, including but\r\n      not limited to compiled object code, generated documentation,\r\n      and conversions to other media types.\r\n\r\n      \"Work\" shall mean the work of authorship, whether in Source or\r\n      Object form, made available under the License, as indicated by a\r\n      copyright notice that is included in or attached to the work\r\n      (an example is provided in the Appendix below).\r\n\r\n      \"Derivative Works\" shall mean any work, whether in Source or Object\r\n      form, that is based on (or derived from) the Work and for which the\r\n      editorial revisions, annotations, elaborations, or other modifications\r\n      represent, as a whole, an original work of authorship. For the purposes\r\n      of this License, Derivative Works shall not include works that remain\r\n      separable from, or merely link (or bind by name) to the interfaces of,\r\n      the Work and Derivative Works thereof.\r\n\r\n      \"Contribution\" shall mean any work of authorship, including\r\n      the original version of the Work and any modifications or additions\r\n      to that Work or Derivative Works thereof, that is intentionally\r\n      submitted to Licensor for inclusion in the Work by the copyright owner\r\n      or by an individual or Legal Entity authorized to submit on behalf of\r\n      the copyright owner. For the purposes of this definition, \"submitted\"\r\n      means any form of electronic, verbal, or written communication sent\r\n      to the Licensor or its representatives, including but not limited to\r\n      communication on electronic mailing lists, source code control systems,\r\n      and issue tracking systems that are managed by, or on behalf of, the\r\n      Licensor for the purpose of discussing and improving the Work, but\r\n      excluding communication that is conspicuously marked or otherwise\r\n      designated in writing by the copyright owner as \"Not a Contribution.\"\r\n\r\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\r\n      on behalf of whom a Contribution has been received by Licensor and\r\n      subsequently incorporated within the Work.\r\n\r\n   2. Grant of Copyright License. Subject to the terms and conditions of\r\n      this License, each Contributor hereby grants to You a perpetual,\r\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\r\n      copyright license to reproduce, prepare Derivative Works of,\r\n      publicly display, publicly perform, sublicense, and distribute the\r\n      Work and such Derivative Works in Source or Object form.\r\n\r\n   3. Grant of Patent License. Subject to the terms and conditions of\r\n      this License, each Contributor hereby grants to You a perpetual,\r\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\r\n      (except as stated in this section) patent license to make, have made,\r\n      use, offer to sell, sell, import, and otherwise transfer the Work,\r\n      where such license applies only to those patent claims licensable\r\n      by such Contributor that are necessarily infringed by their\r\n      Contribution(s) alone or by combination of their Contribution(s)\r\n      with the Work to which such Contribution(s) was submitted. If You\r\n      institute patent litigation against any entity (including a\r\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\r\n      or a Contribution incorporated within the Work constitutes direct\r\n      or contributory patent infringement, then any patent licenses\r\n      granted to You under this License for that Work shall terminate\r\n      as of the date such litigation is filed.\r\n\r\n   4. Redistribution. You may reproduce and distribute copies of the\r\n      Work or Derivative Works thereof in any medium, with or without\r\n      modifications, and in Source or Object form, provided that You\r\n      meet the following conditions:\r\n\r\n      (a) You must give any other recipients of the Work or\r\n          Derivative Works a copy of this License; and\r\n\r\n      (b) You must cause any modified files to carry prominent notices\r\n          stating that You changed the files; and\r\n\r\n      (c) You must retain, in the Source form of any Derivative Works\r\n          that You distribute, all copyright, patent, trademark, and\r\n          attribution notices from the Source form of the Work,\r\n          excluding those notices that do not pertain to any part of\r\n          the Derivative Works; and\r\n\r\n      (d) If the Work includes a \"NOTICE\" text file as part of its\r\n          distribution, then any Derivative Works that You distribute must\r\n          include a readable copy of the attribution notices contained\r\n          within such NOTICE file, excluding those notices that do not\r\n          pertain to any part of the Derivative Works, in at least one\r\n          of the following places: within a NOTICE text file distributed\r\n          as part of the Derivative Works; within the Source form or\r\n          documentation, if provided along with the Derivative Works; or,\r\n          within a display generated by the Derivative Works, if and\r\n          wherever such third-party notices normally appear. The contents\r\n          of the NOTICE file are for informational purposes only and\r\n          do not modify the License. You may add Your own attribution\r\n          notices within Derivative Works that You distribute, alongside\r\n          or as an addendum to the NOTICE text from the Work, provided\r\n          that such additional attribution notices cannot be construed\r\n          as modifying the License.\r\n\r\n      You may add Your own copyright statement to Your modifications and\r\n      may provide additional or different license terms and conditions\r\n      for use, reproduction, or distribution of Your modifications, or\r\n      for any such Derivative Works as a whole, provided Your use,\r\n      reproduction, and distribution of the Work otherwise complies with\r\n      the conditions stated in this License.\r\n\r\n   5. Submission of Contributions. Unless You explicitly state otherwise,\r\n      any Contribution intentionally submitted for inclusion in the Work\r\n      by You to the Licensor shall be under the terms and conditions of\r\n      this License, without any additional terms or conditions.\r\n      Notwithstanding the above, nothing herein shall supersede or modify\r\n      the terms of any separate license agreement you may have executed\r\n      with Licensor regarding such Contributions.\r\n\r\n   6. Trademarks. This License does not grant permission to use the trade\r\n      names, trademarks, service marks, or product names of the Licensor,\r\n      except as required for reasonable and customary use in describing the\r\n      origin of the Work and reproducing the content of the NOTICE file.\r\n\r\n   7. Disclaimer of Warranty. Unless required by applicable law or\r\n      agreed to in writing, Licensor provides the Work (and each\r\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\r\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\r\n      implied, including, without limitation, any warranties or conditions\r\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\r\n      PARTICULAR PURPOSE. You are solely responsible for determining the\r\n      appropriateness of using or redistributing the Work and assume any\r\n      risks associated with Your exercise of permissions under this License.\r\n\r\n   8. Limitation of Liability. In no event and under no legal theory,\r\n      whether in tort (including negligence), contract, or otherwise,\r\n      unless required by applicable law (such as deliberate and grossly\r\n      negligent acts) or agreed to in writing, shall any Contributor be\r\n      liable to You for damages, including any direct, indirect, special,\r\n      incidental, or consequential damages of any character arising as a\r\n      result of this License or out of the use or inability to use the\r\n      Work (including but not limited to damages for loss of goodwill,\r\n      work stoppage, computer failure or malfunction, or any and all\r\n      other commercial damages or losses), even if such Contributor\r\n      has been advised of the possibility of such damages.\r\n\r\n   9. Accepting Warranty or Additional Liability. While redistributing\r\n      the Work or Derivative Works thereof, You may choose to offer,\r\n      and charge a fee for, acceptance of support, warranty, indemnity,\r\n      or other liability obligations and/or rights consistent with this\r\n      License. However, in accepting such obligations, You may act only\r\n      on Your own behalf and on Your sole responsibility, not on behalf\r\n      of any other Contributor, and only if You agree to indemnify,\r\n      defend, and hold each Contributor harmless for any liability\r\n      incurred by, or claims asserted against, such Contributor by reason\r\n      of your accepting any such warranty or additional liability.\r\n\r\n   END OF TERMS AND CONDITIONS\r\n\r\n   APPENDIX: How to apply the Apache License to your work.\r\n\r\n      To apply the Apache License to your work, attach the following\r\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\r\n      replaced with your own identifying information. (Don't include\r\n      the brackets!)  The text should be enclosed in the appropriate\r\n      comment syntax for the file format. We also recommend that a\r\n      file or class name and description of purpose be included on the\r\n      same \"printed page\" as the copyright notice for easier\r\n      identification within third-party archives.\r\n\r\n   Copyright [yyyy] [name of copyright owner]\r\n\r\n   Licensed under the Apache License, Version 2.0 (the \"License\");\r\n   you may not use this file except in compliance with the License.\r\n   You may obtain a copy of the License at\r\n\r\n       http://www.apache.org/licenses/LICENSE-2.0\r\n\r\n   Unless required by applicable law or agreed to in writing, software\r\n   distributed under the License is distributed on an \"AS IS\" BASIS,\r\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\r\n   See the License for the specific language governing permissions and\r\n   limitations under the License.\r\n",
+  "templates": {
+    "GuiceNewBindingAnnotation": {
+      "java": {
+        "file": "GuiceNewBindingAnnotation.java.ft",
+        "path": "__PACKAGE__/AppGuiceNewBindingAnnotation.java",
+        "source": "package __PACKAGE__;\nimport java.lang.annotation.ElementType;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.RetentionPolicy;\nimport java.lang.annotation.Target;\n\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target({ElementType.TYPE, ElementType.PARAMETER})\n@com.google.inject.BindingAnnotation\npublic @interface AppGuiceNewBindingAnnotation  {\n}\n"
+      },
+      "kt": {
+        "file": "GuiceNewBindingAnnotation.kt.ft",
+        "path": "__PACKAGE__/AppGuiceNewBindingAnnotation.kt",
+        "source": "package __PACKAGE__\n\n@Retention(AnnotationRetention.RUNTIME)\n@Target(AnnotationTarget.CLASS, AnnotationTarget.VALUE_PARAMETER, AnnotationTarget.FIELD, AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY_GETTER)\n@com.google.inject.BindingAnnotation\nannotation class AppGuiceNewBindingAnnotation\n"
+      }
+    },
+    "GuiceNewMethodInterceptor": {
+      "java": {
+        "file": "GuiceNewMethodInterceptor.java.ft",
+        "path": "__PACKAGE__/AppGuiceNewMethodInterceptor.java",
+        "source": "package __PACKAGE__;\nimport org.aopalliance.intercept.MethodInterceptor;\nimport org.aopalliance.intercept.MethodInvocation;\n\n\npublic class AppGuiceNewMethodInterceptor implements MethodInterceptor {\n  public Object invoke(MethodInvocation methodInvocation) throws Throwable {\n    return methodInvocation.proceed();\n  }\n}\n"
+      },
+      "kt": {
+        "file": "GuiceNewMethodInterceptor.kt.ft",
+        "path": "__PACKAGE__/AppGuiceNewMethodInterceptor.kt",
+        "source": "package __PACKAGE__\n\nimport org.aopalliance.intercept.MethodInterceptor\nimport org.aopalliance.intercept.MethodInvocation\n\nopen class AppGuiceNewMethodInterceptor : MethodInterceptor {\n    override fun invoke(methodInvocation: MethodInvocation): Any? = methodInvocation.proceed()\n}\n"
+      }
+    },
+    "GuiceNewModule": {
+      "java": {
+        "file": "GuiceNewModule.java.ft",
+        "path": "__PACKAGE__/AppGuiceNewModule.java",
+        "source": "package __PACKAGE__;\nimport com.google.inject.AbstractModule;\n\n\npublic class AppGuiceNewModule extends AbstractModule {\nprotected void configure() {\n  //add configuration logic here\n  }\n}\n"
+      },
+      "kt": {
+        "file": "GuiceNewModule.kt.ft",
+        "path": "__PACKAGE__/AppGuiceNewModule.kt",
+        "source": "package __PACKAGE__\n\nimport com.google.inject.AbstractModule\n\nopen class AppGuiceNewModule : AbstractModule() {\n    override fun configure() {}\n}\n"
+      }
+    },
+    "GuiceNewScopeAnnotation": {
+      "java": {
+        "file": "GuiceNewScopeAnnotation.java.ft",
+        "path": "__PACKAGE__/AppGuiceNewScopeAnnotation.java",
+        "source": "package __PACKAGE__;\nimport java.lang.annotation.ElementType;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.RetentionPolicy;\nimport java.lang.annotation.Target;\n\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target({ElementType.TYPE, ElementType.METHOD, ElementType.PARAMETER, ElementType.FIELD})\n@com.google.inject.ScopeAnnotation\npublic @interface AppGuiceNewScopeAnnotation  {\n}\n"
+      },
+      "kt": {
+        "file": "GuiceNewScopeAnnotation.kt.ft",
+        "path": "__PACKAGE__/AppGuiceNewScopeAnnotation.kt",
+        "source": "package __PACKAGE__\n\n@Retention(AnnotationRetention.RUNTIME)\n@Target(AnnotationTarget.CLASS, AnnotationTarget.VALUE_PARAMETER, AnnotationTarget.FIELD, AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY_GETTER)\n@com.google.inject.ScopeAnnotation\nannotation class AppGuiceNewScopeAnnotation\n"
+      }
+    },
+    "AuthAbac": {
+      "java": {
+        "file": "GuicedEEAuthAbac.java.ft",
+        "path": "__PACKAGE__/authabac/package-info.java",
+        "source": "@com.guicedee.vertx.auth.abac.AbacOptions(\n    policyFiles = \"policies/admin.json\"\n)\npackage __PACKAGE__.authabac;\n"
+      }
+    },
+    "AuthHtdigest": {
+      "java": {
+        "file": "GuicedEEAuthHtdigest.java.ft",
+        "path": "__PACKAGE__/authhtdigest/package-info.java",
+        "source": "@com.guicedee.vertx.auth.htdigest.HtdigestAuthOptions(\n    path = \".htdigest\"\n)\npackage __PACKAGE__.authhtdigest;\n"
+      }
+    },
+    "AuthHtpasswd": {
+      "java": {
+        "file": "GuicedEEAuthHtpasswd.java.ft",
+        "path": "__PACKAGE__/authhtpasswd/package-info.java",
+        "source": "@com.guicedee.vertx.auth.htpasswd.HtpasswdAuthOptions(\n    path = \".htpasswd\",\n    plainTextEnabled = false\n)\npackage __PACKAGE__.authhtpasswd;\n"
+      }
+    },
+    "AuthJwt": {
+      "java": {
+        "file": "GuicedEEAuthJwt.java.ft",
+        "path": "__PACKAGE__/authjwt/package-info.java",
+        "source": "@com.guicedee.vertx.auth.jwt.JwtAuthOptions(\n    keystorePath = \"private.jceks\",\n    keystoreType = \"jceks\",\n    keystorePassword = \"\",\n    algorithm = \"RS256\",\n    issuer = \"https://issuer.example.com\",\n    expiresInSeconds = 3600,\n    permissionsClaimKey = \"realm_access/roles\"\n)\npackage __PACKAGE__.authjwt;\n"
+      }
+    },
+    "AuthLdap": {
+      "java": {
+        "file": "GuicedEEAuthLdap.java.ft",
+        "path": "__PACKAGE__/authldap/package-info.java",
+        "source": "@com.guicedee.vertx.auth.ldap.LdapAuthOptions(\n    url = \"ldaps://ldap.example.com\",\n    authenticationQuery = \"uid={0},dc=example,dc=com\",\n    authenticationMechanism = \"simple\"\n)\npackage __PACKAGE__.authldap;\n"
+      }
+    },
+    "AuthOAuth2": {
+      "java": {
+        "file": "GuicedEEAuthOAuth2.java.ft",
+        "path": "__PACKAGE__/authoauth2/package-info.java",
+        "source": "@com.guicedee.vertx.auth.oauth2.OAuth2Options(\n    flow = com.guicedee.vertx.auth.oauth2.OAuth2Flow.AUTH_CODE,\n    clientId = \"\",\n    clientSecret = \"\",\n    site = \"https://issuer.example.com\",\n    redirectUri = \"/callback\"\n)\npackage __PACKAGE__.authoauth2;\n"
+      }
+    },
+    "AuthOtp": {
+      "java": {
+        "file": "GuicedEEAuthOtp.java.ft",
+        "path": "__PACKAGE__/authotp/package-info.java",
+        "source": "@com.guicedee.vertx.auth.otp.OtpAuthOptions(\n    type = com.guicedee.vertx.auth.otp.OtpType.TOTP,\n    passwordLength = 6,\n    period = 30\n)\npackage __PACKAGE__.authotp;\n"
+      }
+    },
+    "AuthPropertyFile": {
+      "java": {
+        "file": "GuicedEEAuthPropertyFile.java.ft",
+        "path": "__PACKAGE__/authpropertyfile/package-info.java",
+        "source": "@com.guicedee.vertx.auth.properties.PropertyFileAuthOptions(\n    path = \"auth.properties\"\n)\npackage __PACKAGE__.authpropertyfile;\n"
+      }
+    },
+    "AuthenticationProvider": {
+      "java": {
+        "file": "GuicedEEAuthenticationProvider.java.ft",
+        "path": "__PACKAGE__/AppAuthenticationProvider.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.auth.IGuicedAuthenticationProvider;\nimport io.vertx.ext.auth.authentication.AuthenticationProvider;\n\npublic class AppAuthenticationProvider implements IGuicedAuthenticationProvider {\n\n    @Override\n    public AuthenticationProvider getAuthenticationProvider() {\n        // Return your authentication provider implementation\n        // e.g. UsernamePasswordCredentials-based, JWT, OAuth2, etc.\n        throw new UnsupportedOperationException(\"Implement your authentication provider\");\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEAuthenticationProvider.kt.ft",
+        "path": "__PACKAGE__/AppAuthenticationProvider.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.auth.IGuicedAuthenticationProvider\nimport io.vertx.ext.auth.authentication.AuthenticationProvider\n\nopen class AppAuthenticationProvider : IGuicedAuthenticationProvider {\n    override fun getAuthenticationProvider(): AuthenticationProvider =\n        throw UnsupportedOperationException(\"Implement your authentication provider\")\n}\n"
+      }
+    },
+    "AuthorizationProvider": {
+      "java": {
+        "file": "GuicedEEAuthorizationProvider.java.ft",
+        "path": "__PACKAGE__/AppAuthorizationProvider.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.auth.IGuicedAuthorizationProvider;\nimport io.vertx.ext.auth.authorization.AuthorizationProvider;\n\npublic class AppAuthorizationProvider implements IGuicedAuthorizationProvider {\n\n    @Override\n    public AuthorizationProvider getAuthorizationProvider() {\n        // Return your authorization provider implementation\n        // e.g. role-based, permission-based, wildcard, etc.\n        throw new UnsupportedOperationException(\"Implement your authorization provider\");\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEAuthorizationProvider.kt.ft",
+        "path": "__PACKAGE__/AppAuthorizationProvider.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.auth.IGuicedAuthorizationProvider\nimport io.vertx.ext.auth.authorization.AuthorizationProvider\n\nopen class AppAuthorizationProvider : IGuicedAuthorizationProvider {\n    override fun getAuthorizationProvider(): AuthorizationProvider =\n        throw UnsupportedOperationException(\"Implement your authorization provider\")\n}\n"
+      }
+    },
+    "CassandraModule": {
+      "java": {
+        "file": "GuicedEECassandraModule.java.ft",
+        "path": "__PACKAGE__/AppCassandraModule.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.persistence.implementations.cassandra.CassandraConnectionInfo;\nimport com.guicedee.persistence.implementations.cassandra.CassandraModule;\n\n/**\n * A Cassandra module for wide-column NoSQL connectivity.\n */\npublic class AppCassandraModule extends CassandraModule<AppCassandraModule> {\n\n    @Override\n    protected CassandraConnectionInfo getCassandraConnectionInfo() {\n        String host = System.getProperty(\"CASSANDRA_HOST\",\n                System.getenv().getOrDefault(\"CASSANDRA_HOST\", \"localhost\"));\n        int port = Integer.parseInt(System.getProperty(\"CASSANDRA_PORT\",\n                System.getenv().getOrDefault(\"CASSANDRA_PORT\", \"9042\")));\n\n        return new CassandraConnectionInfo()\n                .setName(\"default\")\n                .addContactPoint(host, port)\n                .setKeyspace(\"app\")\n                .setDefaultConnection(true);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEECassandraModule.kt.ft",
+        "path": "__PACKAGE__/AppCassandraModule.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.persistence.implementations.cassandra.CassandraConnectionInfo\nimport com.guicedee.persistence.implementations.cassandra.CassandraModule\n\nopen class AppCassandraModule : CassandraModule<AppCassandraModule>() {\n    override fun getCassandraConnectionInfo(): CassandraConnectionInfo {\n        val host = System.getProperty(\"CASSANDRA_HOST\",\n                System.getenv().getOrDefault(\"CASSANDRA_HOST\", \"localhost\"))\n        val port = Integer.parseInt(System.getProperty(\"CASSANDRA_PORT\",\n                System.getenv().getOrDefault(\"CASSANDRA_PORT\", \"9042\")))\n\n        return CassandraConnectionInfo()\n                .setName(\"default\")\n                .addContactPoint(host, port)\n                .setKeyspace(\"app\")\n                .setDefaultConnection(true)\n        }\n}\n"
+      }
+    },
+    "Configurator": {
+      "java": {
+        "file": "GuicedEEConfigurator.java.ft",
+        "path": "__PACKAGE__/AppConfigurator.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.lifecycle.IGuiceConfigurator;\nimport com.guicedee.client.services.IGuiceConfig;\n\n/**\n * A configurator that configures the Guiced framework.\n */\npublic class AppConfigurator implements IGuiceConfigurator<AppConfigurator> {\n\n    @Override\n    public IGuiceConfig<?> configure(IGuiceConfig<?> config) {\n        // Add your configuration logic here\n        return config;\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEConfigurator.kt.ft",
+        "path": "__PACKAGE__/AppConfigurator.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.lifecycle.IGuiceConfigurator\nimport com.guicedee.client.services.IGuiceConfig\n\nopen class AppConfigurator : IGuiceConfigurator<AppConfigurator> {\n    override fun configure(config: IGuiceConfig<*>): IGuiceConfig<*> = config\n    override fun sortOrder(): Int = 100\n}\n"
+      }
+    },
+    "FileContentsPatternScanner": {
+      "java": {
+        "file": "GuicedEEFileContentsPatternScanner.java.ft",
+        "path": "__PACKAGE__/AppFileContentsPatternScanner.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.config.IFileContentsPatternScanner;\nimport io.github.classgraph.ResourceList;\n\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.regex.Pattern;\n\n/**\n * A file contents pattern scanner that scans file contents using regex patterns.\n */\npublic class AppFileContentsPatternScanner implements IFileContentsPatternScanner<AppFileContentsPatternScanner> {\n\n    @Override\n    public Map<Pattern, ResourceList.ByteArrayConsumer> onMatch() {\n        Map<Pattern, ResourceList.ByteArrayConsumer> matches = new HashMap<>();\n        // Add regex patterns and their handlers\n        matches.put(Pattern.compile(\"example.*\"), (resource, bytes) -> {\n            // Handle the matched file contents here\n        });\n        return matches;\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEFileContentsPatternScanner.kt.ft",
+        "path": "__PACKAGE__/AppFileContentsPatternScanner.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.config.IFileContentsPatternScanner\nimport io.github.classgraph.ResourceList\nimport java.util.regex.Pattern\n\nopen class AppFileContentsPatternScanner : IFileContentsPatternScanner<AppFileContentsPatternScanner> {\n    override fun onMatch(): Map<Pattern, ResourceList.ByteArrayConsumer> = mapOf(\n        Pattern.compile(\"example.*\") to ResourceList.ByteArrayConsumer { resource, bytes ->\n            // Handle matching resources here.\n        }\n    )\n}\n"
+      }
+    },
+    "FileContentsScanner": {
+      "java": {
+        "file": "GuicedEEFileContentsScanner.java.ft",
+        "path": "__PACKAGE__/AppFileContentsScanner.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.config.IFileContentsScanner;\nimport io.github.classgraph.ResourceList;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\n/**\n * A file contents scanner that scans file contents by exact filename.\n */\npublic class AppFileContentsScanner implements IFileContentsScanner<AppFileContentsScanner> {\n\n    @Override\n    public Map<String, ResourceList.ByteArrayConsumer> onMatch() {\n        Map<String, ResourceList.ByteArrayConsumer> matches = new HashMap<>();\n        // Add file name patterns and their handlers\n        matches.put(\"example.txt\", (resource, bytes) -> {\n            // Handle the matched file contents here\n        });\n        return matches;\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEFileContentsScanner.kt.ft",
+        "path": "__PACKAGE__/AppFileContentsScanner.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.config.IFileContentsScanner\nimport io.github.classgraph.ResourceList\nimport java.util.regex.Pattern\n\nopen class AppFileContentsScanner : IFileContentsScanner<AppFileContentsScanner> {\n    override fun onMatch(): Map<String, ResourceList.ByteArrayConsumer> = mapOf(\n        \"example.txt\" to ResourceList.ByteArrayConsumer { resource, bytes ->\n            // Handle matching resources here.\n        }\n    )\n}\n"
+      }
+    },
+    "GraphQLDataLoaderProvider": {
+      "java": {
+        "file": "GuicedEEGraphQLDataLoaderProvider.java.ft",
+        "path": "__PACKAGE__/AppGraphQLDataLoaderProvider.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.graphql.services.IGraphQLDataLoaderProvider;\nimport org.dataloader.DataLoaderRegistry;\n\n/**\n * A GraphQL DataLoader provider that registers batch loaders for efficient data fetching.\n * <p>\n * Register in both {@code module-info.java} and\n * {@code META-INF/services/com.guicedee.vertx.graphql.services.IGraphQLDataLoaderProvider}.\n */\npublic class AppGraphQLDataLoaderProvider implements IGraphQLDataLoaderProvider<AppGraphQLDataLoaderProvider> {\n\n    @Override\n    public void configureDataLoaders(DataLoaderRegistry registry) {\n        // Register your data loaders here, e.g.:\n        // BatchLoader<String, MyEntity> loader = ids -> fetchByIds(ids);\n        // registry.register(\"myEntities\", DataLoaderFactory.newDataLoader(loader));\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEGraphQLDataLoaderProvider.kt.ft",
+        "path": "__PACKAGE__/AppGraphQLDataLoaderProvider.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.graphql.services.IGraphQLDataLoaderProvider\nimport org.dataloader.DataLoaderRegistry\n\nopen class AppGraphQLDataLoaderProvider : IGraphQLDataLoaderProvider<AppGraphQLDataLoaderProvider> {\n    override fun configureDataLoaders(registry: DataLoaderRegistry) {\n        // Register batch loaders here.\n    }\n}\n"
+      }
+    },
+    "GraphQLSchemaProvider": {
+      "java": {
+        "file": "GuicedEEGraphQLSchemaProvider.java.ft",
+        "path": "__PACKAGE__/AppGraphQLSchemaProvider.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.graphql.services.IGraphQLSchemaProvider;\nimport graphql.schema.idl.RuntimeWiring;\nimport graphql.schema.idl.SchemaParser;\nimport graphql.schema.idl.TypeDefinitionRegistry;\n\n/**\n * A GraphQL schema provider that contributes type definitions and runtime wiring.\n * <p>\n * Register in both {@code module-info.java} and\n * {@code META-INF/services/com.guicedee.vertx.graphql.services.IGraphQLSchemaProvider}.\n */\npublic class AppGraphQLSchemaProvider implements IGraphQLSchemaProvider<AppGraphQLSchemaProvider> {\n\n    @Override\n    public TypeDefinitionRegistry getTypeDefinitions() {\n        return new SchemaParser().parse(\"\"\"\n            type Query {\n                hello: String\n            }\n        \"\"\");\n    }\n\n    @Override\n    public RuntimeWiring.Builder configureWiring(RuntimeWiring.Builder builder) {\n        return builder.type(\"Query\", b -> b.dataFetcher(\"hello\", env -> \"Hello, GraphQL!\"));\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEGraphQLSchemaProvider.kt.ft",
+        "path": "__PACKAGE__/AppGraphQLSchemaProvider.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.graphql.services.IGraphQLSchemaProvider\nimport graphql.schema.idl.RuntimeWiring\nimport graphql.schema.idl.SchemaParser\nimport graphql.schema.idl.TypeDefinitionRegistry\n\nopen class AppGraphQLSchemaProvider : IGraphQLSchemaProvider<AppGraphQLSchemaProvider> {\n    override fun getTypeDefinitions(): TypeDefinitionRegistry = SchemaParser().parse(\"type Query { hello: String }\")\n    override fun configureWiring(builder: RuntimeWiring.Builder): RuntimeWiring.Builder =\n        builder.type(\"Query\") { wiring -> wiring.dataFetcher(\"hello\") { \"Hello, GraphQL!\" } }\n}\n"
+      }
+    },
+    "GrpcModule": {
+      "java": {
+        "file": "GuicedEEGrpcModule.java.ft",
+        "path": "__PACKAGE__/AppGrpcModule.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.grpc.GrpcConnectionInfo;\nimport com.guicedee.vertx.grpc.GrpcModule;\n\n/**\n * A gRPC server/client module using Vert.x gRPC.\n */\npublic class AppGrpcModule extends GrpcModule<AppGrpcModule> {\n\n    @Override\n    protected GrpcConnectionInfo getGrpcConnectionInfo() {\n        String host = System.getProperty(\"GRPC_HOST\",\n                System.getenv().getOrDefault(\"GRPC_HOST\", \"localhost\"));\n        int port = Integer.parseInt(System.getProperty(\"GRPC_PORT\",\n                System.getenv().getOrDefault(\"GRPC_PORT\", \"9090\")));\n\n        return new GrpcConnectionInfo()\n                .setName(\"default\")\n                .setHost(host)\n                .setPort(port)\n                .setGrpcWebEnabled(true)\n                .setTranscodingEnabled(true)\n                .setDefaultConnection(true);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEGrpcModule.kt.ft",
+        "path": "__PACKAGE__/AppGrpcModule.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.grpc.GrpcConnectionInfo\nimport com.guicedee.vertx.grpc.GrpcModule\n\nopen class AppGrpcModule : GrpcModule<AppGrpcModule>() {\n    override fun getGrpcConnectionInfo(): GrpcConnectionInfo {\n        val host = System.getProperty(\"GRPC_HOST\",\n                System.getenv().getOrDefault(\"GRPC_HOST\", \"localhost\"))\n        val port = Integer.parseInt(System.getProperty(\"GRPC_PORT\",\n                System.getenv().getOrDefault(\"GRPC_PORT\", \"9090\")))\n\n        return GrpcConnectionInfo()\n                .setName(\"default\")\n                .setHost(host)\n                .setPort(port)\n                .setGrpcWebEnabled(true)\n                .setTranscodingEnabled(true)\n                .setDefaultConnection(true)\n        }\n}\n"
+      }
+    },
+    "HazelcastClientConfig": {
+      "java": {
+        "file": "GuicedEEHazelcastClientConfig.java.ft",
+        "path": "__PACKAGE__/AppHazelcastClientConfig.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.guicedhazelcast.services.IGuicedHazelcastClientConfig;\nimport com.hazelcast.client.config.ClientConfig;\n\n/**\n * Configures the Hazelcast client for connecting to a remote cluster.\n * Implement buildConfig to customize the Hazelcast client ClientConfig.\n */\npublic class AppHazelcastClientConfig implements IGuicedHazelcastClientConfig<AppHazelcastClientConfig> {\n\n    @Override\n    public ClientConfig buildConfig(ClientConfig clientConfig) {\n        // Customize the Hazelcast client configuration here\n        // e.g. clientConfig.setClusterName(\"my-cluster\");\n        // e.g. clientConfig.getNetworkConfig().addAddress(\"192.168.1.10:5701\");\n        return clientConfig;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEHazelcastClientConfig.kt.ft",
+        "path": "__PACKAGE__/AppHazelcastClientConfig.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.guicedhazelcast.services.IGuicedHazelcastClientConfig\nimport com.hazelcast.client.config.ClientConfig\n\nopen class AppHazelcastClientConfig : IGuicedHazelcastClientConfig<AppHazelcastClientConfig> {\n    override fun buildConfig(clientConfig: ClientConfig): ClientConfig = clientConfig\n}\n"
+      }
+    },
+    "HazelcastServerConfig": {
+      "java": {
+        "file": "GuicedEEHazelcastServerConfig.java.ft",
+        "path": "__PACKAGE__/AppHazelcastServerConfig.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.guicedhazelcast.services.IGuicedHazelcastServerConfig;\nimport com.hazelcast.config.Config;\n\n/**\n * Configures the embedded Hazelcast server instance.\n * Implement buildConfig to customize the Hazelcast server Config.\n * This SPI intentionally configures a cluster unless VERTX_CLUSTER_ENABLED=false\n * or HazelcastServerOptions sets clustered=false. Preparation precedes Vert.x;\n * do not create another member here.\n */\npublic class AppHazelcastServerConfig implements IGuicedHazelcastServerConfig<AppHazelcastServerConfig> {\n\n    @Override\n    public Config buildConfig(Config serverConfig) {\n        // Customize the Hazelcast server configuration here\n        // e.g. serverConfig.setClusterName(\"my-cluster\");\n        return serverConfig;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEHazelcastServerConfig.kt.ft",
+        "path": "__PACKAGE__/AppHazelcastServerConfig.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.guicedhazelcast.services.IGuicedHazelcastServerConfig\nimport com.hazelcast.config.Config\n\nopen class AppHazelcastServerConfig : IGuicedHazelcastServerConfig<AppHazelcastServerConfig> {\n    override fun buildConfig(serverConfig: Config): Config = serverConfig\n}\n"
+      }
+    },
+    "HealthCheck": {
+      "java": {
+        "file": "GuicedEEHealthCheck.java.ft",
+        "path": "__PACKAGE__/AppHealthCheck.java",
+        "source": "package __PACKAGE__;\n\nimport org.eclipse.microprofile.health.HealthCheck;\nimport org.eclipse.microprofile.health.HealthCheckResponse;\nimport org.eclipse.microprofile.health.Liveness;\n\n/**\n * A MicroProfile Health liveness check.\n */\n@Liveness\npublic class AppHealthCheck implements HealthCheck {\n\n    @Override\n    public HealthCheckResponse call() {\n        return HealthCheckResponse.up(\"AppHealthCheck\");\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEHealthCheck.kt.ft",
+        "path": "__PACKAGE__/AppHealthCheck.kt",
+        "source": "package __PACKAGE__\n\nimport org.eclipse.microprofile.health.HealthCheck\nimport org.eclipse.microprofile.health.HealthCheckResponse\nimport org.eclipse.microprofile.health.Liveness\n\n@Liveness\nopen class AppHealthCheck : HealthCheck {\n    override fun call(): HealthCheckResponse = HealthCheckResponse.up(\"AppHealthCheck\")\n}\n"
+      }
+    },
+    "HttpProxyModule": {
+      "java": {
+        "file": "GuicedEEHttpProxyModule.java.ft",
+        "path": "__PACKAGE__/AppHttpProxyModule.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.proxy.ProxyConnectionInfo;\nimport com.guicedee.vertx.proxy.ProxyModule;\n\n/**\n * An HTTP reverse proxy module that forwards requests to an origin server.\n */\npublic class AppHttpProxyModule extends ProxyModule<AppHttpProxyModule> {\n\n    @Override\n    protected ProxyConnectionInfo getProxyConnectionInfo() {\n        String proxyHost = System.getProperty(\"PROXY_HOST\",\n                System.getenv().getOrDefault(\"PROXY_HOST\", \"0.0.0.0\"));\n        int proxyPort = Integer.parseInt(System.getProperty(\"PROXY_PORT\",\n                System.getenv().getOrDefault(\"PROXY_PORT\", \"8080\")));\n        String originHost = System.getProperty(\"PROXY_ORIGIN_HOST\",\n                System.getenv().getOrDefault(\"PROXY_ORIGIN_HOST\", \"localhost\"));\n        int originPort = Integer.parseInt(System.getProperty(\"PROXY_ORIGIN_PORT\",\n                System.getenv().getOrDefault(\"PROXY_ORIGIN_PORT\", \"8081\")));\n\n        return new ProxyConnectionInfo()\n                .setName(\"default\")\n                .setProxyHost(proxyHost)\n                .setProxyPort(proxyPort)\n                .setOriginHost(originHost)\n                .setOriginPort(originPort)\n                .setWebSocketEnabled(true)\n                .setCachingEnabled(false)\n                .setDefaultConnection(true);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEHttpProxyModule.kt.ft",
+        "path": "__PACKAGE__/AppHttpProxyModule.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.proxy.ProxyConnectionInfo\nimport com.guicedee.vertx.proxy.ProxyModule\n\nopen class AppHttpProxyModule : ProxyModule<AppHttpProxyModule>() {\n    override fun getProxyConnectionInfo(): ProxyConnectionInfo {\n        val proxyHost = System.getProperty(\"PROXY_HOST\",\n                System.getenv().getOrDefault(\"PROXY_HOST\", \"0.0.0.0\"))\n        val proxyPort = Integer.parseInt(System.getProperty(\"PROXY_PORT\",\n                System.getenv().getOrDefault(\"PROXY_PORT\", \"8080\")))\n        val originHost = System.getProperty(\"PROXY_ORIGIN_HOST\",\n                System.getenv().getOrDefault(\"PROXY_ORIGIN_HOST\", \"localhost\"))\n        val originPort = Integer.parseInt(System.getProperty(\"PROXY_ORIGIN_PORT\",\n                System.getenv().getOrDefault(\"PROXY_ORIGIN_PORT\", \"8081\")))\n\n        return ProxyConnectionInfo()\n                .setName(\"default\")\n                .setProxyHost(proxyHost)\n                .setProxyPort(proxyPort)\n                .setOriginHost(originHost)\n                .setOriginPort(originPort)\n                .setWebSocketEnabled(true)\n                .setCachingEnabled(false)\n                .setDefaultConnection(true)\n        }\n}\n"
+      }
+    },
+    "IBMMQConsumer": {
+      "java": {
+        "file": "GuicedEEIBMMQConsumer.java.ft",
+        "path": "__PACKAGE__/AppIBMMQConsumer.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.ibmmq.IBMMQConsumer;\nimport com.guicedee.ibmmq.IBMMQQueueDefinition;\nimport com.guicedee.ibmmq.IBMMQQueueOptions;\nimport jakarta.jms.JMSException;\nimport jakarta.jms.Message;\nimport jakarta.jms.TextMessage;\nimport com.google.inject.Singleton;\n\n/**\n * An IBM MQ consumer that processes messages from a queue.\n */\n@IBMMQQueueDefinition(\n        value = \"orders\",\n        options = @IBMMQQueueOptions(worker = true)\n)\n@Singleton\npublic class AppIBMMQConsumer implements IBMMQConsumer {\n\n    @Override\n    public void consume(Message message) {\n        try {\n            if (message instanceof TextMessage tm) {\n                System.out.println(\"Consumed - \" + tm.getText());\n            } else {\n                System.out.println(\"Consumed message: \" + message.getJMSMessageID());\n            }\n        } catch (JMSException e) {\n            throw new RuntimeException(\"Failed to process message\", e);\n        }\n\n        // Implement your message processing logic here\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEIBMMQConsumer.kt.ft",
+        "path": "__PACKAGE__/AppIBMMQConsumer.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.ibmmq.IBMMQConsumer\nimport com.guicedee.ibmmq.IBMMQQueueDefinition\nimport com.guicedee.ibmmq.IBMMQQueueOptions\nimport jakarta.jms.Message\nimport jakarta.jms.TextMessage\n\n@IBMMQQueueDefinition(value = \"orders\", options = IBMMQQueueOptions(worker = true))\nopen class AppIBMMQConsumer : IBMMQConsumer {\n    override fun consume(message: Message) {\n        if (message is TextMessage) println(message.text)\n    }\n}\n"
+      }
+    },
+    "KafkaConsumer": {
+      "java": {
+        "file": "GuicedEEKafkaConsumer.java.ft",
+        "path": "__PACKAGE__/AppKafkaConsumer.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.kafka.KafkaTopicConsumer;\nimport com.guicedee.kafka.KafkaTopicDefinition;\nimport com.guicedee.kafka.KafkaTopicOptions;\nimport io.vertx.kafka.client.consumer.KafkaConsumerRecord;\nimport com.google.inject.Singleton;\n\n/**\n * A Kafka consumer that processes messages from a topic.\n */\n@KafkaTopicDefinition(\n        value = \"orders\",\n        options = @KafkaTopicOptions(worker = true)\n)\n@Singleton\npublic class AppKafkaConsumer implements KafkaTopicConsumer<String, String> {\n\n    @Override\n    public void consume(KafkaConsumerRecord<String, String> record) {\n        System.out.println(\"Consumed - key=\" + record.key() + \", value=\" + record.value()\n                + \", partition=\" + record.partition() + \", offset=\" + record.offset());\n\n        // Implement your message processing logic here\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEKafkaConsumer.kt.ft",
+        "path": "__PACKAGE__/AppKafkaConsumer.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.kafka.KafkaTopicConsumer\nimport com.guicedee.kafka.KafkaTopicDefinition\nimport com.guicedee.kafka.KafkaTopicOptions\nimport io.vertx.kafka.client.consumer.KafkaConsumerRecord\n\n@KafkaTopicDefinition(value = \"orders\", options = KafkaTopicOptions(worker = true))\nopen class AppKafkaConsumer : KafkaTopicConsumer<String, String> {\n    override fun consume(record: KafkaConsumerRecord<String, String>) {\n        println(\"Consumed: \" + record.value())\n    }\n}\n"
+      }
+    },
+    "Log4JConfigurator": {
+      "java": {
+        "file": "GuicedEELog4JConfigurator.java.ft",
+        "path": "__PACKAGE__/AppLog4JConfigurator.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.Log4JConfigurator;\nimport org.apache.logging.log4j.core.config.Configuration;\n\n/**\n * A Log4J configurator that configures Log4J before the application starts.\n */\npublic class AppLog4JConfigurator implements Log4JConfigurator<AppLog4JConfigurator> {\n\n    @Override\n    public void configure(Configuration config) {\n        // Add your Log4J configuration logic here\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEELog4JConfigurator.kt.ft",
+        "path": "__PACKAGE__/AppLog4JConfigurator.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.Log4JConfigurator\nimport org.apache.logging.log4j.core.config.Configuration\n\nopen class AppLog4JConfigurator : Log4JConfigurator<AppLog4JConfigurator> {\n    override fun configure(config: Configuration) {}\n}\n"
+      }
+    },
+    "MailClient": {
+      "java": {
+        "file": "GuicedEEMailClient.java.ft",
+        "path": "__PACKAGE__/AppMailClient.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.mailclient.MailService;\nimport com.google.inject.Inject;\nimport com.google.inject.name.Named;\nimport io.vertx.core.Future;\nimport io.vertx.ext.mail.MailResult;\n\npublic class AppMailClient {\n    @Inject @Named(\"default\")\n    private MailService mail;\n\n    public Future<MailResult> sendEmail(String to, String subject, String body) {\n        return mail.sendText(to, subject, body);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEMailClient.kt.ft",
+        "path": "__PACKAGE__/AppMailClient.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.mailclient.MailService\nimport com.google.inject.Inject\nimport com.google.inject.name.Named\nimport io.vertx.core.Future\nimport io.vertx.ext.mail.MailResult\n\nopen class AppMailClient @Inject constructor(@Named(\"default\") private val mail: MailService) {\n    open fun sendEmail(to: String, subject: String, body: String): Future<MailResult> = mail.sendText(to, subject, body)\n}\n"
+      }
+    },
+    "Module": {
+      "java": {
+        "file": "GuicedEEModule.java.ft",
+        "path": "__PACKAGE__/AppModule.java",
+        "source": "package __PACKAGE__;\n\nimport com.google.inject.AbstractModule;\nimport com.guicedee.client.services.lifecycle.IGuiceModule;\n\n/**\n * A Guice module for configuring dependency injection.\n */\npublic class AppModule extends AbstractModule implements IGuiceModule<AppModule> {\n    \n    @Override\n    protected void configure() {\n        // Configure your explicit bindings here. Most bindings can be JIT\n        // Example: bind(Service.class).to(ServiceImpl.class);\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers load first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEModule.kt.ft",
+        "path": "__PACKAGE__/AppModule.kt",
+        "source": "package __PACKAGE__\n\nimport com.google.inject.AbstractModule\nimport com.guicedee.client.services.lifecycle.IGuiceModule\n\nopen class AppModule : AbstractModule(), IGuiceModule<AppModule> {\n    override fun configure() {\n        // Bind your services here.\n    }\n    override fun sortOrder(): Int = 100\n}\n"
+      }
+    },
+    "MongoDBModule": {
+      "java": {
+        "file": "GuicedEEMongoDBModule.java.ft",
+        "path": "__PACKAGE__/AppMongoDBModule.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.persistence.implementations.mongodb.MongoConnectionInfo;\nimport com.guicedee.persistence.implementations.mongodb.MongoModule;\n\n/**\n * A MongoDB module for document-oriented NoSQL connectivity.\n */\npublic class AppMongoDBModule extends MongoModule<AppMongoDBModule> {\n\n    @Override\n    protected MongoConnectionInfo getMongoConnectionInfo() {\n        String host = System.getProperty(\"MONGO_HOST\",\n                System.getenv().getOrDefault(\"MONGO_HOST\", \"localhost\"));\n        int port = Integer.parseInt(System.getProperty(\"MONGO_PORT\",\n                System.getenv().getOrDefault(\"MONGO_PORT\", \"27017\")));\n\n        return new MongoConnectionInfo()\n                .setName(\"default\")\n                .setHost(host)\n                .setPort(port)\n                .setDatabaseName(\"app\")\n                .setDefaultConnection(true);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEMongoDBModule.kt.ft",
+        "path": "__PACKAGE__/AppMongoDBModule.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.persistence.implementations.mongodb.MongoConnectionInfo\nimport com.guicedee.persistence.implementations.mongodb.MongoModule\n\nopen class AppMongoDBModule : MongoModule<AppMongoDBModule>() {\n    override fun getMongoConnectionInfo(): MongoConnectionInfo {\n        val host = System.getProperty(\"MONGO_HOST\",\n                System.getenv().getOrDefault(\"MONGO_HOST\", \"localhost\"))\n        val port = Integer.parseInt(System.getProperty(\"MONGO_PORT\",\n                System.getenv().getOrDefault(\"MONGO_PORT\", \"27017\")))\n\n        return MongoConnectionInfo()\n                .setName(\"default\")\n                .setHost(host)\n                .setPort(port)\n                .setDatabaseName(\"app\")\n                .setDefaultConnection(true)\n        }\n}\n"
+      }
+    },
+    "OnCallScopeEnter": {
+      "java": {
+        "file": "GuicedEEOnCallScopeEnter.java.ft",
+        "path": "__PACKAGE__/AppOnCallScopeEnter.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.lifecycle.IOnCallScopeEnter;\nimport com.google.inject.Scope;\n\n/**\n * A hook that runs when a call scope is entered.\n */\npublic class AppOnCallScopeEnter implements IOnCallScopeEnter<AppOnCallScopeEnter> {\n\n    @Override\n    public void onScopeEnter(Scope scope) {\n        // Add your logic here\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEOnCallScopeEnter.kt.ft",
+        "path": "__PACKAGE__/AppOnCallScopeEnter.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.lifecycle.IOnCallScopeEnter\nimport com.google.inject.Scope\n\nopen class AppOnCallScopeEnter : IOnCallScopeEnter<AppOnCallScopeEnter> {\n    override fun onScopeEnter(scope: Scope) {}\n}\n"
+      }
+    },
+    "OnCallScopeExit": {
+      "java": {
+        "file": "GuicedEEOnCallScopeExit.java.ft",
+        "path": "__PACKAGE__/AppOnCallScopeExit.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.lifecycle.IOnCallScopeExit;\n\n/**\n * A hook that runs when a call scope is exited.\n */\npublic class AppOnCallScopeExit implements IOnCallScopeExit<AppOnCallScopeExit> {\n\n    @Override\n    public void onScopeExit() {\n        // Add your logic here\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEOnCallScopeExit.kt.ft",
+        "path": "__PACKAGE__/AppOnCallScopeExit.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.lifecycle.IOnCallScopeExit\n\nopen class AppOnCallScopeExit : IOnCallScopeExit<AppOnCallScopeExit> {\n    override fun onScopeExit() {}\n}\n"
+      }
+    },
+    "PackageContentsScanner": {
+      "java": {
+        "file": "GuicedEEPackageContentsScanner.java.ft",
+        "path": "__PACKAGE__/AppPackageContentsScanner.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.config.IPackageContentsScanner;\n\nimport java.util.HashSet;\nimport java.util.Set;\n\n/**\n * A package contents scanner that registers packages for scanning.\n */\npublic class AppPackageContentsScanner implements IPackageContentsScanner<AppPackageContentsScanner> {\n\n    @Override\n    public Set<String> searchFor() {\n        Set<String> packages = new HashSet<>();\n        // Add packages to scan\n        packages.add(\"com.example\");\n        return packages;\n    }\n\n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEPackageContentsScanner.kt.ft",
+        "path": "__PACKAGE__/AppPackageContentsScanner.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.config.IPackageContentsScanner\n\nopen class AppPackageContentsScanner : IPackageContentsScanner<AppPackageContentsScanner> {\n    override fun searchFor(): Set<String> = setOf(\"__MODULE__\")\n}\n"
+      }
+    },
+    "PathContentsScanner": {
+      "java": {
+        "file": "GuicedEEPathContentsScanner.java.ft",
+        "path": "__PACKAGE__/AppPathContentsScanner.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.config.IPathContentsScanner;\n\nimport java.util.HashSet;\nimport java.util.Set;\n\n/**\n * A path contents scanner that registers paths for scanning.\n */\npublic class AppPathContentsScanner implements IPathContentsScanner<AppPathContentsScanner> {\n\n    @Override\n    public Set<String> searchFor() {\n        Set<String> paths = new HashSet<>();\n        // Add paths to scan\n        paths.add(\"META-INF/services\");\n        return paths;\n    }\n\n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEPathContentsScanner.kt.ft",
+        "path": "__PACKAGE__/AppPathContentsScanner.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.config.IPathContentsScanner\n\nopen class AppPathContentsScanner : IPathContentsScanner<AppPathContentsScanner> {\n    override fun searchFor(): Set<String> = setOf(\"__MODULE__\")\n}\n"
+      }
+    },
+    "PersistenceModule": {
+      "java": {
+        "file": "GuicedEEPersistenceModule.java.ft",
+        "path": "__PACKAGE__/AppPersistenceModule.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.persistence.ConnectionBaseInfo;\nimport com.guicedee.persistence.ConnectionBaseInfoFactory;\nimport com.guicedee.persistence.DatabaseModule;\nimport org.hibernate.jpa.boot.spi.PersistenceUnitDescriptor;\n\nimport java.util.Properties;\n\n/**\n * A persistence module for database connectivity.\n * Registered via SPI in module-info.java.\n */\npublic class AppPersistenceModule extends DatabaseModule<AppPersistenceModule> {\n    public static String persistenceUnitName = \"default\";\n\n    @Override\n    protected String getPersistenceUnitName() {\n        return persistenceUnitName;\n    }\n\n    @Override\n    protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties) {\n        // Supported types: postgresql, mysql, sqlserver, oracle, db2\n        return ConnectionBaseInfoFactory.createConnectionBaseInfo(\"__DATABASE__\");\n    }\n\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEPersistenceModule.kt.ft",
+        "path": "__PACKAGE__/AppPersistenceModule.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.persistence.DatabaseModule\nimport com.guicedee.persistence.ConnectionBaseInfo\nimport com.guicedee.persistence.ConnectionBaseInfoFactory\nimport org.hibernate.jpa.boot.spi.PersistenceUnitDescriptor\nimport java.util.Properties\n\nopen class AppPersistenceModule : DatabaseModule<AppPersistenceModule>() {\n    override fun getPersistenceUnitName(): String = \"default\"\n    override fun getConnectionBaseInfo(unit: PersistenceUnitDescriptor, properties: Properties): ConnectionBaseInfo =\n        ConnectionBaseInfoFactory.createConnectionBaseInfo(\"__DATABASE__\")\n}\n"
+      }
+    },
+    "PostStartup": {
+      "java": {
+        "file": "GuicedEEPostStartup.java.ft",
+        "path": "__PACKAGE__/AppPostStartup.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.lifecycle.IGuicePostStartup;\nimport io.smallrye.mutiny.Uni;\n\nimport java.util.List;\n\n/**\n * A post-startup hook that runs after the application has started.\n */\npublic class AppPostStartup implements IGuicePostStartup<AppPostStartup> {\n\n    @Override\n    public List<Uni<Boolean>> postLoad() {\n        return List.of(Uni.createFrom().item(() -> {\n            // Add your post-startup logic here\n            return true;\n        }));\n    }\n\n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEPostStartup.kt.ft",
+        "path": "__PACKAGE__/AppPostStartup.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.lifecycle.IGuicePostStartup\nimport io.smallrye.mutiny.Uni\n\nopen class AppPostStartup : IGuicePostStartup<AppPostStartup> {\n    override fun postLoad(): List<Uni<Boolean>> = listOf(Uni.createFrom().item(true))\n}\n"
+      }
+    },
+    "PreDestroy": {
+      "java": {
+        "file": "GuicedEEPreDestroy.java.ft",
+        "path": "__PACKAGE__/AppPreDestroy.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.lifecycle.IGuicePreDestroy;\n\n/**\n * A pre-destroy hook that runs before the application shuts down.\n */\npublic class AppPreDestroy implements IGuicePreDestroy<AppPreDestroy> {\n\n    @Override\n    public void onDestroy() {\n        // Add your cleanup logic here\n    }\n    \n    @Override\n    public Integer shutdownSortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEPreDestroy.kt.ft",
+        "path": "__PACKAGE__/AppPreDestroy.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.lifecycle.IGuicePreDestroy\n\nopen class AppPreDestroy : IGuicePreDestroy<AppPreDestroy> {\n    override fun onDestroy() {}\n    override fun shutdownSortOrder(): Int = 100\n}\n"
+      }
+    },
+    "PreStartup": {
+      "java": {
+        "file": "GuicedEEPreStartup.java.ft",
+        "path": "__PACKAGE__/AppPreStartup.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.lifecycle.IGuicePreStartup;\nimport com.guicedee.client.IGuiceContext;\nimport com.guicedee.vertx.spi.VertXPreStartup;\nimport io.vertx.core.Future;\n\nimport java.util.List;\n\n/**\n * A pre-startup hook that runs before the application starts.\n */\npublic class AppPreStartup implements IGuicePreStartup<AppPreStartup> {\n\n    @Override\n    public List<Future<Boolean>> onStartup() {\n        return List.of(VertXPreStartup.getVertx().executeBlocking(() -> {\n            //Handle logic that goes before injection starts here\n            return true;\n        }));\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEPreStartup.kt.ft",
+        "path": "__PACKAGE__/AppPreStartup.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.lifecycle.IGuicePreStartup\nimport io.vertx.core.Future\n\nopen class AppPreStartup : IGuicePreStartup<AppPreStartup> {\n    override fun onStartup(): List<Future<Boolean>> = listOf(Future.succeededFuture(true))\n}\n"
+      }
+    },
+    "RabbitMQConnection": {
+      "java": {
+        "file": "GuicedEERabbitMQConnection.java.ft",
+        "path": "__PACKAGE__/rabbitmqconnection/package-info.java",
+        "source": "/**\n * RabbitMQ connection and exchange configuration.\n */\n@Verticle(\"rabbit\")\n@RabbitConnectionOptions(\n    value = \"default\",\n    host = \"localhost\",\n    port = 5672,\n    user = \"\",\n    password = \"\",\n    virtualHost = \"/\",\n    automaticRecoveryEnabled = true,\n    reconnectAttempts = 5,\n    reconnectInterval = 1000\n)\n@QueueExchange(\n    value = \"orders\",\n    exchangeType = QueueExchange.ExchangeType.Direct,\n    durable = true\n)\npackage __PACKAGE__.rabbitmqconnection;\n\nimport com.guicedee.rabbit.RabbitConnectionOptions;\nimport com.guicedee.rabbit.QueueExchange;\nimport com.guicedee.vertx.spi.Verticle;\n"
+      }
+    },
+    "RabbitMQConsumer": {
+      "java": {
+        "file": "GuicedEERabbitMQConsumer.java.ft",
+        "path": "__PACKAGE__/AppRabbitMQConsumer.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.rabbit.QueueConsumer;\nimport com.guicedee.rabbit.QueueDefinition;\nimport io.vertx.core.buffer.Buffer;\nimport io.vertx.rabbitmq.RabbitMQMessage;\n\n/**\n * A RabbitMQ consumer that processes messages from a queue.\n * <p>\n * Ensure @RabbitConnectionOptions and @QueueExchange are declared\n * on the package-info.java for this package (or a parent package).\n */\n@QueueDefinition(value = \"orders\")\npublic class AppRabbitMQConsumer implements QueueConsumer {\n\n    @Override\n    public void consume(RabbitMQMessage message) {\n        Buffer body = message.body();\n        System.out.println(\"Consumed message: \" + body.toString());\n        \n        // Implement your message processing logic here\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERabbitMQConsumer.kt.ft",
+        "path": "__PACKAGE__/AppRabbitMQConsumer.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.rabbit.QueueConsumer\nimport com.guicedee.rabbit.QueueDefinition\nimport io.vertx.rabbitmq.RabbitMQMessage\n\n@QueueDefinition(value = \"orders\")\nopen class AppRabbitMQConsumer : QueueConsumer {\n    override fun consume(message: RabbitMQMessage) {\n        println(\"Consumed message: \" + message.body())\n    }\n}\n"
+      }
+    },
+    "RabbitMQPublisher": {
+      "java": {
+        "file": "GuicedEERabbitMQPublisher.java.ft",
+        "path": "__PACKAGE__/AppRabbitMQPublisher.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.rabbit.QueuePublisher;\nimport jakarta.inject.Inject;\nimport jakarta.inject.Named;\n\n/**\n * A service that publishes messages to a RabbitMQ queue.\n * <p>\n * The {@code QueuePublisher} is injected by Guice with the {@code @Named} qualifier\n * matching the queue name defined in the consumer's {@code @QueueDefinition}.\n */\npublic class AppRabbitMQPublisher {\n\n    @Inject\n    @Named(\"orders\")\n    private QueuePublisher ordersPublisher;\n\n    /**\n     * Publishes a message to the queue.\n     *\n     * @param message the message body to publish\n     */\n    public void publish(String message) {\n        ordersPublisher.publish(message);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERabbitMQPublisher.kt.ft",
+        "path": "__PACKAGE__/AppRabbitMQPublisher.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.rabbit.QueuePublisher\nimport jakarta.inject.Inject\nimport jakarta.inject.Named\n\nopen class AppRabbitMQPublisher @Inject constructor(@Named(\"orders\") private val publisher: QueuePublisher) {\n    open fun publish(message: String) { publisher.publish(message) }\n}\n"
+      }
+    },
+    "ReadinessCheck": {
+      "java": {
+        "file": "GuicedEEReadinessCheck.java.ft",
+        "path": "__PACKAGE__/AppReadinessCheck.java",
+        "source": "package __PACKAGE__;\n\nimport org.eclipse.microprofile.health.HealthCheck;\nimport org.eclipse.microprofile.health.HealthCheckResponse;\nimport org.eclipse.microprofile.health.Readiness;\n\n/**\n * A MicroProfile Health readiness check.\n * Failing readiness checks signal that the application should be temporarily\n * removed from the load balancer until it is ready to accept traffic again.\n */\n@Readiness\npublic class AppReadinessCheck implements HealthCheck {\n\n    @Override\n    public HealthCheckResponse call() {\n        return HealthCheckResponse.up(\"AppReadinessCheck\");\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEReadinessCheck.kt.ft",
+        "path": "__PACKAGE__/AppReadinessCheck.kt",
+        "source": "package __PACKAGE__\n\nimport org.eclipse.microprofile.health.HealthCheck\nimport org.eclipse.microprofile.health.HealthCheckResponse\nimport org.eclipse.microprofile.health.Readiness\n\n@Readiness\nopen class AppReadinessCheck : HealthCheck {\n    override fun call(): HealthCheckResponse = HealthCheckResponse.up(\"AppReadinessCheck\")\n}\n"
+      }
+    },
+    "RedisModule": {
+      "java": {
+        "file": "GuicedEERedisModule.java.ft",
+        "path": "__PACKAGE__/AppRedisModule.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.redis.RedisConnectionInfo;\nimport com.guicedee.vertx.redis.RedisModule;\n\n/**\n * A Redis client module that connects to a Redis server.\n */\npublic class AppRedisModule extends RedisModule<AppRedisModule> {\n\n    @Override\n    protected RedisConnectionInfo getRedisConnectionInfo() {\n        String host = System.getProperty(\"REDIS_HOST\",\n                System.getenv().getOrDefault(\"REDIS_HOST\", \"localhost\"));\n        int port = Integer.parseInt(System.getProperty(\"REDIS_PORT\",\n                System.getenv().getOrDefault(\"REDIS_PORT\", \"6379\")));\n        int database = Integer.parseInt(System.getProperty(\"REDIS_DATABASE\",\n                System.getenv().getOrDefault(\"REDIS_DATABASE\", \"0\")));\n\n        return new RedisConnectionInfo()\n                .setName(\"default\")\n                .setConnectionString(\"redis://\" + host + \":\" + port + \"/\" + database)\n                .setMaxPoolSize(8)\n                .setMaxWaitingHandlers(24)\n                .setDefaultConnection(true);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERedisModule.kt.ft",
+        "path": "__PACKAGE__/AppRedisModule.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.redis.RedisConnectionInfo\nimport com.guicedee.vertx.redis.RedisModule\n\nopen class AppRedisModule : RedisModule<AppRedisModule>() {\n    override fun getRedisConnectionInfo(): RedisConnectionInfo {\n        val host = System.getProperty(\"REDIS_HOST\",\n                System.getenv().getOrDefault(\"REDIS_HOST\", \"localhost\"))\n        val port = Integer.parseInt(System.getProperty(\"REDIS_PORT\",\n                System.getenv().getOrDefault(\"REDIS_PORT\", \"6379\")))\n        val database = Integer.parseInt(System.getProperty(\"REDIS_DATABASE\",\n                System.getenv().getOrDefault(\"REDIS_DATABASE\", \"0\")))\n\n        return RedisConnectionInfo()\n                .setName(\"default\")\n                .setConnectionString(\"redis://\" + host + \":\" + port + \"/\" + database)\n                .setMaxPoolSize(8)\n                .setMaxWaitingHandlers(24)\n                .setDefaultConnection(true)\n        }\n}\n"
+      }
+    },
+    "RestClient": {
+      "java": {
+        "file": "GuicedEERestClient.java.ft",
+        "path": "__PACKAGE__/AppRestClient.java",
+        "source": "package __PACKAGE__;\n\nimport com.google.inject.Inject;\nimport com.google.inject.Singleton;\nimport com.guicedee.rest.client.annotations.Endpoint;\nimport com.guicedee.rest.client.annotations.EndpointOptions;\nimport com.guicedee.rest.client.RestClient;\nimport io.smallrye.mutiny.Uni;\nimport jakarta.inject.Named;\n\n/**\n * A REST client service that makes outbound HTTP calls using @Endpoint declarations.\n * <p>\n * Define endpoints with @Endpoint and @Named annotations on RestClient fields.\n * The framework handles connection pooling, serialization, and authentication.\n */\n@Singleton\npublic class AppRestClient {\n\n    /**\n     * Example GET endpoint — retrieves data from an external API.\n     * <p>\n     * Override the URL at runtime with the REST_CLIENT_GET_EXAMPLE_URL environment variable.\n     */\n    @Endpoint(url = \"/api/example\", method = \"GET\",\n              options = @EndpointOptions(readTimeout = 5000))\n    @Named(\"get-example\")\n    private RestClient<Void, String> exampleClient;\n\n    /**\n     * Sends a GET request to the configured endpoint.\n     *\n     * @return A Uni emitting the response\n     */\n    public Uni<String> fetchData() {\n        return exampleClient.send();\n    }\n\n    /**\n     * Sends a GET request with a path parameter.\n     *\n     * @param id The resource ID\n     * @return A Uni emitting the response\n     */\n    public Uni<String> fetchById(String id) {\n        return exampleClient.pathParam(\"id\", id).send();\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERestClient.kt.ft",
+        "path": "__PACKAGE__/AppRestClient.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.rest.client.annotations.Endpoint\nimport com.guicedee.rest.client.annotations.EndpointOptions\nimport com.guicedee.rest.client.RestClient\nimport io.smallrye.mutiny.Uni\nimport jakarta.inject.Named\n\nopen class AppRestClient {\n    @field:Endpoint(url = \"/api/example\", method = \"GET\", options = EndpointOptions(readTimeout = 5000))\n    @field:Named(\"get-example\")\n    lateinit var exampleClient: RestClient<Void, String>\n    open fun fetchData(): Uni<String> = exampleClient.send()\n    open fun fetchById(id: String): Uni<String> = exampleClient.pathParam(\"id\", id).send()\n}\n"
+      }
+    },
+    "RestService": {
+      "java": {
+        "file": "GuicedEERestService.java.ft",
+        "path": "__PACKAGE__/AppRestResource.java",
+        "source": "package __PACKAGE__;\n\nimport __PACKAGE__.services.AppRestResourceService;\nimport com.google.inject.Inject;\nimport jakarta.ws.rs.*;\nimport jakarta.ws.rs.core.MediaType;\nimport jakarta.ws.rs.core.Response;\n\n/**\n * A REST service endpoint.\n */\n@Path(\"/api/items\")\n@Produces(MediaType.APPLICATION_JSON)\n@Consumes(MediaType.APPLICATION_JSON)\npublic class AppRestResource {\n    @Inject\n    private AppRestResourceService service;\n\n    @GET\n    public Response get() {\n        // Implement your GET endpoint logic here\n        return Response.ok(\"Hello from AppRestResource\").build();\n    }\n\n    @GET\n    @Path(\"/{id}\")\n    public Response getById(@PathParam(\"id\") String id) {\n        // Implement your GET by ID endpoint logic here\n        return Response.ok(\"Getting resource with ID: \" + id).build();\n    }\n\n    @POST\n    public Response create(Object data) {\n        // Implement your POST endpoint logic here\n        return Response.status(Response.Status.CREATED).entity(\"Created\").build();\n    }\n\n    @PUT\n    @Path(\"/{id}\")\n    public Response update(@PathParam(\"id\") String id, Object data) {\n        // Implement your PUT endpoint logic here\n        return Response.ok(\"Updated resource with ID: \" + id).build();\n    }\n\n    @DELETE\n    @Path(\"/{id}\")\n    public Response delete(@PathParam(\"id\") String id) {\n        // Implement your DELETE endpoint logic here\n        return Response.ok(\"Deleted resource with ID: \" + id).build();\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERestService.kt.ft",
+        "path": "__PACKAGE__/AppRestResource.kt",
+        "source": "package __PACKAGE__\n\nimport jakarta.ws.rs.*\nimport jakarta.ws.rs.core.MediaType\nimport jakarta.ws.rs.core.Response\nimport com.google.inject.Inject\nimport io.smallrye.mutiny.Uni\nimport __PACKAGE__.services.AppRestResourceService\n\n@Path(\"/api/items\")\n@Produces(MediaType.APPLICATION_JSON)\n@Consumes(MediaType.APPLICATION_JSON)\nopen class AppRestResource @Inject constructor(private val service: AppRestResourceService) {\n    @GET\n    open fun get(): Uni<Response> =\n        service.getSampleData().map { result -> Response.ok(result).build() }\n    @GET @Path(\"/{id}\")\n    open fun getById(@PathParam(\"id\") id: String): Uni<Response> =\n        service.getDataById(id).map { result -> Response.ok(result).build() }\n    @POST\n    open fun create(data: Any): Uni<Response> =\n        service.createData(data).map { result -> Response.ok(result).build() }\n    @PUT @Path(\"/{id}\")\n    open fun update(@PathParam(\"id\") id: String, data: Any): Uni<Response> =\n        service.updateData(id, data).map { result -> Response.ok(result).build() }\n    @DELETE @Path(\"/{id}\")\n    open fun delete(@PathParam(\"id\") id: String): Uni<Response> =\n        service.deleteData(id).map { result -> Response.ok(result).build() }\n}\n"
+      }
+    },
+    "RestServiceImpl": {
+      "java": {
+        "file": "GuicedEERestServiceImpl.java.ft",
+        "path": "__PACKAGE__/services/AppRestResourceService.java",
+        "source": "package __PACKAGE__.services;\n\n/**\n * Implementation of the REST service for AppRestResource.\n */\npublic class AppRestResourceService {\n\n    /**\n     * Example method that could be called from your REST endpoint.\n     * \n     * @return A sample response\n     */\n    public String getSampleData() {\n        return \"Sample data from RestService\";\n    }\n\n    /**\n     * Example method to get data by ID.\n     * \n     * @param id The ID to look up\n     * @return Data for the specified ID\n     */\n    public String getDataById(String id) {\n        return \"Data for ID: \" + id;\n    }\n\n    /**\n     * Example method to create new data.\n     * \n     * @param data The data to create\n     * @return Result of the creation operation\n     */\n    public String createData(Object data) {\n        // Implementation would typically save the data to a database\n        return \"Created new data\";\n    }\n\n    /**\n     * Example method to update existing data.\n     * \n     * @param id The ID of the data to update\n     * @param data The new data\n     * @return Result of the update operation\n     */\n    public String updateData(String id, Object data) {\n        // Implementation would typically update the data in a database\n        return \"Updated data with ID: \" + id;\n    }\n\n    /**\n     * Example method to delete data.\n     * \n     * @param id The ID of the data to delete\n     * @return Result of the delete operation\n     */\n    public String deleteData(String id) {\n        // Implementation would typically delete the data from a database\n        return \"Deleted data with ID: \" + id;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERestServiceImpl.kt.ft",
+        "path": "__PACKAGE__/services/AppRestResourceService.kt",
+        "source": "package __PACKAGE__.services\n\nimport io.smallrye.mutiny.Uni\n\nopen class AppRestResourceService {\n    open fun getSampleData(): Uni<String> = Uni.createFrom().item(\"Sample data from AppRestResourceService\")\n    open fun getDataById(id: String): Uni<String> = Uni.createFrom().item(\"Data for ID: \" + id)\n    open fun createData(data: Any): Uni<String> = Uni.createFrom().item(\"Created new data\")\n    open fun updateData(id: String, data: Any): Uni<String> = Uni.createFrom().item(\"Updated data with ID: \" + id)\n    open fun deleteData(id: String): Uni<String> = Uni.createFrom().item(\"Deleted data with ID: \" + id)\n}\n"
+      }
+    },
+    "RestServiceImplWithSession": {
+      "java": {
+        "file": "GuicedEERestServiceImplWithSession.java.ft",
+        "path": "__PACKAGE__/services/AppRestResourceWithSessionService.java",
+        "source": "package __PACKAGE__.services;\n\nimport com.google.inject.Inject;\nimport com.google.inject.Singleton;\nimport io.smallrye.mutiny.Uni;\nimport org.hibernate.reactive.mutiny.Mutiny;\n\n/**\n * Service for AppRestResourceWithSession.\n * <p>\n * This service manages its own DB session and transaction.\n * Each method wraps its work in {@code sessionFactory.withTransaction(...)}.\n */\n@Singleton\npublic class AppRestResourceWithSessionService {\n    @Inject\n    private Mutiny.SessionFactory sessionFactory;\n\n    /**\n     * Example method that retrieves sample data.\n     *\n     * @return A Uni emitting the result\n     */\n    public Uni<String> getSampleData() {\n        return sessionFactory.withTransaction(session ->\n                // Use session to query the database\n                Uni.createFrom().item(\"Sample data from AppRestResourceWithSessionService\")\n        );\n    }\n\n    /**\n     * Example method to get data by ID.\n     *\n     * @param id The ID to look up\n     * @return A Uni emitting the data for the specified ID\n     */\n    public Uni<String> getDataById(String id) {\n        return sessionFactory.withTransaction(session ->\n                // Use session.find(Entity.class, id) to look up by ID\n                Uni.createFrom().item(\"Data for ID: \" + id)\n        );\n    }\n\n    /**\n     * Example method to create new data.\n     *\n     * @param data The data to create\n     * @return A Uni emitting the result of the creation\n     */\n    public Uni<String> createData(Object data) {\n        return sessionFactory.withTransaction(session ->\n                // Use session.persist(entity) to save\n                Uni.createFrom().item(\"Created new data\")\n        );\n    }\n\n    /**\n     * Example method to update existing data.\n     *\n     * @param id   The ID of the data to update\n     * @param data The new data\n     * @return A Uni emitting the result of the update\n     */\n    public Uni<String> updateData(String id, Object data) {\n        return sessionFactory.withTransaction(session ->\n                // Use session.find then session.merge to update\n                Uni.createFrom().item(\"Updated data with ID: \" + id)\n        );\n    }\n\n    /**\n     * Example method to delete data.\n     *\n     * @param id The ID of the data to delete\n     * @return A Uni emitting the result of the deletion\n     */\n    public Uni<String> deleteData(String id) {\n        return sessionFactory.withTransaction(session ->\n                // Use session.find then session.remove to delete\n                Uni.createFrom().item(\"Deleted data with ID: \" + id)\n        );\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERestServiceImplWithSession.kt.ft",
+        "path": "__PACKAGE__/services/AppRestResourceWithSessionService.kt",
+        "source": "package __PACKAGE__.services\n\nimport io.smallrye.mutiny.Uni\nimport com.google.inject.Inject\nimport org.hibernate.reactive.mutiny.Mutiny\n\nopen class AppRestResourceWithSessionService @Inject constructor(private val sessionFactory: Mutiny.SessionFactory) {\n    open fun getSampleData(): Uni<String> = sessionFactory.withTransaction { session -> Uni.createFrom().item(\"Sample data from AppRestResourceWithSessionService\") }\n    open fun getDataById(id: String): Uni<String> = sessionFactory.withTransaction { session -> Uni.createFrom().item(\"Data for ID: \" + id) }\n    open fun createData(data: Any): Uni<String> = sessionFactory.withTransaction { session -> Uni.createFrom().item(\"Created new data\") }\n    open fun updateData(id: String, data: Any): Uni<String> = sessionFactory.withTransaction { session -> Uni.createFrom().item(\"Updated data with ID: \" + id) }\n    open fun deleteData(id: String): Uni<String> = sessionFactory.withTransaction { session -> Uni.createFrom().item(\"Deleted data with ID: \" + id) }\n}\n"
+      }
+    },
+    "RestServiceImplWithSessionParam": {
+      "java": {
+        "file": "GuicedEERestServiceImplWithSessionParam.java.ft",
+        "path": "__PACKAGE__/services/AppRestResourceWithSessionParamService.java",
+        "source": "package __PACKAGE__.services;\n\nimport com.google.inject.Singleton;\nimport io.smallrye.mutiny.Uni;\nimport org.hibernate.reactive.mutiny.Mutiny;\n\n/**\n * Service for AppRestResourceWithSession.\n * <p>\n * The DB session is passed in from the REST resource, allowing multiple\n * service calls to participate in the <b>same transaction</b>.\n */\n@Singleton\npublic class AppRestResourceWithSessionParamService {\n\n    /**\n     * Example method that retrieves sample data.\n     *\n     * @param session The Mutiny session (managed by the REST resource)\n     * @return A Uni emitting the result\n     */\n    public Uni<String> getSampleData(Mutiny.Session session) {\n        // Use session to query the database\n        return Uni.createFrom().item(\"Sample data from AppRestResourceWithSessionParamService\");\n    }\n\n    /**\n     * Example method to get data by ID.\n     *\n     * @param session The Mutiny session (managed by the REST resource)\n     * @param id      The ID to look up\n     * @return A Uni emitting the data for the specified ID\n     */\n    public Uni<String> getDataById(Mutiny.Session session, String id) {\n        // Use session.find(Entity.class, id) to look up by ID\n        return Uni.createFrom().item(\"Data for ID: \" + id);\n    }\n\n    /**\n     * Example method to create new data.\n     *\n     * @param session The Mutiny session (managed by the REST resource)\n     * @param data    The data to create\n     * @return A Uni emitting the result of the creation\n     */\n    public Uni<String> createData(Mutiny.Session session, Object data) {\n        // Use session.persist(entity) to save\n        return Uni.createFrom().item(\"Created new data\");\n    }\n\n    /**\n     * Example method to update existing data.\n     *\n     * @param session The Mutiny session (managed by the REST resource)\n     * @param id      The ID of the data to update\n     * @param data    The new data\n     * @return A Uni emitting the result of the update\n     */\n    public Uni<String> updateData(Mutiny.Session session, String id, Object data) {\n        // Use session.find then session.merge to update\n        return Uni.createFrom().item(\"Updated data with ID: \" + id);\n    }\n\n    /**\n     * Example method to delete data.\n     *\n     * @param session The Mutiny session (managed by the REST resource)\n     * @param id      The ID of the data to delete\n     * @return A Uni emitting the result of the deletion\n     */\n    public Uni<String> deleteData(Mutiny.Session session, String id) {\n        // Use session.find then session.remove to delete\n        return Uni.createFrom().item(\"Deleted data with ID: \" + id);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERestServiceImplWithSessionParam.kt.ft",
+        "path": "__PACKAGE__/services/AppRestResourceWithSessionParamService.kt",
+        "source": "package __PACKAGE__.services\n\nimport io.smallrye.mutiny.Uni\nimport com.google.inject.Inject\nimport org.hibernate.reactive.mutiny.Mutiny\n\nopen class AppRestResourceWithSessionParamService {\n    open fun getSampleData(session: Mutiny.Session): Uni<String> = Uni.createFrom().item(\"Sample data from AppRestResourceWithSessionParamService\")\n    open fun getDataById(session: Mutiny.Session, id: String): Uni<String> = Uni.createFrom().item(\"Data for ID: \" + id)\n    open fun createData(session: Mutiny.Session, data: Any): Uni<String> = Uni.createFrom().item(\"Created new data\")\n    open fun updateData(session: Mutiny.Session, id: String, data: Any): Uni<String> = Uni.createFrom().item(\"Updated data with ID: \" + id)\n    open fun deleteData(session: Mutiny.Session, id: String): Uni<String> = Uni.createFrom().item(\"Deleted data with ID: \" + id)\n}\n"
+      }
+    },
+    "RestServiceNoService": {
+      "java": {
+        "file": "GuicedEERestServiceNoService.java.ft",
+        "path": "__PACKAGE__/AppRestResourceNoService.java",
+        "source": "package __PACKAGE__;\n\nimport jakarta.ws.rs.*;\nimport jakarta.ws.rs.core.MediaType;\nimport jakarta.ws.rs.core.Response;\n\n/**\n * A REST service endpoint.\n */\n@Path(\"/api/items\")\n@Produces(MediaType.APPLICATION_JSON)\n@Consumes(MediaType.APPLICATION_JSON)\npublic class AppRestResourceNoService {\n\n    @GET\n    public Response get() {\n        // Implement your GET endpoint logic here\n        return Response.ok(\"Hello from AppRestResourceNoService\").build();\n    }\n\n    @GET\n    @Path(\"/{id}\")\n    public Response getById(@PathParam(\"id\") String id) {\n        // Implement your GET by ID endpoint logic here\n        return Response.ok(\"Getting resource with ID: \" + id).build();\n    }\n\n    @POST\n    public Response create(Object data) {\n        // Implement your POST endpoint logic here\n        return Response.status(Response.Status.CREATED).entity(\"Created\").build();\n    }\n\n    @PUT\n    @Path(\"/{id}\")\n    public Response update(@PathParam(\"id\") String id, Object data) {\n        // Implement your PUT endpoint logic here\n        return Response.ok(\"Updated resource with ID: \" + id).build();\n    }\n\n    @DELETE\n    @Path(\"/{id}\")\n    public Response delete(@PathParam(\"id\") String id) {\n        // Implement your DELETE endpoint logic here\n        return Response.ok(\"Deleted resource with ID: \" + id).build();\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERestServiceNoService.kt.ft",
+        "path": "__PACKAGE__/AppRestResourceNoService.kt",
+        "source": "package __PACKAGE__\n\nimport jakarta.ws.rs.*\nimport jakarta.ws.rs.core.MediaType\nimport jakarta.ws.rs.core.Response\n\n@Path(\"/api/items\")\n@Produces(MediaType.APPLICATION_JSON)\n@Consumes(MediaType.APPLICATION_JSON)\nopen class AppRestResourceNoService {\n    @GET\n    open fun get(): Response =\n        Response.ok(\"Hello from AppRestResourceNoService\").build()\n    @GET @Path(\"/{id}\")\n    open fun getById(@PathParam(\"id\") id: String): Response =\n        Response.ok(id).build()\n    @POST\n    open fun create(data: Any): Response =\n        Response.status(Response.Status.CREATED).entity(\"Created\").build()\n    @PUT @Path(\"/{id}\")\n    open fun update(@PathParam(\"id\") id: String, data: Any): Response =\n        Response.ok(id).build()\n    @DELETE @Path(\"/{id}\")\n    open fun delete(@PathParam(\"id\") id: String): Response =\n        Response.ok(id).build()\n}\n"
+      }
+    },
+    "RestServiceWithSession": {
+      "java": {
+        "file": "GuicedEERestServiceWithSession.java.ft",
+        "path": "__PACKAGE__/AppRestResourceWithSession.java",
+        "source": "package __PACKAGE__;\n\nimport __PACKAGE__.services.AppRestResourceWithSessionParamService;\nimport com.google.inject.Inject;\nimport io.smallrye.mutiny.Uni;\nimport jakarta.ws.rs.*;\nimport jakarta.ws.rs.core.MediaType;\nimport jakarta.ws.rs.core.Response;\nimport org.hibernate.reactive.mutiny.Mutiny;\n\n/**\n * A REST service endpoint with session-per-transaction.\n * <p>\n * The DB session is created at this resource level so that multiple service\n * calls can participate in the <b>same transaction</b>.\n */\n@Path(\"/api/items\")\n@Produces(MediaType.APPLICATION_JSON)\n@Consumes(MediaType.APPLICATION_JSON)\npublic class AppRestResourceWithSession {\n    @Inject\n    private AppRestResourceWithSessionParamService service;\n\n    @Inject\n    private Mutiny.SessionFactory sessionFactory;\n\n    @GET\n    public Uni<Response> get() {\n        return sessionFactory.withTransaction(session ->\n                // Call one or more service methods inside the same transaction\n                service.getSampleData(session)\n                        .map(data -> Response.ok(data).build())\n        );\n    }\n\n    @GET\n    @Path(\"/{id}\")\n    public Uni<Response> getById(@PathParam(\"id\") String id) {\n        return sessionFactory.withTransaction(session ->\n                service.getDataById(session, id)\n                        .map(data -> Response.ok(data).build())\n        );\n    }\n\n    @POST\n    public Uni<Response> create(Object data) {\n        return sessionFactory.withTransaction(session ->\n                service.createData(session, data)\n                        .map(result -> Response.status(Response.Status.CREATED).entity(result).build())\n        );\n    }\n\n    @PUT\n    @Path(\"/{id}\")\n    public Uni<Response> update(@PathParam(\"id\") String id, Object data) {\n        return sessionFactory.withTransaction(session ->\n                service.updateData(session, id, data)\n                        .map(result -> Response.ok(result).build())\n        );\n    }\n\n    @DELETE\n    @Path(\"/{id}\")\n    public Uni<Response> delete(@PathParam(\"id\") String id) {\n        return sessionFactory.withTransaction(session ->\n                service.deleteData(session, id)\n                        .map(result -> Response.ok(result).build())\n        );\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERestServiceWithSession.kt.ft",
+        "path": "__PACKAGE__/AppRestResourceWithSession.kt",
+        "source": "package __PACKAGE__\n\nimport jakarta.ws.rs.*\nimport jakarta.ws.rs.core.MediaType\nimport jakarta.ws.rs.core.Response\nimport com.google.inject.Inject\nimport io.smallrye.mutiny.Uni\nimport __PACKAGE__.services.AppRestResourceWithSessionParamService\nimport org.hibernate.reactive.mutiny.Mutiny\n\n@Path(\"/api/items\")\n@Produces(MediaType.APPLICATION_JSON)\n@Consumes(MediaType.APPLICATION_JSON)\nopen class AppRestResourceWithSession @Inject constructor(private val service: AppRestResourceWithSessionParamService, private val sessionFactory: Mutiny.SessionFactory) {\n    @GET\n    open fun get(): Uni<Response> =\n        sessionFactory.withTransaction { session -> service.getSampleData(session).map { result -> Response.ok(result).build() } }\n    @GET @Path(\"/{id}\")\n    open fun getById(@PathParam(\"id\") id: String): Uni<Response> =\n        sessionFactory.withTransaction { session -> service.getDataById(session, id).map { result -> Response.ok(result).build() } }\n    @POST\n    open fun create(data: Any): Uni<Response> =\n        sessionFactory.withTransaction { session -> service.createData(session, data).map { result -> Response.ok(result).build() } }\n    @PUT @Path(\"/{id}\")\n    open fun update(@PathParam(\"id\") id: String, data: Any): Uni<Response> =\n        sessionFactory.withTransaction { session -> service.updateData(session, id, data).map { result -> Response.ok(result).build() } }\n    @DELETE @Path(\"/{id}\")\n    open fun delete(@PathParam(\"id\") id: String): Uni<Response> =\n        sessionFactory.withTransaction { session -> service.deleteData(session, id).map { result -> Response.ok(result).build() } }\n}\n"
+      }
+    },
+    "RouterConfiguration": {
+      "java": {
+        "file": "GuicedEERouterConfiguration.java.ft",
+        "path": "__PACKAGE__/AppRouterConfiguration.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.web.spi.VertxRouterConfigurator;\nimport io.vertx.ext.web.Router;\n\n/**\n * A Vertx Router configurator that configures routes for the web server.\n */\npublic class AppRouterConfiguration implements VertxRouterConfigurator<AppRouterConfiguration> {\n\n    @Override\n    public Router builder(Router router) {\n        // Configure your routes here\n        // Example:\n        // router.route(\"/api/example\").handler(ctx -> {\n        //     ctx.response()\n        //        .putHeader(\"content-type\", \"application/json\")\n        //        .end(\"{\\\"message\\\":\\\"Hello from Guiced!\\\"}\");\n        // });\n        \n        return router;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERouterConfiguration.kt.ft",
+        "path": "__PACKAGE__/AppRouterConfiguration.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.web.spi.VertxRouterConfigurator\nimport io.vertx.ext.web.Router\n\nopen class AppRouterConfiguration : VertxRouterConfigurator<AppRouterConfiguration> {\n    override fun builder(router: Router): Router = router\n}\n"
+      }
+    },
+    "RuntimeEnvironmentProvider": {
+      "java": {
+        "file": "GuicedEERuntimeEnvironmentProvider.java.ft",
+        "path": "__PACKAGE__/AppRuntimeEnvironmentProvider.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.runtime.autoconfigure.RuntimeEnvironment;\nimport com.guicedee.runtime.autoconfigure.RuntimeEnvironmentProvider;\nimport com.guicedee.runtime.autoconfigure.providers.AbstractEnvironmentProvider;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\n/**\n * Custom runtime environment provider for AppRuntimeEnvironmentProvider.\n * <p>\n * Detects the cloud platform and populates runtime metadata.\n */\npublic class AppRuntimeEnvironmentProvider extends AbstractEnvironmentProvider implements RuntimeEnvironmentProvider {\n\n    @Override\n    public boolean detected() {\n        // Return true if this platform is detected\n        return has(\"MY_PLATFORM_INDICATOR_ENV_VAR\");\n    }\n\n    @Override\n    public RuntimeEnvironment runtimeEnvironment() {\n        Map<String, String> extras = new HashMap<>();\n        // Populate platform-specific extras\n        ifPresent(\"MY_EXTRA_KEY\", v -> extras.put(\"extraKey\", v));\n\n        return new RuntimeEnvironment(\n                providerId(),           // provider\n                env(\"SERVICE_NAME\"),    // serviceName\n                env(\"SERVICE_ID\"),      // serviceId\n                env(\"HOSTNAME\"),        // hostname\n                envInt(\"PORT\", 8080),   // port\n                env(\"REVISION\"),        // revision\n                env(\"REPLICA_NAME\"),    // replicaName\n                env(\"REGION\"),          // region\n                \"\",                     // zone\n                extras                  // extras\n        );\n    }\n\n    @Override\n    public String providerId() {\n        return \"my-platform\";\n    }\n\n    @Override\n    public Integer sortOrder() {\n        return 0;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEERuntimeEnvironmentProvider.kt.ft",
+        "path": "__PACKAGE__/AppRuntimeEnvironmentProvider.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.runtime.autoconfigure.RuntimeEnvironment\nimport com.guicedee.runtime.autoconfigure.RuntimeEnvironmentProvider\nimport com.guicedee.runtime.autoconfigure.providers.AbstractEnvironmentProvider\n\nopen class AppRuntimeEnvironmentProvider : AbstractEnvironmentProvider(), RuntimeEnvironmentProvider {\n    override fun detected(): Boolean = has(\"MY_PLATFORM_INDICATOR_ENV_VAR\")\n    override fun providerId(): String = \"my-platform\"\n    override fun runtimeEnvironment(): RuntimeEnvironment = RuntimeEnvironment(\n        providerId(), env(\"SERVICE_NAME\"), env(\"SERVICE_ID\"), env(\"HOSTNAME\"), envInt(\"PORT\", 8080),\n        env(\"REVISION\"), env(\"REPLICA_NAME\"), env(\"REGION\"), \"\", emptyMap())\n}\n"
+      }
+    },
+    "ScanModuleInclusions": {
+      "java": {
+        "file": "GuicedEEScanModuleInclusions.java.ft",
+        "path": "__PACKAGE__/impl/AppScanModuleInclusions.java",
+        "source": "package __PACKAGE__.impl;\n\nimport com.guicedee.client.services.config.IGuiceScanModuleInclusions;\nimport java.util.HashSet;\nimport java.util.Set;\n\n/**\n * Registers modules for scanning in the Guiced framework.\n */\npublic class AppScanModuleInclusions implements IGuiceScanModuleInclusions<AppScanModuleInclusions> {\n\n    @Override\n    public Set<String> includeModules() {\n        Set<String> out = new HashSet<>();\n        // Module name from module-info.java\n        out.add(\"__MODULE__\");\n        return out;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEScanModuleInclusions.kt.ft",
+        "path": "__PACKAGE__/AppScanModuleInclusions.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.config.IGuiceScanModuleInclusions\n\nopen class AppScanModuleInclusions : IGuiceScanModuleInclusions<AppScanModuleInclusions> {\n    override fun includeModules(): Set<String> = setOf(\"__MODULE__\")\n}\n"
+      }
+    },
+    "ServiceRegistryProvider": {
+      "java": {
+        "file": "GuicedEEServiceRegistryProvider.java.ft",
+        "path": "__PACKAGE__/AppServiceRegistryProvider.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.service.registry.IServiceRegistryProvider;\nimport com.guicedee.service.registry.ServiceEntry;\nimport com.guicedee.service.registry.ServiceStatus;\n\nimport java.time.Instant;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\n\n/**\n * Custom service registry provider for AppServiceRegistryProvider.\n * <p>\n * Discovers services from an external source and registers them in the ServiceRegistry.\n */\npublic class AppServiceRegistryProvider implements IServiceRegistryProvider<AppServiceRegistryProvider> {\n\n    @Override\n    public List<ServiceEntry> discover() {\n        List<ServiceEntry> services = new ArrayList<>();\n\n        // Discover services from your external source (Consul, Azure API, Kubernetes API, etc.)\n        // services.add(new ServiceEntry(\"my-service\", \"https://my-service.example.com\",\n        //         \"/health/ready\", ServiceStatus.UNKNOWN, Instant.now(), Map.of()));\n\n        return services;\n    }\n\n    @Override\n    public String providerId() {\n        return \"AppServiceRegistryProvider\";\n    }\n\n    @Override\n    public Integer sortOrder() {\n        return 0;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEServiceRegistryProvider.kt.ft",
+        "path": "__PACKAGE__/AppServiceRegistryProvider.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.service.registry.IServiceRegistryProvider\nimport com.guicedee.service.registry.ServiceEntry\n\nopen class AppServiceRegistryProvider : IServiceRegistryProvider<AppServiceRegistryProvider> {\n    override fun discover(): List<ServiceEntry> = emptyList()\n    override fun providerId(): String = \"AppServiceRegistryProvider\"\n    override fun sortOrder(): Int = 0\n}\n"
+      }
+    },
+    "ServiceStatusChangeListener": {
+      "java": {
+        "file": "GuicedEEServiceStatusChangeListener.java.ft",
+        "path": "__PACKAGE__/AppServiceStatusChangeListener.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.service.registry.IServiceStatusChangeListener;\nimport com.guicedee.service.registry.ServiceEntry;\nimport com.guicedee.service.registry.ServiceStatus;\n\n\n/**\n * Listens for service status changes in the registry.\n * <p>\n * Invoked whenever a service transitions between UP, DOWN, DEGRADED, or UNKNOWN states.\n */\n\npublic class AppServiceStatusChangeListener implements IServiceStatusChangeListener<AppServiceStatusChangeListener> {\n\n    @Override\n    public void onStatusChange(String serviceName, ServiceStatus previousStatus, ServiceStatus newStatus, ServiceEntry entry) {\n        System.out.println(serviceName + \": \" + previousStatus + \" -> \" + newStatus);\n\n        if (newStatus == ServiceStatus.DOWN) {\n            // Handle service going down — invalidate caches, trigger alerts, etc.\n        }\n\n        if (previousStatus == ServiceStatus.DOWN && newStatus == ServiceStatus.UP) {\n            // Handle service recovery — refresh connections, re-enable routing, etc.\n        }\n    }\n\n    @Override\n    public Integer sortOrder() {\n        return 0;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEServiceStatusChangeListener.kt.ft",
+        "path": "__PACKAGE__/AppServiceStatusChangeListener.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.service.registry.IServiceStatusChangeListener\nimport com.guicedee.service.registry.ServiceStatus\nimport com.guicedee.service.registry.ServiceEntry\nimport org.apache.logging.log4j.LogManager\n\nopen class AppServiceStatusChangeListener : IServiceStatusChangeListener<AppServiceStatusChangeListener> {\n    override fun onStatusChange(serviceName: String, previousStatus: ServiceStatus, newStatus: ServiceStatus, entry: ServiceEntry) {\n        LogManager.getLogger(javaClass).info(\"Service '{}' status changed: {} -> {}\", serviceName, previousStatus, newStatus)\n    }\n}\n"
+      }
+    },
+    "SoapServiceImpl": {
+      "java": {
+        "file": "GuicedEESoapServiceImpl.java.ft",
+        "path": "__PACKAGE__/AppSoapServiceImpl.java",
+        "source": "package __PACKAGE__;\n\nimport jakarta.jws.WebService;\n\n/**\n * Implementation of the AppSoapServiceInterface SOAP endpoint.\n * <p>\n * This class is discovered automatically via classpath scanning\n * and published by Guiced's WebServicePostStartup.\n */\n@WebService(endpointInterface = \"__PACKAGE__.AppSoapServiceInterface\",\n        serviceName = \"AppSoapServiceInterface\",\n        portName = \"AppSoapServiceInterfacePort\",\n        targetNamespace = \"http://__PACKAGE__/AppSoapServiceInterface\")\npublic class AppSoapServiceImpl implements AppSoapServiceInterface {\n\n    @Override\n    public String hello(String name) {\n        return \"Hello \" + name;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEESoapServiceImpl.kt.ft",
+        "path": "__PACKAGE__/AppSoapServiceImpl.kt",
+        "source": "package __PACKAGE__\n\nimport jakarta.jws.WebService\n\n@WebService(endpointInterface = \"__PACKAGE__.AppSoapServiceInterface\", serviceName = \"AppSoapServiceInterface\", portName = \"AppSoapServiceInterfacePort\", targetNamespace = \"http://__PACKAGE__/AppSoapServiceInterface\")\nopen class AppSoapServiceImpl : AppSoapServiceInterface {\n    override fun hello(name: String): String = \"Hello \" + name\n}\n"
+      }
+    },
+    "SoapServiceInterface": {
+      "java": {
+        "file": "GuicedEESoapServiceInterface.java.ft",
+        "path": "__PACKAGE__/AppSoapServiceInterface.java",
+        "source": "package __PACKAGE__;\n\nimport jakarta.jws.WebMethod;\nimport jakarta.jws.WebParam;\nimport jakarta.jws.WebResult;\nimport jakarta.jws.WebService;\n\n/**\n * SOAP web service contract for AppSoapServiceInterface.\n * <p>\n * Define your operations here with JAX-WS annotations.\n * The implementation class must reference this interface\n * via {@code @WebService(endpointInterface = \"...\")}.\n */\n@WebService(targetNamespace = \"http://__PACKAGE__/AppSoapServiceInterface\", name = \"AppSoapServiceInterface\")\npublic interface AppSoapServiceInterface {\n\n    @WebMethod(operationName = \"hello\")\n    @WebResult(name = \"greeting\")\n    String hello(@WebParam(name = \"name\") String name);\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEESoapServiceInterface.kt.ft",
+        "path": "__PACKAGE__/AppSoapServiceInterface.kt",
+        "source": "package __PACKAGE__\n\nimport jakarta.jws.WebService\nimport jakarta.jws.WebMethod\nimport jakarta.jws.WebResult\nimport jakarta.jws.WebParam\n\n@WebService(targetNamespace = \"http://__PACKAGE__/AppSoapServiceInterface\", name = \"AppSoapServiceInterface\")\ninterface AppSoapServiceInterface {\n    @WebMethod(operationName = \"hello\")\n    @WebResult(name = \"greeting\")\n    fun hello(@WebParam(name = \"name\") name: String): String\n}\n"
+      }
+    },
+    "StartupCheck": {
+      "java": {
+        "file": "GuicedEEStartupCheck.java.ft",
+        "path": "__PACKAGE__/AppStartupCheck.java",
+        "source": "package __PACKAGE__;\n\nimport org.eclipse.microprofile.health.HealthCheck;\nimport org.eclipse.microprofile.health.HealthCheckResponse;\nimport org.eclipse.microprofile.health.Startup;\n\n/**\n * A MicroProfile Health startup check.\n * Startup checks prevent liveness probes from killing the application\n * during long initialization sequences.\n */\n@Startup\npublic class AppStartupCheck implements HealthCheck {\n\n    @Override\n    public HealthCheckResponse call() {\n        return HealthCheckResponse.up(\"AppStartupCheck\");\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEStartupCheck.kt.ft",
+        "path": "__PACKAGE__/AppStartupCheck.kt",
+        "source": "package __PACKAGE__\n\nimport org.eclipse.microprofile.health.HealthCheck\nimport org.eclipse.microprofile.health.HealthCheckResponse\nimport org.eclipse.microprofile.health.Startup\n\n@Startup\nopen class AppStartupCheck : HealthCheck {\n    override fun call(): HealthCheckResponse = HealthCheckResponse.up(\"AppStartupCheck\")\n}\n"
+      }
+    },
+    "VertxConfigurator": {
+      "java": {
+        "file": "GuicedEEVertxConfigurator.java.ft",
+        "path": "__PACKAGE__/AppVertxConfigurator.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.spi.VertxConfigurator;\nimport io.vertx.core.VertxBuilder;\nimport io.vertx.core.VertxOptions;\n\n/**\n * A Vertx configurator that configures Vertx options before initialization.\n */\npublic class AppVertxConfigurator implements VertxConfigurator {\n\n    @Override\n    public VertxOptions options(VertxOptions options) {\n        // Customize shared options; preserve metrics, event-bus endpoints and pool sizes.\n        return options;\n    }\n\n    @Override\n    public VertxBuilder builder(VertxBuilder builder) {\n        // Compose builder extensions without replacing shared VertxOptions.\n        // Guiced's Hazelcast module supplies its own enabled cluster manager.\n        return builder;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEVertxConfigurator.kt.ft",
+        "path": "__PACKAGE__/AppVertxConfigurator.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.spi.VertxConfigurator\nimport io.vertx.core.VertxOptions\nimport io.vertx.core.VertxBuilder\n\nopen class AppVertxConfigurator : VertxConfigurator {\n    override fun options(options: VertxOptions): VertxOptions = options\n    override fun builder(builder: VertxBuilder): VertxBuilder = builder\n}\n"
+      }
+    },
+    "VertxStartup": {
+      "java": {
+        "file": "GuicedEEVertxStartup.java.ft",
+        "path": "__PACKAGE__/AppVertxStartup.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.vertx.spi.VerticleStartup;\nimport io.vertx.core.AbstractVerticle;\nimport io.vertx.core.Promise;\nimport io.vertx.core.Vertx;\n\n/**\n * A Vertx startup hook that runs when Vertx is initialized.\n */\npublic class AppVertxStartup implements VerticleStartup<AppVertxStartup> {\n\n    @Override\n    public void start(Promise<Void> startPromise, Vertx vertx, AbstractVerticle verticle, String assignedPackage) {\n        startPromise.complete();\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 10; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEVertxStartup.kt.ft",
+        "path": "__PACKAGE__/AppVertxStartup.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.vertx.spi.VerticleStartup\nimport io.vertx.core.Promise\nimport io.vertx.core.Vertx\nimport io.vertx.core.AbstractVerticle\n\nopen class AppVertxStartup : VerticleStartup<AppVertxStartup> {\n    override fun start(startPromise: Promise<Void>, vertx: Vertx, verticle: AbstractVerticle, assignedPackage: String) { startPromise.complete() }\n}\n"
+      }
+    },
+    "WebSocketChannel": {
+      "java": {
+        "file": "GuicedEEWebSocketChannel.java.ft",
+        "path": "__PACKAGE__/AppWebSocketChannel.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.scopes.CallScope;\nimport com.guicedee.client.scopes.CallScopeProperties;\nimport com.guicedee.client.services.websocket.IGuicedWebSocket;\nimport io.vertx.core.Vertx;\nimport com.google.inject.Inject;\n\n/**\n * A WebSocket channel that bridges between WebSockets and Vertx EventBus.\n */\n@CallScope\npublic class AppWebSocketChannel implements IGuicedWebSocket {\n    \n    @Inject\n    private Vertx vertx;\n\n    @Inject\n    private CallScopeProperties callScopeProperties;\n\n    @Override\n    public void addToGroup(String groupName) throws Exception {\n        // Do nothing, it is an event bus address\n    }\n\n    @Override\n    public void removeFromGroup(String groupName) throws Exception {\n        // Do nothing, it is an event bus address\n    }\n\n    @Override\n    public void broadcastMessage(String groupName, String message) {\n        // Send to event bus address\n        vertx.eventBus().publish(groupName, message);\n    }\n\n    @Override\n    public void broadcastMessage(String message) {\n        // Broadcast to myself?\n        // You can implement this if needed\n    }\n\n    @Override\n    public void broadcastMessageSync(String groupName, String message) throws Exception {\n        vertx.eventBus().publish(groupName, message);\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEWebSocketChannel.kt.ft",
+        "path": "__PACKAGE__/AppWebSocketChannel.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.scopes.CallScope\nimport com.guicedee.client.services.websocket.IGuicedWebSocket\nimport io.vertx.core.Vertx\nimport com.google.inject.Inject\n\n@CallScope\nopen class AppWebSocketChannel @Inject constructor(private val vertx: Vertx) : IGuicedWebSocket {\n    override fun addToGroup(groupName: String) {}\n    override fun removeFromGroup(groupName: String) {}\n    override fun broadcastMessage(groupName: String, message: String) { vertx.eventBus().publish(groupName, message) }\n    override fun broadcastMessage(message: String) {}\n    override fun broadcastMessageSync(groupName: String, message: String) { vertx.eventBus().publish(groupName, message) }\n}\n"
+      }
+    },
+    "WebSocketMessageReceiver": {
+      "java": {
+        "file": "GuicedEEWebSocketMessageReceiver.java.ft",
+        "path": "__PACKAGE__/AppWebSocketMessageReceiver.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.websocket.WebSocketMessageReceiver;\nimport com.guicedee.client.services.websocket.IWebSocketMessageReceiver;\nimport io.smallrye.mutiny.Uni;\n\nimport java.util.HashSet;\nimport java.util.Set;\n\npublic class AppWebSocketMessageReceiver implements IWebSocketMessageReceiver<Void, AppWebSocketMessageReceiver> {\n\n    @Override\n    public Uni<Void> receiveMessage(WebSocketMessageReceiver<?> message) throws SecurityException {\n        return Uni.createFrom().voidItem();\n    }\n\n    @Override\n    public Set<String> messageNames() {\n        Set<String> messageNames = new HashSet<>();\n        messageNames.add(\"ActionType\");\n        return messageNames;\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEWebSocketMessageReceiver.kt.ft",
+        "path": "__PACKAGE__/AppWebSocketMessageReceiver.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.websocket.IWebSocketMessageReceiver\nimport com.guicedee.client.services.websocket.WebSocketMessageReceiver\nimport io.smallrye.mutiny.Uni\n\nopen class AppWebSocketMessageReceiver : IWebSocketMessageReceiver<Void, AppWebSocketMessageReceiver> {\n    override fun receiveMessage(message: WebSocketMessageReceiver<*>): Uni<Void> = Uni.createFrom().voidItem()\n    override fun messageNames(): Set<String> = setOf(\"ActionType\")\n}\n"
+      }
+    },
+    "WebSocketOnPublish": {
+      "java": {
+        "file": "GuicedEEWebSocketOnPublish.java.ft",
+        "path": "__PACKAGE__/AppWebSocketOnPublish.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.websocket.GuicedWebSocketOnPublish;\n\n/**\n * A WebSocket on publish hook that runs when a message is published to a WebSocket.\n */\npublic class AppWebSocketOnPublish implements GuicedWebSocketOnPublish<AppWebSocketOnPublish> {\n\n    @Override\n    public boolean publish(String groupName, String message) throws Exception {\n        // Add your WebSocket publish logic here\n        return false; // Return true if the publish is already complete\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEWebSocketOnPublish.kt.ft",
+        "path": "__PACKAGE__/AppWebSocketOnPublish.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.websocket.GuicedWebSocketOnPublish\n\nopen class AppWebSocketOnPublish : GuicedWebSocketOnPublish<AppWebSocketOnPublish> {\n    override fun publish(groupName: String, message: String): Boolean = false\n}\n"
+      }
+    },
+    "WebSocketPreConfiguration": {
+      "java": {
+        "file": "GuicedEEWebSocketPreConfiguration.java.ft",
+        "path": "__PACKAGE__/AppWebSocketPreConfiguration.java",
+        "source": "package __PACKAGE__;\n\nimport com.guicedee.client.services.websocket.IWebSocketPreConfiguration;\n\n/**\n * A WebSocket pre-configuration hook that configures WebSockets before they are deployed.\n */\npublic class AppWebSocketPreConfiguration implements IWebSocketPreConfiguration<AppWebSocketPreConfiguration> {\n    @Override public boolean enabled() { return true; }\n\n    @Override\n    public void configure() {\n        // Add your WebSocket configuration logic here\n    }\n    \n    @Override\n    public Integer sortOrder() {\n        return 100; // Lower numbers run first\n    }\n}\n"
+      },
+      "kt": {
+        "file": "GuicedEEWebSocketPreConfiguration.kt.ft",
+        "path": "__PACKAGE__/AppWebSocketPreConfiguration.kt",
+        "source": "package __PACKAGE__\n\nimport com.guicedee.client.services.websocket.IWebSocketPreConfiguration\n\nopen class AppWebSocketPreConfiguration : IWebSocketPreConfiguration<AppWebSocketPreConfiguration> {\n    override fun enabled(): Boolean = true\n    override fun configure() {}\n}\n"
+      }
+    }
+  },
+  "optional": [
+    "AuthAbac",
+    "AuthHtdigest",
+    "AuthHtpasswd",
+    "AuthJwt",
+    "AuthLdap",
+    "AuthOAuth2",
+    "AuthOtp",
+    "AuthPropertyFile",
+    "AuthenticationProvider",
+    "AuthorizationProvider",
+    "Configurator",
+    "FileContentsPatternScanner",
+    "FileContentsScanner",
+    "GuiceNewBindingAnnotation",
+    "GuiceNewMethodInterceptor",
+    "GuiceNewModule",
+    "GuiceNewScopeAnnotation",
+    "HazelcastClientConfig",
+    "Log4JConfigurator",
+    "OnCallScopeEnter",
+    "OnCallScopeExit",
+    "PackageContentsScanner",
+    "PathContentsScanner",
+    "PostStartup",
+    "PreDestroy",
+    "PreStartup",
+    "RabbitMQConnection",
+    "RestServiceImplWithSession",
+    "RestServiceImplWithSessionParam",
+    "RestServiceNoService",
+    "RestServiceWithSession",
+    "RouterConfiguration",
+    "ScanModuleInclusions",
+    "VertxConfigurator",
+    "VertxStartup"
+  ],
+  "groups": {
+    "*": [
+      "Module",
+      "Configurator",
+      "PreStartup",
+      "PostStartup",
+      "PreDestroy",
+      "OnCallScopeEnter",
+      "OnCallScopeExit",
+      "Log4JConfigurator",
+      "FileContentsPatternScanner",
+      "FileContentsScanner",
+      "PackageContentsScanner",
+      "PathContentsScanner",
+      "ScanModuleInclusions",
+      "GuiceNewBindingAnnotation",
+      "GuiceNewMethodInterceptor",
+      "GuiceNewModule",
+      "GuiceNewScopeAnnotation"
+    ],
+    "REST Services": [
+      "RestService",
+      "RestServiceImpl",
+      "RestServiceNoService",
+      "RouterConfiguration",
+      "VertxConfigurator",
+      "VertxStartup"
+    ],
+    "REST Client": [
+      "RestClient"
+    ],
+    "Web Services (SOAP)": [
+      "SoapServiceInterface",
+      "SoapServiceImpl"
+    ],
+    "WebSockets": [
+      "WebSocketChannel",
+      "WebSocketMessageReceiver",
+      "WebSocketOnPublish",
+      "WebSocketPreConfiguration"
+    ],
+    "HTTP Proxy": [
+      "HttpProxyModule"
+    ],
+    "gRPC": [
+      "GrpcModule"
+    ],
+    "Persistence (Hibernate Reactive)": [
+      "PersistenceModule"
+    ],
+    "JDBC (generic)": [
+      "PersistenceModule"
+    ],
+    "MongoDB": [
+      "MongoDBModule"
+    ],
+    "Cassandra": [
+      "CassandraModule"
+    ],
+    "Redis": [
+      "RedisModule"
+    ],
+    "Hazelcast": [
+      "HazelcastServerConfig",
+      "HazelcastClientConfig"
+    ],
+    "Vert.x clustering (Hazelcast)": [
+      "HazelcastServerConfig"
+    ],
+    "RabbitMQ": [
+      "RabbitMQConsumer",
+      "RabbitMQPublisher",
+      "RabbitMQConnection"
+    ],
+    "Kafka": [
+      "KafkaConsumer"
+    ],
+    "IBM MQ": [
+      "IBMMQConsumer"
+    ],
+    "GraphQL": [
+      "GraphQLSchemaProvider",
+      "GraphQLDataLoaderProvider"
+    ],
+    "Health": [
+      "HealthCheck",
+      "ReadinessCheck",
+      "StartupCheck"
+    ],
+    "Mail Client": [
+      "MailClient"
+    ],
+    "Service Registry": [
+      "ServiceRegistryProvider",
+      "ServiceStatusChangeListener"
+    ],
+    "Runtime Autoconfigure": [
+      "RuntimeEnvironmentProvider"
+    ],
+    "OAuth2 / OIDC": [
+      "AuthOAuth2",
+      "AuthenticationProvider",
+      "AuthorizationProvider"
+    ],
+    "JWT": [
+      "AuthJwt",
+      "AuthenticationProvider",
+      "AuthorizationProvider"
+    ],
+    "ABAC": [
+      "AuthAbac",
+      "AuthenticationProvider",
+      "AuthorizationProvider"
+    ],
+    "OTP / TOTP / HOTP": [
+      "AuthOtp",
+      "AuthenticationProvider",
+      "AuthorizationProvider"
+    ],
+    "Property File": [
+      "AuthPropertyFile",
+      "AuthenticationProvider",
+      "AuthorizationProvider"
+    ],
+    "LDAP": [
+      "AuthLdap",
+      "AuthenticationProvider",
+      "AuthorizationProvider"
+    ],
+    "htpasswd": [
+      "AuthHtpasswd",
+      "AuthenticationProvider",
+      "AuthorizationProvider"
+    ],
+    "htdigest": [
+      "AuthHtdigest",
+      "AuthenticationProvider",
+      "AuthorizationProvider"
+    ],
+    "REST + persistence": [
+      "RestServiceWithSession",
+      "RestServiceImplWithSession",
+      "RestServiceImplWithSessionParam"
+    ]
+  }
+}

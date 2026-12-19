@@ -1,0 +1,7 @@
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publish Firebase Hosting rewrites
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+        run: npx --yes firebase-tools@14 deploy --only hosting --project "$PROJECT" --non-interactive

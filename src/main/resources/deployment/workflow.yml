@@ -1,0 +1,23 @@
+name: Deploy @SERVICE@
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  @PERMISSION@
+concurrency:
+  group: deploy-@SERVICE@
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 60
+    env:
+      SERVICE: "@SERVICE@"
+      TAG: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build container
+        run: docker build -t "$SERVICE:$TAG" .

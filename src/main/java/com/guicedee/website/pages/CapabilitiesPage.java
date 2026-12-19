@@ -1,28 +1,17 @@
 package com.guicedee.website.pages;
 
-import com.guicedee.website.catalog.ModuleCatalog;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.routing.NgRoutable;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
 import com.jwebmp.webawesome.components.PageSize;
 import com.jwebmp.webawesome.components.Variant;
-import com.jwebmp.webawesome.components.WaCluster;
 import com.jwebmp.webawesome.components.WaGrid;
 import com.jwebmp.webawesome.components.WaStack;
 import com.jwebmp.webawesome.components.button.Appearance;
 import com.jwebmp.webawesome.components.button.WaButton;
 import com.jwebmp.webawesome.components.card.WaCard;
-import com.jwebmp.webawesome.components.details.WaDetails;
-import com.jwebmp.webawesome.components.dialog.WaDialog;
-import com.jwebmp.webawesome.components.icon.WaIcon;
-import com.jwebmp.webawesome.components.tooltip.TooltipPlacement;
-import com.jwebmp.webawesome.components.tooltip.WaTooltip;
 import com.jwebmp.core.base.html.DivSimple;
-import com.jwebmp.plugins.markdown.Markdown;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import com.jwebmp.plugins.fontawesome5pro.FontAwesomeSharpDuotoneIcons;
 
 @NgComponent("guicedee-capabilities")
 @NgRoutable(path = "capabilities")
@@ -31,35 +20,57 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         packCapabilities();
     }
 
+    private DivSimple<?> exampleDisclosure(String title, UsageSample sample) {
+        var details = pageDetails(title);
+        details.addClass("code-details");
+        details.add(sample.content());
+        return details;
+    }
+
+    private UsageSample commandUsage(String maven, String gradle) {
+        return new UsageSample("app.useGradle() ? 'Gradle · Shell' : 'Maven · Shell'",
+                buildToolSamples(maven, gradle, "bash", "bash"));
+    }
+
+    private UsageSample containerUsage() {
+        String docker = """
+                FROM gcr.io/distroless/base-nossl-debian12
+                COPY %s/jlink-image /app/jrt
+                ENV CLOUD=true
+                ENTRYPOINT ["/app/jrt/bin/myservice"]""";
+        return new UsageSample("'Dockerfile'", buildToolSamples(docker.formatted("target"),
+                docker.formatted("build"), "dockerfile", "dockerfile"));
+    }
+
     private void packCapabilities() {
         var layout = new WaStack<>();
-        layout.setGap(PageSize.ExtraLarge);
+        layout.setGap(PageSize.Large);
+        layout.addClass("platform-guide indexed-guide chapter-guide");
         getMain().add(layout);
-
         layout.add(buildIntro());
-        layout.add(buildArchitectureSection());
-        layout.add(buildInjectionCapability());
-        layout.add(buildWebCapability());
-        layout.add(buildHttpProxyCapability());
-        layout.add(buildServiceDiscoveryCapability());
-        layout.add(buildRuntimeAutoconfigureCapability());
-        layout.add(buildRedisCapability());
-        layout.add(buildRestCapability());
-        layout.add(buildRestClientCapability());
-        layout.add(buildWebAssemblySupport());
-        layout.add(buildSecurityCapability());
-        layout.add(buildVerticleCapability());
-        layout.add(buildPersistenceCapability());
-        layout.add(buildWebSocketCapability());
-        layout.add(buildClusteringCapability());
-        layout.add(buildMessagingCapability());
-        layout.add(buildObservabilityCapability());
-        layout.add(buildLoggingCapability());
-        layout.add(buildConfigCapability());
-        layout.add(buildFaultToleranceCapability());
-        layout.add(buildModularSdkPreview());
-        layout.add(buildJLinkCapability());
-        layout.add(buildModuleCatalogSection());
+        addChapters(layout,
+                new Topic("Core & configuration", buildArchitectureSection(), buildInjectionCapability(), buildConfigCapability()),
+                new Topic("HTTP & proxy", buildWebCapability(), buildHttpProxyCapability()),
+                new Topic("REST APIs", buildRestCapability(), buildRestClientCapability()),
+                new Topic("Authentication", buildSecurityCapability()),
+                new Topic("Identity providers", buildProviders()),
+                new Topic("Authorization", buildAuthorization()),
+                new Topic("WebSockets", buildWebSocketCapability()),
+                new Topic("Persistence", buildPersistenceCapability()),
+                new Topic("Redis", buildRedisCapability()),
+                new Topic("RabbitMQ", buildMessagingCapability()),
+                new Topic("Apache Kafka", buildKafka()),
+                new Topic("IBM MQ", buildIbmMq()),
+                new Topic("Modular SDKs", buildModularSdkPreview()),
+                new Topic("Service discovery", buildServiceDiscoveryCapability()),
+                new Topic("Runtime detection", buildRuntimeAutoconfigureCapability()),
+                new Topic("Verticles", buildVerticleCapability()),
+                new Topic("Clustering & continuity", buildClusteringCapability()),
+                new Topic("JLink & deployment", buildJLinkCapability()),
+                new Topic("WebAssembly", buildWebAssemblySupport()),
+                new Topic("Observability", buildObservabilityCapability()),
+                new Topic("Logging", buildLoggingCapability()),
+                new Topic("Fault tolerance", buildFaultToleranceCapability()));
     }
 
     private WaStack<?> buildWebAssemblySupport() {
@@ -67,59 +78,51 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.setGap(PageSize.Medium);
         // Preserve the heading fragment used by earlier home-page and search links.
         content.setID("find-portable-java-one-proven-step-at-a-time");
+        content.add(richText("WebAssembly is a core GuicedEE capability. Follow the [step-by-step deployment guide](/platform/webassembly-deployment) or open the [WebAssembly examples](https://github.com/GuicedEE/Examples/tree/master/WebAssembly).", "m"));
         var hosts = grid(2);
-        hosts.add(contentCard(
+        hosts.add(withUsage(contentCard(
                 "Browser Wasm GC",
                 "Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux x86-64 loaded the TeaVM module and its JavaScript runtime. Both passed synchronous Guice injection, provider and scope cleanup, typed Fetch requests and WebSocket reconnection.",
                 "A JWebMP badge rendered identically on the JVM, in Wasmtime and in both browsers. The browsers also exercised Bootstrap 5.3.8 collapse and an Angular 22.2.6 button that called Wasm twice, displaying 1, 2 and 4.",
-                Appearance.Outlined, "m", "m"));
-        hosts.add(contentCard(
+                Appearance.Outlined, "m", "m"),
+                "Browser Wasm GC", "Serve the compiled browser assets over HTTP and open the local page in a WebAssembly GC browser.",
+                fixedUsage("cd browser\n# In the directory containing the built index.html\npython3 -m http.server 8000 --bind 127.0.0.1", "bash")));
+        hosts.add(withUsage(contentCard(
                 "Standalone WASI in Wasmtime",
                 "All 11 workflow jobs passed, including five Guice compiler probes. The five used the TeaVM 0.16.0 C backend and wasi-sdk 34. Wasmtime 50.0.1 exercised constructor injection, providers, singleton and request scopes, reflective calls, generic metadata, queues, atomics and cooperative locks.",
                 "The build registered GuiceProbe.Service.value() for interception. In Wasmtime one injector called through to the service and another returned early. Each additional intercepted method needs build-time registration.",
-                Appearance.Outlined, "m", "m"));
+                Appearance.Outlined, "m", "m"),
+                "Standalone WASI in Wasmtime", "Run a compiled WASI command with Wasmtime. Replace the filename with your build output.",
+                fixedUsage("wasmtime run orders.wasm", "bash")));
         content.add(hosts);
         content.add(richText(
-                "Separate [WASI HTTP fixtures](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/portable-baseline.md) verified 120 raw and 150 typed outbound requests, including Jackson decoding and recovery after failures. A bounded inbound route handled 18 wire requests.",
+                "Separate [WASI HTTP examples](https://github.com/GuicedEE/WebAssembly/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/portable-baseline.md) verified 120 raw and 150 typed outbound requests, including Jackson decoding and recovery after failures. A bounded inbound route handled 18 wire requests.",
                 "m"));
         content.add(headingText("h3", "m", "What stays on the JVM"));
         content.add(bodyText(
                 "The browser sends requests to JVM services. Database access, broker connections, SMTP, cluster discovery and inbound HTTP servers run there. The build host generates the Angular component and compiles the application before the browser loads it.",
                 "m"));
         content.add(richText(
-                "[Read the component support matrix](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md) for the tested operations, dependency versions and limits.", "m"));
+                "[Read the component support matrix](https://github.com/GuicedEE/WebAssembly/blob/ea18359fd4eb58022d9a5d63fa78efd53e081605/docs/browser-candidate-2.7.0-snapshot.md) for the tested operations, dependency versions and limits.", "m"));
         content.add(richText(
-                "Reproduce the [browser fixture](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/README.md) or the [standalone probes](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/README.md). "
-                        + "See the [hosted browser results](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222369029) and [hosted WASI results](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009) from the same revision.",
+                "Reproduce the [browser example](https://github.com/GuicedEE/WebAssembly/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/README.md) or the [standalone probes](https://github.com/GuicedEE/WebAssembly/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/README.md). "
+                        + "See the [hosted browser results](https://github.com/GuicedEE/WebAssembly/actions/runs/47222369029) and [hosted WASI results](https://github.com/GuicedEE/WebAssembly/actions/runs/47222370009) from the same revision.",
                 "m"));
-        return buildSection(
-                "WebAssembly",
-                "WebAssembly support in Guiced 2.7.0",
+        return guideStep("webassembly", "find-webassembly-support-in-guiced-2-7-0",
+                "Choose a WebAssembly host",
                 "Choose the browser for page interactions or WASI for standalone command modules. Each host has its own verified set of operations.",
-                false,
                 content);
     }
 
     private WaCard<?> buildIntro() {
         var content = new WaStack<>();
-        content.setGap(PageSize.Medium);
-
-        content.add(headingText("h1", "xl", "Platform Capabilities"));
-        var intro = bodyText(
-                "A deep dive into every capability Guiced provides. Each section includes "
-                        + "code examples, configuration options, and the module coordinates you need to get started.",
-                "l");
-        intro.setWaColorText("quiet");
-        content.add(intro);
-
-        var tags = new WaCluster<>();
-        tags.setGap(PageSize.Small);
-        tags.add(buildTag("20+ modules", Variant.Brand));
-        tags.add(buildTag("Zero config", Variant.Warning));
-        tags.add(buildTag("MicroProfile", Variant.Success));
-        tags.add(buildTag("Vert.x 5", Variant.Success));
-        content.add(tags);
-
+        content.setGap(PageSize.Small);
+        var heading = homeHeading("Capabilities", FontAwesomeSharpDuotoneIcons.star);
+        heading.setID("find-platform-capabilities");
+        heading.addAttribute("data-search-anchor", "find-platform-capabilities");
+        content.add(heading);
+        content.add(headingText("h2", "l", "Choose the modules for your application"));
+        content.add(bodyText("Select a topic in the menu or follow the chapter links. Open a card to see the code, build settings or configuration for that feature.", "m"));
         var card = new WaCard<>();
         card.setAppearance(Appearance.Filled);
         card.addClass("page-intro-banner");
@@ -142,20 +145,20 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         diagram.addStyle("width:100%;max-width:48rem;margin:0 auto;box-sizing:border-box");
         diagram.add(headingText("h3", "m", "JVM application"));
 
-        diagram.add(architectureLayer("Your application", "Business logic, services and endpoints", false));
+        diagram.add(architectureLayer("Your application", "Business logic, services and endpoints", false,
+                "Inject a service into the resource that handles incoming orders.",
+                    sourceUsage("@Inject private OrderService orders;", "@Inject lateinit var orders: OrderService")));
         diagram.add(architectureConnector());
 
-        var modules = architectureLayer("Modules you choose", "Add the capabilities your application needs", false);
-        var choices = new WaCluster<>();
-        choices.setGap(PageSize.Small);
-        choices.add(buildTag("HTTP & APIs", Variant.Neutral));
-        choices.add(buildTag("Data & messaging", Variant.Neutral));
-        choices.add(buildTag("Security & observability", Variant.Neutral));
-        modules.add(choices);
+        var modules = architectureLayer("Modules you choose", "Choose HTTP, data, messaging, security or observability modules", false,
+                "Import the GuicedEE BOM and add the REST adapter to expose resources.",
+                    dependencyUsage("com.guicedee", "rest"));
         diagram.add(modules);
         diagram.add(architectureConnector());
         diagram.add(architectureLayer(
-                "Guiced foundation", "Guice injection and lifecycle · Vert.x reactive runtime", true));
+                "Guiced foundation", "Guice injection and lifecycle · Vert.x reactive runtime", true,
+                "Resolve the application injector at startup.",
+                    sourceUsage("IGuiceContext.instance().inject();", "IGuiceContext.instance().inject()")));
 
         var caption = bodyText("Java 25 · JPMS modules · One aligned BOM", "s");
         caption.setTag("figcaption");
@@ -170,9 +173,13 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         wasm.addAttribute("aria-label", "WebAssembly execution hosts and JVM services");
         wasm.addStyle("width:100%;margin:0;box-sizing:border-box");
         wasm.add(headingText("h3", "m", "WebAssembly execution hosts"));
-        wasm.add(architectureLayer("Browser", "Wasm GC and JavaScript share page events, Fetch and WebSockets", false));
-        wasm.add(architectureLayer("Standalone", "Wasmtime runs WASI command modules compiled from Java", false));
-        var wasmCaption = bodyText("Guiced 2.7.0 · Server-side integrations run on the JVM", "s");
+        wasm.add(architectureLayer("Browser", "Wasm GC and JavaScript share page events, Fetch and WebSockets", false,
+                "Check that the web server returns the WebAssembly MIME type for the compiled module.",
+                    fixedUsage("curl -I http://localhost:8000/app.wasm\n# Expect Content-Type: application/wasm", "bash")));
+        wasm.add(architectureLayer("Standalone", "Wasmtime runs WASI command modules compiled from Java", false,
+                "Run the compiled command with the standalone WASI host.",
+                    fixedUsage("wasmtime run app.wasm", "bash")));
+        var wasmCaption = bodyText("Guiced GuicedVersionHere · Server-side integrations run on the JVM", "s");
         wasmCaption.setTag("figcaption");
         wasmCaption.setWaColorText("quiet");
         wasmCaption.addStyle("text-align:center;padding-top:var(--wa-spacing-small)");
@@ -180,15 +187,14 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         diagrams.add(wasm);
         content.add(diagrams);
 
-        return buildSection(
-                "Architecture",
-                "Layered, composable, modular",
+        return guideStep("architecture", "find-layered-composable-modular",
+                "Compose a modular application",
                 "Compose your application from JPMS modules. Add only what you need.",
-                false,
                 content);
     }
 
-    private WaCard<?> architectureLayer(String title, String description, boolean foundation) {
+    private WaCard<?> architectureLayer(String title, String description, boolean foundation,
+                                        String explanation, UsageSample example) {
         var card = new WaCard<>();
         card.setAppearance(foundation ? Appearance.Filled : Appearance.Outlined);
         card.addStyle("width:100%;box-sizing:border-box");
@@ -202,7 +208,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         detail.setWaColorText("quiet");
         text.add(detail);
         card.add(text);
-        return card;
+        return withUsage(card, title, explanation, example);
     }
 
     private DivSimple<?> architectureConnector() {
@@ -220,30 +226,47 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "ClassGraph discovery",
                 "Scans application classes and annotations at startup to discover components and modules.",
-                "JVM scanner mode"));
-        grid.add(featureCard(
+                "JVM scanner mode",
+                "Open the resource package for injection after discovery.",
+                fixedUsage("opens com.example.orders to com.google.guice;", "jpms")));
+        grid.add(usageCard(
                 "SPI discovery",
                 "Registers application discovery providers through JPMS or META-INF/services without a ClassGraph scan. Native-image uses SPI discovery.",
-                "JVM and native-image"));
-        grid.add(featureCard(
+                "JVM and native-image",
+                "Register the discovery provider in the application descriptor.",
+                fixedUsage("provides IGuiceDiscovery\n    with com.example.OrderDiscovery;", "jpms")));
+        grid.add(usageCard(
                 "Guice injector",
                 "Full Google Guice 7 injector with AOP, multibindings, and assisted inject support.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Resolve the service once the context has started.",
+                sourceUsage("OrderService orders = IGuiceContext.get(OrderService.class);",
+                        "val orders = IGuiceContext.get(OrderService::class.java)")));
+        grid.add(usageCard(
                 "SPI lifecycle",
                 "IGuiceConfigurator → IGuicePreStartup → IGuiceModule → IGuicePostStartup → IGuicePreDestroy.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Register the startup hook that warms the cache after injection.",
+                fixedUsage("provides IGuicePostStartup\n    with com.example.AppStartup;", "jpms")));
+        grid.add(usageCard(
                 "@CallScope",
                 "Context-scoped injection across application entry points, including REST requests, WebSocket connections and event bus messages. The call context can propagate across asynchronous work.",
-                null));
-        grid.add(featureCard(
-                "@InjectLogger", "Named Log4j2 logger injection — no static fields, no boilerplate.", null));
-        grid.add(featureCard(
-                "@Verticle", "Scope components to dedicated Vert.x verticles for isolated execution.", null));
+                null,
+                "Inject this component wherever the current call is handled.",
+                sourceUsage("@CallScope\npublic class RequestState { public String orderId; }",
+                        "@CallScope\nclass RequestState { var orderId: String? = null }")));
+        grid.add(usageCard(
+                "@InjectLogger", "Named Log4j2 logger injection — no static fields, no boilerplate.", null,
+                "Give the handler its own logging category.",
+                sourceUsage("@InjectLogger(\"orders\")\nprivate Logger log;",
+                        "@InjectLogger(\"orders\")\nlateinit var log: Logger")));
+        grid.add(usageCard(
+                "@Verticle", "Scope components to dedicated Vert.x verticles for isolated execution.", null,
+                "Place the descriptor alongside the order resources.",
+                fixedUsage("@Verticle(value = \"orders\", workerPoolSize = 8)\npackage com.example.orders;", "package")));
         content.add(grid);
         var discoveryBenchmarks = new WaButton<>("Compare discovery benchmarks", Variant.Brand);
         discoveryBenchmarks.setAppearance(Appearance.Outlined);
@@ -254,7 +277,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         discoveryBenchmarks.addAttribute("rel", "noopener noreferrer");
         content.add(discoveryBenchmarks);
 
-        content.add(codeBlockWithTitle("Example: Custom lifecycle hook", """
+        content.add(sourceExample("Example: Custom lifecycle hook", """
                         public class AppStartup
                             implements IGuicePostStartup<AppStartup> {
 
@@ -262,21 +285,34 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             private SomeService service;
 
                             @Override
-                            public void postLoad() {
+                            public List<Uni<Boolean>> postLoad() {
                                 service.warmUpCaches();
+                                return List.of(Uni.createFrom().item(true));
                             }
 
                             @Override
                             public Integer sortOrder() {
                                 return 100; // lower = earlier
                             }
+                        }""", """
+                        class AppStartup : IGuicePostStartup<AppStartup> {
+
+                            @Inject
+                            lateinit var service: SomeService
+
+                            override fun postLoad(): List<Uni<Boolean>> {
+                                service.warmUpCaches()
+                                return listOf(Uni.createFrom().item(true))
+                            }
+
+                            override fun sortOrder(): Int {
+                                return 100 // lower = earlier
+                            }
                         }"""));
 
-        return buildSection(
-                "Injection & Lifecycle",
-                "The foundation of everything",
+        return guideStep("injection-lifecycle", "find-the-foundation-of-everything",
+                "Discover components and manage their lifecycle",
                 "com.guicedee:inject — ClassGraph or SPI discovery, Guice DI, and deterministic lifecycle hooks.",
-                true,
                 content);
     }
 
@@ -287,20 +323,32 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard("Auto-start HTTP", "HTTP server starts via IGuicePostStartup. Default port 8080.", null));
-        grid.add(featureCard("HTTPS/TLS", "JKS and PKCS#12 keystores auto-detected by file extension.", null));
-        grid.add(featureCard(
-                "Body handling", "BodyHandler pre-configured with uploads, form merging, size limits.", null));
-        grid.add(featureCard("Per-verticle routers", "Isolated sub-routers for @Verticle-annotated packages.", null));
-        grid.add(featureCard(
+        grid.add(usageCard("Auto-start HTTP", "HTTP server starts via IGuicePostStartup. Default port 8080.", null,
+                "With the BOM imported, add the web module and start the context. The default port is 8080.",
+                dependencyUsage("com.guicedee", "web")));
+        grid.add(usageCard("HTTPS/TLS", "JKS and PKCS#12 keystores auto-detected by file extension.", null,
+                "Mount the keystore and inject HTTPS_KEYSTORE_PASSWORD through your secret store.",
+                fixedUsage("HTTPS_ENABLED=true\nHTTPS_PORT=8443\nHTTPS_KEYSTORE=/run/secrets/server.p12\nHTTPS_KEYSTORE_TYPE=PKCS12", "properties")));
+        grid.add(usageCard(
+                "Body handling", "BodyHandler pre-configured with uploads, form merging, size limits.", null,
+                "Limit requests to one MiB and test both sides of the limit.",
+                fixedUsage("VERTX_MAX_BODY_SIZE=1048576", "properties")));
+        grid.add(usageCard("Per-verticle routers", "Isolated sub-routers for @Verticle-annotated packages.", null,
+                "Put the route configurator in this package to isolate its routes.",
+                fixedUsage("@Verticle(value = \"orders-api\", capabilities = {Capabilities.Rest})\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
                 "3 SPI extension points",
                 "VertxHttpServerOptionsConfigurator, VertxHttpServerConfigurator, VertxRouterConfigurator.",
-                null));
-        grid.add(featureCard(
-                "Environment-driven", "HTTP_PORT, HTTPS_PORT, HTTP_ENABLED, HTTPS_ENABLED, and more.", null));
+                null,
+                "Register a router hook to add a route after server creation.",
+                fixedUsage("provides VertxRouterConfigurator\n    with com.example.MyRoutes;", "jpms")));
+        grid.add(usageCard(
+                "Environment-driven", "HTTP_PORT, HTTPS_PORT, HTTP_ENABLED, HTTPS_ENABLED, and more.", null,
+                "Change the listener port before startup.",
+                fixedUsage("HTTP_ENABLED=true\nHTTP_HOST=127.0.0.1\nHTTP_PORT=9090", "properties")));
         content.add(grid);
 
-        content.add(codeBlockWithTitle("Custom route via SPI", """
+        content.add(sourceExample("Custom route via SPI", """
                         public class MyRoutes
                             implements VertxRouterConfigurator<MyRoutes> {
 
@@ -313,13 +361,20 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
                             @Override
                             public Integer sortOrder() { return 500; }
+                        }""", """
+                        class MyRoutes : VertxRouterConfigurator<MyRoutes> {
+
+                            override fun builder(router: Router): Router {
+                                router.get("/ping").handler { ctx -> ctx.response().end("pong") }
+                                return router
+                            }
+
+                            override fun sortOrder(): Int { return 500 }
                         }"""));
 
-        return buildSection(
-                "HTTP Server",
-                "Reactive by nature",
+        return guideStep("http-server", "find-reactive-by-nature",
+                "Start an HTTP server",
                 "com.guicedee:web — Vert.x 5 HTTP/HTTPS server with Router and BodyHandler.",
-                false,
                 content);
     }
 
@@ -330,26 +385,43 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Reverse proxy",
                 "Forward all traffic from a proxy port to an origin server with a single module.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Return this connection from the gateway module.",
+                sourceUsage("new ProxyConnectionInfo()\n    .setProxyPort(8080)\n    .setOriginHost(\"api-server\")\n    .setOriginPort(3000);",
+                        "ProxyConnectionInfo()\n    .setProxyPort(8080)\n    .setOriginHost(\"api-server\")\n    .setOriginPort(3000)")));
+        grid.add(usageCard(
                 "WebSocket support",
                 "WebSocket upgrades forwarded transparently to the origin. Toggle with setWebSocketEnabled().",
-                null));
-        grid.add(featureCard(
-                "Response caching", "Built-in cache with CacheOptions. Enable via setCachingEnabled(true).", null));
-        grid.add(featureCard(
+                null,
+                "Allow upgrades on the WebSocket origin connection.",
+                sourceUsage("new ProxyConnectionInfo().setWebSocketEnabled(true);",
+                        "ProxyConnectionInfo().setWebSocketEnabled(true)")));
+        grid.add(usageCard(
+                "Response caching", "Built-in cache with CacheOptions. Enable via setCachingEnabled(true).", null,
+                "Enable caching on a proxy serving public content.",
+                sourceUsage("new ProxyConnectionInfo().setCachingEnabled(true);",
+                        "ProxyConnectionInfo().setCachingEnabled(true)")));
+        grid.add(usageCard(
                 "Interceptors",
                 "Add ProxyInterceptor classes via Guice — rewrite headers, filter bodies, short-circuit responses.",
-                null));
-        grid.add(featureCard(
-                "Environment-driven", "PROXY_HOST, PROXY_PORT, PROXY_ORIGIN_HOST, PROXY_ORIGIN_PORT env vars.", null));
-        grid.add(featureCard("@Named binding", "Inject HttpProxy with @Named qualifier for multi-proxy setups.", null));
+                null,
+                "Register your interceptor on the proxy connection before startup.",
+                sourceUsage("new ProxyConnectionInfo().addInterceptor(HeaderInterceptor.class);",
+                        "ProxyConnectionInfo().addInterceptor(HeaderInterceptor::class.java)")));
+        grid.add(usageCard(
+                "Environment-driven", "PROXY_HOST, PROXY_PORT, PROXY_ORIGIN_HOST, PROXY_ORIGIN_PORT env vars.", null,
+                "Forward the gateway listener to the internal API.",
+                fixedUsage("PROXY_PORT=8080\nPROXY_ORIGIN_HOST=api-server\nPROXY_ORIGIN_PORT=3000", "properties")));
+        grid.add(usageCard("@Named binding", "Inject HttpProxy with @Named qualifier for multi-proxy setups.", null,
+                "Match the qualifier to the ProxyConnectionInfo name.",
+                sourceUsage("@Inject @Named(\"api-gateway\")\nprivate HttpProxy gateway;",
+                        "@Inject @Named(\"api-gateway\")\nlateinit var gateway: HttpProxy")));
         content.add(grid);
 
-        content.add(codeBlockWithTitle("Reverse proxy module", """
+        content.add(sourceExample("Reverse proxy module", """
                         public class ApiGateway extends ProxyModule<ApiGateway> {
 
                             @Override
@@ -362,13 +434,23 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                                         .setWebSocketEnabled(true)
                                         .setCachingEnabled(false);
                             }
+                        }""", """
+                        class ApiGateway : ProxyModule<ApiGateway>() {
+
+                            override fun getProxyConnectionInfo(): ProxyConnectionInfo {
+                                return ProxyConnectionInfo()
+                                        .setName("api-gateway")
+                                        .setProxyPort(8080)
+                                        .setOriginHost("api-server")
+                                        .setOriginPort(3000)
+                                        .setWebSocketEnabled(true)
+                                        .setCachingEnabled(false)
+                            }
                         }"""));
 
-        return buildSection(
-                "HTTP Proxy",
-                "Reverse proxy made simple",
+        return guideStep("http-proxy", "find-reverse-proxy-made-simple",
+                "Forward requests through a reverse proxy",
                 "com.guicedee:vertx + io.vertx:vertx-http-proxy — Vert.x 5 reverse proxy with interceptors, caching, and WebSocket support.",
-                false,
                 content);
     }
 
@@ -379,25 +461,38 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Kubernetes resolution",
                 "Resolves services via Kubernetes endpoints API with automatic namespace detection.",
-                null));
-        grid.add(featureCard(
-                "DNS SRV resolution", "Resolves services via DNS SRV records for non-Kubernetes environments.", null));
-        grid.add(featureCard(
+                null,
+                "Resolve endpoints in the namespace hosting the orders service.",
+                fixedUsage("SERVICE_RESOLVER_TYPE=kubernetes\nSERVICE_RESOLVER_KUBE_NAMESPACE=orders", "properties")));
+        grid.add(usageCard(
+                "DNS SRV resolution", "Resolves services via DNS SRV records for non-Kubernetes environments.", null,
+                "Check the SRV record from the client network.",
+                fixedUsage("dig +short SRV _https._tcp.orders.example.com", "bash")));
+        grid.add(usageCard(
                 "Pluggable providers",
                 "IServiceResolverProvider SPI for custom resolver backends (e.g. Consul, Eureka).",
-                null));
-        grid.add(featureCard(
-                "Load balancing", "Built-in round-robin load balancing across healthy service instances.", null));
-        grid.add(featureCard(
-                "Environment-driven", "SERVICE_RESOLVER_TYPE, KUBERNETES_NAMESPACE, SRV_DNS_SERVER env vars.", null));
-        grid.add(featureCard(
-                "Guice lifecycle", "Automatic startup/shutdown via IGuicePostStartup / IGuicePreDestroy.", null));
+                null,
+                "Publish the resolver from its JPMS module.",
+                fixedUsage("provides IServiceResolverProvider\n    with com.example.ConsulResolverProvider;", "jpms")));
+        grid.add(usageCard(
+                "Load balancing", "Built-in round-robin load balancing across healthy service instances.", null,
+                "Reuse the resolving client across requests to distribute calls.",
+                sourceUsage("client.request(new RequestOptions()\n    .setMethod(HttpMethod.GET)\n    .setServer(ServiceAddress.of(\"orders\"))\n    .setURI(\"/health\"));",
+                        "client.request(RequestOptions()\n    .setMethod(HttpMethod.GET)\n    .setServer(ServiceAddress.of(\"orders\"))\n    .setURI(\"/health\"))")));
+        grid.add(usageCard(
+                "Environment-driven", "SERVICE_RESOLVER_TYPE, SERVICE_RESOLVER_KUBE_NAMESPACE, SERVICE_RESOLVER_SRV_HOST env vars.", null,
+                "Select automatic discovery and supply the namespace.",
+                fixedUsage("SERVICE_RESOLVER_TYPE=auto\nSERVICE_RESOLVER_KUBE_NAMESPACE=payments", "properties")));
+        grid.add(usageCard(
+                "Guice lifecycle", "Automatic startup/shutdown via IGuicePostStartup / IGuicePreDestroy.", null,
+                "Add the module before starting the context to include its lifecycle hooks.",
+                dependencyUsage("com.guicedee", "service-discovery")));
         content.add(grid);
 
-        content.add(codeBlockWithTitle("Using the service resolver with HttpClient", """
+        content.add(sourceExample("Using the service resolver with HttpClient", """
                         HttpClient client = vertx.httpClientBuilder()
                                 .withAddressResolver(resolver)
                                 .build();
@@ -406,7 +501,16 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         client.request(new RequestOptions()
                                 .setMethod(HttpMethod.GET)
                                 .setURI("/api/data")
-                                .setServer(serviceAddress));"""));
+                                .setServer(serviceAddress));""", """
+                        val client = vertx.httpClientBuilder()
+                                .withAddressResolver(resolver)
+                                .build()
+
+                        val serviceAddress = ServiceAddress.of("my-service")
+                        client.request(RequestOptions()
+                                .setMethod(HttpMethod.GET)
+                                .setURI("/api/data")
+                                .setServer(serviceAddress))"""));
 
         content.add(headingText("h3", "m", "Resolve a REST client by service name"));
         content.add(bodyText(
@@ -418,23 +522,28 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         package com.example.app;
 
                         import com.guicedee.service.registry.RegisteredService;"""));
-        content.add(codeBlockWithTitle("Call it with RestClient", """
+        content.add(sourceExample("Call it with RestClient", """
                         @Endpoint(url = "registry:inventory-api", method = "GET")
                         @Named("inventory")
                         private RestClient<Void, InventoryResponse> inventory;
 
                         public Uni<InventoryResponse> fetchInventory() {
                             return inventory.send();
+                        }""", """
+                        @Endpoint(url = "registry:inventory-api", method = "GET")
+                        @Named("inventory")
+                        lateinit var inventory: RestClient<Void, InventoryResponse>
+
+                        fun fetchInventory(): Uni<InventoryResponse> {
+                            return inventory.send()
                         }"""));
         content.add(bodyText(
                 "The REST client resolves the named URL through the registry. Return or compose the Uni to execute the request. A bare registered name can also be used; full URLs pass through unchanged.",
                 "s"));
 
-        return buildSection(
-                "Service Discovery",
-                "Client-side service resolution",
+        return guideStep("service-discovery", "find-client-side-service-resolution",
+                "Resolve services by name",
                 "com.guicedee:service-discovery — Vert.x Service Resolver with Kubernetes and DNS SRV backends, pluggable providers, and round-robin load balancing.",
-                false,
                 content);
     }
 
@@ -445,49 +554,70 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Azure Container Apps",
                 "Detects CONTAINER_APP_NAME, CONTAINER_APP_REVISION, ACA regions, and internal DNS.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Inspect the runtime markers on Azure Container Apps. These sample values illustrate what the detector sees.",
+                fixedUsage("CONTAINER_APP_NAME=orders\nCONTAINER_APP_REVISION=orders--v2", "properties")));
+        grid.add(usageCard(
                 "AWS ECS / Fargate / Lambda",
                 "Detects ECS_CONTAINER_METADATA_URI, AWS_REGION, task ARN, and VPC networking.",
-                null));
-        grid.add(featureCard(
-                "GCP Cloud Run", "Detects K_SERVICE, K_REVISION, CLOUD_RUN_REGION, and Cloud Run URLs.", null));
-        grid.add(featureCard(
-                "DigitalOcean App Platform", "Detects DIGITALOCEAN_APP_NAME, APP_URL, and DO region codes.", null));
-        grid.add(featureCard(
+                null,
+                "Inspect the runtime markers on Amazon ECS. These sample values illustrate what the detector sees.",
+                fixedUsage("ECS_CONTAINER_METADATA_URI=http://metadata.example.com/v3/task\nAWS_REGION=eu-west-1", "properties")));
+        grid.add(usageCard(
+                "GCP Cloud Run", "Detects K_SERVICE, K_REVISION, CLOUD_RUN_REGION, and Cloud Run URLs.", null,
+                "Inspect the runtime markers on Cloud Run. These sample values illustrate what the detector sees.",
+                fixedUsage("K_SERVICE=orders\nK_REVISION=orders-00002\nCLOUD_RUN_REGION=europe-west1", "properties")));
+        grid.add(usageCard(
+                "DigitalOcean App Platform", "Detects DIGITALOCEAN_APP_NAME, APP_URL, and DO region codes.", null,
+                "Inspect the runtime markers on DigitalOcean. These sample values illustrate what the detector sees.",
+                fixedUsage("DIGITALOCEAN_APP_NAME=orders\nAPP_URL=https://orders.example.com", "properties")));
+        grid.add(usageCard(
                 "Kubernetes (generic)",
                 "Detects KUBERNETES_SERVICE_HOST, POD_NAME, namespace, and cluster DNS.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Inspect the runtime markers on Kubernetes. These sample values illustrate what the detector sees.",
+                fixedUsage("KUBERNETES_SERVICE_HOST=10.0.0.1\nPOD_NAME=orders-7cb4\nKUBERNETES_NAMESPACE=shop", "properties")));
+        grid.add(usageCard(
                 "ICloudRuntimeProvider SPI",
                 "Plug in custom cloud providers — implement and register via ServiceLoader.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Register a detector for your hosting platform.",
+                fixedUsage("provides ICloudRuntimeProvider\n    with com.example.HostingPlatformProvider;", "jpms")));
+        grid.add(usageCard(
                 "Zero-config pairing",
                 "Pairs with service-discovery 'auto' resolver type. When runtime is detected, the correct resolver is chosen automatically.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Let service discovery select the backend for the detected platform.",
+                fixedUsage("SERVICE_RESOLVER_TYPE=auto", "properties")));
+        grid.add(usageCard(
                 "Environment defaults",
                 "Infers service name, port, hostname, region, and fills missing Guiced config automatically.",
-                null));
+                null,
+                "Read the detected name and region from CloudRuntimeInfo.",
+                sourceUsage("String name = runtimeInfo.getServiceName();\nString region = runtimeInfo.getRegion();",
+                        "val name = runtimeInfo.serviceName\nval region = runtimeInfo.region")));
         content.add(grid);
 
-        content.add(codeBlockWithTitle("Auto-detected runtime info", """
+        content.add(sourceExample("Auto-detected runtime info", """
                         @Inject private CloudRuntimeInfo runtimeInfo;
 
                         runtimeInfo.getPlatform();    // AZURE_CONTAINER_APPS, AWS_ECS, GCP_CLOUD_RUN, ...
                         runtimeInfo.getServiceName(); // from CONTAINER_APP_NAME, K_SERVICE, etc.
                         runtimeInfo.getRegion();      // from cloud-specific env vars
-                        runtimeInfo.getHostname();    // pod/container hostname"""));
+                        runtimeInfo.getHostname();    // pod/container hostname""", """
+                        @Inject lateinit var runtimeInfo: CloudRuntimeInfo
 
-        return buildSection(
-                "Runtime Autoconfigure",
-                "Cloud-aware from the first request",
+                        runtimeInfo.getPlatform()    // AZURE_CONTAINER_APPS, AWS_ECS, GCP_CLOUD_RUN, ...
+                        runtimeInfo.getServiceName() // from CONTAINER_APP_NAME, K_SERVICE, etc.
+                        runtimeInfo.getRegion()      // from cloud-specific env vars
+                        runtimeInfo.getHostname()    // pod/container hostname"""));
+
+        return guideStep("runtime-autoconfigure", "find-cloud-aware-from-the-first-request",
+                "Detect the cloud runtime",
                 "com.guicedee:runtime-autoconfigure — zero-config cloud platform detection SPI with providers for Azure, AWS, GCP, DigitalOcean, and Kubernetes.",
-                false,
                 content);
     }
 
@@ -498,29 +628,46 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "All 4 modes",
                 "Standalone, Sentinel, Cluster, and Replication — configured via a single RedisConnectionInfo or @RedisOptions annotation.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Supply multiple seed addresses for cluster mode.",
+                fixedUsage("@RedisOptions(mode = RedisOptions.Mode.CLUSTER,\n    endpoints = {\"redis://cache-a:6379\", \"redis://cache-b:6379\"})\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
                 "@RedisOptions annotation",
                 "Zero-code annotation-driven config with ${ENV_VAR:default} placeholder support on any class or package-info.",
-                null));
-        grid.add(featureCard(
-                "Connection pooling", "Built-in pool with configurable maxPoolSize and maxWaitingHandlers.", null));
-        grid.add(featureCard("TLS support", "SSL/TLS with PEM certificates and hostname verification.", null));
-        grid.add(featureCard(
-                "RESP2 & RESP3", "Choose your protocol version or let the client auto-negotiate RESP3.", null));
-        grid.add(featureCard(
-                "Pub/Sub", "Subscribe to channels, publish messages — full Redis messaging support.", null));
-        grid.add(featureCard(
+                null,
+                "Configure a local development fallback for the cache address.",
+                fixedUsage("@RedisOptions(name = \"cache\",\n    connectionString = \"${REDIS_URL:redis://localhost:6379/0}\")\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
+                "Connection pooling", "Built-in pool with configurable maxPoolSize and maxWaitingHandlers.", null,
+                "Bound both active connections and waiting requests.",
+                fixedUsage("@RedisOptions(maxPoolSize = 8, maxWaitingHandlers = 32)\npackage com.example.orders;", "package")));
+        grid.add(usageCard("TLS support", "SSL/TLS with PEM certificates and hostname verification.", null,
+                "Supply the trusted certificate and the server name.",
+                fixedUsage("@RedisOptions(tlsEnabled = true,\n    tlsCertPath = \"/run/secrets/redis.pem\", tlsVerifyHost = \"cache.example.com\")\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
+                "RESP2 & RESP3", "Choose your protocol version or let the client auto-negotiate RESP3.", null,
+                "Pin RESP2 for a legacy server. Use AUTO for negotiation.",
+                fixedUsage("@RedisOptions(protocol = RedisOptions.Protocol.RESP2)\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
+                "Pub/Sub", "Subscribe to channels, publish messages — full Redis messaging support.", null,
+                "Subscribe in one shell and publish from another.",
+                fixedUsage("redis-cli SUBSCRIBE orders\n# Second terminal\nredis-cli PUBLISH orders created", "bash")));
+        grid.add(usageCard(
                 "Environment-driven",
                 "${REDIS_URL}, REDIS_PASSWORD, REDIS_MODE, REDIS_MAX_POOL_SIZE env vars with override hierarchy.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Configure the cache before starting the service.",
+                fixedUsage("REDIS_CONNECTION_STRING=redis://cache:6379/0\nREDIS_MAX_POOL_SIZE=12", "properties")));
+        grid.add(usageCard(
                 "@Named binding",
                 "Inject Redis and RedisAPI with @Named qualifier for multi-connection setups.",
-                null));
+                null,
+                "Inject the client registered under the cache connection name.",
+                sourceUsage("@Inject @Named(\"cache\")\nprivate RedisAPI cache;",
+                        "@Inject @Named(\"cache\")\nlateinit var cache: RedisAPI")));
         content.add(grid);
 
         content.add(codeBlockWithTitle("Annotation-based Redis (zero code)", """
@@ -531,7 +678,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         )
                         package com.example.app;"""));
 
-        content.add(codeBlockWithTitle("Programmatic Redis module", """
+        content.add(sourceExample("Programmatic Redis module", """
                         public class CacheRedis extends RedisModule<CacheRedis> {
 
                             @Override
@@ -541,6 +688,16 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                                         .setConnectionString("redis://localhost:6379/0")
                                         .setMaxPoolSize(8)
                                         .setDefaultConnection(true);
+                            }
+                        }""", """
+                        class CacheRedis : RedisModule<CacheRedis>() {
+
+                            override fun getRedisConnectionInfo(): RedisConnectionInfo {
+                                return RedisConnectionInfo()
+                                        .setName("cache")
+                                        .setConnectionString("redis://localhost:6379/0")
+                                        .setMaxPoolSize(8)
+                                        .setDefaultConnection(true)
                             }
                         }"""));
 
@@ -553,20 +710,25 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                                 masterName = "${REDIS_MASTER:mymaster}"
                         )"""));
 
-        content.add(codeBlockWithTitle("Inject and use", """
+        content.add(sourceExample("Inject and use", """
                         @Inject RedisAPI redis;
 
                         redis.set(List.of("key", "value"))
                                 .onSuccess(r -> log.info("stored"));
 
                         redis.get("key")
-                                .onSuccess(v -> log.info("value = {}", v));"""));
+                                .onSuccess(v -> log.info("value = {}", v));""", """
+                        @Inject lateinit var redis: RedisAPI
 
-        return buildSection(
-                "Redis",
-                "High-performance key-value store",
+                        redis.set(listOf("key", "value"))
+                                .onSuccess { log.info("stored") }
+
+                        redis.get("key")
+                                .onSuccess { v -> log.info("value = {}", v) }"""));
+
+        return guideStep("redis", "find-high-performance-key-value-store",
+                "Connect to Redis",
                 "com.guicedee:vertx + io.vertx:vertx-redis-client — Vert.x 5 Redis client with annotation-driven config, pooling, clustering, TLS, pub/sub, and full environment variable support.",
-                false,
                 content);
     }
 
@@ -574,7 +736,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("Full-featured REST resource", """
+        content.add(sourceExample("Full-featured REST resource", """
                         @Path("/api/orders")
                         @Produces(MediaType.APPLICATION_JSON)
                         public class OrderResource {
@@ -609,6 +771,41 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             public void delete(@PathParam("id") Long id) {
                                 orders.delete(id);
                             }
+                        }""", """
+                        @Path("/api/orders")
+                        @Produces(MediaType.APPLICATION_JSON)
+                        class OrderResource {
+
+                            @Inject lateinit var orders: OrderService
+
+                            @GET
+                            fun list(
+                                    @QueryParam("status") status: String?,
+                                    @QueryParam("limit") @DefaultValue("50") limit: Int): List<Order> {
+                                return orders.find(status, limit)
+                            }
+
+                            @GET @Path("/{id}")
+                            fun get(@PathParam("id") id: Long): Order {
+                                return orders.findById(id)
+                            }
+
+                            @POST @Consumes(MediaType.APPLICATION_JSON)
+                            fun create(order: Order): Order {
+                                return orders.save(order)
+                            }
+
+                            @PUT @Path("/{id}")
+                            @Consumes(MediaType.APPLICATION_JSON)
+                            fun update(@PathParam("id") id: Long,
+                                                order: Order): Order {
+                                return orders.update(id, order)
+                            }
+
+                            @DELETE @Path("/{id}")
+                            fun delete(@PathParam("id") id: Long) {
+                                orders.delete(id)
+                            }
                         }"""));
 
         var note = bodyText(
@@ -619,11 +816,9 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         note.setWaColorText("quiet");
         content.add(note);
 
-        return buildSection(
-                "REST (JAX-RS)",
-                "Standard annotations, zero registration",
+        return guideStep("rest-jax-rs", "find-standard-annotations-zero-registration",
+                "Expose a REST resource",
                 "com.guicedee:rest — Jakarta REST adapter for Vert.x 5.",
-                true,
                 content);
     }
 
@@ -635,44 +830,60 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "@Endpoint annotation",
                 "Declare URL, HTTP method, protocol, security, and timeouts on a RestClient field. "
                         + "One annotation defines everything the client needs.",
-                null));
+                null,
+                "Declare the request template on the client field.",
+                sourceUsage("@Endpoint(url = \"https://api.example.com/users/{id}\", method = \"GET\")\nprivate RestClient<Void, UserResponse> users;",
+                        "@Endpoint(url = \"https://api.example.com/users/{id}\", method = \"GET\")\nlateinit var users: RestClient<Void, UserResponse>")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Typed RestClient<S,R>",
                 "Fully generic — Jackson (de)serialization preserves nested generics. "
                         + "send() returns Uni<R>, publish() returns Uni<Void>.",
-                null));
+                null,
+                "Preserve the element type when decoding a list response.",
+                sourceUsage("@Endpoint(url = \"https://api.example.com/users\", method = \"GET\")\nprivate RestClient<Void, List<UserResponse>> users;",
+                        "@Endpoint(url = \"https://api.example.com/users\", method = \"GET\")\nlateinit var users: RestClient<Void, List<UserResponse>>")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Path parameters",
                 "{paramName} placeholders with fluent .pathParam() builder. "
                         + "URL-encoded per RFC 3986. Unresolved placeholders throw at call time.",
-                null));
+                null,
+                "Supply the path segment before sending the request.",
+                sourceUsage("Uni<UserResponse> user = userClient.pathParam(\"userId\", \"123\").send();",
+                        "val user = userClient.pathParam(\"userId\", \"123\").send()")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Multiple auth strategies",
                 "Bearer, JWT, Basic, ApiKey — all via @EndpointSecurity. "
                         + "Credentials support ${ENV_VAR} placeholders.",
-                null));
+                null,
+                "Supply the token at runtime and keep its placeholder in the declaration.",
+                sourceUsage("@Endpoint(url = \"https://api.example.com/me\",\n    security = @EndpointSecurity(value = SecurityType.Bearer, token = \"${API_TOKEN}\"))\nRestClient<Void, UserResponse> me;",
+                        "@Endpoint(url = \"https://api.example.com/me\", security = EndpointSecurity(value = SecurityType.Bearer, token = \"\\${API_TOKEN}\"))\nlateinit var me: RestClient<Void, UserResponse>")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Package-level @Endpoint",
                 "Declare shared base URL and options on package-info.java. "
                         + "Field-level URLs starting with / append to the base.",
-                null));
+                null,
+                "Set the base URL once for clients in this package.",
+                fixedUsage("@Endpoint(url = \"https://api.example.com\")\npackage com.example.orders;", "package")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "RestClientConfigurator SPI",
                 "Hook into WebClient construction for custom SSL, proxy, or " + "Vert.x WebClientOptions.",
-                null));
+                null,
+                "Make the client customizer discoverable from the application module.",
+                fixedUsage("provides RestClientConfigurator\n    with com.example.ApiClientOptions;", "jpms")));
 
         content.add(grid);
 
-        content.add(codeBlockWithTitle("REST Client — outbound calls with annotation-driven config", """
+        content.add(sourceExample("REST Client — outbound calls with annotation-driven config", """
                         @Endpoint(url = "https://api.example.com/users/{userId}",
                                   method = "GET",
                                   security = @EndpointSecurity(
@@ -686,13 +897,25 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         // Call with path parameters:
                         Uni<UserResponse> user = userClient
                             .pathParam("userId", "123")
-                            .send();"""));
+                            .send();""", """
+                        @Endpoint(url = "https://api.example.com/users/{userId}",
+                                  method = "GET",
+                                  security = EndpointSecurity(
+                                      value = SecurityType.Bearer,
+                                      token = "\\${API_TOKEN}"),
+                                  options = EndpointOptions(
+                                      connectTimeout = 5000, readTimeout = 10000))
+                        @Named("get-user")
+                        lateinit var userClient: RestClient<Void, UserResponse>
 
-        return buildSection(
-                "REST Client",
-                "Typed, reactive, annotation-driven",
+                        // Call with path parameters:
+                        val user = userClient
+                            .pathParam("userId", "123")
+                            .send()"""));
+
+        return guideStep("rest-client", "find-typed-reactive-annotation-driven",
+                "Call a REST API",
                 "com.guicedee:rest-client — outbound HTTP calls with @Endpoint, @EndpointSecurity, and Uni<R>.",
-                false,
                 content);
     }
 
@@ -704,92 +927,44 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "@AuthOptions",
                 "Core annotation for ChainAuth (ANY/ALL), KeyStore, PEM keys, PRNG, and leeway. "
                         + "The foundation that all auth providers chain into.",
-                null));
-
-        grid.add(featureCard(
+                null,
+                "Select the authentication chain mode for this package.",
+                fixedUsage("@AuthOptions(chainMode = AuthOptions.ChainMode.ANY)\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
                 "@OAuth2Options / OIDC",
                 "OAuth2 and OpenID Connect support with well-known providers (Google, Keycloak, Azure AD, GitHub, Okta, etc.). "
                         + "Authorization Code, Password, Client Credentials, and JWT flows.",
-                null));
-
-        grid.add(featureCard(
+                null,
+                "Supply client credentials through the deployment environment.",
+                fixedUsage("@OAuth2Options(flow = OAuth2Flow.AUTH_CODE,\n    clientId = \"${OAUTH2_CLIENT_ID}\", clientSecret = \"${OAUTH2_CLIENT_SECRET}\",\n    wellKnownProvider = WellKnownProvider.KEYCLOAK,\n    site = \"https://identity.example.com/realms/orders\")\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
                 "@JwtAuthOptions / Multi-JWT",
                 "JWT authentication with KeyStore, PEM, or JWK keys. HS256/RS256/ES256. "
                         + "Token generation, validation, issuer/audience checks. Supports multiple JWT configurations "
                         + "simultaneously via named providers or path-based selection.",
-                null));
-
-        grid.add(featureCard(
-                "@AbacOptions",
-                "Attribute-Based Access Control with JSON policies. Match user attributes (eq, ne, has) "
-                        + "and grant permissions. Custom Function<User, Boolean> matchers via IAbacPolicyProvider SPI.",
-                null));
-
-        grid.add(featureCard(
+                null,
+                "Set the expected issuer and audience alongside your verification keys.",
+                fixedUsage("@JwtAuthOptions(algorithm = \"RS256\",\n    issuer = \"https://identity.example.com\", audience = {\"orders\"},\n    keystorePath = \"keys.jceks\", keystorePassword = \"${JWT_KEYSTORE_PASSWORD}\")\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
                 "@OtpAuthOptions",
                 "One-Time Passwords — TOTP (Google Authenticator) and HOTP (counter-based). "
                         + "IOtpAuthenticatorService SPI for storage callbacks. QR code URI generation.",
-                null));
-
-        grid.add(featureCard(
-                "@PropertyFileAuthOptions",
-                "Apache Shiro-format properties file with users, passwords, roles, and permissions. "
-                        + "Both authentication and authorization from a single file.",
-                null));
-
-        grid.add(featureCard(
-                "@LdapAuthOptions",
-                "LDAP authentication with configurable query template (uid={0},ou=users,dc=...), "
-                        + "authentication mechanism, and referral behavior.",
-                null));
-
-        grid.add(featureCard(
-                "@HtpasswdAuthOptions",
-                "Apache htpasswd file authentication. Plain text and hashed passwords. "
-                        + "File loaded once at startup — authentication only, no authorization.",
-                null));
-
-        grid.add(featureCard(
-                "@HtdigestAuthOptions",
-                "Apache htdigest file for HTTP Digest authentication. "
-                        + "File loaded once at startup — authentication only.",
-                null));
-
-        grid.add(featureCard(
+                null,
+                "Use six digits with a 30-second step and cap attempts.",
+                fixedUsage("@OtpAuthOptions(passwordLength = 6, period = 30, authAttemptsLimit = 3)\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
                 "IGuicedAuthenticationProvider SPI",
                 "Register custom authentication providers via ServiceLoader. "
                         + "JWT, OAuth2, Basic, UsernamePassword — implement and register in module-info.java.",
-                null));
-
-        grid.add(featureCard(
-                "Nimbus OAuth2/OIDC & DPoP",
-                "BOM-managed oauth2-oidc-sdk service with an explicit JPMS descriptor and bundled JSON dependencies. "
-                        + "Use Nimbus JOSE/JWT and DPoP APIs in jlink images; configure request validation in your application.",
-                null));
-
-        grid.add(featureCard(
-                "Keycloak provider API for JPMS",
-                "BOM-managed keycloak-api service for compiling modular Keycloak extensions. It combines the provider-facing "
-                        + "Keycloak API packages in org.keycloak.api and relocates binary Jackson usage to Jackson 3.",
-                null));
-
-        grid.add(featureCard(
-                "IGuicedAuthorizationProvider SPI",
-                "Register authorization providers via ServiceLoader. "
-                        + "Role-based, permission-based, wildcard, and logical combinations (And/Or/Not).",
-                null));
-
-        grid.add(featureCard(
-                "@RolesAllowed / @PermitAll / @DenyAll",
-                "Standard Jakarta annotations at class or method level. "
-                        + "SecurityHandler checks roles against the authenticated Vert.x User.",
-                null));
-
+                null,
+                "Register the provider that authenticates incoming credentials.",
+                fixedUsage("provides IGuicedAuthenticationProvider\n    with com.example.OrdersAuthentication;", "jpms")));
         content.add(grid);
+
 
         content.add(codeBlockWithTitle("JWT authentication on package-info.java", """
                         @JwtAuthOptions(
@@ -814,14 +989,82 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         )
                         package com.example.auth;"""));
 
-        content.add(codeBlockWithTitle("Nimbus for modular OAuth2/OIDC and DPoP applications", """
-                        <!-- Import com.guicedee:bom:2.7.0 in dependencyManagement -->
-                        <dependency>
-                            <groupId>com.guicedee.services</groupId>
-                            <artifactId>oauth2-oidc-sdk</artifactId>
-                        </dependency>
+        content.add(sourceExample("TOTP (Google Authenticator) setup", """
+                        @OtpAuthOptions(type = OtpType.TOTP, passwordLength = 6, period = 30)
+                        package com.example.auth;
 
-                        // module-info.java
+                        // Implement IOtpAuthenticatorService for storage:
+                        // provides IOtpAuthenticatorService with MyOtpService;
+
+                        @Inject private TotpAuth totpAuth;
+                        OtpKey key = OtpKeyGenerator.create().generate();
+                        String qrUri = totpAuth.generateUri(key, "MyApp", "user@eg.com");""", """
+                        // Keep the package annotations in src/main/java/package-info.java
+                        // @OtpAuthOptions(type = OtpType.TOTP, passwordLength = 6, period = 30)
+                        // package com.example.auth;
+
+                        // Implement IOtpAuthenticatorService for storage:
+                        // provides IOtpAuthenticatorService with MyOtpService
+
+                        @Inject lateinit var totpAuth: TotpAuth
+                        val key = OtpKeyGenerator.create().generate()
+                        val qrUri = totpAuth.generateUri(key, "MyApp", "user@eg.com")"""));
+
+        return guideStep("security-authentication", "find-8-auth-providers-all-annotation-driven",
+                "Authenticate requests",
+                "Configure the authentication chain and choose how requests present their credentials.",
+                content);
+    }
+
+    private WaStack<?> buildProviders() {
+        var content = new WaStack<>();
+        var grid = grid(2);
+        grid.add(usageCard(
+                "@PropertyFileAuthOptions",
+                "Apache Shiro-format properties file with users, passwords, roles, and permissions. "
+                        + "Both authentication and authorization from a single file.",
+                null,
+                "Mount the user and role file at the configured path.",
+                fixedUsage("@PropertyFileAuthOptions(path = \"/run/secrets/users.properties\")\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
+                "@LdapAuthOptions",
+                "LDAP authentication with configurable query template (uid={0},ou=users,dc=...), "
+                        + "authentication mechanism, and referral behavior.",
+                null,
+                "Replace the directory base with the unit containing your users.",
+                fixedUsage("@LdapAuthOptions(url = \"ldaps://directory.example.com\",\n    authenticationQuery = \"uid={0},ou=users,dc=example,dc=com\")\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
+                "@HtpasswdAuthOptions",
+                "Apache htpasswd file authentication. Plain text and hashed passwords. "
+                        + "File loaded once at startup — authentication only, no authorization.",
+                null,
+                "Mount the password file read-only and leave plaintext authentication disabled.",
+                fixedUsage("@HtpasswdAuthOptions(path = \"/run/secrets/.htpasswd\", plainTextEnabled = false)\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
+                "@HtdigestAuthOptions",
+                "Apache htdigest file for HTTP Digest authentication. "
+                        + "File loaded once at startup — authentication only.",
+                null,
+                "Select the digest credentials file used by this realm.",
+                fixedUsage("@HtdigestAuthOptions(path = \"/run/secrets/.htdigest\")\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
+                "Nimbus OAuth2/OIDC & DPoP",
+                "BOM-managed oauth2-oidc-sdk service with an explicit JPMS descriptor and bundled JSON dependencies. "
+                        + "Use Nimbus JOSE/JWT and DPoP APIs in jlink images; configure request validation in your application.",
+                null,
+                "With the BOM imported, add the SDK to the application validating OAuth2 proofs.",
+                dependencyUsage("com.guicedee.services", "oauth2-oidc-sdk")));
+        grid.add(usageCard(
+                "Keycloak provider API for JPMS",
+                "BOM-managed keycloak-api service for compiling modular Keycloak extensions. It combines the provider-facing "
+                        + "Keycloak API packages in org.keycloak.api and relocates binary Jackson usage to Jackson 3.",
+                null,
+                "Compile against the host API and deploy only your provider JAR.",
+                dependencyUsage("com.guicedee.services", "keycloak-api")));
+        content.add(grid);
+
+        content.add(exampleDisclosure("Nimbus for modular OAuth2/OIDC and DPoP applications", dependencyUsage("com.guicedee.services", "oauth2-oidc-sdk")));
+        content.add(moduleExample("module-info.java", """
                         module my.app {
                             requires oauth2.oidc.sdk;
                             requires com.nimbusds.jose.jwt;
@@ -844,14 +1087,8 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         + "and module-read configuration; they are not enabled by adding the service.",
                 "m"));
 
-        content.add(codeBlockWithTitle("Compile a modular Keycloak provider against Jackson 3", """
-                        <dependency>
-                            <groupId>com.guicedee.services</groupId>
-                            <artifactId>keycloak-api</artifactId>
-                            <scope>provided</scope>
-                        </dependency>
-
-                        // module-info.java
+        content.add(exampleDisclosure("Compile a modular Keycloak provider against Jackson 3", dependencyUsage("com.guicedee.services", "keycloak-api")));
+        content.add(moduleExample("module-info.java", """
                         module my.keycloak.provider {
                             requires static org.keycloak.api;
                         }"""));
@@ -860,6 +1097,37 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         + "Do not copy the Guiced bundle into a Keycloak server; deploy only your provider JAR and let the server supply "
                         + "its own Keycloak runtime classes.",
                 "m"));
+
+        return guideStep("security-providers", "find-identity-providers", "Connect an identity provider",
+                "Choose a user store or add the modular client libraries for an external identity service.", content);
+    }
+
+    private WaStack<?> buildAuthorization() {
+        var content = new WaStack<>();
+        var grid = grid(2);
+        grid.add(usageCard(
+                "@AbacOptions",
+                "Attribute-Based Access Control with JSON policies. Match user attributes (eq, ne, has) "
+                        + "and grant permissions. Custom Function<User, Boolean> matchers via IAbacPolicyProvider SPI.",
+                null,
+                "Load policies from application resources and test allowed and denied requests.",
+                fixedUsage("@AbacOptions(policyFiles = {\"policies/orders.json\"})\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
+                "IGuicedAuthorizationProvider SPI",
+                "Register authorization providers via ServiceLoader. "
+                        + "Role-based, permission-based, wildcard, and logical combinations (And/Or/Not).",
+                null,
+                "Expose the policy provider for authenticated users.",
+                fixedUsage("provides IGuicedAuthorizationProvider\n    with com.example.OrderPermissions;", "jpms")));
+        grid.add(usageCard(
+                "@RolesAllowed / @PermitAll / @DenyAll",
+                "Standard Jakarta annotations at class or method level. "
+                        + "SecurityHandler checks roles against the authenticated Vert.x User.",
+                null,
+                "Restrict this method to the orders role.",
+                sourceUsage("@RolesAllowed(\"orders\")\npublic Order getOrder() { return service.current(); }",
+                        "@RolesAllowed(\"orders\")\nfun getOrder(): Order = service.current()")));
+        content.add(grid);
 
         content.add(codeBlockWithTitle("ABAC policy-based authorization", """
                         @AbacOptions(
@@ -871,18 +1139,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         // {"name":"Admin DELETE","attributes":{"/principal/role":{"eq":"admin"}},
                         //  "authorizations":[{"type":"wildcard","permission":"admin:*"}]}"""));
 
-        content.add(codeBlockWithTitle("TOTP (Google Authenticator) setup", """
-                        @OtpAuthOptions(type = OtpType.TOTP, passwordLength = 6, period = 30)
-                        package com.example.auth;
-
-                        // Implement IOtpAuthenticatorService for storage:
-                        // provides IOtpAuthenticatorService with MyOtpService;
-
-                        @Inject private TotpAuth totpAuth;
-                        OtpKey key = OtpKeyGenerator.create().generate();
-                        String qrUri = totpAuth.generateUri(key, "MyApp", "user@eg.com");"""));
-
-        content.add(codeBlockWithTitle("Jakarta security annotations on REST endpoints", """
+        content.add(sourceExample("Jakarta security annotations on REST endpoints", """
                         @Path("/api/admin")
                         @RolesAllowed({"admin", "super-admin"})
                         public class AdminResource {
@@ -901,15 +1158,29 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             @GET @Path("/health")
                             @PermitAll  // no auth needed
                             public String health() { return "OK"; }
+                        }""", """
+                        @Path("/api/admin")
+                        @RolesAllowed("admin", "super-admin")
+                        class AdminResource {
+
+                            @GET @Path("/users")
+                            fun listUsers(): Uni<List<User>> {
+                                return userService.findAll()
+                            }
+
+                            @DELETE @Path("/users/{id}")
+                            @RolesAllowed("super-admin")  // overrides class
+                            fun deleteUser(@PathParam("id") id: String): Uni<Void> {
+                                return userService.delete(id)
+                            }
+
+                            @GET @Path("/health")
+                            @PermitAll  // no auth needed
+                            fun health(): String { return "OK" }
                         }"""));
 
-        return buildSection(
-                "Security & Authentication",
-                "8 auth providers — all annotation-driven",
-                "OAuth2, JWT, ABAC, OTP, Property File, LDAP, htpasswd, htdigest — "
-                        + "opt-in via annotations, override via env vars, inject via Guice.",
-                true,
-                content);
+        return guideStep("security-authorization", "find-authorize-requests", "Authorize requests",
+                "Apply roles and attribute policies after the user has been authenticated.", content);
     }
 
     private WaStack<?> buildVerticleCapability() {
@@ -920,41 +1191,54 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "@Verticle annotation",
                 "Annotate a package to create an isolated verticle with its own worker pool, "
                         + "threading model, instance count, and HA settings.",
-                null));
+                null,
+                "Put the payment resources in a dedicated worker pool.",
+                fixedUsage("@Verticle(value = \"payments\", workerPoolSize = 16)\npackage com.example.orders;", "package")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Per-verticle sub-routers",
                 "VertxRouterConfigurators in @Verticle packages get their own Router, "
                         + "mounted as sub-routers on the main Router.",
-                null));
+                null,
+                "In the verticle package, add the route in your router configurator.",
+                sourceUsage("router.get(\"/ping\").handler(ctx -> ctx.response().end(\"pong\"));",
+                        "router.get(\"/ping\").handler { ctx -> ctx.response().end(\"pong\") }")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Capabilities enum",
                 "Rest, RabbitMQ, Kafka, IBM MQ, Web, Telemetry, Persistence, Sockets, OpenAPI, Swagger, "
                         + "WebServices, Cerial (serial ports) — each maps to its module package.",
-                null));
+                null,
+                "Enable REST and persistence for this group of resources.",
+                fixedUsage("@Verticle(value = \"payments\",\n    capabilities = {Capabilities.Rest, Capabilities.Persistence})\npackage com.example.orders;", "package")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Worker pool sizing",
                 "workerPoolSize, maxWorkerExecuteTime, and maxWorkerExecuteTimeUnit "
                         + "per verticle. EVENT_LOOP vs WORKER threading model.",
-                null));
+                null,
+                "Set both the pool size and maximum worker execution time.",
+                fixedUsage("@Verticle(value = \"reports\", workerPoolSize = 4,\n    maxWorkerExecuteTime = 30, maxWorkerExecuteTimeUnit = TimeUnit.SECONDS)\npackage com.example.orders;", "package")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "VertxRouterConfigurator SPI",
                 "Add routes and middleware. sortOrder() controls execution order — "
                         + "infrastructure first, application routes later.",
-                null));
+                null,
+                "Register a configurator for the API sub-router.",
+                fixedUsage("provides VertxRouterConfigurator\n    with com.example.payments.PaymentRoutes;", "jpms")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "3 server SPI hooks",
                 "VertxHttpServerOptionsConfigurator (before creation), "
                         + "VertxHttpServerConfigurator (after creation), VertxRouterConfigurator (routes).",
-                null));
+                null,
+                "Register the options hook that runs before HTTP server creation.",
+                fixedUsage("provides VertxHttpServerOptionsConfigurator\n    with com.example.ServerOptions;", "jpms")));
 
         content.add(grid);
 
@@ -972,11 +1256,9 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         // its own worker pool and sub-router — isolated
                         // from other API groups."""));
 
-        return buildSection(
-                "Verticles & Deployment",
-                "Isolated worker pools, SPI-driven config",
+        return guideStep("verticles-deployment", "find-isolated-worker-pools-spi-driven-config",
+                "Isolate traffic with verticles",
                 "@Verticle packages with per-pool threading, 3 SPI hooks, and environment-driven server config.",
-                false,
                 content);
     }
 
@@ -987,25 +1269,45 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard(
-                "Hibernate Reactive 5.1 CR3 and ORM 8 CR2", "Fully async persistence with Mutiny.SessionFactory.", null));
-        grid.add(featureCard("Multi-database", "PostgreSQL, MySQL, SQL Server, Oracle, and DB2.", null));
-        grid.add(featureCard(
+        grid.add(usageCard(
+                "Hibernate Reactive 5.1 CR3 and ORM 8 CR2", "Fully async persistence with Mutiny.SessionFactory.", null,
+                "Use the injected reactive session factory to load an entity by ID.",
+                sourceUsage("Uni<Product> product = sf.withSession(s -> s.find(Product.class, id));",
+                        "val product = sf.withSession { it.find(Product::class.java, id) }")));
+        grid.add(usageCard("Multi-database", "PostgreSQL, MySQL, SQL Server, Oracle, and DB2.", null,
+                "Select the connection URL for the configured persistence unit and install the matching driver.",
+                fixedUsage("DB_URL=jdbc:postgresql://localhost:5432/orders\n# Alternative for MySQL\n# DB_URL=jdbc:mysql://localhost:3306/orders", "properties")));
+        grid.add(usageCard(
                 "MongoDB",
                 "Vert.x MongoClient with Guice injection via MongoModule. No JPA — native document API.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Return a connection descriptor from the Mongo module.",
+                sourceUsage("new MongoConnectionInfo()\n    .setConnectionString(\"mongodb://localhost:27017\");",
+                        "MongoConnectionInfo()\n    .setConnectionString(\"mongodb://localhost:27017\")")));
+        grid.add(usageCard(
                 "Cassandra",
                 "Vert.x CassandraClient with Guice injection via CassandraModule. CQL queries, streaming, and prepared statements.",
-                null));
-        grid.add(featureCard("Env var resolution", "${DB_URL}, ${DB_USER}, ${DB_PASSWORD} in persistence.xml.", null));
-        grid.add(featureCard("Multiple units", "Multiple DatabaseModule subclasses with @Named qualifiers.", null));
-        grid.add(featureCard("Vert.x connection pool", "Pre-initialized shared pools on the event loop.", null));
-        grid.add(featureCard(
-                "Lifecycle managed", "PersistService.start()/stop() integrated with lifecycle hooks.", null));
+                null,
+                "Add the local contact point to the Cassandra module.",
+                sourceUsage("new CassandraConnectionInfo().addContactPoint(\"localhost\", 9042);",
+                        "CassandraConnectionInfo().addContactPoint(\"localhost\", 9042)")));
+        grid.add(usageCard("Env var resolution", "${DB_URL}, ${DB_USER}, ${DB_PASSWORD} in persistence.xml.", null,
+                "Resolve the JDBC URL and user at startup. Inject DB_PASSWORD from the deployment secret store.",
+                fixedUsage("DB_URL=jdbc:postgresql://db:5432/orders\nDB_USER=orders_service", "properties")));
+        grid.add(usageCard("Multiple units", "Multiple DatabaseModule subclasses with @Named qualifiers.", null,
+                "Register each database module separately to keep the persistence units independent.",
+                fixedUsage("provides IGuiceModule with\n    com.example.orders.OrderDatabase,\n    com.example.billing.BillingDatabase;", "jpms")));
+        grid.add(usageCard("Vert.x connection pool", "Pre-initialized shared pools on the event loop.", null,
+                "Include the persistence integration before configuring the reactive SQL pool.",
+                dependencyUsage("com.guicedee", "persistence")));
+        grid.add(usageCard(
+                "Lifecycle managed", "PersistService.start()/stop() integrated with lifecycle hooks.", null,
+                "In a standalone application, close the context when processing has finished.",
+                sourceUsage("IGuiceContext.instance().destroy();",
+                        "IGuiceContext.instance().destroy()")));
         content.add(grid);
 
-        content.add(codeBlockWithTitle("Reactive query with Mutiny", """
+        content.add(sourceExample("Reactive query with Mutiny", """
                         @Inject
                         private Mutiny.SessionFactory sf;
 
@@ -1016,9 +1318,20 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                                     Product.class)
                                 .setParameter("cat", cat)
                                 .getResultList());
+                        }""", """
+                        @Inject
+                        lateinit var sf: Mutiny.SessionFactory
+
+                        fun findByCategory(cat: String): Uni<List<Product>> {
+                            return sf.withSession { session ->
+                                session.createQuery(
+                                    "FROM Product WHERE category = :cat",
+                                    Product::class.java)
+                                .setParameter("cat", cat)
+                                .resultList }
                         }"""));
 
-        content.add(codeBlockWithTitle("MongoDB — document storage with MongoModule", """
+        content.add(sourceExample("MongoDB — document storage with MongoModule", """
                         // 1. Subclass MongoModule
                         public class MyMongoModule
                                 extends MongoModule<MyMongoModule> {
@@ -1041,9 +1354,30 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             .put("author", "J. R. R. Tolkien"))
                             .onComplete(res -> {
                                 System.out.println("Saved: " + res.result());
-                            });"""));
+                            });""", """
+                        // 1. Subclass MongoModule
+                        class MyMongoModule : MongoModule<MyMongoModule>() {
+                            override fun getMongoConnectionInfo(): MongoConnectionInfo {
+                                return MongoConnectionInfo()
+                                    .setConnectionString("\\${MONGO_URL:mongodb://localhost:27017}")
+                                    .setDatabaseName("\\${MONGO_DB:mydb}")
+                            }
+                        }
 
-        content.add(codeBlockWithTitle("Cassandra — wide-column storage with CassandraModule", """
+                        // 2. Register in module-info.java
+                        // provides IGuiceModule with MyMongoModule;
+
+                        // 3. Inject and use
+                        @Inject lateinit var mongoClient: MongoClient
+
+                        mongoClient.save("books", JsonObject()
+                            .put("title", "The Hobbit")
+                            .put("author", "J. R. R. Tolkien"))
+                            .onComplete { res ->
+                                System.out.println("Saved: " + res.result())
+                            }"""));
+
+        content.add(sourceExample("Cassandra — wide-column storage with CassandraModule", """
                         // 1. Subclass CassandraModule
                         public class MyCassandraModule
                                 extends CassandraModule<MyCassandraModule> {
@@ -1067,13 +1401,33 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                                 for (Row row : ar.result()) {
                                     System.out.println(row.getString("name"));
                                 }
-                            });"""));
+                            });""", """
+                        // 1. Subclass CassandraModule
+                        class MyCassandraModule : CassandraModule<MyCassandraModule>() {
+                            override fun getCassandraConnectionInfo(): CassandraConnectionInfo {
+                                return CassandraConnectionInfo()
+                                    .addContactPoint("localhost", 9042)
+                                    .setKeyspace("my_keyspace")
+                            }
+                        }
 
-        return buildSection(
-                "Persistence",
-                "Reactive SQL, document, and wide-column databases",
+                        // 2. Register in module-info.java
+                        // provides IGuiceModule with MyCassandraModule;
+
+                        // 3. Inject and use
+                        @Inject lateinit var cassandraClient: CassandraClient
+
+                        cassandraClient.executeWithFullFetch(
+                            "SELECT * FROM users WHERE id = ?", id)
+                            .onComplete { ar ->
+                                for (row in ar.result()) {
+                                    System.out.println(row.getString("name"))
+                                }
+                            }"""));
+
+        return guideStep("persistence", "find-reactive-sql-document-and-wide-column-databases",
+                "Connect to a database",
                 "com.guicedee:persistence — Hibernate Reactive on Vert.x SQL Client + MongoDB + Cassandra.",
-                false,
                 content);
     }
 
@@ -1084,26 +1438,44 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard("Call-scoped", "Each connection gets its own Guice @CallScope.", null));
-        grid.add(featureCard("Action routing", "JSON messages dispatched to receivers by action name.", null));
-        grid.add(featureCard(
+        grid.add(usageCard("Call-scoped", "Each connection gets its own Guice @CallScope.", null,
+                "Keep the current connection in call-scoped state.",
+                sourceUsage("@CallScope\npublic class ChatState { public String room; }",
+                        "@CallScope\nclass ChatState { var room: String? = null }")));
+        grid.add(usageCard("Action routing", "JSON messages dispatched to receivers by action name.", null,
+                "Return the action name from the message receiver to route incoming chat events.",
+                sourceUsage("public Set<String> messageNames() { return Set.of(\"chat\"); }",
+                        "override fun messageNames(): Set<String> = setOf(\"chat\")")));
+        grid.add(usageCard(
                 "Group broadcast",
                 "Publish to named groups across nodes, once per local recipient. Empty groups release their consumers.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Send to members of the lobby group from the injected WebSocket service.",
+                sourceUsage("ws.broadcastMessage(\"chat:lobby\", text);",
+                        "ws.broadcastMessage(\"chat:lobby\", text)")));
+        grid.add(usageCard(
                 "Bounded slow clients",
                 "64 KiB write queues, outgoing UTF-8 payloads up to 1 MiB, and overload close status 1013 with a two-second physical transport deadline.",
-                null));
-        grid.add(featureCard("Per-message compression", "RFC 7692 enabled by default.", null));
-        grid.add(featureCard("SPI lifecycle hooks", "Intercept group add/remove/publish operations.", null));
-        grid.add(featureCard("Reactive", "receiveMessage() returns Uni<Void> for non-blocking flow.", null));
+                null,
+                "Check the write queue inside the Vert.x socket handler before sending another frame.",
+                sourceUsage("if (!socket.writeQueueFull()) {\n    socket.writeTextMessage(text);\n}",
+                        "if (!socket.writeQueueFull()) {\n    socket.writeTextMessage(text)\n}")));
+        grid.add(usageCard("Per-message compression", "RFC 7692 enabled by default.", null,
+                "In browser developer tools, inspect the WebSocket upgrade response for the negotiated extension.",
+                fixedUsage("Sec-WebSocket-Extensions: permessage-deflate", "properties")));
+        grid.add(usageCard("SPI lifecycle hooks", "Intercept group add/remove/publish operations.", null,
+                "Exercise the join and leave hooks with the same group name.",
+                sourceUsage("ws.addToGroup(\"chat:lobby\");\nws.removeFromGroup(\"chat:lobby\");",
+                        "ws.addToGroup(\"chat:lobby\")\nws.removeFromGroup(\"chat:lobby\")")));
+        grid.add(usageCard("Reactive", "receiveMessage() returns Uni<Void> for non-blocking flow.", null,
+                "Complete the receiver without blocking the event loop.",
+                sourceUsage("return Uni.createFrom().voidItem();",
+                        "return Uni.createFrom().voidItem()")));
         content.add(grid);
 
-        return buildSection(
-                "WebSockets",
-                "Real-time communication",
+        return guideStep("websockets", "find-real-time-communication",
+                "Handle WebSocket messages",
                 "com.guicedee:websockets — RFC 6455 with action-based routing and group management.",
-                true,
                 content);
     }
 
@@ -1156,22 +1528,32 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var grid = new WaGrid<>();
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Lifecycle ownership",
                 "Prepare Hazelcast before Vert.x without depending on a running event loop. Reuse one owned member; await Vert.x close before member shutdown. Failed joins and binds roll back startup.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Start a cluster member with separate membership and event bus ports.",
+                fixedUsage("VERTX_CLUSTER_ENABLED=true\nHAZELCAST_CLIENT_ENABLED=false\nHAZELCAST_PORT=5701\nVERTX_EVENTBUS_PORT=7801", "properties")));
+        grid.add(usageCard(
                 "Options composition",
                 "VertxConfigurator.options customizes shared VertxOptions before builder hooks. Preserve metrics, bind/advertised endpoints and pool sizes together.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Modify the supplied options object in the configurator to preserve earlier settings.",
+                sourceUsage("options.setWorkerPoolSize(16);",
+                        "options.setWorkerPoolSize(16)")));
+        grid.add(usageCard(
                 "Owned JCache",
                 "Injected clients/members, caching providers and annotation cache resolvers reuse lifecycle-owned resources rather than starting another instance.",
-                null));
-        grid.add(featureCard(
+                null,
+                "Run a local member for cache access without joining a Vert.x cluster.",
+                fixedUsage("@com.guicedee.guicedhazelcast.HazelcastServerOptions(\n    startLocal = true, clustered = false,\n    joinType = com.guicedee.guicedhazelcast.HazelcastServerOptions.JoinType.NONE)\npackage com.example.orders;", "package")));
+        grid.add(usageCard(
                 "Readiness",
                 "Require VertXPreStartup.ready() plus the application's configured member quorum when clustered. Unclustered readiness needs no peers. Membership checks include failure-detection delay.",
-                null));
+                null,
+                "Gate readiness on both startup and your configured member quorum.",
+                sourceUsage("boolean ready = VertXPreStartup.ready() && members >= quorum;",
+                        "val ready = VertXPreStartup.ready() && members >= quorum")));
         content.add(grid);
 
         content.add(codeBlockWithTitle("JWebMP Angular STOMP — command and broadcast paths", """
@@ -1204,24 +1586,16 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         + "ticket races, owner loss, quorum recovery, and actual slow TCP peers. Regenerate Java-authored Angular and exercise "
                         + "two isolated browser contexts. Repeat against the packaged application and compare the exact tested framework JARs.",
                 "m"));
-        return buildSection(
-                "Clustering & WebSocket Continuity",
-                "Scale with explicit ownership",
+        return guideStep("clustering-websocket-continuity", "find-scale-with-explicit-ownership",
+                "Share events across cluster members",
                 "Guiced Hazelcast lifecycle, JWebMP STOMP routing, bounded sockets and reconnect recovery.",
-                true,
                 content);
     }
 
     private WaStack<?> buildMessagingCapability() {
-        var content = new WaStack<>();
-        content.setGap(PageSize.Large);
-
-        // ── RabbitMQ ──
         var rabbitSection = new WaStack<>();
-        rabbitSection.setGap(PageSize.Medium);
-        rabbitSection.add(headingText("h3", "m", "RabbitMQ"));
 
-        rabbitSection.add(codeBlockWithTitle("RabbitMQ — annotation-driven messaging", """
+        rabbitSection.add(sourceExample("RabbitMQ — annotation-driven messaging", """
                         @RabbitConnectionOptions(
                             host = "localhost", port = 5672,
                             user = "guest", password = "guest"
@@ -1233,24 +1607,53 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             public void onOrderCreated(Order order) {
                                 // Process the order event
                             }
+                        }""", """
+                        @RabbitConnectionOptions(
+                            host = "localhost", port = 5672,
+                            user = "guest", password = "guest"
+                        )
+                        class OrderEvents {
+
+                            @RabbitExchange("orders")
+                            @RabbitQueue("order.created")
+                            fun onOrderCreated(order: Order) {
+                                // Process the order event
+                            }
                         }"""));
 
+        var settings = headingText("h3", "m", "Configure the RabbitMQ connection and handlers");
+        settings.setID("find-rabbitmq");
+        settings.addAttribute("data-search-anchor", "find-rabbitmq");
+        rabbitSection.add(settings);
         var rabbitFeatures = new WaGrid<>();
         rabbitFeatures.setMinColumnSize("14rem");
         rabbitFeatures.setGap(PageSize.Small);
-        rabbitFeatures.add(featureCard(
-                "Annotation-driven", "Connections, exchanges, queues, consumers all via annotations.", null));
-        rabbitFeatures.add(featureCard("Auto-recovery", "Connection and channel recovery built in.", null));
-        rabbitFeatures.add(featureCard("Vert.x native", "Uses Vert.x RabbitMQ client for non-blocking IO.", null));
+        rabbitFeatures.add(usageCard(
+                "Annotation-driven", "Connections, exchanges, queues, consumers all via annotations.", null,
+                "Bind an order handler to the exchange and queue.",
+                sourceUsage("@RabbitExchange(\"orders\")\n@RabbitQueue(\"order.created\")\npublic void created(Order order) { service.save(order); }",
+                        "@RabbitExchange(\"orders\")\n@RabbitQueue(\"order.created\")\nfun created(order: Order) { service.save(order) }")));
+        rabbitFeatures.add(usageCard("Auto-recovery", "Connection and channel recovery built in.", null,
+                "Allow the client to recover a previously established connection.",
+                sourceUsage("@RabbitConnectionOptions(automaticRecoveryEnabled = true)\npublic class Orders {}",
+                        "@RabbitConnectionOptions(automaticRecoveryEnabled = true)\nclass Orders")));
+        rabbitFeatures.add(usageCard("Vert.x native", "Uses Vert.x RabbitMQ client for non-blocking IO.", null,
+                "Add the reactive messaging integration with the GuicedEE BOM imported.",
+                dependencyUsage("com.guicedee", "rabbitmq")));
         rabbitFeatures.add(
-                featureCard("Env overrides", "Override host, port, credentials via environment variables.", null));
+                usageCard("Env overrides", "Override host, port, credentials via environment variables.", null,
+                        "Supply the shared broker host and port at deployment time.",
+                        fixedUsage("RABBITMQ_HOST=broker.example.com\nRABBITMQ_PORT=5672", "properties")));
         rabbitSection.add(rabbitFeatures);
-        content.add(rabbitSection);
+        return guideStep("messaging", "find-event-driven-architecture-rabbitmq-kafka-and-ibm-mq",
+                "Route messages with RabbitMQ",
+                "Use `com.guicedee:rabbitmq` to bind an exchange and queue to an event handler.",
+                rabbitSection);
+    }
 
-        // ── Kafka ──
+    private WaStack<?> buildKafka() {
         var kafkaSection = new WaStack<>();
         kafkaSection.setGap(PageSize.Medium);
-        kafkaSection.add(headingText("h3", "m", "Apache Kafka"));
 
         var kafkaIntro = bodyTextHtml(
                 "Annotation-driven " + brandCode("Apache Kafka") + " integration built on the "
@@ -1260,7 +1663,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         kafkaIntro.setWaColorText("quiet");
         kafkaSection.add(kafkaIntro);
 
-        kafkaSection.add(codeBlockWithTitle("Kafka — define a connection, consumer, and publisher", """
+        kafkaSection.add(sourceExample("Kafka — define a connection, consumer, and publisher", """
                         // package-info.java — declare connection and topic
                         @KafkaConnectionOptions(
                             value = "my-connection",
@@ -1283,50 +1686,94 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
                         // Publisher injection
                         @Inject @Named("order-events")
-                        private KafkaTopicPublisher orderPublisher;"""));
+                        private KafkaTopicPublisher orderPublisher;""", """
+                        // Keep the package annotations in src/main/java/package-info.java
+                        // // package-info.java — declare connection and topic
+                        // @KafkaConnectionOptions(
+                        //     value = "my-connection",
+                        //     bootstrapServers = "localhost:9092",
+                        //     groupId = "my-group"
+                        // )
+                        // @KafkaTopicCreate(value = "order-events",
+                        //     partitions = 3, replicationFactor = 1)
+                        // package com.example.messaging;
+
+                        // Consumer
+                        @KafkaTopicDefinition("order-events")
+                        class OrderConsumer : KafkaTopicConsumer<String, String> {
+                            override fun consume(record: KafkaConsumerRecord<String, String>) {
+                                System.out.println("Received: " + record.value())
+                            }
+                        }
+
+                        // Publisher injection
+                        @Inject @Named("order-events")
+                        lateinit var orderPublisher: KafkaTopicPublisher"""));
 
         var kafkaFeatures = new WaGrid<>();
         kafkaFeatures.setMinColumnSize("14rem");
         kafkaFeatures.setGap(PageSize.Small);
-        kafkaFeatures.add(featureCard(
+        kafkaFeatures.add(usageCard(
                 "Annotation-driven",
                 "@KafkaConnectionOptions, @KafkaTopicDefinition, @KafkaTopicCreate — declare the entire topology.",
-                null));
-        kafkaFeatures.add(featureCard(
+                null,
+                "Declare the connection and consumer group in the messaging package.",
+                fixedUsage("@KafkaConnectionOptions(value = \"orders\",\n    bootstrapServers = \"localhost:9092\", groupId = \"orders-api\")\npackage com.example.orders;", "package")));
+        kafkaFeatures.add(usageCard(
                 "Auto-discovery",
                 "KafkaPreStartup scans the classpath via ClassGraph to find all annotated declarations.",
-                null));
-        kafkaFeatures.add(featureCard(
+                null,
+                "Annotate the consumer class so startup discovery can associate it with this topic.",
+                sourceUsage("@KafkaTopicDefinition(\"order-events\")\npublic class Orders extends BaseOrderConsumer {}",
+                        "@KafkaTopicDefinition(\"order-events\")\nclass Orders : BaseOrderConsumer()")));
+        kafkaFeatures.add(usageCard(
                 "Guice-managed",
                 "Consumers bound as singletons. KafkaTopicPublisher instances injectable by @Named(\"topic-name\").",
-                null));
-        kafkaFeatures.add(featureCard(
+                null,
+                "Use the topic name as the publisher qualifier.",
+                sourceUsage("@Inject @Named(\"order-events\")\nprivate KafkaTopicPublisher publisher;",
+                        "@Inject @Named(\"order-events\")\nlateinit var publisher: KafkaTopicPublisher")));
+        kafkaFeatures.add(usageCard(
                 "Admin client",
                 "Topics created at startup via KafkaAdminClient using @KafkaTopicCreate (repeatable).",
-                null));
-        kafkaFeatures.add(featureCard(
+                null,
+                "Create a three-partition topic for a single-broker development cluster.",
+                fixedUsage("@KafkaTopicCreate(value = \"order-events\", partitions = 3, replicationFactor = 1)\npackage com.example.orders;", "package")));
+        kafkaFeatures.add(usageCard(
                 "Worker threads",
                 "@KafkaTopicOptions(worker = true) offloads message processing to the Vert.x worker pool.",
-                null));
-        kafkaFeatures.add(featureCard(
+                null,
+                "Offload blocking work in the topic consumer.",
+                sourceUsage("@KafkaTopicOptions(worker = true)\n@KafkaTopicDefinition(\"reports\")\npublic class Reports extends ReportConsumer {}",
+                        "@KafkaTopicOptions(worker = true)\n@KafkaTopicDefinition(\"reports\")\nclass Reports : ReportConsumer()")));
+        kafkaFeatures.add(usageCard(
                 "Call-scoped handling",
                 "Each message is processed within a Guiced CallScoper transaction boundary.",
-                null));
-        kafkaFeatures.add(featureCard(
+                null,
+                "Inject per-message state into the consumer through a provider.",
+                sourceUsage("@Inject\nprivate Provider<RequestState> state;",
+                        "@Inject\nlateinit var state: Provider<RequestState>")));
+        kafkaFeatures.add(usageCard(
                 "Env overrides",
                 "KAFKA_{NAME}_{PROPERTY} for name-specific, KAFKA_{PROPERTY} for global fallback.",
-                null));
-        kafkaFeatures.add(featureCard(
+                null,
+                "Override the broker list for the orders connection.",
+                fixedUsage("KAFKA_ORDERS_BOOTSTRAP_SERVERS=broker:9092", "properties")));
+        kafkaFeatures.add(usageCard(
                 "Graceful shutdown",
                 "All consumers, producers, and admin clients are closed on application shutdown.",
-                null));
+                null,
+                "Let the context run registered shutdown hooks for all broker clients.",
+                sourceUsage("IGuiceContext.instance().destroy();",
+                        "IGuiceContext.instance().destroy()")));
         kafkaSection.add(kafkaFeatures);
-        content.add(kafkaSection);
+        return guideStep("kafka", "find-apache-kafka", "Publish and consume Kafka events",
+                "Use `com.guicedee:kafka` to declare topics, publish messages and handle records.", kafkaSection);
+    }
 
-        // ── IBM MQ ──
+    private WaStack<?> buildIbmMq() {
         var ibmmqSection = new WaStack<>();
         ibmmqSection.setGap(PageSize.Medium);
-        ibmmqSection.add(headingText("h3", "m", "IBM MQ"));
 
         var ibmmqIntro = bodyTextHtml(
                 "Annotation-driven " + brandCode("IBM MQ") + " integration using the IBM MQ JMS client. "
@@ -1335,7 +1782,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         ibmmqIntro.setWaColorText("quiet");
         ibmmqSection.add(ibmmqIntro);
 
-        ibmmqSection.add(codeBlockWithTitle("IBM MQ — connection, consumer, and publisher", """
+        ibmmqSection.add(sourceExample("IBM MQ — connection, consumer, and publisher", """
                         // package-info.java — declare connection
                         @IBMMQConnectionOptions(
                             value = "my-connection",
@@ -1357,34 +1804,60 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
                         // Publisher injection
                         @Inject @Named("DEV.QUEUE.1")
-                        private IBMMQPublisher publisher;"""));
+                        private IBMMQPublisher publisher;""", """
+                        // Keep the package annotations in src/main/java/package-info.java
+                        // // package-info.java — declare connection
+                        // @IBMMQConnectionOptions(
+                        //     value = "my-connection",
+                        //     host = "localhost",
+                        //     port = 1414,
+                        //     queueManager = "QM1",
+                        //     channel = "DEV.APP.SVRCONN"
+                        // )
+                        // package com.example.messaging;
+
+                        // Consumer
+                        @IBMMQQueueDefinition("DEV.QUEUE.1")
+                        class OrderConsumer : IBMMQConsumer {
+                            override fun consume(message: Message) {
+                                // process message
+                            }
+                        }
+
+                        // Publisher injection
+                        @Inject @Named("DEV.QUEUE.1")
+                        lateinit var publisher: IBMMQPublisher"""));
 
         var ibmmqFeatures = new WaGrid<>();
         ibmmqFeatures.setMinColumnSize("14rem");
         ibmmqFeatures.setGap(PageSize.Small);
-        ibmmqFeatures.add(featureCard(
+        ibmmqFeatures.add(usageCard(
                 "Annotation-driven",
                 "@IBMMQConnectionOptions and @IBMMQQueueDefinition — declare connections and queues.",
-                null));
-        ibmmqFeatures.add(featureCard(
+                null,
+                "Connect to a local development queue manager.",
+                fixedUsage("@IBMMQConnectionOptions(value = \"orders\", host = \"localhost\",\n    port = 1414, queueManager = \"QM1\", channel = \"DEV.APP.SVRCONN\")\npackage com.example.orders;", "package")));
+        ibmmqFeatures.add(usageCard(
                 "Auto-discovery",
                 "Classpath scanning via ClassGraph finds all annotated connection and queue declarations.",
-                null));
-        ibmmqFeatures.add(featureCard(
-                "Guice-managed", "Consumers and publishers are Guice-managed singletons, injectable by @Named.", null));
-        ibmmqFeatures.add(featureCard(
+                null,
+                "Mark the consumer class with its queue name for startup discovery.",
+                sourceUsage("@IBMMQQueueDefinition(\"DEV.QUEUE.1\")\npublic class Orders extends BaseQueueConsumer {}",
+                        "@IBMMQQueueDefinition(\"DEV.QUEUE.1\")\nclass Orders : BaseQueueConsumer()")));
+        ibmmqFeatures.add(usageCard(
+                "Guice-managed", "Consumers and publishers are Guice-managed singletons, injectable by @Named.", null,
+                "Match the publisher qualifier to the declared queue.",
+                sourceUsage("@Inject @Named(\"DEV.QUEUE.1\")\nprivate IBMMQPublisher publisher;",
+                        "@Inject @Named(\"DEV.QUEUE.1\")\nlateinit var publisher: IBMMQPublisher")));
+        ibmmqFeatures.add(usageCard(
                 "Env overrides",
                 "IBMMQ_{NAME}_{PROPERTY} for name-specific, IBMMQ_{PROPERTY} for global fallback.",
-                null));
+                null,
+                "Override the host and port for the orders connection.",
+                fixedUsage("IBMMQ_ORDERS_HOST=mq.example.com\nIBMMQ_ORDERS_PORT=1414", "properties")));
         ibmmqSection.add(ibmmqFeatures);
-        content.add(ibmmqSection);
-
-        return buildSection(
-                "Messaging",
-                "Event-driven architecture — RabbitMQ, Kafka, and IBM MQ",
-                "com.guicedee:rabbitmq · com.guicedee:kafka · com.guicedee:ibmmq — three messaging integrations, all annotation-driven.",
-                false,
-                content);
+        return guideStep("ibm-mq", "find-ibm-mq", "Connect to an IBM MQ queue",
+                "Use `com.guicedee:ibmmq` to connect a queue manager and bind a consumer.", ibmmqSection);
     }
 
     private WaStack<?> buildObservabilityCapability() {
@@ -1395,36 +1868,43 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.setMinColumnSize("18rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCardWithCoordinate(
+        grid.add(withUsage(featureCardWithCoordinate(
                 "Health — /health",
                 "@Liveness, @Readiness, @Startup checks. Configurable paths. 2-second timeout per check. "
                         + "Kubernetes probe-ready.",
-                "com.guicedee:health"));
+                "com.guicedee:health"), "Health — /health",
+                "Import the GuicedEE BOM, add this dependency and restart. Check /health/live for output.",
+                dependencyUsage("com.guicedee", "health")));
 
-        grid.add(featureCardWithCoordinate(
+        grid.add(withUsage(featureCardWithCoordinate(
                 "Metrics — Prometheus",
                 "@Counted, @Timed, @Gauge annotations. Dropwizard Metrics backend. "
                         + "Prometheus scrape endpoint + Graphite reporting.",
-                "com.guicedee:metrics"));
+                "com.guicedee:metrics"), "Metrics — Prometheus",
+                "Import the GuicedEE BOM, add this dependency and restart. Check /metrics for output.",
+                dependencyUsage("com.guicedee", "metrics")));
 
-        grid.add(featureCardWithCoordinate(
+        grid.add(withUsage(featureCardWithCoordinate(
                 "Telemetry — OTLP",
                 "@Trace and @SpanAttribute for distributed tracing. OTLP export to Tempo, Jaeger. "
                         + "Uni-aware span completion. Log4j2 correlation.",
-                "com.guicedee:telemetry"));
+                "com.guicedee:telemetry"), "Telemetry — OTLP",
+                "Import the GuicedEE BOM, add this dependency and restart. Check your configured OTLP collector for output.",
+                dependencyUsage("com.guicedee", "telemetry")));
 
-        grid.add(featureCardWithCoordinate(
+        grid.add(withUsage(featureCardWithCoordinate(
                 "OpenAPI — /openapi.json",
                 "OpenAPI 3.1 spec generated from JAX-RS annotations. " + "Swagger UI at /swagger/ with zero code.",
-                "com.guicedee:openapi"));
+                "com.guicedee:openapi"), "OpenAPI — /openapi.json",
+                "Import the GuicedEE BOM, add this dependency and restart. Check /openapi.json for output.",
+                dependencyUsage("com.guicedee", "openapi")));
 
         content.add(grid);
 
-        return buildSection(
-                "Observability",
-                "See everything, measure everything",
+        content.add(richText("[Configure telemetry and OTLP export](/platform/telemetry)", "m"));
+        return guideStep("observability", "find-see-everything-measure-everything",
+                "Monitor service health and performance",
                 "Health, Metrics, Telemetry, and OpenAPI — all discoverable and auto-registered.",
-                true,
                 content);
     }
 
@@ -1436,60 +1916,81 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "CLOUD=true → JSON",
                 "Set CLOUD=true and all console appenders switch to compact JSON layout. "
                         + "No log4j2.xml required — but if you already have one, it still works. "
                         + "This is a programmatic alternative configured in the GuiceContext static initializer.",
-                null));
+                null,
+                "Enable compact JSON before starting a container.",
+                fixedUsage("CLOUD=true\nLOG_LEVEL=INFO", "properties")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Highlighted local dev",
                 "ANSI-highlighted patterns with colored log levels, fixed-width logger names, and thread IDs. "
                         + "When CLOUD is not set, this is the default.",
-                null));
+                null,
+                "Keep readable local output and include debug events.",
+                fixedUsage("CLOUD=false\nLOG_LEVEL=DEBUG", "properties")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Stdout/Stderr split",
                 "DEBUG and INFO go to stdout. WARN, ERROR, FATAL go to stderr. "
                         + "Containers capture them separately — no sidecar log shippers needed.",
-                null));
+                null,
+                "Capture regular output and error output in separate files.",
+                fixedUsage("java -jar orders.jar >orders.log 2>orders-errors.log", "bash")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Rolling file appenders",
                 "LogUtils.addFileRollingLogger() creates daily/size-based rolling appenders. "
                         + "100 MB per file, 30 files retained. Skipped entirely in cloud mode.",
-                null));
+                null,
+                "Give the service a dedicated rolling log directory.",
+                sourceUsage("LogUtils.addFileRollingLogger(\"orders\", \"logs\");",
+                        "LogUtils.addFileRollingLogger(\"orders\", \"logs\")")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "@InjectLogger",
                 "Inject named Log4j2 loggers with @InjectLogger(\"name\"). "
                         + "No static fields, no LoggerFactory boilerplate. Wired by Log4JTypeListener.",
-                null));
+                null,
+                "Inject a named audit logger into the handler.",
+                sourceUsage("@InjectLogger(\"orders.audit\")\nprivate Logger audit;",
+                        "@InjectLogger(\"orders.audit\")\nlateinit var audit: Logger")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Log4JConfigurator SPI",
                 "Implement Log4JConfigurator and register via ServiceLoader. "
                         + "Runs during static init — before any application code logs.",
-                null));
+                null,
+                "Register the logging configurator in the application descriptor.",
+                fixedUsage("provides Log4JConfigurator\n    with com.example.LoggingSetup;", "jpms")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Runtime layout switch",
                 "GuiceContext.setConsoleLayout(ConsoleLayoutOption.JSON) switches all appenders "
                         + "between CURRENT, FIXED, HIGHLIGHT, and JSON at runtime. No restart.",
-                null));
+                null,
+                "Switch the running application to structured output.",
+                sourceUsage("GuiceContext.setConsoleLayout(ConsoleLayoutOption.JSON);",
+                        "GuiceContext.setConsoleLayout(ConsoleLayoutOption.JSON)")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Log level via env vars",
                 "LOG_LEVEL, GUICEDEE_LOG_LEVEL, guicedee.log.level, DEBUG=true, TRACE=true. "
                         + "All resolved at startup, overridable via env vars at deploy time.",
-                null));
+                null,
+                "Reduce application logging to warnings and errors.",
+                fixedUsage("GUICEDEE_LOG_LEVEL=WARN", "properties")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "OpenTelemetry correlation",
                 "When the telemetry module is present, log records are correlated with active trace spans "
                         + "and exported via OTLP alongside traces. Logs + traces in one view.",
-                null));
+                null,
+                "Install telemetry and emit logs inside an active span to inspect the trace identifiers.",
+                dependencyUsage("com.guicedee", "telemetry")));
 
         content.add(grid);
 
@@ -1503,11 +2004,9 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                          "loggerName":"com.example.myservice.OrderService",
                          "message":"Order placed"}"""));
 
-        return buildSection(
-                "Logging",
-                "Production-ready from day one",
+        return guideStep("logging", "find-production-ready-from-day-one",
+                "Configure application logging",
                 "CLOUD=true switches to JSON. Locally you get ANSI highlighting. Standard log4j2.xml and Log4j2 APIs still work — this is simply a more programmatic approach.",
-                false,
                 content);
     }
 
@@ -1523,7 +2022,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             style B fill:#202434,stroke:#777bc1,color:#f1f1f8
                             style C fill:#192b27,stroke:#459e85,color:#eaf7f2"""));
 
-        content.add(codeBlockWithTitle("Example: Telemetry configuration tiers", """
+        content.add(sourceExample("Example: Telemetry configuration tiers", """
                         // Tier 1: Annotation defaults (in code)
                         @TelemetryOptions(
                             serviceName = "my-service",
@@ -1536,8 +2035,27 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
                         // Tier 3: SPI hook (programmatic control)
                         public class MyTelemetryConfig
-                            implements GuiceTelemetryRegistration {
-                            // Full programmatic customization
+                            implements GuiceTelemetryRegistration<MyTelemetryConfig> {
+                            @Override
+                            public OpenTelemetry configure(OpenTelemetry telemetry) {
+                                return telemetry;
+                            }
+                        }""", """
+                        // Tier 1: Annotation defaults (in code)
+                        @TelemetryOptions(
+                            serviceName = "my-service",
+                            otlpEndpoint = "http://localhost:4318"
+                        )
+
+                        // Tier 2: Environment override (no code change)
+                        // TELEMETRY_SERVICE_NAME=production-service
+                        // TELEMETRY_OTLP_ENDPOINT=http://tempo:4318
+
+                        // Tier 3: SPI hook (programmatic control)
+                        class MyTelemetryConfig : GuiceTelemetryRegistration<MyTelemetryConfig> {
+                            override fun configure(telemetry: OpenTelemetry): OpenTelemetry {
+                                return telemetry
+                            }
                         }"""));
 
         var note = bodyText(
@@ -1549,11 +2067,9 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         note.setWaColorText("quiet");
         content.add(note);
 
-        return buildSection(
-                "Configuration",
-                "Annotations → Env vars → SPI hooks",
+        return guideStep("configuration", "find-annotations-env-vars-spi-hooks",
+                "Override configuration defaults",
                 "com.guicedee:config — MicroProfile Config via SmallRye.",
-                false,
                 content);
     }
 
@@ -1561,7 +2077,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("Resilience patterns via annotations", """
+        content.add(sourceExample("Resilience patterns via annotations", """
                         @Retry(maxRetries = 3, delay = 200)
                         @CircuitBreaker(requestVolumeThreshold = 20,
                             failureRatio = 0.5, delay = 5000)
@@ -1578,23 +2094,53 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
                         public Uni<Price> cachedPrice(String productId) {
                             return Uni.createFrom().item(priceCache.get(productId));
+                        }""", """
+                        @Retry(maxRetries = 3, delay = 200)
+                        @CircuitBreaker(requestVolumeThreshold = 20,
+                            failureRatio = 0.5, delay = 5000)
+                        @Timeout(value = 2000)
+                        open fun processPayment(
+                                request: PaymentRequest): Uni<PaymentResult> {
+                            return paymentGateway.charge(request)
+                        }
+
+                        @Fallback(fallbackMethod = "cachedPrice")
+                        open fun getPrice(productId: String): Uni<Price> {
+                            return priceService.lookup(productId)
+                        }
+
+                        open fun cachedPrice(productId: String): Uni<Price> {
+                            return Uni.createFrom().item(priceCache.get(productId))
                         }"""));
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("12rem");
         grid.setGap(PageSize.Small);
-        grid.add(featureCard("@Retry", "Automatic retry with configurable max retries and delay.", null));
-        grid.add(featureCard("@CircuitBreaker", "Prevent cascading failures with circuit breaker pattern.", null));
-        grid.add(featureCard("@Timeout", "Set maximum execution time for methods.", null));
-        grid.add(featureCard("@Bulkhead", "Limit concurrent executions to protect resources.", null));
-        grid.add(featureCard("@Fallback", "Provide alternative behavior when primary logic fails.", null));
+        grid.add(usageCard("@Retry", "Automatic retry with configurable max retries and delay.", null,
+                "Retry an idempotent read up to three times.",
+                sourceUsage("@Retry(maxRetries = 3, delay = 200)\npublic Price price(String id) { return prices.lookup(id); }",
+                        "@Retry(maxRetries = 3, delay = 200)\nopen fun price(id: String): Price = prices.lookup(id)")));
+        grid.add(usageCard("@CircuitBreaker", "Prevent cascading failures with circuit breaker pattern.", null,
+                "Open the circuit when half the calls in the window fail.",
+                sourceUsage("@CircuitBreaker(requestVolumeThreshold = 20, failureRatio = 0.5, delay = 5000)\npublic Price price(String id) { return prices.lookup(id); }",
+                        "@CircuitBreaker(requestVolumeThreshold = 20, failureRatio = 0.5, delay = 5000)\nopen fun price(id: String): Price = prices.lookup(id)")));
+        grid.add(usageCard("@Timeout", "Set maximum execution time for methods.", null,
+                "Limit the price lookup to two seconds.",
+                sourceUsage("@Timeout(value = 2000)\npublic Price price(String id) { return prices.lookup(id); }",
+                        "@Timeout(value = 2000)\nopen fun price(id: String): Price = prices.lookup(id)")));
+        grid.add(usageCard("@Bulkhead", "Limit concurrent executions to protect resources.", null,
+                "Limit concurrent price lookups to eight.",
+                sourceUsage("@Bulkhead(value = 8)\npublic Price price(String id) { return prices.lookup(id); }",
+                        "@Bulkhead(value = 8)\nopen fun price(id: String): Price = prices.lookup(id)")));
+        grid.add(usageCard("@Fallback", "Provide alternative behavior when primary logic fails.", null,
+                "Return a cached price if the lookup fails.",
+                sourceUsage("@Fallback(fallbackMethod = \"cachedPrice\")\npublic Price price(String id) { return prices.lookup(id); }\npublic Price cachedPrice(String id) { return cache.get(id); }",
+                        "@Fallback(fallbackMethod = \"cachedPrice\")\nopen fun price(id: String): Price = prices.lookup(id)\nfun cachedPrice(id: String): Price = cache[id]!!")));
         content.add(grid);
 
-        return buildSection(
-                "Fault Tolerance",
-                "Production resilience, zero effort",
+        return guideStep("fault-tolerance", "find-production-resilience-zero-effort",
+                "Improve production resilience",
                 "com.guicedee:fault-tolerance — MicroProfile Fault Tolerance via Guice AOP.",
-                true,
                 content);
     }
 
@@ -1604,31 +2150,37 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         var sdkGrid = new WaGrid<>();
         sdkGrid.setMinColumnSize("16rem");
         sdkGrid.setGap(PageSize.Small);
-        sdkGrid.add(featureCard(
+        sdkGrid.add(usageCard(
                 "Firebase Admin",
                 "com.guicedee.services:firebase-admin exposes firebase.admin and groups the Google SDK dependency closure for Auth, Messaging and Firestore. Firebase can be used independently of Commercetools.",
-                "2.6.0"));
-        sdkGrid.add(featureCard(
+                "GuicedVersionHere",
+                "With the BOM imported, add Firebase Admin to the server module.",
+                dependencyUsage("com.guicedee.services", "firebase-admin")));
+        sdkGrid.add(usageCard(
                 "Commercetools API and GraphQL client",
                 "com.guicedee.services:commercetools exposes commercetools.sdk.java.api, including GraphQL request/response models, RMF and HTTP integration. This supplies the commerce SDK client, not a GraphQL server.",
-                "2.6.0"));
-        sdkGrid.add(featureCard(
+                "GuicedVersionHere",
+                "Add the API client to the application that sends commerce requests.",
+                dependencyUsage("com.guicedee.services", "commercetools")));
+        sdkGrid.add(usageCard(
                 "Shared dependencies and Jackson 3",
                 "Commercetools uses external modular Netty, SLF4J, Bouncy Castle, Javassist, Commons, Failsafe, Java Money and Reactive Streams. Jackson 3 core/databind and shared annotations are external; its resolved graph contains no Jackson 2 core/databind. Firebase's private dependency closure is separate.",
-                "Modular libraries"));
-        sdkGrid.add(featureCard(
+                "Modular libraries",
+                "Inspect the runtime dependency tree to confirm that the commerce client uses Jackson 3.",
+                commandUsage("mvn dependency:tree -Dincludes=tools.jackson.core", "./gradlew dependencyInsight --dependency jackson-databind --configuration runtimeClasspath")));
+        sdkGrid.add(usageCard(
                 "Zstd and Okio wrappers",
                 "The zstd-jni artifact preserves com.github.luben.zstd_jni and native resources while correcting its descriptor. The okio artifact supplies the explicit okio module needed by Moneta, OkHttp and Kotlin. Both use the com.guicedee.modules.services group.",
-                "Linkable dependency graph"));
+                "Linkable dependency graph",
+                "Declare the explicit module names after adding both wrappers.",
+                fixedUsage("requires com.github.luben.zstd_jni;\nrequires okio;", "jpms")));
         content.add(sdkGrid);
         content.add(bodyText(
-                "Use the Guiced BOM to align wrapper versions; Versioner and StandaloneBOM manage upstream versions. These additions are prepared for 2.6.0 and have passed local application-linking checks. Publication is pending.",
+                "Import com.guicedee:bom:GuicedVersionHere to align the SDKs and their modular dependencies.",
                 "m"));
-        return buildSection(
-                "Modular SDKs",
-                "Firebase and commerce integrations",
-                "In 2.6.0: grouped vendor SDKs with shared modular support libraries and SDK-scoped API documentation.",
-                true,
+        return guideStep("modular-sdks", "find-firebase-and-commerce-integrations",
+                "Add Firebase or Commercetools",
+                "Vendor SDKs with shared modular support libraries and SDK-scoped API documentation.",
                 content);
     }
 
@@ -1640,41 +2192,53 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         grid.setMinColumnSize("14rem");
         grid.setGap(PageSize.Small);
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "JLink custom runtimes",
                 "Every module is JPMS Level 3. Use the moditect-maven-plugin to build a trimmed "
                         + "JRE with only the modules you need. ~40-60 MB vs ~500 MB full JDK.",
-                null));
+                null,
+                "Run the image build after configuring the plugin shown below.",
+                commandUsage("mvn clean package", "./gradlew createRuntimeImage")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "JPackage native installers",
                 "MSI on Windows, DEB/RPM on Linux, DMG on macOS. Wrap your JLink image into "
                         + "a native installer — zero JDK required by end users.",
-                null));
+                null,
+                "Wrap the existing custom runtime and modular launcher in a local application image.",
+                commandUsage("jpackage --type app-image --name Orders --runtime-image target/jlink-image --module orders/com.example.Main", "jpackage --type app-image --name Orders --runtime-image build/jlink-image --module orders/com.example.Main")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "Distroless Docker",
                 "Copy the JLink image into a scratch or distroless base. No JDK layer, "
                         + "no package manager, no shell. Cloud Run, Kubernetes, ECS ready.",
-                null));
+                null,
+                "Copy only the generated runtime image into the container.",
+                containerUsage()));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "~300 ms cold start",
                 "JRT skips classpath scanning for JDK modules. Combined with Vert.x non-blocking boot "
                         + "and ClassGraph, REST services are ready in under 300 ms.",
-                null));
+                null,
+                "Time the launcher on your hardware if the application supports a help command.",
+                commandUsage("time target/jlink-image/bin/myservice --help", "time build/jlink-image/bin/myservice --help")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "50+ JPMS service wrappers",
                 "Hibernate, Jackson, Vert.x, Netty, Log4j2 — all ship as proper JPMS modules. "
                         + "JLink resolves the entire dependency graph cleanly.",
-                null));
+                null,
+                "Inspect the generated runtime for named modules required by the application.",
+                commandUsage("target/jlink-image/bin/java --list-modules", "build/jlink-image/bin/java --list-modules")));
 
-        grid.add(featureCard(
+        grid.add(usageCard(
                 "CI/CD integration",
                 "Build JLink images in CI, push to container registry. "
                         + "Terraform/Cloud Run/K8s reference JLink images — never fat JARs on generic JDKs.",
-                null));
+                null,
+                "Build the runtime before packaging the container in CI.",
+                commandUsage("mvn -B clean package\ndocker build -t orders:local .", "./gradlew --no-daemon createRuntimeImage\ndocker build -t orders:local .")));
 
         content.add(grid);
 
@@ -1763,31 +2327,14 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                             }
                         }"""));
 
-        content.add(codeBlockWithTitle("Dockerfile — distroless container", """
-                        FROM gcr.io/distroless/base-nossl-debian12
-                        COPY target/jlink-image /app/jrt
-                        ENV CLOUD=true
-                        ENTRYPOINT ["/app/jrt/bin/myservice"]"""));
+        content.add(exampleDisclosure("Dockerfile — distroless container", containerUsage()));
+        content.add(exampleDisclosure("Build the container", commandUsage(
+                "mvn clean package\ndocker build -t my-service:latest .",
+                "./gradlew createRuntimeImage\ndocker build -t my-service:latest .")));
 
-        content.add(codeBlockWithTitle("Build, push, deploy", """
-                        # Maven
-                        mvn clean package
-
-                        # — or Gradle —
-                        gradle build
-
-                        # Then containerize and ship
-                        docker build -t my-service:latest .
-                        docker push registry.example.com/my-service:latest"""));
-
-        var jlinkNote = bodyTextHtml(
-                "<strong>Tip:</strong> You can also run " + brandCode("jlink") + " directly: "
-                        + brandCode(
-                                "jlink --module-path target/libs --add-modules my.service --output target/jlink-image --strip-debug --no-header-files --no-man-pages")
-                        + ". The moditect plugin simply wraps this into your build lifecycle.",
-                "s");
-        jlinkNote.setWaColorText("quiet");
-        content.add(jlinkNote);
+        content.add(exampleDisclosure("Link the runtime directly with the JDK", commandUsage(
+                "jlink --module-path target/libs --add-modules my.service --output target/jlink-image --strip-debug --no-header-files --no-man-pages",
+                "jlink --module-path build/libs --add-modules my.service --output build/jlink-image --strip-debug --no-header-files --no-man-pages")));
 
         var note = bodyText(
                 "Every module declares 'provides' and 'uses' in module-info.java, "
@@ -1797,210 +2344,10 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         note.setWaColorText("quiet");
         content.add(note);
 
-        return buildSection(
-                "JLink & Deployment",
-                "Custom runtimes in minimal containers",
-                "JPMS Level 3 enables JLink, JPackage, and distroless Docker — ship your app as a ~40 MB image.",
-                false,
+        return guideStep("jlink-deployment", "find-custom-runtimes-in-minimal-containers",
+                "Package a custom Java runtime",
+                "Use JLink to bundle the modules your service needs, then distribute the runtime as an installer or container.",
                 content);
     }
 
-    private static final Map<String, String> EXAMPLE_PATHS = Map.ofEntries(
-            Map.entry("inject", "Inject/Basic"),
-            Map.entry("vertx", "Vertx/Basic"),
-            Map.entry("web", "Web/Basic"),
-            Map.entry("rest", "Rest/Basic"),
-            Map.entry("rest-client", "RestClient/Basic"),
-            Map.entry("websockets", "WebSockets/Basic"),
-            Map.entry("persistence", "Persistence/Basic"),
-            Map.entry("persistence-mongodb", "Persistence/MongoDB"),
-            Map.entry("persistence-cassandra", "Persistence/Cassandra"),
-            Map.entry("rabbitmq", "RabbitMQ/Basic"),
-            Map.entry("kafka", "Kafka/Basic"),
-            Map.entry("ibmmq", "IBMMQ/Basic"),
-            Map.entry("openapi", "OpenAPI/Server"),
-            Map.entry("swagger-ui", "OpenAPI/SwaggerUI"),
-            Map.entry("webservices", "WebServices/Basic"),
-            Map.entry("cerial", "Cerial/Basic"),
-            Map.entry("cdi", "CDI/Basic"),
-            Map.entry("config", "Config/Basic"),
-            Map.entry("telemetry", "Telemetry/Basic"),
-            Map.entry("jwt", "JWT/Claims"),
-            Map.entry("health", "Health/Basic"),
-            Map.entry("metrics", "Metrics/Basic"),
-            Map.entry("hazelcast", "Hazelcast/Client"),
-            Map.entry("mailclient", "MailClient/Basic"),
-            Map.entry("fault-tolerance", "FaultTolerance/Basic"),
-            Map.entry("service-discovery", "ServiceDiscovery/Basic"),
-            Map.entry("runtime-autoconfigure", "RuntimeAutoconfigure/Basic"));
-
-    private WaStack<?> buildModuleCatalogSection() {
-        var content = new WaStack<>();
-        content.setGap(PageSize.Medium);
-
-        var desc = bodyText("Every Guiced module in the catalog, with coordinates and descriptions.", "m");
-        desc.setWaColorText("quiet");
-        content.add(desc);
-
-        var grid = new WaGrid<>();
-        grid.setMinColumnSize("24rem");
-        grid.setGap(PageSize.Medium);
-
-        ModuleCatalog.getModules().forEach(module -> {
-            var details = new WaDetails<>();
-            details.setSummary(module.getName());
-
-            var detailContent = new WaStack<>();
-            detailContent.setGap(PageSize.Small);
-
-            var description = bodyText(module.getDescription(), "s");
-            description.setWaColorText("quiet");
-            detailContent.add(description);
-
-            detailContent.add(
-                    coordinateBlock(module.getGroupId() + ":" + module.getArtifactId() + ":" + module.getVersion()));
-
-            // Action links row
-            var actions = new WaCluster<>();
-            actions.setGap(PageSize.ExtraSmall);
-
-            // View Documentation button — opens readme dialog
-            var docsBtn = new WaButton<>(escapeAngular("View Docs"), Variant.Brand);
-            docsBtn.setAppearance(Appearance.Outlined);
-            docsBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-            docsBtn.addAttribute(
-                    "(click)", "openReadme('" + module.getId() + "', '" + escapeAngular(module.getName()) + "')");
-            actions.add(docsBtn);
-
-            // Example link with tooltip
-            var examplePath = EXAMPLE_PATHS.get(module.getId());
-            if (examplePath != null) {
-                actions.add(exampleHeaderIcon(examplePath));
-            }
-
-            detailContent.add(actions);
-
-            details.add(detailContent);
-            grid.add(details);
-        });
-
-        content.add(grid);
-
-        // Module README dialog
-        buildReadmeDialog();
-
-        return buildSection(
-                "Full module catalog",
-                "All " + ModuleCatalog.getModules().size() + " modules at a glance",
-                "Expandable entries with coordinates, documentation, and example links.",
-                false,
-                content);
-    }
-
-    private void buildReadmeDialog() {
-        var dialog = new WaDialog<>("module-readme-dialog");
-        dialog.setLabel("Module Documentation");
-        dialog.setLightDismiss(true);
-        dialog.setScrolling(true);
-        dialog.addAttribute("[open]", "readmeDialogOpen");
-        dialog.addAttribute("(wa-after-hide)", "readmeDialogOpen = false");
-        dialog.addStyle("--width", "min(90vw, 72rem)");
-
-        var dialogHeader = new DivSimple<>();
-        dialogHeader.addAttribute("slot", "label");
-        var headerCluster = new WaCluster<>();
-        headerCluster.split();
-        headerCluster.setGap(PageSize.Small);
-        var titleSpan = new DivSimple<>();
-        titleSpan.setText("{{readmeModuleTitle}}");
-        headerCluster.add(titleSpan);
-
-        var headerActions = new WaCluster<>();
-        headerActions.setGap(PageSize.ExtraSmall);
-
-        var repoIcon = new WaIcon<>("github");
-        repoIcon.addAttribute("family", "brands");
-        repoIcon.addStyle("font-size", "var(--wa-font-size-l)");
-
-        var repoBtn = new WaButton<>();
-        repoBtn.setVariant(Variant.Brand);
-        repoBtn.setAppearance(Appearance.Plain);
-        repoBtn.setSize(com.jwebmp.webawesome.components.Size.Small);
-        repoBtn.addAttribute("href", "{{currentRepoUrl}}");
-        repoBtn.addAttribute("target", "_blank");
-        repoBtn.add(repoIcon);
-        headerActions.add(repoBtn);
-        headerActions.add(new WaTooltip<>(repoBtn).setText("View Repository").setPlacement(TooltipPlacement.Top));
-
-        headerCluster.add(headerActions);
-        dialogHeader.add(headerCluster);
-        dialog.add(dialogHeader);
-
-        var md = new Markdown<>();
-        md.setLineNumbers(true);
-        md.setEmoji(true);
-        md.setMermaid(true);
-        md.setClipboard(true);
-        md.addAttribute("[src]", "readmeSrc");
-        md.addClass("wa-body-s");
-        dialog.add(md);
-
-        add(dialog);
-    }
-
-    @Override
-    public List<String> fields() {
-        var f = new ArrayList<>(super.fields());
-        f.add("readmeDialogOpen = false;");
-        f.add("readmeModuleTitle = '';");
-        f.add("readmeSrc = '';");
-        f.add("currentRepoUrl = '';");
-        f.add("""
-                readmeUrls: Record<string, string> = {
-                    'inject': 'https://raw.githubusercontent.com/GuicedEE/GuicedInjection/refs/heads/master/README.md',
-                    'client': 'https://raw.githubusercontent.com/GuicedEE/Client/refs/heads/master/README.md',
-                    'vertx': 'https://raw.githubusercontent.com/GuicedEE/Guiced-Vert.x/refs/heads/master/README.md',
-                    'web': 'https://raw.githubusercontent.com/GuicedEE/GuicedVertxWeb/refs/heads/master/README.md',
-                    'rest': 'https://raw.githubusercontent.com/GuicedEE/RestServices/refs/heads/master/README.md',
-                    'rest-client': 'https://raw.githubusercontent.com/GuicedEE/Rest-Client/refs/heads/master/README.md',
-                    'websockets': 'https://raw.githubusercontent.com/GuicedEE/GuicedVertxSockets/refs/heads/master/README.md',
-                    'persistence': 'https://raw.githubusercontent.com/GuicedEE/GuicedVertxPersistence/refs/heads/master/README.md',
-                    'representations': 'https://raw.githubusercontent.com/GuicedEE/Representations/refs/heads/master/README.md',
-                    'health': 'https://raw.githubusercontent.com/GuicedEE/Health/refs/heads/master/README.md',
-                    'metrics': 'https://raw.githubusercontent.com/GuicedEE/Metrics/refs/heads/master/README.md',
-                    'telemetry': 'https://raw.githubusercontent.com/GuicedEE/GuicedTelemetry/refs/heads/master/README.md',
-                    'fault-tolerance': 'https://raw.githubusercontent.com/GuicedEE/FaultTolerance/refs/heads/master/README.md',
-                    'config': 'https://raw.githubusercontent.com/GuicedEE/microprofile-config/refs/heads/master/README.md',
-                    'rabbitmq': 'https://raw.githubusercontent.com/GuicedEE/GuicedRabbit/refs/heads/master/README.md',
-                    'kafka': 'https://raw.githubusercontent.com/GuicedEE/GuicedKafka/refs/heads/master/README.md',
-                    'ibmmq': 'https://raw.githubusercontent.com/GuicedEE/GuicedIBMMQ/refs/heads/master/README.md',
-                    'openapi': 'https://raw.githubusercontent.com/GuicedEE/OpenAPI/refs/heads/master/README.md',
-                    'swagger-ui': 'https://raw.githubusercontent.com/GuicedEE/SwaggerUI/refs/heads/master/README.md',
-                    'webservices': 'https://raw.githubusercontent.com/GedMarc/Guiced-WebServices/refs/heads/master/README.md',
-                    'cerial': 'https://raw.githubusercontent.com/GedMarc/GuicedCerial/refs/heads/master/README.md',
-                    'cdi': 'https://raw.githubusercontent.com/GuicedEE/GuicedCDI/refs/heads/master/README.md',
-                    'jwt': 'https://raw.githubusercontent.com/GuicedEE/JWT/refs/heads/master/README.md',
-                    'graphql': 'https://raw.githubusercontent.com/GuicedEE/GraphQL/refs/heads/master/README.md',
-                    'service-discovery': 'https://raw.githubusercontent.com/GuicedEE/GuicedVertxServiceDiscovery/refs/heads/master/README.md',
-                    'runtime-autoconfigure': 'https://raw.githubusercontent.com/GuicedEE/RuntimeAutoconfigure/refs/heads/master/README.md'
-                };
-                """);
-        return f;
-    }
-
-    @Override
-    public List<String> methods() {
-        var m = new ArrayList<>(super.methods());
-        m.add("""
-                openReadme(moduleId: string, title: string) {
-                    this.readmeModuleTitle = title;
-                    this.readmeSrc = this.readmeUrls[moduleId] || '';
-                    const raw = this.readmeUrls[moduleId] || '';
-                    const match = raw.match(/raw\\.githubusercontent\\.com\\/([^\\/]+\\/[^\\/]+)/);
-                    this.currentRepoUrl = match ? 'https://github.com/' + match[1] : '';
-                    this.readmeDialogOpen = true;
-                }
-                """);
-        return m;
-    }
 }

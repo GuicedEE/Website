@@ -50,6 +50,126 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
         introCard.add(introContent);
         layout.add(introCard);
 
+        var preview = releaseHighlights();
+        preview.add(featureCard(
+                "Configure persistence in Java",
+                "Supply connection details in DatabaseModule to start Hibernate Reactive without persistence.xml. If a matching XML unit exists, Guiced keeps its settings and entity list.",
+                "Persistence"));
+        preview.add(featureCard(
+                "Sort and page query results",
+                "The PostgreSQL example uses a generated Jakarta Data repository to sort results, jump to a numbered page and follow cursors in either direction. A unique ID breaks ties when scores match.",
+                "Hibernate Reactive · Jakarta Data"));
+        preview.add(featureCard(
+                "Cache selected entities",
+                "Guiced enables selective second-level caching when it detects either Ehcache with JCache or the Hazelcast Hibernate integration. If both are present, choose a region factory. Query caching stays off by default.",
+                "Hibernate"));
+        preview.add(featureCard(
+                "Portable service discovery",
+                "Guiced Client now iterates over ServiceLoader providers directly. Applications can use SPI discovery on runtimes that implement the iterator API but lack ServiceLoader.stream().",
+                "Guiced Client"));
+        preview.add(featureCard(
+                "Two WebAssembly walkthroughs",
+                "Build an Angular button that doubles a counter in the browser, or run a Guice command in Wasmtime. Each walkthrough includes the expected output so you can check your build.",
+                "Examples · Pinned 2.7 snapshot inputs"));
+        preview.add(featureCard(
+                "Reactive persistence",
+                "Hibernate Reactive moves to 5.1.0.CR4 alongside Hibernate ORM 8.0.0.CR3. The BOM aligns the bytecode enhancer with ORM and updates the MongoDB driver to 5.17.0.",
+                "Persistence"));
+        preview.add(featureCard(
+                "Networking and JSON",
+                "Vert.x moves from 5.2.3 to 5.2.5 and Jackson from 3.3.0 to 3.3.1. The same BOM manages Reactor Core 3.9.1 and Protobuf 4.37.0.",
+                "Application runtime"));
+        preview.add(featureCard(
+                "Metrics and tracing",
+                "Applications that export metrics and traces now pick up Micrometer 1.18.1 and OpenTelemetry 1.69.1 through the BOM.",
+                "Observability"));
+        preview.add(featureCard(
+                "Service integrations",
+                "The managed libraries include Commercetools SDK 20.6.0, Keycloak 26.8.3, Azure Identity 1.19.1 and Azure Key Vault Keys 4.13.2.",
+                "Commerce and identity"));
+        var snapshot = new WaStack<>();
+        snapshot.setGap(PageSize.Medium);
+        snapshot.add(preview);
+        snapshot.add(richText(
+                "Try [sorting and paging orders](/guides/end-to-end#persistence) in Java or Kotlin. "
+                        + "For WebAssembly, follow the [deployment guide](/platform/webassembly-deployment) or run the [browser and WASI examples](https://github.com/GuicedEE/Examples/tree/master/WebAssembly).",
+                "m"));
+        var previewSection = buildSection(
+                "v2.8.0-SNAPSHOT",
+                "Java persistence configuration, reactive paging and portable service discovery",
+                "The development BOM is com.guicedee:bom:2.8.0-SNAPSHOT. Features and dependency versions may change before release. For stable builds from Maven Central, use 2.7.0.",
+                true,
+                snapshot);
+        previewSection.setID("v2-8-0"); // Keep existing release bookmarks when the version label changes.
+        layout.add(previewSection);
+
+        // v2.7.0 release
+        var currentContent = new WaStack<>();
+        currentContent.setGap(PageSize.Medium);
+        var highlights = releaseHighlights();
+        highlights.add(featureCard(
+                "Restart in the same JVM",
+                "An embedded application can destroy its Guice context and start a fresh one in the same process. Restart tests check that the second application gets fresh configuration and that owned Vert.x instances and worker executors shut down.",
+                "Application lifecycle"));
+        highlights.add(featureCard(
+                "Keep data across restarts",
+                "Persistence tests wrote data, restarted the application and read it back against PostgreSQL, MySQL, SQL Server, Oracle and Cassandra.",
+                "Persistence lifecycle"));
+        highlights.add(featureCard(
+                "Choose CDI per application",
+                "Vert.x and MicroProfile Config can run without CDI. Applications that opt in can use CDI producers and build-compatible extensions. Guiced checks injection targets at deployment and clears request contexts on restart.",
+                "Guice and CDI"));
+        highlights.add(featureCard(
+                "A smaller REST dependency graph",
+                "Guiced REST handles Jakarta REST resources and routing without requiring RESTEasy or CDI. Jackson handles JSON by default and applications can opt into JSON-B.",
+                "Jakarta REST"));
+        highlights.add(featureCard(
+                "Connect an MCP client",
+                "The Guiced Model Context Protocol server exposes tools, resources, prompts and completions. Use standard input and output for a local process or Streamable HTTP for a network service.",
+                "Java 25 · Vert.x 5"));
+        highlights.add(featureCard(
+                "Fault tolerance and context propagation",
+                "Compatibility work covered MicroProfile Fault Tolerance 4.1 and standalone Context Propagation. The fault tolerance module drains its executors when the application shuts down.",
+                "MicroProfile"));
+        highlights.add(featureCard(
+                "Native executables and linked JVMs",
+                "All 67 Guiced examples ran both ways on Linux x86-64. Of the linked builds, 63 include the application in the runtime image and four load application modules separately.",
+                "GraalVM Native Image · jlink"));
+        highlights.add(featureCard(
+                "Start a native project",
+                "The IntelliJ wizard generates SPI bootstrap code, reachability metadata and build instructions for Maven and Gradle. Choose a single module or a multi-module project.",
+                "IntelliJ IDEA"));
+        highlights.add(featureCard(
+                "Java in the browser and Wasmtime",
+                "Chrome and Firefox exercised Guice injection, typed Fetch requests and WebSocket reconnection. Standalone WASI probes covered providers, scopes and method interception with build-time registration.",
+                "WebAssembly · Verified operations"));
+        currentContent.add(highlights);
+        currentContent.add(richText(
+                "Explore the [native examples](/capabilities#find-native-examples-on-linux) and check [which WebAssembly operations each host supports](/capabilities#webassembly).",
+                "m"));
+        currentContent.add(headingText("h3", "m", "Guiced 2.7.0 dependencies and requirements"));
+
+        var currentGrid = new WaGrid<>();
+        currentGrid.setMinColumnSize("14rem");
+        currentGrid.setGap(PageSize.Small);
+        currentGrid.add(featureCard("Version", "2.7.0", "Maven Central"));
+        currentGrid.add(featureCard("Java baseline", "JDK 25+", "Latest LTS target"));
+        currentGrid.add(featureCard("MicroProfile Config", "3.1.3", "Actionable source diagnostics"));
+        currentGrid.add(featureCard("Vert.x", "5.2.3", "Mutiny 3.3.2"));
+        currentGrid.add(featureCard("Jackson", "3.3.0", "Managed application runtime"));
+        currentGrid.add(featureCard("Hibernate ORM", "8.0.0.CR2", "Reactive 5.1.0.CR3 + Models 1.3.5"));
+        currentGrid.add(featureCard("GraphQL Java", "26.2", "Java DataLoader 6.0.0"));
+        currentGrid.add(featureCard("Guice", "7.0.0", "Dependency injection"));
+        currentGrid.add(featureCard("ClassGraph", "6.0.2", "Java 25+ scanner"));
+        currentContent.add(currentGrid);
+
+        layout.add(buildSection(
+                "v2.7.0",
+                "In-process restarts, optional CDI, MCP and new deployment targets",
+                "Guiced 2.7.0 is available on Maven Central. Import com.guicedee:bom:2.7.0 to align your application dependencies.",
+                true,
+                currentContent));
+
         var v260Content = releaseHighlights();
         v260Content.add(featureCard(
                 "Keeping pace with the best",
@@ -287,34 +407,6 @@ public class ReleasesPage extends WebsitePage<ReleasesPage> implements INgCompon
                 continuityContent);
         continuitySection.setID("v2-4-0-clustering");
         layout.add(continuitySection);
-
-        // Current development line
-        var currentContent = new WaStack<>();
-        currentContent.setGap(PageSize.Medium);
-
-        var currentGrid = new WaGrid<>();
-        currentGrid.setMinColumnSize("14rem");
-        currentGrid.setGap(PageSize.Small);
-        currentGrid.add(featureCard("Version", "2.7.0", "Maven Central"));
-        currentGrid.add(featureCard("Java baseline", "JDK 25+", "Latest LTS target"));
-        currentGrid.add(featureCard("MicroProfile Config", "3.1.2", "Actionable source diagnostics"));
-        currentGrid.add(featureCard("Vert.x", "5.2.3", "Mutiny 3.3.2"));
-        currentGrid.add(featureCard("Jackson", "3.3.0", "Managed application runtime"));
-        currentGrid.add(featureCard("Hibernate ORM", "8.0.0.CR2", "Reactive 5.1.0.CR3 + Models 1.3.5"));
-        currentGrid.add(featureCard("GraphQL Java", "26.2", "Java DataLoader 6.0.0"));
-        currentGrid.add(featureCard("Guice", "7.x", "Latest DI framework"));
-        currentGrid.add(featureCard("ClassGraph", "6.0.2", "Java 25+ scanner"));
-        currentContent.add(currentGrid);
-        currentContent.add(richText(
-                "[WebAssembly support in this release](/capabilities#webassembly) covers browser Wasm GC in Chrome and Firefox and five standalone Guice compiler probes in Wasmtime. The support matrix records the tested versions and links to both hosted runs.",
-                "m"));
-
-        layout.add(buildSection(
-                "Maven Central release",
-                "2.7.0",
-                "Import com.guicedee:bom and use short module names such as inject, telemetry, mail-client and web-services.",
-                true,
-                currentContent));
 
         // v2.3.0 release
         var v230Content = new WaStack<>();

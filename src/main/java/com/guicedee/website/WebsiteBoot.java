@@ -18,10 +18,13 @@ import com.guicedee.website.App;
 import com.jwebmp.core.base.html.Link;
 import com.jwebmp.core.base.html.Span;
 import com.jwebmp.webawesome.components.PageSize;
+import com.jwebmp.webawesome.components.avatar.WaAvatar;
 import com.jwebmp.webawesome.components.button.Appearance;
 import com.jwebmp.webawesome.components.button.WaButton;
 import com.jwebmp.webawesome.components.Variant;
 import com.jwebmp.webawesome.components.callout.WaCallout;
+import com.jwebmp.webawesome.components.divider.WaDivider;
+import com.jwebmp.webawesome.components.scroller.WaScroller;
 import com.jwebmp.webawesome.components.icon.WaIcon;
 import com.jwebmp.webawesome.components.image.WaImage;
 import com.jwebmp.webawesomepro.components.toast.WaToastDataService;
@@ -30,14 +33,12 @@ import com.jwebmp.webawesome.components.badge.WaBadge;
 import com.jwebmp.webawesome.components.popover.WaPopover;
 import com.jwebmp.webawesome.components.popover.WaPopoverPlacements;
 import com.jwebmp.core.base.angular.components.NgIf;
-import com.jwebmp.plugins.markdown.Markdown;
 import com.jwebmp.webawesome.components.tree.WaTree;
 import com.jwebmp.webawesome.components.tree.WaTreeItem;
 import com.jwebmp.webawesome.components.page.WaPage;
 import com.jwebmp.webawesome.components.waswitch.WaSwitch;
 import com.jwebmp.webawesome.components.WaDiv;
 import com.jwebmp.webawesome.tokens.WaBorderToken;
-import com.jwebmp.webawesome.tokens.WaSpaceToken;
 import com.jwebmp.webawesome.tokens.WaTypographyToken;
 
 import java.util.ArrayList;
@@ -125,117 +126,87 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         addProjectLink(cluster, "activity-master", "Activity Master", "activitymaster-logo.svg",
                 "https://activity-master.com/", "activity-master-website");
 
-        // ── Release badge ──
-        var versionButton = new WaButton<>("2.7.0", Variant.Brand);
+        primary.add(cluster);
+        var selector = new WaDiv<>();
+        selector.addClass("version-selector");
+        primary.add(selector);
+
+        var versionButton = new WaButton<>("", Variant.Brand);
+        versionButton.setID("version-badge");
         versionButton.addClass("version-badge");
         versionButton.setSize(com.jwebmp.webawesome.components.Size.Small);
         versionButton.setAppearance(Appearance.Outlined);
-        versionButton.addAttribute("aria-label", "Guiced 2.7.0 details");
-        versionButton.setID("version-badge");
-        cluster.add(versionButton);
+        versionButton.addAttribute("[attr.aria-label]", "'Select Guiced version, ' + app.guicedVersion()");
+        var icon = new WaIcon<>("code-branch");
+        icon.addAttribute("slot", "start");
+        versionButton.add(icon);
+        versionButton.add(new Span<>().setText("{{ app.guicedVersion() }}"));
+        var caret = new WaIcon<>("chevron-down");
+        caret.addAttribute("slot", "end");
+        versionButton.add(caret);
+        selector.add(versionButton);
 
-        // ── Release popover with Maven and Gradle repository instructions ──
-        WaPopover<?> releasePopover = new WaPopover<>();
+        var releasePopover = new WaPopover<>();
+        releasePopover.addClass("version-popover");
         releasePopover.setForElement(versionButton);
         releasePopover.setPlacement(WaPopoverPlacements.Bottom);
-        releasePopover.setMaxWidth("32rem");
-        releasePopover.setPopoverBorderColor(Variant.Brand);
-        releasePopover.setPopoverBorderWidth(WaBorderToken.WidthS);
+        releasePopover.setMaxWidth("min(25rem, 94vw)");
         releasePopover.setPopoverBorderRadius(WaBorderToken.RadiusL);
-        releasePopover.setArrowColor(Variant.Brand);
-
-        var popoverContent = new WaDiv<>();
-        popoverContent.setPadding(WaSpaceToken.SpaceM);
-
-        var popoverTitle = new WaDiv<>().setTag("strong");
-        popoverTitle.setText("Guiced 2.7.0");
-        popoverTitle.addStyle("display", "block");
-        popoverTitle.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
-        popoverTitle.setFontSize(WaTypographyToken.FontSizeM);
-        popoverContent.add(popoverTitle);
-
-        var releaseStatus = new WaDiv<>().setTag("p");
-        releaseStatus.setFontSize(WaTypographyToken.FontSizeS);
-        releaseStatus.setText(
-                "Available on Maven Central for JDK 25. Import com.guicedee:bom:2.7.0 and add modules such as com.guicedee:inject and com.guicedee:telemetry.");
-        popoverContent.add(releaseStatus);
-
-        var releaseLink = new WaButton<>("Browse 2.7.0", Variant.Brand);
-        releaseLink.setSize(com.jwebmp.webawesome.components.Size.Small);
-        releaseLink.setAsLink("https://repo.maven.apache.org/maven2/com/guicedee/bom/2.7.0/", null, null);
-        popoverContent.add(releaseLink);
-
-        var popoverDesc = new WaDiv<>().setTag("p");
-        popoverDesc.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
-        popoverDesc.setFontSize(WaTypographyToken.FontSizeS);
-        popoverDesc.addStyle("color", "var(--wa-color-neutral-700)");
-        popoverDesc.addAttribute(
-                "[innerText]",
-                "app.useGradle() ? 'Repository setup for build.gradle.kts' : 'Maven Central is enabled by default in Maven.'");
-        popoverContent.add(popoverDesc);
-
-        var mavenMd = new Markdown<>("```xml\n" + ProjectRepositories.MAVEN + "```");
-        mavenMd.setClipboard(true);
-        mavenMd.addClass("aside-snippet-code");
-        mavenMd.addClass("wa-body-xs");
-        var mavenIf = new NgIf("!app.useGradle()");
-        mavenIf.add(mavenMd);
-        popoverContent.add(mavenIf);
-
-        var gradleMd = new Markdown<>("```kotlin\n" + ProjectRepositories.GRADLE + "```");
-        gradleMd.setClipboard(true);
-        gradleMd.addClass("aside-snippet-code");
-        gradleMd.addClass("wa-body-xs");
-        var gradleIf = new NgIf("app.useGradle()");
-        gradleIf.add(gradleMd);
-        popoverContent.add(gradleIf);
-
-        var sponsorship = new WaDiv<>().setTag("p");
-        sponsorship.setFontSize(WaTypographyToken.FontSizeS);
-        sponsorship.setText("I’m looking for sponsors to help fund future Guiced releases.");
-        popoverContent.add(sponsorship);
-
-        var sponsorLink = new Link<>("https://www.patreon.com/GedMarc");
-        sponsorLink.setText("Sponsor Guiced on Patreon");
-        popoverContent.add(sponsorLink);
-
-        releasePopover.add(popoverContent);
-        cluster.add(releasePopover);
-
-        primary.add(cluster);
-
-        // ── Guice-Core callout banner ──
-        WaCallout<?> guiceCoreBanner = new WaCallout<>().setVariant(Variant.Neutral);
-        guiceCoreBanner.addClass("guice-core-banner");
-        guiceCoreBanner.addClass("wa-cluster");
-        guiceCoreBanner.addClass("wa-gap-xs");
-        guiceCoreBanner.addStyle("border", "none");
-        guiceCoreBanner.addStyle("padding", "0");
-        guiceCoreBanner.addStyle("background", "transparent");
-
-        Link<?> guiceCoreLink = new Link<>("/reference/components/com.guicedee.services.guice.md");
-        guiceCoreLink.addAttribute("target", "_blank");
-        guiceCoreLink.addClass("wa-justify-content-center");
-        guiceCoreLink.addClass("wa-gap-2xs");
-        guiceCoreLink.addStyle("color", "var(--wa-color-brand-normal)");
-        guiceCoreLink.addStyle("text-decoration", "none");
-        guiceCoreLink.addStyle("font-weight", "500");
-
-        WaIcon<?> searchIcon = new WaIcon<>("magnifying-glass");
-        searchIcon.setFamily("sharp-duotone");
-        searchIcon.addStyle("font-size", "var(--wa-font-size-s)");
-        // guiceCoreLink.add(searchIcon);
-        guiceCoreLink.setText("Just want guice-core for JDK 25?");
-        guiceCoreLink.setRenderTextBeforeChildren(true);
-
-        WaIcon<?> externalIcon = new WaIcon<>("arrow-up-right-from-square");
-        externalIcon.setFamily("sharp-duotone");
-        externalIcon.addStyle("font-size", "var(--wa-font-size-2xs)");
-        externalIcon.addStyle("opacity", "0.7");
-        guiceCoreLink.add(externalIcon);
-
-        guiceCoreBanner.add(guiceCoreLink);
-        primary.add(guiceCoreBanner);
+        var panel = new WaDiv<>();
+        panel.addClass("version-panel");
+        var titleBar = new WaDiv<>();
+        titleBar.addClass("version-header");
+        var heading = new WaDiv<>().setTag("h2");
+        heading.setText("Guiced version");
+        titleBar.add(heading);
+        var close = new WaDiv<>().setTag("button");
+        close.addClass("version-close");
+        close.addAttribute("type", "button");
+        close.addAttribute("aria-label", "Close version selector");
+        close.addAttribute("(click)", "$any($event.currentTarget).closest('wa-popover').open = false");
+        close.add(new WaIcon<>("xmark"));
+        titleBar.add(close);
+        panel.add(titleBar);
+        panel.add(new Span<>().setText("Choose a version for snippets and project downloads."));
+        for (boolean snapshot : new boolean[]{false, true}) {
+            var option = new WaDiv<>().setTag("button");
+            option.addAttribute("type", "button");
+            option.addAttribute("[attr.aria-pressed]", snapshot ? "app.snapshot()" : "!app.snapshot()");
+            option.addAttribute("(click)", "app.selectChannel(" + snapshot + ")");
+            option.add(new WaIcon<>(snapshot ? "flask" : "tag"));
+            option.add(new Span<>().setText(snapshot ? "Snapshot" : "Latest release"));
+            option.add(new WaDiv<>().setTag("code").setText(snapshot ? "{{ app.snapshotVersion }}" : "{{ app.releaseVersion }}"));
+            option.add(new WaIcon<>("check"));
+            panel.add(option);
+        }
+        var info = new WaDiv<>();
+        info.addClass("version-details");
+        info.add(new Span<>().setText("{{ app.snapshot() ? 'Development builds can change. Add the snapshot repository.' : 'Available on Maven Central for JDK 25.' }}"));
+        var gradle = new NgIf("app.useGradle()");
+        gradle.add(new CodeSample(ProjectRepositories.GRADLE, "kotlin"));
+        info.add(gradle);
+        var maven = new NgIf("!app.useGradle() && app.snapshot()");
+        var repository = new CodeSample("", "xml");
+        repository.bindCode("app.mavenSnapshots");
+        maven.add(repository);
+        info.add(maven);
+        panel.add(info);
+        var footer = new WaDiv<>();
+        footer.addClass("version-links");
+        var notes = new Link<>("/releases#v2-7-0");
+        notes.addAttribute("[attr.href]", "app.snapshot() ? '/releases#v2-8-0' : '/releases#v2-7-0'");
+        notes.setText("Release notes");
+        footer.add(notes);
+        var browse = new Link<>("https://repo.maven.apache.org/maven2/com/guicedee/bom/2.7.0/");
+        browse.addAttribute("[attr.href]", "app.snapshot() ? app.snapshotRepo + 'com/guicedee/bom/' + app.guicedVersion() + '/' : 'https://repo.maven.apache.org/maven2/com/guicedee/bom/2.7.0/'");
+        browse.setText("Browse BOM");
+        footer.add(browse);
+        var sponsor = new Link<>("https://www.patreon.com/GedMarc");
+        sponsor.setText("Sponsor Guiced");
+        footer.add(sponsor);
+        panel.add(footer);
+        releasePopover.add(panel);
+        selector.add(releasePopover);
 
         // Secondary links (GitHub, Blog)
         DivSimple<?> secondary = new DivSimple<>();
@@ -243,32 +214,22 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         secondary.addClass("wa-cluster");
         secondary.addClass("wa-gap-2xs");
 
-        // Maven / Gradle toggle switch
-        var buildToolToggle = new WaDiv<>();
-        buildToolToggle.addClass("wa-cluster");
-        buildToolToggle.addClass("wa-gap-2xs");
-        buildToolToggle.addClass("wa-align-items-center");
-        buildToolToggle.setFontSize(WaTypographyToken.FontSizeXS);
-        buildToolToggle.addStyle("color", "var(--wa-color-text-quiet)");
+        var preferences = new DivSimple<>();
+        preferences.addClass("wa-cluster");
+        preferences.addClass("wa-align-items-center");
+        preferences.addClass("wa-gap-xs");
+        preferences.addStyle("flex-wrap", "nowrap");
+        preferences.add(preferenceSwitch("Java", "Kotlin", "useKotlin", "onLanguageChange"));
 
-        var mavenLabel = new DivSimple<>();
-        mavenLabel.setTag("span");
-        mavenLabel.setText("Maven");
-        buildToolToggle.add(mavenLabel);
+        var divider = new WaDivider<>();
+        divider.setOrientation("vertical");
+        divider.setColor("var(--wa-color-brand)");
+        divider.setSpacing("0");
+        divider.addStyle("height", "1.25rem");
+        preferences.add(divider);
 
-        WaSwitch<?> buildToolSwitch = new WaSwitch<>();
-        buildToolSwitch.setSize(com.jwebmp.webawesome.components.Size.Small);
-        buildToolSwitch.setName("useGradle");
-        buildToolSwitch.addAttribute("[checked]", "app.useGradle()");
-        buildToolSwitch.addAttribute("(wa-change)", "onBuildToolChange($event)");
-        buildToolToggle.add(buildToolSwitch);
-
-        var gradleLabel = new DivSimple<>();
-        gradleLabel.setTag("span");
-        gradleLabel.setText("Gradle");
-        buildToolToggle.add(gradleLabel);
-
-        secondary.add(buildToolToggle);
+        preferences.add(preferenceSwitch("Maven", "Gradle", "useGradle", "onBuildToolChange"));
+        secondary.add(preferences);
 
         WaButton<?> githubBtn = new WaButton<>();
         githubBtn.setAppearance(Appearance.Plain);
@@ -346,21 +307,106 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         // Support (external)
         menuTree.add(createExternalTreeItem("https://www.patreon.com/GedMarc", "Support", "life-ring"));
 
-        menu.add(menuTree);
+        var menuScroller = navigationScroller();
+        menuScroller.add(menuTree);
 
-        // ── Built-on attribution links below menu tree ──
-        var builtOn = new WaDiv<>();
-        builtOn.setPadding(WaSpaceToken.SpaceM);
-        builtOn.addStyle("border-top", "1px solid var(--wa-color-neutral-200)");
-        builtOn.addStyle("margin-top", "auto");
-        var builtOnLabel = new DivSimple<>();
-        builtOnLabel.setTag("span");
-        builtOnLabel.setText("Built on");
-        builtOnLabel.addClass("wa-body-2xs");
-        builtOnLabel.addStyle("color", "var(--wa-color-text-quiet)");
-        builtOnLabel.addStyle("display", "block");
-        builtOnLabel.addStyle("margin-bottom", WaSpaceToken.SpaceXS.var());
-        builtOn.add(builtOnLabel);
+        menuScroller.add(navigationFooter());
+        menu.add(menuScroller);
+
+        // ── Navigation Toggle (burger button, slot="navigation-toggle") ──
+        var navToggle = page.getNavigationToggle();
+        WaButton<?> burgerBtn = new WaButton<>();
+        burgerBtn.setAppearance(Appearance.Plain);
+        burgerBtn.setVariant(Variant.Neutral);
+        burgerBtn.addAttribute("aria-label", "Toggle navigation menu");
+        burgerBtn.add(new WaIcon<>("bars").addAttribute("family", "sharp-duotone"));
+        navToggle.add(burgerBtn);
+
+        // ── Navigation Toggle Icon (slot="navigation-toggle-icon") ──
+        var navToggleIcon = page.getNavigationToggleIcon();
+        navToggleIcon.add(new WaIcon<>("bars").addAttribute("family", "sharp-duotone"));
+
+        // ── Navigation Header (branding inside the drawer, slot="navigation-header") ──
+        var navHeader = page.getNavigationHeader();
+        Link<?> drawerLogo = new Link<>();
+        drawerLogo.setTag("a");
+        drawerLogo.addAttribute("routerLink", "/home");
+        drawerLogo.addAttribute("aria-label", "Guiced Home");
+        drawerLogo.addClass("appearance-plain");
+        var drawerLogoSpan = new DivSimple<>();
+        drawerLogoSpan.setTag("i");
+        drawerLogoSpan.addClass("fak");
+        drawerLogoSpan.addClass("fa-guicedee-logo");
+        drawerLogoSpan.addClass("logo-icon");
+        drawerLogoSpan.addClass("logo-guicedee");
+        drawerLogo.add(drawerLogoSpan);
+        drawerLogo.setText("Guiced");
+        drawerLogo.setRenderTextBeforeChildren(false);
+        navHeader.add(drawerLogo);
+
+        // ── Burger Menu Navigation (drawer contents, slot="navigation") ──
+        var burgerMenuNavigation = page.getNavigation();
+        burgerMenuNavigation.add(new SiteSearch("mobile"));
+        var navTree = SiteNavigation.tree();
+        navTree.add(createExternalTreeItem("https://www.patreon.com/GedMarc", "Support", "life-ring"));
+        var drawerScroller = navigationScroller();
+        drawerScroller.add(navTree);
+
+        drawerScroller.add(navigationFooter());
+        burgerMenuNavigation.add(drawerScroller);
+
+        page.getMain().addAttribute("(input)", "filterModules($event)");
+        page.getMain().addAttribute("(wa-clear)", "filterModules($event)");
+        page.getMain().add(new RouterOutlet<>());
+        page.getAside().addClass("builder-page-aside");
+        add(page);
+        var backToTop = new WaButton<>("", Variant.Brand);
+        backToTop.addClass("back-to-top");
+        backToTop.addAttribute("aria-label", "Back to top");
+        backToTop.addAttribute("title", "Back to top");
+        backToTop.addAttribute("[hidden]", "!showBackToTop");
+        backToTop.addAttribute("(window:scroll)", "updateBackToTop()");
+        backToTop.addAttribute("(click)", "scrollBackToTop()");
+        var upIcon = new WaIcon<>("arrow-up");
+        upIcon.addAttribute("aria-hidden", "true");
+        backToTop.add(upIcon);
+        add(backToTop);
+        // Recognize old named-outlet URLs without reserving a sidebar or rendering content.
+        var legacyAside = new DivSimple<>();
+        legacyAside.addAttribute("hidden", "");
+        legacyAside.add(new RouterOutlet<>("aside"));
+        add(legacyAside);
+    }
+
+    private static WaTreeItem<?> createExternalTreeItem(String url, String text, String icon) {
+        WaTreeItem<?> item = new WaTreeItem<>();
+        Link<?> link = new Link<>("#");
+        item.add(link);
+        link.addAttribute("href", url);
+        link.addAttribute("target", "guicedee-external");
+        link.setRenderTextBeforeChildren(false);
+        if (icon != null) {
+            WaIcon<?> waIcon =
+                    new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
+            waIcon.setFamily("sharp-duotone");
+            link.add(waIcon);
+        }
+        link.setText("&nbsp;" + text);
+        return item;
+    }
+
+    private static WaScroller<?> navigationScroller() {
+        var scroller = new WaScroller<>();
+        scroller.setOrientation("vertical");
+        scroller.addClass("navigation-scroller");
+        scroller.addAttribute("aria-label", "Site navigation");
+        return scroller;
+    }
+
+    private static WaDiv<?> navigationFooter() {
+        var footer = new WaDiv<>();
+        footer.addClass("navigation-footer");
+        footer.add(navigationHeading("Built on"));
         var builtOnLinks = new DivSimple<>();
         builtOnLinks.addClass("wa-stack");
         builtOnLinks.addClass("wa-gap-2xs");
@@ -404,142 +450,81 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         jwebmpMenuLink.addStyle("color", "var(--wa-color-brand-normal)");
         builtOnLinks.add(jwebmpMenuLink);
 
-        builtOn.add(builtOnLinks);
-        menu.add(builtOn);
+        Link<?> openFormatterWebAssemblyLink = new Link<>();
+        openFormatterWebAssemblyLink.setTag("a");
+        openFormatterWebAssemblyLink.addAttribute("href", "https://openjavaformat.dev/playground/");
+        openFormatterWebAssemblyLink.addAttribute("target", "open-java-format");
+        openFormatterWebAssemblyLink.addAttribute("title", "Try Open Java Format in your browser with WebAssembly");
+        openFormatterWebAssemblyLink.add(new WaIcon<>("java").addAttribute("family", "brands"));
+        openFormatterWebAssemblyLink.setText("Open Java Format");
+        openFormatterWebAssemblyLink.setRenderTextBeforeChildren(false);
+        openFormatterWebAssemblyLink.addClass("wa-body-xs");
+        openFormatterWebAssemblyLink.addStyle("color", "var(--wa-color-brand-normal)");
+        builtOnLinks.add(openFormatterWebAssemblyLink);
 
-        // ── Navigation Toggle (burger button, slot="navigation-toggle") ──
-        var navToggle = page.getNavigationToggle();
-        WaButton<?> burgerBtn = new WaButton<>();
-        burgerBtn.setAppearance(Appearance.Plain);
-        burgerBtn.setVariant(Variant.Neutral);
-        burgerBtn.addAttribute("aria-label", "Toggle navigation menu");
-        burgerBtn.add(new WaIcon<>("bars").addAttribute("family", "sharp-duotone"));
-        navToggle.add(burgerBtn);
-
-        // ── Navigation Toggle Icon (slot="navigation-toggle-icon") ──
-        var navToggleIcon = page.getNavigationToggleIcon();
-        navToggleIcon.add(new WaIcon<>("bars").addAttribute("family", "sharp-duotone"));
-
-        // ── Navigation Header (branding inside the drawer, slot="navigation-header") ──
-        var navHeader = page.getNavigationHeader();
-        Link<?> drawerLogo = new Link<>();
-        drawerLogo.setTag("a");
-        drawerLogo.addAttribute("routerLink", "/home");
-        drawerLogo.addAttribute("aria-label", "Guiced Home");
-        drawerLogo.addClass("appearance-plain");
-        var drawerLogoSpan = new DivSimple<>();
-        drawerLogoSpan.setTag("i");
-        drawerLogoSpan.addClass("fak");
-        drawerLogoSpan.addClass("fa-guicedee-logo");
-        drawerLogoSpan.addClass("logo-icon");
-        drawerLogoSpan.addClass("logo-guicedee");
-        drawerLogo.add(drawerLogoSpan);
-        drawerLogo.setText("Guiced");
-        drawerLogo.setRenderTextBeforeChildren(false);
-        navHeader.add(drawerLogo);
-
-        // ── Burger Menu Navigation (drawer contents, slot="navigation") ──
-        var burgerMenuNavigation = page.getNavigation();
-        burgerMenuNavigation.add(new SiteSearch("mobile"));
-        var navTree = SiteNavigation.tree();
-        navTree.add(createExternalTreeItem("https://www.patreon.com/GedMarc", "Support", "life-ring"));
-        burgerMenuNavigation.add(navTree);
-
-        // ── Built-on attribution links below drawer tree ──
-        var drawerBuiltOn = new WaDiv<>();
-        drawerBuiltOn.setPadding(WaSpaceToken.SpaceM);
-        drawerBuiltOn.addStyle("border-top", "1px solid var(--wa-color-neutral-200)");
-        drawerBuiltOn.addStyle("margin-top", "auto");
-        var drawerBuiltOnLabel = new DivSimple<>();
-        drawerBuiltOnLabel.setTag("span");
-        drawerBuiltOnLabel.setText("Built on");
-        drawerBuiltOnLabel.addClass("wa-body-2xs");
-        drawerBuiltOnLabel.addStyle("color", "var(--wa-color-text-quiet)");
-        drawerBuiltOnLabel.addStyle("display", "block");
-        drawerBuiltOnLabel.addStyle("margin-bottom", WaSpaceToken.SpaceXS.var());
-        drawerBuiltOn.add(drawerBuiltOnLabel);
-        var drawerBuiltOnLinks = new DivSimple<>();
-        drawerBuiltOnLinks.addClass("wa-stack");
-        drawerBuiltOnLinks.addClass("wa-gap-2xs");
-        drawerBuiltOnLinks.addClass("built-on-links");
-
-        Link<?> drawerAngularLink = new Link<>();
-        drawerAngularLink.setTag("a");
-        drawerAngularLink.addAttribute("href", "https://www.npmjs.com/package/angular-awesome");
-        drawerAngularLink.addAttribute("target", "angular-awesome");
-        drawerAngularLink.add(new WaIcon<>("npm").addAttribute("family", "brands"));
-        drawerAngularLink.setText("Angular Awesome");
-        drawerAngularLink.setRenderTextBeforeChildren(false);
-        drawerAngularLink.addClass("wa-body-xs");
-        drawerAngularLink.addStyle("color", "var(--wa-color-brand-normal)");
-        drawerBuiltOnLinks.add(drawerAngularLink);
-
-        Link<?> drawerWebAwesomeLink = new Link<>();
-        drawerWebAwesomeLink.setTag("a");
-        drawerWebAwesomeLink.addAttribute("href", "https://www.webawesome.com");
-        drawerWebAwesomeLink.addAttribute("target", "web-awesome");
-        drawerWebAwesomeLink.add(new WaIcon<>("web-awesome").addAttribute("family", "sharp-duotone"));
-        drawerWebAwesomeLink.setText("Web Awesome");
-        drawerWebAwesomeLink.setRenderTextBeforeChildren(false);
-        drawerWebAwesomeLink.addClass("wa-body-xs");
-        drawerWebAwesomeLink.addStyle("color", "var(--wa-color-brand-normal)");
-        drawerBuiltOnLinks.add(drawerWebAwesomeLink);
-
-        Link<?> drawerJwebmpLink = new Link<>();
-        drawerJwebmpLink.setTag("a");
-        drawerJwebmpLink.addAttribute("href", "https://jwebmp.com");
-        drawerJwebmpLink.addAttribute("target", "jwebmp");
-        var drawerJwebmpBuiltIcon = new DivSimple<>();
-        drawerJwebmpBuiltIcon.setTag("i");
-        drawerJwebmpBuiltIcon.addClass("fak");
-        drawerJwebmpBuiltIcon.addClass("fa-jwebmp-logo-green");
-        drawerJwebmpBuiltIcon.addClass("built-on-logo");
-        drawerJwebmpLink.add(drawerJwebmpBuiltIcon);
-        drawerJwebmpLink.setText("JWebMP");
-        drawerJwebmpLink.setRenderTextBeforeChildren(false);
-        drawerJwebmpLink.addClass("wa-body-xs");
-        drawerJwebmpLink.addStyle("color", "var(--wa-color-brand-normal)");
-        drawerBuiltOnLinks.add(drawerJwebmpLink);
-
-        drawerBuiltOn.add(drawerBuiltOnLinks);
-        burgerMenuNavigation.add(drawerBuiltOn);
-
-        page.getMain().add(new RouterOutlet<>());
-        page.getAside().addClass("builder-page-aside");
-        add(page);
-        var backToTop = new WaButton<>("", Variant.Brand);
-        backToTop.addClass("back-to-top");
-        backToTop.addAttribute("aria-label", "Back to top");
-        backToTop.addAttribute("title", "Back to top");
-        backToTop.addAttribute("[hidden]", "!showBackToTop");
-        backToTop.addAttribute("(window:scroll)", "updateBackToTop()");
-        backToTop.addAttribute("(click)", "scrollBackToTop()");
-        var upIcon = new WaIcon<>("arrow-up");
-        upIcon.addAttribute("aria-hidden", "true");
-        backToTop.add(upIcon);
-        add(backToTop);
-        // Recognize old named-outlet URLs without reserving a sidebar or rendering content.
-        var legacyAside = new DivSimple<>();
-        legacyAside.addAttribute("hidden", "");
-        legacyAside.add(new RouterOutlet<>("aside"));
-        add(legacyAside);
+        footer.add(builtOnLinks);
+        footer.add(navigationHeading("About the Author"));
+        footer.add(developerProfile());
+        return footer;
     }
 
-    private static WaTreeItem<?> createExternalTreeItem(String url, String text, String icon) {
-        WaTreeItem<?> item = new WaTreeItem<>();
-        Link<?> link = new Link<>("#");
-        item.add(link);
-        link.addAttribute("href", url);
-        link.addAttribute("target", "guicedee-external");
-        link.setRenderTextBeforeChildren(false);
-        if (icon != null) {
-            WaIcon<?> waIcon =
-                    new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
-            waIcon.setFamily("sharp-duotone");
-            link.add(waIcon);
-        }
-        link.setText("&nbsp;" + text);
-        return item;
+    private static DivSimple<?> navigationHeading(String text) {
+        var heading = new DivSimple<>();
+        heading.setTag("h2");
+        heading.setText(text);
+        heading.addClass("wa-body-2xs");
+        return heading;
+    }
+
+    private static Link<?> developerProfile() {
+        var profile = new Link<>("https://gravatar.com/wised98608dbec2");
+        profile.addClass("nav-developer-profile");
+        profile.addAttribute("target", "_blank");
+        profile.addAttribute("rel", "noopener noreferrer");
+        profile.addAttribute("aria-label", "View Marc Magon on Gravatar (opens in a new tab)");
+        var avatar = new WaAvatar<>();
+        avatar.setImage("https://0.gravatar.com/avatar/87fc6003c824d1134955ea53285c34f9875aaa34944d766017ad6816ecbaa5f8?s=144&d=404");
+        avatar.setInitials("MM");
+        avatar.setLabel("Marc Magon");
+        profile.add(avatar);
+        var name = new DivSimple<>();
+        name.setText("Marc Magon");
+        var caption = new DivSimple<>();
+        caption.setText("View Gravatar profile");
+        name.add(caption);
+        profile.add(name);
+        profile.add(new WaIcon<>("arrow-up-right-from-square"));
+        return profile;
+    }
+
+    private static WaDiv<?> preferenceSwitch(String disabled, String enabled, String signal, String handler) {
+        var toggle = new WaDiv<>();
+        toggle.addClass("wa-cluster");
+        toggle.addClass("wa-gap-2xs");
+        toggle.addClass("wa-align-items-center");
+        toggle.setFontSize(WaTypographyToken.FontSizeXS);
+        toggle.addStyle("color", "var(--wa-color-text-quiet)");
+
+        var left = new DivSimple<>();
+        left.setTag("span");
+        left.setText(disabled);
+        toggle.add(left);
+
+        WaSwitch<?> control = new WaSwitch<>();
+        control.setSize(com.jwebmp.webawesome.components.Size.Small);
+        control.setName(signal);
+        control.addAttribute("[checked]", "app." + signal + "()");
+        control.addAttribute("(wa-change)", handler + "($event)");
+        toggle.add(control);
+
+        var right = new DivSimple<>();
+        right.setTag("span");
+        right.setText(enabled);
+        toggle.add(right);
+
+        toggle.addStyle("flex-wrap", "nowrap");
+        control.addAttribute("aria-label", "Use " + enabled);
+        return toggle;
     }
 
     private static Link<?> projectLink(String project, String name, String logo, String url) {
@@ -652,6 +637,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
     public List<String> fields() {
         var f = new ArrayList<>(INgComponent.super.fields());
         f.add(SiteSearch.fields());
+        f.add("private readonly previewLifetime = new AbortController();");
         // f.add("private router: Router = inject(Router);");
         f.add("private _asideNavigating = false;");
         f.add(SiteNavigation.fields());
@@ -673,6 +659,11 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                 }
                 """);
         m.add("""
+                onLanguageChange(event: any) {
+                    const kotlin = event.target.checked;
+                    this.app.useKotlin.set(kotlin);
+                    localStorage.setItem('guicedee-language', kotlin ? 'kotlin' : 'java');
+                }
                 onBuildToolChange(event: any) {
                     const value = event.target.checked;
                     this.app.useGradle.set(value);
@@ -685,8 +676,17 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
     public List<String> onInit() {
         var init = new ArrayList<>(INgComponent.super.onInit());
         init.add("window.addEventListener('scroll', this.navigationScrollListener, {passive: true});");
+        init.add("window.addEventListener('resize', this.navigationScrollListener);");
         init.add("registerLocaleData(localeEnZa, 'en-ZA')");
         init.add("""
+                this.app.useKotlin.set(localStorage.getItem('guicedee-language') === 'kotlin');
+                const gutterUrl = '/example-gutter.js';
+                void import(gutterUrl).then(m => m.mountExampleGutters(this.previewLifetime.signal))
+                    .catch(error => console.warn('Code preview enhancements unavailable', error));
+                const grammarUrl = '/project-grammars.js';
+                void import(grammarUrl).then(m => m.registerProjectGrammars()).then(registered => {
+                    if (registered) this.app.moduleLanguage.set('jpms');
+                }).catch(() => { /* Keep Java highlighting if the kit is unavailable. */ });
                 const savedBuildTool = localStorage.getItem('guicedee-build-tool');
                 if (savedBuildTool) {
                     this.app.useGradle.set(savedBuildTool === 'gradle');
@@ -696,10 +696,27 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                     this.updateSiteMetadata(e.urlAfterRedirects);
                     const parsedUrl = this.router.parseUrl(e.urlAfterRedirects);
                     const primaryPath = (parsedUrl.root.children['primary']?.segments || []).map(s => s.path).join('/') || 'home';
+                    const previous = this.activeNavigation();
+                    const redirect = this.platformRedirects[primaryPath + '#' + parsedUrl.fragment];
+                    if ((primaryPath === 'home' || primaryPath === 'platform/rest-services' || primaryPath === 'guides/end-to-end') && parsedUrl.fragment?.startsWith('find-')) {
+                        const oldAnchor = parsedUrl.fragment;
+                        const matches = this.searchEntries.filter(item => item.anchor === oldAnchor);
+                        if (!matches.some(item => item.route === primaryPath)) {
+                            const topic = matches.find(item => item.route.startsWith(primaryPath === 'guides/end-to-end' ? 'guides/' : primaryPath === 'home' ? 'platform/' : 'platform/rest-'));
+                            if (topic) {
+                                void this.router.navigate(['/' + topic.route], {fragment: oldAnchor, replaceUrl: true, queryParams: parsedUrl.queryParams});
+                                return;
+                            }
+                        }
+                    }
+                    if (redirect) {
+                        void this.router.navigate(['/' + redirect], {replaceUrl: true, queryParams: parsedUrl.queryParams});
+                        return;
+                    }
+                    if (primaryPath !== previous && !parsedUrl.fragment) window.scrollTo({top: 0, behavior: 'instant'});
                     this.activeNavigation.set(primaryPath);
-                    this.expandedNavigation.set(primaryPath);
                     this.navigationFragment.set(parsedUrl.fragment || '');
-                    this.expandedNavigationGroup.set(this.navigationGroups[primaryPath]?.[parsedUrl.fragment || ''] || '');
+                    this.scheduleNavigationScroll();
                     void this.revealSearchFragment(e.urlAfterRedirects);
                     if (this._asideNavigating || !parsedUrl.root.children['aside']) return;
                     this._asideNavigating = true;
@@ -715,6 +732,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         var destroy = new ArrayList<>(INgComponent.super.onDestroy());
         destroy.add(
                 "window.removeEventListener('scroll', this.navigationScrollListener); cancelAnimationFrame(this.navigationScrollFrame);");
+        destroy.add("window.removeEventListener('resize', this.navigationScrollListener);");
+        destroy.add("this.previewLifetime.abort();");
         destroy.add("this.siteNavigationSubscription?.unsubscribe();");
         destroy.add("this.searchRevealToken++; clearTimeout(this.searchHighlightTimer);");
         return destroy;

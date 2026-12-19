@@ -1,0 +1,1364 @@
+{
+  "revision": "bcb0bcbe61203a073fdc192cf57551c46b1a5bfd",
+  "shared": [
+    ".mvn/maven.config",
+    ".mvn/wrapper/maven-wrapper.properties",
+    "LICENSE",
+    "mvnw",
+    "mvnw.cmd",
+    "pom.xml"
+  ],
+  "projects": [
+    {
+      "path": "Rest/Basic",
+      "primary": "src/main/java/com/guicedee/examples/jaxrs/basic/HelloWorld.java",
+      "group": "Web & APIs",
+      "title": "REST",
+      "lang": "Java",
+      "description": "Serve Jakarta REST resources through Vert.x",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/jaxrs/basic/HelloWorld.java",
+        "src/main/java/module-info.java",
+        "src/test/java/com/guicedee/examples/jaxrs/basic/tests/HelloWorldTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Rest/Basic"
+      ]
+    },
+    {
+      "path": "Rest/Binding",
+      "primary": "src/main/java/com/guicedee/examples/jaxrs/binding/BootJaxRSBindings.java",
+      "group": "Web & APIs",
+      "title": "REST · Binding",
+      "lang": "Java",
+      "description": "Configure bindings for Jakarta REST resources",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/jaxrs/binding/BootJaxRSBindings.java",
+        "src/main/java/com/guicedee/examples/jaxrs/binding/implementations/RestTestBinding.java",
+        "src/main/java/com/guicedee/examples/jaxrs/binding/resources/DefaultGreeter.java",
+        "src/main/java/com/guicedee/examples/jaxrs/binding/resources/Greeter.java",
+        "src/main/java/com/guicedee/examples/jaxrs/binding/resources/HelloResource.java",
+        "src/main/java/com/guicedee/examples/jaxrs/binding/resources/RestApplication.java",
+        "src/main/java/com/guicedee/examples/jaxrs/binding/resources/ReturnableObject.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule",
+        "src/test/java/com/guicedee/examples/jaxrs/binding/test/BootJaxRSBindingsTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Rest/Binding"
+      ]
+    },
+    {
+      "path": "Rest/NativeImage",
+      "primary": "src/main/java/com/guicedee/examples/nativeimage/rest/HelloResource.java",
+      "group": "Web & APIs",
+      "title": "REST · Native image",
+      "lang": "Java",
+      "description": "Discover and serve a Jakarta REST resource in a GraalVM executable",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/nativeimage/rest/HelloResource.java",
+        "src/main/java/com/guicedee/examples/nativeimage/rest/RestExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.IGuiceDiscovery",
+        "src/main/resources/META-INF/services/com.guicedee.nativeimage.GuiceNativeConfiguration"
+      ],
+      "modules": [
+        "Rest",
+        "Rest/NativeImage"
+      ]
+    },
+    {
+      "path": "RestClient/Basic",
+      "primary": "src/main/java/com/guicedee/examples/restclient/basic/PostResponse.java",
+      "group": "Web & APIs",
+      "title": "REST client",
+      "lang": "Java",
+      "description": "Call an HTTP endpoint with an annotation-driven client",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/restclient/basic/PostResponse.java",
+        "src/main/java/com/guicedee/examples/restclient/basic/RestClientExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "RestClient/Basic"
+      ]
+    },
+    {
+      "path": "RestClient/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/restclient/CustomerResource.kt",
+      "group": "Web & APIs",
+      "title": "REST client",
+      "lang": "Kotlin",
+      "description": "Await a REST client call in a coroutine and verify it against a local HTTP server",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/restclient/RestClientExample.java",
+        "src/main/java/com/guicedee/examples/kotlin/restclient/ServerCapture.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/restclient/CustomerResource.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/restclient/RestClientSmoke.kt",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.web.spi.VertxHttpServerConfigurator",
+        "src/test/java/com/guicedee/examples/kotlin/restclient/test/RestClientExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "RestClient/Kotlin"
+      ]
+    },
+    {
+      "path": "RestClient/ReusableUrls",
+      "primary": "src/main/java/com/guicedee/examples/restclient/reusableurls/ReusableUrlsExample.java",
+      "group": "Web & APIs",
+      "title": "REST client · Reusable URLs",
+      "lang": "Java",
+      "description": "Resolve one registry-backed base URL for two named clients",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/restclient/reusableurls/ReusableUrlsExample.java",
+        "src/main/java/com/guicedee/examples/restclient/reusableurls/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.IGuiceDiscovery"
+      ],
+      "modules": [
+        "RestClient/ReusableUrls"
+      ]
+    },
+    {
+      "path": "OpenAPI/DocumentMerge",
+      "primary": "src/main/java/com/guicedee/examples/openapi/documentmerge/DocumentMergeExample.java",
+      "group": "Web & APIs",
+      "title": "OpenAPI · Document merge",
+      "lang": "Java",
+      "description": "Merge OpenAPI documents from registered services with a local API",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/openapi/documentmerge/DocumentMergeExample.java",
+        "src/main/java/com/guicedee/examples/openapi/documentmerge/SummaryResource.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.IGuiceDiscovery"
+      ],
+      "modules": [
+        "OpenAPI/DocumentMerge"
+      ]
+    },
+    {
+      "path": "OpenAPI/Server",
+      "primary": "src/main/java/com/guicedee/examples/openapi/server/OpenAPIExample.java",
+      "group": "Web & APIs",
+      "title": "OpenAPI · Server",
+      "lang": "Java",
+      "description": "Generate an OpenAPI specification from REST resources",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/openapi/server/OpenAPIExample.java",
+        "src/main/java/com/guicedee/examples/openapi/server/UserResource.java",
+        "src/main/java/com/guicedee/examples/openapi/server/UserResponse.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "OpenAPI/Server"
+      ]
+    },
+    {
+      "path": "OpenAPI/SwaggerUI",
+      "primary": "src/main/java/com/guicedee/examples/openapi/swaggerui/ProductResource.java",
+      "group": "Web & APIs",
+      "title": "OpenAPI · Swagger UI",
+      "lang": "Java",
+      "description": "Serve the generated specification through Swagger UI",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/openapi/swaggerui/ProductResource.java",
+        "src/main/java/com/guicedee/examples/openapi/swaggerui/ProductResponse.java",
+        "src/main/java/com/guicedee/examples/openapi/swaggerui/SwaggerUIExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "OpenAPI/SwaggerUI"
+      ]
+    },
+    {
+      "path": "GraphQL/Basic",
+      "primary": "src/main/java/com/guicedee/examples/graphql/basic/BookSchemaProvider.java",
+      "group": "Web & APIs",
+      "title": "GraphQL",
+      "lang": "Java",
+      "description": "Expose GraphQL queries and mutations",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/graphql/basic/BookSchemaProvider.java",
+        "src/main/java/com/guicedee/examples/graphql/basic/GraphQLExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.graphql.services.IGraphQLSchemaProvider"
+      ],
+      "modules": [
+        "GraphQL/Basic"
+      ]
+    },
+    {
+      "path": "GraphQL/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/graphql/BookSchema.kt",
+      "group": "Web & APIs",
+      "title": "GraphQL",
+      "lang": "Kotlin",
+      "description": "Implement coroutine data fetchers and request-local DataLoaders",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/graphql/GraphQLExample.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/graphql/BookSchema.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/graphql/GraphQLSmoke.kt",
+        "src/main/resources/META-INF/microprofile-config.properties",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.graphql.services.IGraphQLDataLoaderProvider",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.graphql.services.IGraphQLSchemaProvider",
+        "src/test/java/com/guicedee/examples/kotlin/graphql/test/GraphQLExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "GraphQL/Kotlin",
+        "Kotlin/Support",
+        "Metrics/Kotlin"
+      ]
+    },
+    {
+      "path": "WebSockets/Basic",
+      "primary": "src/main/java/com/guicedee/examples/websockets/basic/ChatReceiver.java",
+      "group": "Web & APIs",
+      "title": "WebSockets",
+      "lang": "Java",
+      "description": "Route messages by action in a runnable WebSocket application",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/websockets/basic/ChatReceiver.java",
+        "src/main/java/com/guicedee/examples/websockets/basic/WebSocketsExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.websocket.IWebSocketMessageReceiver"
+      ],
+      "modules": [
+        "WebSockets/Basic"
+      ]
+    },
+    {
+      "path": "WebSockets/Client",
+      "primary": "src/main/java/com/guicedee/examples/web/websocketclient/ClientExample.java",
+      "group": "Web & APIs",
+      "title": "WebSockets · Client",
+      "lang": "Java",
+      "description": "Connect to the echo server, send a message, and verify the reply",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/web/websocketclient/ClientExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "WebSockets/Client"
+      ]
+    },
+    {
+      "path": "WebSockets/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/websockets/EchoReceiver.kt",
+      "group": "Web & APIs",
+      "title": "WebSockets",
+      "lang": "Kotlin",
+      "description": "Use coroutines for scoped WebSocket messages and disconnect cancellation",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/websockets/WebSocketsExample.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/websockets/EchoReceiver.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/websockets/WebSocketsSmoke.kt",
+        "src/main/resources/META-INF/microprofile-config.properties",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePostStartup",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePreDestroy",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.websocket.IWebSocketMessageReceiver",
+        "src/test/java/com/guicedee/examples/kotlin/websockets/test/WebSocketsExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "Kotlin/Support",
+        "WebSockets/Kotlin"
+      ]
+    },
+    {
+      "path": "WebSockets/Server",
+      "primary": "src/main/java/com/guicedee/examples/web/websocketserver/ServerExample.java",
+      "group": "Web & APIs",
+      "title": "WebSockets · Server",
+      "lang": "Java",
+      "description": "Accept WebSocket upgrades on /echo and send text messages back to clients",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/web/websocketserver/ServerExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "WebSockets/Server"
+      ]
+    },
+    {
+      "path": "Web/Basic",
+      "primary": "src/main/java/com/guicedee/examples/web/basic/CustomRouteConfigurator.java",
+      "group": "Web & APIs",
+      "title": "Web",
+      "lang": "Java",
+      "description": "Register custom Vert.x Web routes with the Guiced router SPI",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/web/basic/CustomRouteConfigurator.java",
+        "src/main/java/com/guicedee/examples/web/basic/WebExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.web.spi.VertxRouterConfigurator"
+      ],
+      "modules": [
+        "Web/Basic"
+      ]
+    },
+    {
+      "path": "WebServices/Basic",
+      "primary": "src/main/java/com/guicedee/examples/jaxws/basic/HelloService.java",
+      "group": "Web & APIs",
+      "title": "SOAP",
+      "lang": "Java",
+      "description": "Expose a SOAP service with JAX-WS annotations",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/jaxws/basic/HelloService.java",
+        "src/main/java/com/guicedee/examples/jaxws/basic/HelloServiceImpl.java",
+        "src/main/java/com/guicedee/examples/jaxws/basic/WebServicesExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "WebServices/Basic"
+      ]
+    },
+    {
+      "path": "WebServices/Secured",
+      "primary": "src/main/java/com/guicedee/examples/jaxws/secured/SecureService.java",
+      "group": "Web & APIs",
+      "title": "SOAP · Secured",
+      "lang": "Java",
+      "description": "Add authorization to a SOAP service",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/jaxws/secured/SecureService.java",
+        "src/main/java/com/guicedee/examples/jaxws/secured/SecureServiceImpl.java",
+        "src/main/java/com/guicedee/examples/jaxws/secured/SecuredWebServicesExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "WebServices/Secured"
+      ]
+    },
+    {
+      "path": "MCP/HTTP",
+      "primary": "src/main/java/com/guicedee/examples/mcp/http/McpHttpExample.java",
+      "group": "Web & APIs",
+      "title": "MCP · HTTP",
+      "lang": "Java",
+      "description": "Expose an MCP server over HTTP",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/mcp/http/McpHttpExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "MCP/HTTP"
+      ]
+    },
+    {
+      "path": "Persistence/Basic",
+      "primary": "src/main/java/com/guicedee/examples/persistence/basic/ExampleDatabaseModule.java",
+      "group": "Data & caching",
+      "title": "Persistence",
+      "lang": "Java",
+      "description": "Use Hibernate Reactive and Mutiny sessions",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/persistence/basic/ExampleDatabaseModule.java",
+        "src/main/java/com/guicedee/examples/persistence/basic/PersistenceExample.java",
+        "src/main/java/com/guicedee/examples/persistence/basic/entities/User.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/persistence.xml",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Persistence/Basic"
+      ]
+    },
+    {
+      "path": "Persistence/Cassandra",
+      "primary": "src/main/java/com/guicedee/examples/persistence/cassandra/CassandraExample.java",
+      "group": "Data & caching",
+      "title": "Persistence · Cassandra",
+      "lang": "Java",
+      "description": "Connect to a Cassandra cluster",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/persistence/cassandra/CassandraExample.java",
+        "src/main/java/com/guicedee/examples/persistence/cassandra/ExampleCassandraModule.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Persistence/Cassandra"
+      ]
+    },
+    {
+      "path": "Persistence/DB2",
+      "primary": "src/main/java/com/guicedee/examples/persistence/db2/ExampleDatabaseModule.java",
+      "group": "Data & caching",
+      "title": "Persistence · DB2",
+      "lang": "Java",
+      "description": "Configure reactive persistence for Db2",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/persistence/db2/ExampleDatabaseModule.java",
+        "src/main/java/com/guicedee/examples/persistence/db2/PersistenceExample.java",
+        "src/main/java/com/guicedee/examples/persistence/db2/entities/User.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/native-image/com.guicedee.examples/persistence-db2-example/native-image.properties",
+        "src/main/resources/META-INF/persistence.xml",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Persistence/DB2"
+      ]
+    },
+    {
+      "path": "Persistence/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/persistence/Notes.kt",
+      "group": "Data & caching",
+      "title": "Persistence",
+      "lang": "Kotlin",
+      "description": "Run and cancel Hibernate Reactive transactions against PostgreSQL using coroutines",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/persistence/ExampleDatabaseModule.java",
+        "src/main/java/com/guicedee/examples/kotlin/persistence/PersistenceExample.java",
+        "src/main/java/com/guicedee/examples/kotlin/persistence/ServerCapture.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/persistence/Notes.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/persistence/PersistenceSmoke.kt",
+        "src/main/resources/META-INF/persistence.xml",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePostStartup",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePreDestroy",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.web.spi.VertxHttpServerConfigurator",
+        "src/test/java/com/guicedee/examples/kotlin/persistence/test/PersistenceExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "Persistence/Kotlin"
+      ]
+    },
+    {
+      "path": "Persistence/MSSQL",
+      "primary": "src/main/java/com/guicedee/examples/persistence/mssql/ExampleDatabaseModule.java",
+      "group": "Data & caching",
+      "title": "Persistence · SQL Server",
+      "lang": "Java",
+      "description": "Configure reactive persistence for SQL Server",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/persistence/mssql/ExampleDatabaseModule.java",
+        "src/main/java/com/guicedee/examples/persistence/mssql/PersistenceExample.java",
+        "src/main/java/com/guicedee/examples/persistence/mssql/entities/User.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/native-image/com.guicedee.examples/persistence-mssql-example/native-image.properties",
+        "src/main/resources/META-INF/persistence.xml",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Persistence/MSSQL"
+      ]
+    },
+    {
+      "path": "Persistence/MongoDB",
+      "primary": "src/main/java/com/guicedee/examples/persistence/mongodb/ExampleMongoModule.java",
+      "group": "Data & caching",
+      "title": "Persistence · MongoDB",
+      "lang": "Java",
+      "description": "Use the Vert.x MongoDB client",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/persistence/mongodb/ExampleMongoModule.java",
+        "src/main/java/com/guicedee/examples/persistence/mongodb/MongoDBExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Persistence/MongoDB"
+      ]
+    },
+    {
+      "path": "Persistence/MySQL",
+      "primary": "src/main/java/com/guicedee/examples/persistence/mysql/ExampleDatabaseModule.java",
+      "group": "Data & caching",
+      "title": "Persistence · MySQL",
+      "lang": "Java",
+      "description": "Configure reactive persistence for MySQL",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/persistence/mysql/ExampleDatabaseModule.java",
+        "src/main/java/com/guicedee/examples/persistence/mysql/PersistenceExample.java",
+        "src/main/java/com/guicedee/examples/persistence/mysql/entities/User.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/persistence.xml",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Persistence/MySQL"
+      ]
+    },
+    {
+      "path": "Persistence/Oracle",
+      "primary": "src/main/java/com/guicedee/examples/persistence/oracle/ExampleDatabaseModule.java",
+      "group": "Data & caching",
+      "title": "Persistence · Oracle",
+      "lang": "Java",
+      "description": "Configure reactive persistence for Oracle Database",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/persistence/oracle/ExampleDatabaseModule.java",
+        "src/main/java/com/guicedee/examples/persistence/oracle/PersistenceExample.java",
+        "src/main/java/com/guicedee/examples/persistence/oracle/entities/User.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/native-image/com.guicedee.examples/persistence-oracle-example/reachability-metadata.json",
+        "src/main/resources/META-INF/persistence.xml",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Persistence/Oracle"
+      ]
+    },
+    {
+      "path": "Persistence/Redis",
+      "primary": "src/main/java/com/guicedee/examples/vertx/redis/AnnotationBasedRedisExample.java",
+      "group": "Data & caching",
+      "title": "Persistence · Redis",
+      "lang": "Java",
+      "description": "Connect to Redis using standalone, Sentinel, cluster, or TLS configuration",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/vertx/redis/AnnotationBasedRedisExample.java",
+        "src/main/java/com/guicedee/examples/vertx/redis/ClusterRedisExample.java",
+        "src/main/java/com/guicedee/examples/vertx/redis/ExampleRedisModule.java",
+        "src/main/java/com/guicedee/examples/vertx/redis/RedisExample.java",
+        "src/main/java/com/guicedee/examples/vertx/redis/RedisUsageExample.java",
+        "src/main/java/com/guicedee/examples/vertx/redis/SentinelRedisExample.java",
+        "src/main/java/com/guicedee/examples/vertx/redis/TlsRedisExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Persistence/Redis"
+      ]
+    },
+    {
+      "path": "Hazelcast/Client",
+      "primary": "src/main/java/com/guicedee/examples/hazelcast/client/HazelcastClientExample.java",
+      "group": "Data & caching",
+      "title": "Hazelcast · Client",
+      "lang": "Java",
+      "description": "Connect to the Hazelcast cluster as a client",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/hazelcast/client/HazelcastClientExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Hazelcast/Client"
+      ]
+    },
+    {
+      "path": "Hazelcast/JCache",
+      "primary": "src/main/java/com/guicedee/examples/hazelcast/jcache/HazelcastJCacheExample.java",
+      "group": "Data & caching",
+      "title": "Hazelcast · JCache",
+      "lang": "Java",
+      "description": "Read, refresh, and evict entries using Guiced JCache annotations",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/hazelcast/jcache/HazelcastJCacheExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/native-image/com.guicedee.examples/hazelcast-jcache-example/reachability-metadata.json",
+        "src/main/resources/META-INF/services/com.guicedee.nativeimage.GuiceNativeConfiguration"
+      ],
+      "modules": [
+        "Hazelcast/JCache"
+      ]
+    },
+    {
+      "path": "Hazelcast/Queues",
+      "primary": "src/main/java/com/guicedee/examples/hazelcast/queues/HazelcastQueuesExample.java",
+      "group": "Data & caching",
+      "title": "Hazelcast · Queues",
+      "lang": "Java",
+      "description": "Exchange messages through Hazelcast queues",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/hazelcast/queues/HazelcastQueuesExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Hazelcast/Queues"
+      ]
+    },
+    {
+      "path": "Hazelcast/Server",
+      "primary": "src/main/java/com/guicedee/examples/hazelcast/server/HazelcastServerExample.java",
+      "group": "Data & caching",
+      "title": "Hazelcast · Server",
+      "lang": "Java",
+      "description": "Start a Hazelcast-clustered Vert.x server",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/hazelcast/server/HazelcastServerExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Hazelcast/Server"
+      ]
+    },
+    {
+      "path": "Representations/Formats",
+      "primary": "src/main/java/com/guicedee/examples/representations/RepresentationsExample.java",
+      "group": "Data & caching",
+      "title": "Data formats",
+      "lang": "Java",
+      "description": "Round-trip a contact through JSON, XML, and an Excel workbook",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/representations/RepresentationsExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/native-image/com.guicedee.examples/representations-example/reachability-metadata.json"
+      ],
+      "modules": [
+        "Representations/Formats"
+      ]
+    },
+    {
+      "path": "Kafka/Basic",
+      "primary": "src/main/java/com/guicedee/examples/kafka/basic/OrderConsumer.java",
+      "group": "Messaging & devices",
+      "title": "Kafka",
+      "lang": "Java",
+      "description": "Publish and consume messages with a running Kafka broker",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kafka/basic/KafkaExample.java",
+        "src/main/java/com/guicedee/examples/kafka/basic/OrderConsumer.java",
+        "src/main/java/com/guicedee/examples/kafka/basic/package-info.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Kafka/Basic"
+      ]
+    },
+    {
+      "path": "Kafka/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/kafka/Events.kt",
+      "group": "Messaging & devices",
+      "title": "Kafka",
+      "lang": "Kotlin",
+      "description": "Use coroutines with Kafka and verify trace propagation and consumer offsets",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/kafka/KafkaExample.java",
+        "src/main/java/com/guicedee/examples/kotlin/kafka/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/kafka/Events.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/kafka/KafkaSmoke.kt",
+        "src/main/resources/META-INF/microprofile-config.properties",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePostStartup",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePreDestroy",
+        "src/test/java/com/guicedee/examples/kotlin/kafka/test/KafkaExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "Kafka/Kotlin",
+        "Kotlin/Support"
+      ]
+    },
+    {
+      "path": "RabbitMQ/Basic",
+      "primary": "src/main/java/com/guicedee/examples/rabbitmq/basic/OrderConsumer.java",
+      "group": "Messaging & devices",
+      "title": "RabbitMQ",
+      "lang": "Java",
+      "description": "Declare exchanges and publish and consume messages with a running RabbitMQ broker",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/rabbitmq/basic/OrderConsumer.java",
+        "src/main/java/com/guicedee/examples/rabbitmq/basic/RabbitMQExample.java",
+        "src/main/java/com/guicedee/examples/rabbitmq/basic/package-info.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "RabbitMQ/Basic"
+      ]
+    },
+    {
+      "path": "RabbitMQ/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/rabbitmq/Jobs.kt",
+      "group": "Messaging & devices",
+      "title": "RabbitMQ",
+      "lang": "Kotlin",
+      "description": "Use coroutines with publisher confirms, acknowledgement, and requeue",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/rabbitmq/RabbitMQExample.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/rabbitmq/Jobs.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/rabbitmq/RabbitMQSmoke.kt",
+        "src/main/resources/META-INF/microprofile-config.properties",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePostStartup",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePreDestroy",
+        "src/test/java/com/guicedee/examples/kotlin/rabbitmq/test/RabbitMQExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "Kotlin/Support",
+        "RabbitMQ/Kotlin"
+      ]
+    },
+    {
+      "path": "IBMMQ/Basic",
+      "primary": "src/main/java/com/guicedee/examples/ibmmq/basic/OrderConsumer.java",
+      "group": "Messaging & devices",
+      "title": "IBM MQ",
+      "lang": "Java",
+      "description": "Send and receive messages with a running IBM MQ broker",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/ibmmq/basic/IBMMQExample.java",
+        "src/main/java/com/guicedee/examples/ibmmq/basic/OrderConsumer.java",
+        "src/main/java/com/guicedee/examples/ibmmq/basic/package-info.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "IBMMQ/Basic"
+      ]
+    },
+    {
+      "path": "MailClient/Basic",
+      "primary": "src/main/java/com/guicedee/examples/mailclient/MailClientExample.java",
+      "group": "Messaging & devices",
+      "title": "Mail",
+      "lang": "Java",
+      "description": "Configure and inject an SMTP mail client",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/mailclient/MailClientExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "MailClient/Basic"
+      ]
+    },
+    {
+      "path": "MailClient/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/mailclient/Notifications.kt",
+      "group": "Messaging & devices",
+      "title": "Mail",
+      "lang": "Kotlin",
+      "description": "Send mail from a suspending service and verify delivery with Mailpit",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/mailclient/MailClientExample.java",
+        "src/main/java/com/guicedee/examples/kotlin/mailclient/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/mailclient/MailClientSmoke.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/mailclient/Notifications.kt",
+        "src/main/resources/META-INF/microprofile-config.properties",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePostStartup",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePreDestroy",
+        "src/test/java/com/guicedee/examples/kotlin/mailclient/test/MailClientExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "Kotlin/Support",
+        "MailClient/Kotlin"
+      ]
+    },
+    {
+      "path": "Cerial/Basic",
+      "primary": "src/main/java/com/guicedee/examples/cerial/basic/CerialExample.java",
+      "group": "Messaging & devices",
+      "title": "Serial ports",
+      "lang": "Java",
+      "description": "Inject a named serial port connection and use it with a local device",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/cerial/basic/CerialExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Cerial/Basic"
+      ]
+    },
+    {
+      "path": "Inject/Basic",
+      "primary": "src/main/java/com/guicedee/examples/inject/basic/services/AppModule.java",
+      "group": "Runtime & discovery",
+      "title": "Inject",
+      "lang": "Java",
+      "description": "Bootstrap Guice, bind services, and exercise lifecycle hooks",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/inject/basic/DefaultGreeter.java",
+        "src/main/java/com/guicedee/examples/inject/basic/Greeter.java",
+        "src/main/java/com/guicedee/examples/inject/basic/InjectExample.java",
+        "src/main/java/com/guicedee/examples/inject/basic/services/AppModule.java",
+        "src/main/java/com/guicedee/examples/inject/basic/services/PostStartupHook.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePostStartup"
+      ],
+      "modules": [
+        "Inject/Basic"
+      ]
+    },
+    {
+      "path": "Inject/NativeImage",
+      "primary": "src/main/java/com/guicedee/examples/nativeimage/inject/InjectExample.java",
+      "group": "Runtime & discovery",
+      "title": "Inject · Native image",
+      "lang": "Java",
+      "description": "Register Guice bindings and an interceptor for GraalVM Native Image",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/nativeimage/inject/InjectExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePostStartup",
+        "src/main/resources/META-INF/services/com.guicedee.nativeimage.GuiceNativeConfiguration"
+      ],
+      "modules": [
+        "Inject",
+        "Inject/NativeImage"
+      ]
+    },
+    {
+      "path": "Config/Basic",
+      "primary": "src/main/java/com/guicedee/examples/config/basic/ConfigExample.java",
+      "group": "Runtime & discovery",
+      "title": "Config",
+      "lang": "Java",
+      "description": "Inject MicroProfile configuration values with @ConfigProperty",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/config/basic/ConfigExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/microprofile-config.properties"
+      ],
+      "modules": [
+        "Config/Basic"
+      ]
+    },
+    {
+      "path": "Vertx/Basic",
+      "primary": "src/main/java/com/guicedee/examples/vertx/basic/OrderConsumers.java",
+      "group": "Runtime & discovery",
+      "title": "Vert.x",
+      "lang": "Java",
+      "description": "Publish and consume event bus messages",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/vertx/basic/OrderConsumers.java",
+        "src/main/java/com/guicedee/examples/vertx/basic/OrderRequest.java",
+        "src/main/java/com/guicedee/examples/vertx/basic/OrderService.java",
+        "src/main/java/com/guicedee/examples/vertx/basic/VertxExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Vertx/Basic"
+      ]
+    },
+    {
+      "path": "Vertx/Grpc",
+      "primary": "src/main/java/com/guicedee/examples/vertx/grpc/AnnotationBasedGrpcExample.java",
+      "group": "Runtime & discovery",
+      "title": "Vert.x · gRPC",
+      "lang": "Java",
+      "description": "Register a gRPC service and call it with an injected client",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/vertx/grpc/AnnotationBasedGrpcExample.java",
+        "src/main/java/com/guicedee/examples/vertx/grpc/DeadlinePropagationExample.java",
+        "src/main/java/com/guicedee/examples/vertx/grpc/ExampleGrpcModule.java",
+        "src/main/java/com/guicedee/examples/vertx/grpc/GrpcExample.java",
+        "src/main/java/com/guicedee/examples/vertx/grpc/GrpcUsageExample.java",
+        "src/main/java/com/guicedee/examples/vertx/grpc/TlsGrpcExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.grpc.IGrpcServiceProvider"
+      ],
+      "modules": [
+        "Vertx/Grpc"
+      ]
+    },
+    {
+      "path": "Vertx/HttpProxy",
+      "primary": "src/main/java/com/guicedee/examples/vertx/httpproxy/ExampleProxyModule.java",
+      "group": "Runtime & discovery",
+      "title": "Vert.x · HTTP proxy",
+      "lang": "Java",
+      "description": "Forward HTTP requests and WebSocket upgrades to an origin server",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/vertx/httpproxy/ExampleProxyModule.java",
+        "src/main/java/com/guicedee/examples/vertx/httpproxy/HttpProxyExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuiceModule"
+      ],
+      "modules": [
+        "Vertx/HttpProxy"
+      ]
+    },
+    {
+      "path": "FaultTolerance/Basic",
+      "primary": "src/main/java/com/guicedee/examples/faulttolerance/basic/ResilientService.java",
+      "group": "Runtime & discovery",
+      "title": "Fault tolerance",
+      "lang": "Java",
+      "description": "Apply MicroProfile fault tolerance policies",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/faulttolerance/basic/FaultToleranceExample.java",
+        "src/main/java/com/guicedee/examples/faulttolerance/basic/ResilientService.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "FaultTolerance/Basic"
+      ]
+    },
+    {
+      "path": "FaultTolerance/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/faulttolerance/ResilientResource.kt",
+      "group": "Runtime & discovery",
+      "title": "Fault tolerance",
+      "lang": "Kotlin",
+      "description": "Exercise asynchronous REST client retry, timeout, and cancellation",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/faulttolerance/FaultToleranceExample.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/faulttolerance/FaultToleranceSmoke.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/faulttolerance/ResilientResource.kt",
+        "src/main/resources/META-INF/microprofile-config.properties",
+        "src/test/java/com/guicedee/examples/kotlin/faulttolerance/test/FaultToleranceExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "FaultTolerance/Kotlin",
+        "Kotlin/Support",
+        "Metrics/Kotlin"
+      ]
+    },
+    {
+      "path": "ServiceDiscovery/Consul",
+      "primary": "src/main/java/com/guicedee/examples/servicediscovery/DiscoveryExample.java",
+      "group": "Runtime & discovery",
+      "title": "Service discovery · Consul",
+      "lang": "Java",
+      "description": "Register an HTTP service with Consul and resolve it by name",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/servicediscovery/DiscoveryExample.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.web.spi.VertxRouterConfigurator"
+      ],
+      "modules": [
+        "ServiceDiscovery/Consul"
+      ]
+    },
+    {
+      "path": "Kotlin/Coroutines",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/basic/GreetingResource.kt",
+      "group": "Runtime & discovery",
+      "title": "Kotlin · Coroutines",
+      "lang": "Kotlin",
+      "description": "Call suspending services from REST endpoints and Vert.x event bus consumers",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/basic/KotlinExample.java",
+        "src/main/java/com/guicedee/examples/kotlin/basic/ServerCapture.java",
+        "src/main/java/com/guicedee/examples/kotlin/basic/Smoke.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/basic/GreetingResource.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/basic/ShutdownProbe.kt",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.web.spi.VertxHttpServerConfigurator",
+        "src/test/java/com/guicedee/examples/kotlin/basic/test/KotlinExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "Kotlin/Coroutines"
+      ]
+    },
+    {
+      "path": "Kotlin/Support",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/support/Operations.kt",
+      "group": "Runtime & discovery",
+      "title": "Kotlin · Support",
+      "lang": "Kotlin",
+      "description": "Share Kotlin operations and verification helpers across example projects",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/support/ServerCapture.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/support/Operations.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/support/Verification.kt",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.web.spi.VertxHttpServerConfigurator",
+        "src/test/java/com/guicedee/examples/kotlin/support/test/SettingsTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "Kotlin/Support"
+      ]
+    },
+    {
+      "path": "CDI/Basic",
+      "primary": "src/main/java/com/guicedee/examples/cdi/basic/CDIExample.java",
+      "group": "Runtime & discovery",
+      "title": "CDI",
+      "lang": "Java",
+      "description": "Verify application-scoped injection, a Jakarta @AroundInvoke callback, an unbound control method, and shutdown",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/cdi/basic/CDIExample.java",
+        "src/main/java/com/guicedee/examples/cdi/basic/Greeting.java",
+        "src/main/java/com/guicedee/examples/cdi/basic/GreetingInterceptor.java",
+        "src/main/java/com/guicedee/examples/cdi/basic/GreetingModule.java",
+        "src/main/java/com/guicedee/examples/cdi/basic/GreetingService.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "CDI/Basic"
+      ]
+    },
+    {
+      "path": "Health/Basic",
+      "primary": "src/main/java/com/guicedee/examples/health/basic/AppLivenessCheck.java",
+      "group": "Observability",
+      "title": "Health",
+      "lang": "Java",
+      "description": "Expose MicroProfile liveness and readiness checks",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/health/basic/AppLivenessCheck.java",
+        "src/main/java/com/guicedee/examples/health/basic/AppReadinessCheck.java",
+        "src/main/java/com/guicedee/examples/health/basic/HealthExample.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Health/Basic"
+      ]
+    },
+    {
+      "path": "Metrics/Basic",
+      "primary": "src/main/java/com/guicedee/examples/metrics/basic/OrderService.java",
+      "group": "Observability",
+      "title": "Metrics",
+      "lang": "Java",
+      "description": "Collect MicroProfile metrics and expose them for Prometheus",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/metrics/basic/MetricsExample.java",
+        "src/main/java/com/guicedee/examples/metrics/basic/OrderService.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Metrics/Basic"
+      ]
+    },
+    {
+      "path": "Metrics/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/metricssupport/MetricsExample.kt",
+      "group": "Observability",
+      "title": "Metrics",
+      "lang": "Kotlin",
+      "description": "Time a Guiced coroutine through suspension and completion",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/metricssupport/MetricsExample.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/metricssupport/MetricsVerification.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/metricssupport/OperationMetrics.kt",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePostStartup",
+        "src/main/resources/META-INF/services/com.guicedee.client.services.lifecycle.IGuicePreDestroy",
+        "src/test/java/com/guicedee/examples/kotlin/metricssupport/test/MetricsCompletionTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "Kotlin/Support",
+        "Metrics/Kotlin"
+      ]
+    },
+    {
+      "path": "Telemetry/Basic",
+      "primary": "src/main/java/com/guicedee/examples/telemetry/basic/TracedService.java",
+      "group": "Observability",
+      "title": "Telemetry",
+      "lang": "Java",
+      "description": "Create OpenTelemetry spans with Guiced tracing annotations",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/telemetry/basic/TelemetryExample.java",
+        "src/main/java/com/guicedee/examples/telemetry/basic/TracedService.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Telemetry/Basic"
+      ]
+    },
+    {
+      "path": "Auth/ABAC",
+      "primary": "src/main/java/com/guicedee/examples/auth/abac/SecuredResource.java",
+      "group": "Security",
+      "title": "Auth · ABAC",
+      "lang": "Java",
+      "description": "Apply attribute-based authorization policies",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/auth/abac/AbacAuthExample.java",
+        "src/main/java/com/guicedee/examples/auth/abac/SecuredResource.java",
+        "src/main/java/com/guicedee/examples/auth/abac/package-info.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Auth/ABAC"
+      ]
+    },
+    {
+      "path": "Auth/Htdigest",
+      "primary": "src/main/java/com/guicedee/examples/auth/htdigest/SecuredResource.java",
+      "group": "Security",
+      "title": "Auth · HTTP digest",
+      "lang": "Java",
+      "description": "Authenticate using an htdigest file",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/auth/htdigest/HtdigestAuthExample.java",
+        "src/main/java/com/guicedee/examples/auth/htdigest/SecuredResource.java",
+        "src/main/java/com/guicedee/examples/auth/htdigest/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/.htdigest"
+      ],
+      "modules": [
+        "Auth/Htdigest"
+      ]
+    },
+    {
+      "path": "Auth/Htpasswd",
+      "primary": "src/main/java/com/guicedee/examples/auth/htpasswd/SecuredResource.java",
+      "group": "Security",
+      "title": "Auth · htpasswd",
+      "lang": "Java",
+      "description": "Authenticate using an htpasswd file",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/auth/htpasswd/HtpasswdAuthExample.java",
+        "src/main/java/com/guicedee/examples/auth/htpasswd/SecuredResource.java",
+        "src/main/java/com/guicedee/examples/auth/htpasswd/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/.htpasswd"
+      ],
+      "modules": [
+        "Auth/Htpasswd"
+      ]
+    },
+    {
+      "path": "Auth/JWT",
+      "primary": "src/main/java/com/guicedee/examples/auth/jwt/SecuredResource.java",
+      "group": "Security",
+      "title": "Auth · JWT",
+      "lang": "Java",
+      "description": "Protect REST endpoints and enforce roles from a signed token",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/auth/jwt/JwtAuthExample.java",
+        "src/main/java/com/guicedee/examples/auth/jwt/SecuredResource.java",
+        "src/main/java/com/guicedee/examples/auth/jwt/package-info.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "Auth/JWT"
+      ]
+    },
+    {
+      "path": "Auth/JWTWithPropertyFile",
+      "primary": "src/main/java/com/guicedee/examples/vertx/auth/AuthExample.java",
+      "group": "Security",
+      "title": "Auth · JWT with property roles",
+      "lang": "Java",
+      "description": "Authenticate with JWT and load roles from a property file",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/vertx/auth/AuthExample.java",
+        "src/main/java/com/guicedee/examples/vertx/auth/AuthResource.java",
+        "src/main/java/com/guicedee/examples/vertx/auth/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/auth-keystore.jceks",
+        "src/main/resources/auth.properties"
+      ],
+      "modules": [
+        "Auth/JWTWithPropertyFile"
+      ]
+    },
+    {
+      "path": "Auth/LDAP",
+      "primary": "src/main/java/com/guicedee/examples/auth/ldap/SecuredResource.java",
+      "group": "Security",
+      "title": "Auth · LDAP",
+      "lang": "Java",
+      "description": "Authenticate against an LDAP server",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/auth/ldap/LdapAuthExample.java",
+        "src/main/java/com/guicedee/examples/auth/ldap/SecuredResource.java",
+        "src/main/java/com/guicedee/examples/auth/ldap/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/native-image/com.guicedee.examples/auth-ldap-example/reachability-metadata.json"
+      ],
+      "modules": [
+        "Auth/LDAP"
+      ]
+    },
+    {
+      "path": "Auth/OAuth2",
+      "primary": "src/main/java/com/guicedee/examples/auth/oauth2/SecuredResource.java",
+      "group": "Security",
+      "title": "Auth · OAuth2",
+      "lang": "Java",
+      "description": "Configure an OAuth2 provider",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/auth/oauth2/OAuth2AuthExample.java",
+        "src/main/java/com/guicedee/examples/auth/oauth2/SecuredResource.java",
+        "src/main/java/com/guicedee/examples/auth/oauth2/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/native-image/com.guicedee.examples/auth-oauth2-example/native-image.properties"
+      ],
+      "modules": [
+        "Auth/OAuth2"
+      ]
+    },
+    {
+      "path": "Auth/OTP",
+      "primary": "src/main/java/com/guicedee/examples/auth/otp/SecuredResource.java",
+      "group": "Security",
+      "title": "Auth · OTP",
+      "lang": "Java",
+      "description": "Configure one-time password authentication",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/auth/otp/InMemoryOtpService.java",
+        "src/main/java/com/guicedee/examples/auth/otp/OtpAuthExample.java",
+        "src/main/java/com/guicedee/examples/auth/otp/SecuredResource.java",
+        "src/main/java/com/guicedee/examples/auth/otp/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.auth.otp.IOtpAuthenticatorService"
+      ],
+      "modules": [
+        "Auth/OTP"
+      ]
+    },
+    {
+      "path": "Auth/PropertyFile",
+      "primary": "src/main/java/com/guicedee/examples/auth/properties/SecuredResource.java",
+      "group": "Security",
+      "title": "Auth · Property file",
+      "lang": "Java",
+      "description": "Authenticate users and look up roles from a properties file",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/auth/properties/PropertyFileAuthExample.java",
+        "src/main/java/com/guicedee/examples/auth/properties/SecuredResource.java",
+        "src/main/java/com/guicedee/examples/auth/properties/package-info.java",
+        "src/main/java/module-info.java",
+        "src/main/resources/auth.properties"
+      ],
+      "modules": [
+        "Auth/PropertyFile"
+      ]
+    },
+    {
+      "path": "JWT/Claims",
+      "primary": "src/main/java/com/guicedee/examples/jwt/basic/SecuredService.java",
+      "group": "Security",
+      "title": "JWT · Claims",
+      "lang": "Java",
+      "description": "Bridge a verified Vert.x user to MicroProfile JWT and inject claims",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/jwt/basic/JwtExample.java",
+        "src/main/java/com/guicedee/examples/jwt/basic/SecuredService.java",
+        "src/main/java/module-info.java"
+      ],
+      "modules": [
+        "JWT/Claims"
+      ]
+    },
+    {
+      "path": "JWT/Kotlin",
+      "primary": "src/main/kotlin/com/guicedee/examples/kotlin/jwt/ProfileResource.kt",
+      "group": "Security",
+      "title": "JWT",
+      "lang": "Kotlin",
+      "description": "Read verified claims and roles in a protected coroutine REST resource",
+      "files": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/guicedee/examples/kotlin/jwt/JWTExample.java",
+        "src/main/java/module-info.java",
+        "src/main/kotlin/com/guicedee/examples/kotlin/jwt/JWTSmoke.kt",
+        "src/main/kotlin/com/guicedee/examples/kotlin/jwt/ProfileResource.kt",
+        "src/main/resources/META-INF/microprofile-config.properties",
+        "src/main/resources/META-INF/services/com.guicedee.vertx.web.spi.VertxRouterConfigurator",
+        "src/test/java/com/guicedee/examples/kotlin/jwt/test/JWTExampleTest.java",
+        "src/test/java/module-info.java"
+      ],
+      "modules": [
+        "Kotlin",
+        "JWT/Kotlin",
+        "Kotlin/Support",
+        "Metrics/Kotlin"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Guiced configuration for Vert.x 5.2.3
+# Guiced configuration for Vert.x 5.2.5
 
 The website's **Annotations & Environment Variables** page is generated from the
 framework declarations and executable environment lookups. The current contract covers
@@ -6,9 +6,9 @@ framework declarations and executable environment lookups. The current contract 
 six upstream core option classes**. Annotation-only metadata and programmatic options
 are recorded explicitly; they are not advertised as environment switches.
 
-- [Machine-readable contract](vertx-5.2.3.json)
-- [Commented environment reference](vertx-5.2.3.env.example)
-- [Upstream setter coverage and extension points](vertx-5.2.3-upstream.csv)
+- [Machine-readable contract](vertx-5.2.5.json)
+- [Commented environment reference](vertx-5.2.5.env.example)
+- [Upstream setter coverage and extension points](vertx-5.2.5-upstream.csv)
 - [Original review and reproduction evidence](../reviews/vertx-5.2.3/REVIEW.md)
 - [Fixes and validation](../reviews/vertx-5.2.3/FIXES.md)
 - [Annotation text across all Guiced modules](ANNOTATION_TEXT.md)

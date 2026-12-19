@@ -24,7 +24,7 @@ DEV_SUITE = 'https://github.com/GuicedEE/DevelopmentSuite'
 PROFILES = ('guicedee-boms', 'services', 'guicedee', 'guicedee-native')
 COMPONENT_DESCRIPTIONS = {
     'com.guicedee:jwt': 'Connects MicroProfile JWT claims and JsonWebToken to Vert.x JWT Auth.',
-    'com.guicedee:cdi': 'Optional Jakarta CDI compatibility bridge for the Guice runtime.',
+    'com.guicedee:cdi': 'Optional Jakarta CDI bridge for migration and code portability on Guice.',
     'com.guicedee:runtime-autoconfigure': 'Detects the deployment platform and supplies runtime defaults.',
     'com.guicedee:service-registry': 'Registers and resolves named services with health-aware selection.',
     'com.guicedee.services:apache-poi': 'Modular Apache POI APIs for Microsoft Office documents.',
@@ -196,6 +196,16 @@ def main():
                        if directory / name in tracked.get(directory, ())), None)
         if readme is not None:
             contents = read(readme)
+            # Keep JCache's upstream-only JBoss setup out of the website examples.
+            contents = re.sub(
+                r'Please add the following to your settings\.xml to enable the CDI RI.*?</profiles>',
+                'For the JCache CDI reference implementation, see the original README linked above for JBoss setup.',
+                contents, flags=re.DOTALL)
+            # These SDK guides still describe 2.6.0 as forthcoming.
+            contents = re.sub(
+                r'^Prepared for the upcoming \*\*2\.6\.0\*\* release\..*$',
+                f'Available on Maven Central with [Guiced 2.7.0]({BASE}/releases#v2-7-0).',
+                contents, flags=re.MULTILINE)
             # Resolve repository-relative documentation links; retain absolute URLs/fragments.
             def resolve_link(m):
                 label, target = m.groups()
@@ -227,7 +237,7 @@ def main():
         all_docs.append(doc)
     index = (
         '# Guiced\n\n'
-        '> Guiced is a Guice-first platform for modular Java 25 and Kotlin applications on Vert.x, with reactive persistence, '
+        '> Guiced runs modular Java 25 and Kotlin applications on Google Guice and Vert.x, with reactive persistence, '
         'HTTP APIs, messaging, cloud SDKs, MicroProfile integrations, jlink and GraalVM Native Image support.\n\n'
         f'The {source_line} source reference covers all {len(inventory)} components in the Guiced release reactor. '
         'Component documents include Maven coordinates, JPMS names, direct dependency declarations, usage guides where available, '
@@ -240,7 +250,7 @@ def main():
         '- [Guiced snapshots](https://maven.guiced.net/snapshots/): Public Maven repository for versions ending in `-SNAPSHOT`.\n'
         f'- [Maven and Gradle setup]({BASE}/reference/overview.md#artifact-repositories): Public repository filters and BOM import.\n\n'
         '## Start here\n\n'
-        f'- [WebAssembly support]({BASE}/reference/overview.md#webassembly-in-270): Guiced 2.7.0 browser and standalone WASI checks.\n'
+        f'- [WebAssembly support]({BASE}/reference/overview.md#webassembly-in-270): Core GuicedEE support for browser Wasm GC and standalone WASI.\n'
         f'- [Developer reference]({BASE}/reference/overview.md): Architecture, bootstrap, integration choices, Kotlin and packaging.\n'
         f'- [Getting started]({BASE}/getting-started.md): Build and run a modular application with Maven or Gradle.\n'
         f'- [End-to-end guide]({BASE}/guides/end-to-end.md): Walk through a complete application.\n'
@@ -249,7 +259,35 @@ def main():
     )
     index += '\n## Website documentation\n\n'
     for route, title, description in [
+        ('guides/health-checks', 'Health checks', 'Register a Vert.x check and decide when the orders API can accept traffic.'),
+        ('guides/configuration', 'Configuration', 'Read an order limit once and inject the same validated value into every handler.'),
+        ('guides/persistence', 'Persistence', 'Connect PostgreSQL, save an order and page through the results.'),
+        ('guides/event-bus', 'Event bus', 'Ask a consumer to look up an order and handle a missing reply.'),
+        ('guides/service-discovery', 'Service discovery', 'Resolve the payments API by name and check its availability before checkout.'),
         ('home', 'Overview and benchmarks', 'Platform overview and performance context.'),
+        ('platform/ai-skills', 'AI skills', 'Guiced platform guide.'),
+        ('platform/for-developers', 'For developers', 'Guiced platform guide.'),
+        ('platform/foundations', 'Foundations', 'Guiced platform guide.'),
+        ('platform/modular-design', 'Modular design', 'Guiced platform guide.'),
+        ('platform/module-categories', 'Module categories', 'Guiced platform guide.'),
+        ('platform/full-module-catalog', 'Full module catalog', 'Guiced platform guide.'),
+        ('platform/full-services-catalog', 'Full services catalog', 'Guiced platform guide.'),
+        ('platform/configuration', 'Configuration', 'Guiced platform guide.'),
+        ('platform/code-examples', 'Code examples', 'Guiced platform guide.'),
+        ('platform/rest-services', 'REST services', 'Guiced platform guide.'),
+        ('platform/rest-orders', 'Orders API', 'Bind incoming requests to a service, restrict writes and validate list queries before they reach storage.'),
+        ('platform/rest-retries', 'Order retries', 'Extend the orders API so a checkout client can safely repeat a write after losing the first response.'),
+        ('platform/rest-extensions', 'REST extensions', 'Open a card to compare Java and Kotlin implementations and see how to test each one.'),
+        ('platform/rest-client', 'REST client', 'Call another service from the orders API and keep the request ID visible across both calls.'),
+        ('platform/rest-cors', 'Browser access (CORS)', 'Allow browser clients to send checkout requests and check the preflight response for each origin.'),
+        ('platform/security', 'Security', 'Guiced platform guide.'),
+        ('platform/vertx-deployment', 'Vert.x deployment', 'Guiced platform guide.'),
+        ('platform/micro-profile', 'MicroProfile', 'Guiced platform guide.'),
+        ('platform/telemetry', 'Telemetry', 'Guiced platform guide.'),
+        ('platform/jlink-deployment', 'JLink deployment', 'Guiced platform guide.'),
+        ('platform/native-image-deployment', 'Native Image deployment', 'Guiced platform guide.'),
+        ('platform/webassembly-deployment', 'WebAssembly deployment', 'Build, verify and deploy a browser application or a standalone command.'),
+        ('platform/cloud-logging', 'Cloud-aware logging', 'Guiced platform guide.'),
         ('capabilities', 'Capabilities and annotations', 'Integration behavior and annotation examples.'),
         ('modules', 'Module catalog', 'Guiced runtime modules and integrations.'),
         ('services', 'Library services', 'JPMS wrappers and upstream library integrations.'),
@@ -267,8 +305,7 @@ def main():
         f'- [Native provider evidence]({DEV_SUITE}/blob/master/docs/native-image/metadata-ownership.md): Tested runtime paths, metadata owners and limits.\n'
         '- [IntelliJ plugin](https://github.com/GuicedEE/GuicedEEIntelliJPlugin): Project generation, Java and Kotlin templates, and build configuration.\n'
         '- [MCP server](https://github.com/GuicedEE/mcp): Model Context Protocol tooling with its own setup and version requirements.\n'
-        '- [Benchmarks](https://github.com/GuicedEE/benchmarks): Reproducible runtime, build, CDI and persistence measurements.\n'
-        '- [MicroProfile and Jakarta TCKs](https://github.com/GuicedEE/MicroProfile-TCK): Compatibility harness, supported test suites and reports.\n'
+        '- [Benchmarks](https://github.com/GuicedEE/benchmarks): Runtime, build and persistence measurements plus optional CDI bridge checks.\n'
         '- [Shared workflows](https://github.com/GuicedEE/Workflows): Build and release automation.\n'
         '- [Website frontend](https://github.com/GuicedEE/Website): Source for the public site, guides and application builder UI.\n'
         '- [Website backend](https://github.com/GuicedEE/WebsiteBackend): Backend supporting the website and its build services.\n'

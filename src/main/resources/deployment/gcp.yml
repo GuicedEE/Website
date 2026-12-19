@@ -1,0 +1,18 @@
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Publish to Artifact Registry and replace Cloud Run service
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          REPO: ${{ vars.GCP_REPOSITORY }}
+          REGION: @REGION@
+        run: |
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          image="$REGION-docker.pkg.dev/$PROJECT/$REPO/$SERVICE:$TAG"
+          docker tag "$SERVICE:$TAG" "$image"
+          docker push "$image"
+          sed "s|IMAGE_URI|$image|g" infra/cloud-run.yaml > "$RUNNER_TEMP/service.yaml"
+          gcloud run services replace "$RUNNER_TEMP/service.yaml" --project "$PROJECT" --region "$REGION" --quiet

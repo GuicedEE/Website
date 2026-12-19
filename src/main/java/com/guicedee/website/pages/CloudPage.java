@@ -3,14 +3,18 @@ package com.guicedee.website.pages;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.routing.NgRoutable;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
-import com.jwebmp.core.base.html.DivSimple;
+import com.jwebmp.core.base.html.Span;
+import com.jwebmp.plugins.fontawesome5pro.FontAwesomeSharpDuotoneIcons;
+import com.jwebmp.webawesome.components.button.WaButton;
+import com.jwebmp.webawesome.components.details.WaDetails;
 import com.jwebmp.webawesome.components.PageSize;
 import com.jwebmp.webawesome.components.Variant;
 import com.jwebmp.webawesome.components.WaCluster;
-import com.jwebmp.webawesome.components.WaGrid;
 import com.jwebmp.webawesome.components.WaStack;
 import com.jwebmp.webawesome.components.button.Appearance;
 import com.jwebmp.webawesome.components.card.WaCard;
+import com.jwebmp.webawesome.components.timeline.WaTimeline;
+import com.jwebmp.webawesome.components.timeline.WaTimelineItem;
 
 /**
  * Cloud integration page — covers service registry, runtime autoconfigure,
@@ -25,103 +29,123 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
 
     private void renderCloud() {
         var layout = new WaStack<>();
-        layout.setGap(PageSize.ExtraLarge);
+        layout.setGap(PageSize.Large);
+        layout.addClass("platform-guide indexed-guide chapter-guide cloud-guide");
         getMain().add(layout);
 
-        // ═══ Hero ═══
-        var heroContent = new WaStack<>();
-        heroContent.setGap(PageSize.Medium);
-        heroContent.add(headingText("h1", "xl", "Cloud & Service Registry"));
-        var heroDesc = bodyText(
-                "Deploy anywhere — Azure Container Apps, Kubernetes, bare metal — and let Guiced auto-discover "
-                        + "your services, construct URLs, monitor health, and wire REST clients by simple name. "
-                        + "Zero configuration files, zero manual URL management.",
-                "l");
-        heroDesc.setWaColorText("quiet");
-        heroContent.add(heroDesc);
+        var banner = new WaCard<>();
+        banner.setAppearance(Appearance.Filled);
+        banner.addClass("page-intro-banner");
+        var intro = new WaStack<>();
+        intro.setGap(PageSize.Small);
+        intro.add(homeHeading("Cloud & Service Registry", FontAwesomeSharpDuotoneIcons.cloud));
+        intro.add(headingText("h2", "l", "Connect services by name"));
+        intro.add(bodyText("Register a peer, resolve its address and check its health before sending traffic. Open a card for an example and the dependencies to add after importing the GuicedEE BOM.", "m"));
+        banner.add(intro);
+        layout.add(banner);
 
-        var tags = new WaCluster<>();
-        tags.setGap(PageSize.Small);
-        tags.add(buildTag("Service Registry", Variant.Brand));
-        tags.add(buildTag("Auto-Discovery", Variant.Neutral));
-        tags.add(buildTag("Health Monitoring", Variant.Success));
-        tags.add(buildTag("Multi-Cloud", Variant.Warning));
-        tags.add(buildTag("REST Client", Variant.Danger));
-        tags.add(buildTag("OpenAPI Merge", Variant.Brand));
-        tags.add(buildTag("GraphQL Gateway", Variant.Neutral));
-        tags.add(buildTag("Status Events", Variant.Success));
-        tags.add(buildTag("Graceful Shutdown", Variant.Danger));
-        tags.add(buildTag("Exponential Backoff", Variant.Warning));
-        tags.add(buildTag("Consul", Variant.Success));
-        heroContent.add(tags);
+        addChapters(layout,
+                new Topic("Registry overview", buildArchitecture(), buildPlatforms()),
+                new Topic("Project setup", buildInstallation(), buildDeclaration()),
+                new Topic("Configuration", buildConfiguration()),
+                new Topic("Client calls", buildResolution(), buildRestClient()),
+                new Topic("Registry providers", buildSpi()),
+                new Topic("Consul", buildConsul()),
+                new Topic("OpenAPI", buildOpenapi()),
+                new Topic("GraphQL gateway", buildGraphqlGateway()),
+                new Topic("Health checks", buildHealth()),
+                new Topic("Retry intervals", buildBackoff()),
+                new Topic("Downstream readiness", buildDownstreamHealth()),
+                new Topic("Status events", buildStatusEvents()),
+                new Topic("Shutdown", buildShutdown(), buildReadyToBuild()));
+    }
 
-        var heroCard = new WaCard<>();
-        heroCard.setAppearance(Appearance.Filled);
-        heroCard.addClass("page-intro-banner");
-        heroCard.add(heroContent);
-        layout.add(heroCard);
+    @Override
+    protected WaDetails<?> pageDetails(String summary) {
+        var details = super.pageDetails(summary);
+        details.setOpen(true);
+        return details;
+    }
 
-        // ═══ Section: How It Works ═══
-        var howItWorksContent = new WaStack<>();
-        howItWorksContent.setGap(PageSize.Medium);
+    private WaCard<?> cloudCard(String title, String bodyHtml, String explanation,
+                                UsageSample sample, String... dependencies) {
+        var heading = headingText("h3", "m", title);
+        if (title.startsWith("@")) heading.setText(brandCode(title));
+        if (title.equals("DEGRADED = Healthy")) heading.setText(brandCode("DEGRADED") + " = Healthy");
+        // Give long environment names a natural break point on narrow cards.
+        return withUsage(featureCardHtml(heading, bodyHtml.replace("_", "_<wbr>"), null), title, explanation, sample,
+                moduleDependencies(dependencies));
+    }
 
-        howItWorksContent.add(mermaidDiagram("""
-                flowchart TD
-                    A["Application Startup"] --> B["RuntimeAutoConfigurePreStartup<br/>MIN+50 — detects platform"]
-                    B --> C["ServiceRegistryPreStartup<br/>MIN+150 — scans @RegisteredService"]
-                    C --> D["ServiceRegistryPostStartup<br/>MIN+700 — starts health checks"]
-                    C --> E["Auto-construct URLs from DNS suffix"]
-                    C --> F["Register aliases & external URLs"]
-                    C --> G["IServiceRegistryProvider SPIs"]
-                    D --> H["Periodic health checks via Vert.x WebClient"]
-                    H --> I["Update status: UP / DOWN / DEGRADED"]
-                    I --> J["Fire IServiceStatusChangeListener events"]
-                    H --> K["Exponential backoff for DOWN services"]
-                    L["Application Shutdown"] --> M["ServiceRegistryPreDestroy<br/>marks self as DOWN"]
-                    M --> J
-                """));
+    private WaStack<?> buildArchitecture() {
+        var content = new WaStack<>();
+        var flow = new WaTimeline<>()
+                .setLabel("Service registry lifecycle")
+                .setOrientation(WaTimeline.Orientation.Vertical)
+                .setIconMarkerSize("2rem");
+        flow.addItem(lifecycleStep(1, "**Detect the platform.** `RuntimeAutoConfigurePreStartup` reads the environment and deployment metadata at `MIN + 50`."));
+        flow.addItem(lifecycleStep(2, "**Register peers.** `ServiceRegistryPreStartup` runs at `MIN + 150`. It scans `@RegisteredService` declarations, builds URLs, registers aliases and loads `IServiceRegistryProvider` implementations."));
+        flow.addItem(lifecycleStep(3, "**Check health.** `ServiceRegistryPostStartup` schedules probes through the Vert.x `WebClient` at `MIN + 700`. Status changes notify listeners and repeated failures slow the probes."));
+        flow.addItem(lifecycleStep(4, "**Shut down.** `ServiceRegistryPreDestroy` marks local self entries as `DOWN` and closes the health client."));
+        content.add(flow);
+        content.add(richText("With `registerSelf` enabled, runtime detection can add this process to its local registry. To publish a service to other processes, use a shared catalog such as [Consul](/cloud#consul).", "m"));
+        return guideStep("architecture", "find-how-it-works",
+                "Follow a service from startup to shutdown",
+                "The registry stores services in the current JVM. Declare known peers or load them through a provider. A DNS suffix supplies the rest of the address for a known name.", content);
+    }
 
-        layout.add(section(
-                "Architecture",
-                "How It Works",
-                "The service registry automatically detects your cloud platform, registers sibling services, "
-                        + "and monitors their health — all driven by annotations.",
-                howItWorksContent));
+    private WaTimelineItem<?> lifecycleStep(int number, String description) {
+        var item = new WaTimelineItem<>();
+        item.setVariant(Variant.Brand);
+        item.addIcon(new Span<>().setText(Integer.toString(number)));
+        item.add(richText(description, "m"));
+        return item;
+    }
 
-        // ═══ Section: Platform Detection ═══
-        var platformContent = new WaGrid<>();
-        platformContent.setMinColumnSize("18rem");
-        platformContent.setGap(PageSize.Medium);
+    private WaStack<?> buildPlatforms() {
+        var content = new WaStack<>();
+        var grid = grid(3);
+        grid.add(cloudCard("Azure Container Apps",
+                "Use " + brandCode("CONTAINER_APP_ENV_DNS_SUFFIX") + " for sibling URLs and " + brandCode("runtime-autoconfigure") + " for revision and replica metadata.",
+                "Inspect the environment supplied to the running container. The registry combines a known service name with the suffix.",
+                fixedUsage("printenv CONTAINER_APP_NAME\nprintenv CONTAINER_APP_ENV_DNS_SUFFIX", "bash"),
+                "com.guicedee:service-registry", "com.guicedee:runtime-autoconfigure"));
+        grid.add(cloudCard("Kubernetes",
+                "Declare the cluster DNS address with " + brandCode("@RegisteredService") + " or load a catalog through " + brandCode("IServiceRegistryProvider") + ".",
+                "Replace the namespace and port with those of the Kubernetes Service.",
+                fixedUsage("@RegisteredService(name = \"orders\",\n    url = \"http://orders.shop.svc.cluster.local:8080\")\npackage com.example.gateway;", "package"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Bare Metal / Custom",
+                "Use a " + brandCode("${MY_URL}") + " placeholder or call " + brandCode("ServiceRegistry.register()") + " during application startup.",
+                "Register a known internal endpoint before clients request it.",
+                sourceUsage("ServiceRegistry.register(\"orders\", \"https://orders.example.com\");",
+                        "ServiceRegistry.register(\"orders\", \"https://orders.example.com\")"),
+                "com.guicedee:service-registry"));
+        content.add(grid);
+        return guideStep("platforms", "find-platform-auto-detection",
+                "Choose how to locate services",
+                "Set an explicit `url` when you know the address. Otherwise, supply a DNS suffix so the registry can construct URLs at startup.", content);
+    }
 
-        platformContent.add(featureCard(
-                "Azure Container Apps",
-                "Auto-detects CONTAINER_APP_ENV_DNS_SUFFIX to construct sibling service URLs. "
-                        + "Self-registers with region, revision, and replica metadata.",
-                "com.guicedee:runtime-autoconfigure"));
-        platformContent.add(featureCard(
-                "Kubernetes",
-                "Register services with explicit cluster URLs like "
-                        + "http://service.namespace.svc.cluster.local, or use IServiceRegistryProvider "
-                        + "to discover pods via the Kubernetes API.",
-                "@RegisteredService(url = \"...\")"));
-        platformContent.add(featureCard(
-                "Bare Metal / Custom",
-                "Use environment variable placeholders ${MY_URL} or programmatic "
-                        + "ServiceRegistry.register() for any environment.",
-                "Supports any cloud or on-premise"));
+    private WaStack<?> buildInstallation() {
+        var content = new WaStack<>();
+        var dependencies = pageDetails("Add the registry and REST client dependencies");
+        dependencies.addClass("code-details");
+        dependencies.add(moduleDependencies("com.guicedee:service-registry", "com.guicedee:rest-client").content());
+        content.add(dependencies);
+        content.add(moduleExample("module-info.java", """
+                module my.app {
+                    requires com.guicedee.service.registry;
+                    requires com.guicedee.rest.client; // Optional for outbound calls
+                }"""));
+        return guideStep("installation", "find-getting-started",
+                "Add the service registry",
+                "Import the GuicedEE BOM first. Add the registry to the application and include the REST client if it calls other services by name.", content);
+    }
 
-        layout.add(section(
-                "Platforms",
-                "Platform Auto-Detection",
-                "Guiced detects your cloud platform at startup and extracts DNS information "
-                        + "to auto-construct service URLs.",
-                platformContent));
-
-        // ═══ Section: Declaring Services ═══
-        var declareContent = new WaStack<>();
-        declareContent.setGap(PageSize.Medium);
-
-        declareContent.add(codeBlock("""
+    private WaStack<?> buildDeclaration() {
+        var content = new WaStack<>();
+        content.add(codeBlockWithTitle("Register known peers in package-info.java", """
                 @ServiceRegistryOptions(healthCheckInterval = 30, healthPath = "/health/ready")
                 @RegisteredService(name = "jwebmp-website",
                     aliases = {"jwebmp", "jwebswing"},
@@ -133,33 +157,46 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 @RegisteredService(name = "hello-service",
                     url = "http://hello-service.myns.svc.cluster.local",
                     healthPath = "/healthz")
-                package com.myapp;
-                """));
+                package com.myapp;""", "java"));
+        content.add(richText("An explicit `healthPath` overrides the registry default. Use `healthUrl` if a peer exposes health on a separate listener.", "m"));
+        return guideStep("declaration", "find-declaring-services",
+                "Declare services and aliases",
+                "Keep package annotations in `src/main/java/package-info.java` for both languages. Supply `PAYMENT_URL` at deployment time and a DNS suffix for any peer without an explicit URL.", content);
+    }
 
-        declareContent.add(bodyText(
-                "Each @RegisteredService can have its own healthPath, aliases, external URLs, "
-                        + "and Kubernetes internal URL. The registry default healthPath is only used when "
-                        + "a service doesn't specify its own.",
-                "m"));
+    private WaStack<?> buildConfiguration() {
+        var content = new WaStack<>();
+        var grid = grid(3);
+        grid.add(cloudCard("@ServiceRegistryOptions",
+                "The defaults are " + brandCode("healthCheckInterval = 30") + " seconds, " + brandCode("healthCheckTimeout = 5000") + " ms, " + brandCode("healthPath = \"/health/ready\"") + ", " + brandCode("registerSelf = true") + ", " + brandCode("useHttps = true") + " and " + brandCode("defaultPort = 0") + ".",
+                "Set the polling interval and timeout independently. Set the interval to zero to disable periodic checks.",
+                fixedUsage("@ServiceRegistryOptions(healthCheckInterval = 15,\n    healthCheckTimeout = 3000, registerSelf = true)\npackage com.example.gateway;", "package"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("@RegisteredService",
+                "Give each service a " + brandCode("name") + ". Add " + brandCode("aliases") + ", " + brandCode("externalUrls") + " or " + brandCode("kubernetesUrl") + " for other callers. Use " + brandCode("openApiPath") + " and " + brandCode("graphqlPath") + " to advertise API endpoints.",
+                "Resolve the orders API through either its canonical name or the shop alias.",
+                fixedUsage("@RegisteredService(name = \"orders\", aliases = {\"shop\"},\n    url = \"https://orders.internal\", healthPath = \"/status\",\n    externalUrls = {\"https://orders.example.com\"})\npackage com.example.gateway;", "package"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Environment Variables",
+                "Use " + brandCode("CONTAINER_APP_ENV_DNS_SUFFIX") + " on Azure and " + brandCode("SERVICE_REGISTRY_DNS_SUFFIX") + " as a fallback. URL fields accept " + brandCode("${VAR}") + " placeholders.",
+                "Supply the shared suffix for known names and the payment URL referenced by the declaration.",
+                fixedUsage("SERVICE_REGISTRY_DNS_SUFFIX=internal.example.com\nPAYMENT_URL=https://payments.example.com", "properties"),
+                "com.guicedee:service-registry"));
+        content.add(grid);
+        return guideStep("configuration", "find-configuration-reference",
+                "Set defaults and override individual services",
+                "Use `@ServiceRegistryOptions` for shared settings. Set service-specific addresses and health paths on each `@RegisteredService`.", content);
+    }
 
-        layout.add(section(
-                "Declaration",
-                "Declaring Services",
-                "Register services declaratively on package-info.java with full control over "
-                        + "URLs, health endpoints, aliases, and multi-domain external URLs.",
-                declareContent));
-
-        // ═══ Section: URL Resolution ═══
-        var resolutionContent = new WaStack<>();
-        resolutionContent.setGap(PageSize.Medium);
-
-        resolutionContent.add(codeBlock("""
+    private WaStack<?> buildResolution() {
+        var content = new WaStack<>();
+        content.add(sourceExample("Resolve the registered website and its aliases", """
                 // Internal URL (auto-constructed or explicit)
                 String url = ServiceRegistry.url("jwebmp-website");
                 // → https://jwebmp-website.whitegrass-2e17714c.ukwest.azurecontainerapps.io
 
                 // Alias resolution
-                String url = ServiceRegistry.url("jwebmp");  // same result
+                String alias = ServiceRegistry.url("jwebmp");  // same result
 
                 // External/public URL (custom domains)
                 String ext = ServiceRegistry.externalUrl("jwebmp-website");
@@ -177,60 +214,224 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 Optional<String> healthy = ServiceRegistry.healthyUrl("jwebmp-website");
 
                 // registry: prefix for programmatic resolution
-                String resolved = ServiceRegistry.resolve("registry:jwebmp-website");
-                """));
+                String resolved = ServiceRegistry.resolve("registry:jwebmp-website");""", """
+                // Internal URL (auto-constructed or explicit)
+                val url = ServiceRegistry.url("jwebmp-website")
+                // → https://jwebmp-website.whitegrass-2e17714c.ukwest.azurecontainerapps.io
 
-        layout.add(section(
-                "Resolution",
-                "URL Resolution",
-                "Resolve services by simple name, alias, or registry: prefix. "
-                        + "Access internal, external, and Kubernetes URLs independently.",
-                resolutionContent));
+                // Alias resolution
+                val alias = ServiceRegistry.url("jwebmp")  // same result
 
-        // ═══ Section: REST Client Integration ═══
-        var restClientContent = new WaStack<>();
-        restClientContent.setGap(PageSize.Medium);
+                // External/public URL (custom domains)
+                val ext = ServiceRegistry.externalUrl("jwebmp-website")
+                // → https://jwebmp.com
 
-        restClientContent.add(bodyTextHtml(
-                "When " + brandCode("service-registry") + " is on the classpath, the REST client "
-                        + "automatically resolves service names from the registry. Three URL formats work:",
-                "m"));
+                // Multiple external URLs
+                val exts = ServiceRegistry.externalUrls("jwebmp-website")
+                // → [https://jwebmp.com, https://jwebswing.com]
 
-        restClientContent.add(codeBlock("""
+                // Kubernetes internal cluster URL
+                val k8s = ServiceRegistry.kubernetesUrl("jwebmp-website")
+                // → http://jwebmp-website.default.svc.cluster.local
+
+                // Health-aware resolution (empty if service is DOWN)
+                val healthy = ServiceRegistry.healthyUrl("jwebmp-website")
+
+                // registry: prefix for programmatic resolution
+                val resolved = ServiceRegistry.resolve("registry:jwebmp-website")"""));
+        return guideStep("resolution", "find-url-resolution",
+                "Resolve a service by name",
+                "Choose the internal, public or Kubernetes URL for the caller. The public and Kubernetes lookups fall back to the internal URL when no override is set.", content);
+    }
+
+    private WaStack<?> buildRestClient() {
+        var content = new WaStack<>();
+        content.add(sourceExample("Compare the three endpoint formats", """
                 // 1. Explicit registry: prefix
                 @Endpoint(url = "registry:jwebmp-website")
-                @Named("jwebmp-api")
-                private RestClient<Void, Response> client;
+                @Named("registry-api")
+                private RestClient<Void, Response> registryClient;
 
                 // 2. Bare service name (auto-detected)
                 @Endpoint(url = "jwebmp-website")
                 @Named("jwebmp-api")
-                private RestClient<Void, Response> client;
+                private RestClient<Void, Response> namedClient;
 
                 // 3. Full URL (passes through unchanged)
                 @Endpoint(url = "https://api.example.com/v1")
                 @Named("example-api")
-                private RestClient<Void, Response> client;
-                """));
+                private RestClient<Void, Response> externalClient;""", """
+                // 1. Explicit registry: prefix
+                @Endpoint(url = "registry:jwebmp-website")
+                @Named("registry-api")
+                lateinit var registryClient: RestClient<Void, Response>
 
-        restClientContent.add(bodyText(
-                "No hard dependency required — the rest-client uses reflection to check if the "
-                        + "service registry module is available. If it is, bare service names and registry: "
-                        + "prefixes are resolved automatically. If not, URLs pass through as-is.",
-                "m"));
+                // 2. Bare service name (auto-detected)
+                @Endpoint(url = "jwebmp-website")
+                @Named("jwebmp-api")
+                lateinit var namedClient: RestClient<Void, Response>
 
-        layout.add(section(
-                "REST Client",
-                "REST Client Integration",
-                "Wire REST clients by service name — the registry handles URL resolution, "
-                        + "so your code never contains hardcoded URLs.",
-                restClientContent));
+                // 3. Full URL (passes through unchanged)
+                @Endpoint(url = "https://api.example.com/v1")
+                @Named("example-api")
+                lateinit var externalClient: RestClient<Void, Response>"""));
+        content.add(richText("The client checks for the registry at runtime. Without it, supply a complete URL.", "m"));
+        return guideStep("rest-client", "find-rest-client-integration",
+                "Call a peer through the REST client",
+                "With `service-registry` available, `@Endpoint` accepts a `registry:` prefix or a bare service name. A full URL passes through unchanged.", content);
+    }
 
-        // ═══ Section: Health Monitoring ═══
-        var healthContent = new WaStack<>();
-        healthContent.setGap(PageSize.Medium);
+    private WaStack<?> buildSpi() {
+        var content = new WaStack<>();
+        content.add(sourceExample("Implement a catalog provider", """
+                public class AzureCatalogProvider implements IServiceRegistryProvider<AzureCatalogProvider> {
+                    @Override
+                    public List<ServiceEntry> discover() {
+                        // Example catalog entry
+                        return List.of(new ServiceEntry("my-api", "https://my-api.azurecontainerapps.io",
+                            "/health/ready", ServiceStatus.UNKNOWN, Instant.now(), Map.of()));
+                    }
 
-        healthContent.add(codeBlock("""
+                    @Override
+                    public String providerId() { return "azure-catalog"; }
+                }""", """
+                class AzureCatalogProvider : IServiceRegistryProvider<AzureCatalogProvider> {
+                    override fun discover(): List<ServiceEntry> {
+                        // Example catalog entry
+                        return listOf(ServiceEntry("my-api", "https://my-api.azurecontainerapps.io",
+                            "/health/ready", ServiceStatus.UNKNOWN, Instant.now(), emptyMap()))
+                    }
+
+                    override fun providerId(): String { return "azure-catalog" }
+                }"""));
+        content.add(codeBlockWithTitle("Register the provider in module-info.java", """
+                provides IServiceRegistryProvider with AzureCatalogProvider;""", "jpms"));
+        return guideStep("spi", "find-spi-extension-points",
+                "Load a catalog through the provider SPI",
+                "Implement `IServiceRegistryProvider` to supply entries from an external catalog at startup. Replace the sample entry with data from your catalog.", content);
+    }
+
+    private WaStack<?> buildConsul() {
+        var content = new WaStack<>();
+        content.add(codeBlockWithTitle("Configure the agent and resolver in package-info.java", """
+                @ConsulOptions(host = "consul.internal", port = 8500,
+                    token = "${CONSUL_TOKEN}", registerService = true,
+                    serviceName = "my-api", servicePort = 8080,
+                    healthPath = "/health/ready", healthInterval = "10s",
+                    deregisterAfter = "1m")
+                @ServiceResolverOptions(value = "my-resolver", type = "consul")
+                package com.myapp;""", "java"));
+        content.add(moduleExample("module-info.java", """
+                module my.app {
+                    requires com.guicedee.consul;
+                    requires com.guicedee.consul.resolver;
+                }"""));
+        var grid = grid(2);
+        grid.add(cloudCard("Auto-Registration",
+                "Set " + brandCode("registerService = true") + " to register on startup. The Consul integration deregisters the instance during shutdown.",
+                "Choose the service port and health endpoint reachable from the Consul agent.",
+                fixedUsage("@ConsulOptions(registerService = true, serviceName = \"orders\",\n    servicePort = 8080, healthPath = \"/health/ready\")\npackage com.example.gateway;", "package"),
+                "com.guicedee:consul"));
+        grid.add(cloudCard("ACL Token Support",
+                "Read the Consul ACL token from " + brandCode("CONSUL_TOKEN") + " through the " + brandCode("token") + " setting.",
+                "Inject the secret through the deployment environment. Keep the placeholder in source control.",
+                fixedUsage("@ConsulOptions(token = \"${CONSUL_TOKEN}\")\npackage com.example.gateway;", "package"),
+                "com.guicedee:consul"));
+        grid.add(cloudCard("Address Resolution",
+                "The " + brandCode("consul-service-resolver") + " implementation of " + brandCode("IServiceResolverProvider") + " selects healthy instances from Consul.",
+                "Select the Consul backend for the named resolver.",
+                fixedUsage("@ServiceResolverOptions(value = \"orders\", type = \"consul\")\npackage com.example.gateway;", "package"),
+                "com.guicedee:service-discovery", "com.guicedee:consul-service-resolver"));
+        grid.add(cloudCard("Environment Override",
+                "Override " + brandCode("@ConsulOptions") + " with " + brandCode("CONSUL_{NAME}_{PROPERTY}") + " or use " + brandCode("CONSUL_{PROPERTY}") + " for shared defaults.",
+                "Use the shared host for all connections and override it for the orders connection.",
+                fixedUsage("CONSUL_HOST=consul.internal\nCONSUL_PORT=8500\nCONSUL_ORDERS_HOST=orders-consul.internal", "properties"),
+                "com.guicedee:consul"));
+        content.add(grid);
+        return guideStep("consul", "find-consul-integration",
+                "Publish services to Consul",
+                "Use `@ConsulOptions` to register this process with a Consul agent. Add a resolver when clients need to select a healthy instance.", content);
+    }
+
+    private WaStack<?> buildOpenapi() {
+        var content = new WaStack<>();
+        content.add(codeBlockWithTitle("Advertise the specification in package-info.java", """
+                @RegisteredService(name = "order-service",
+                    openApiPath = "/openapi.json",
+                    openApiEnvironments = {"dev", "int", "prod"})
+                @RegisteredService(name = "payment-service",
+                    openApiPath = "/openapi.json",
+                    openApiEnvironments = {"dev", "int"})
+                package com.myapp;""", "java"));
+        content.add(sourceExample("List OpenAPI URLs for development", """
+                // Programmatic access to all OpenAPI endpoints for current environment
+                Map<String, String> specs = ServiceRegistry.allOpenApiUrls("dev");
+                // → {order-service=https://order-service.../openapi.json,
+                //    payment-service=https://payment-service.../openapi.json}""", """
+                // Programmatic access to all OpenAPI endpoints for current environment
+                val specs = ServiceRegistry.allOpenApiUrls("dev")
+                // → {order-service=https://order-service.../openapi.json,
+                //    payment-service=https://payment-service.../openapi.json}"""));
+        content.add(richText("Check `ServiceRegistry.healthyUrl(name)` when the gateway should skip unavailable peers. The environment filter alone selects advertised documents.", "m"));
+        return guideStep("openapi", "find-openapi-spec-merge",
+                "Collect OpenAPI documents",
+                "Advertise `openApiPath` on each peer and restrict publication with `openApiEnvironments`. Resolve the document URLs for the target environment before merging the specifications.", content);
+    }
+
+    private WaStack<?> buildGraphqlGateway() {
+        var content = new WaStack<>();
+        content.add(codeBlockWithTitle("Declare remote schemas in package-info.java", """
+                // Declare a service with a GraphQL endpoint
+                @RegisteredService(name = "order-service",
+                    graphqlPath = "/graphql",
+                    graphqlEnvironments = {"dev", "int", "prod"})
+                @RegisteredService(name = "inventory-service",
+                    graphqlPath = "/graphql",
+                    graphqlEnvironments = {"dev", "int"})
+                package com.myapp;""", "java"));
+        content.add(codeBlockWithTitle("Enable the development gateway", """
+                GRAPHQL_GATEWAY_ENABLED=true
+                GRAPHQL_GATEWAY_ENVIRONMENT=dev
+                GRAPHQL_GATEWAY_TIMEOUT_MS=10000""", "properties"));
+        var grid = grid(2);
+        grid.add(cloudCard("Schema Stitching",
+                "The gateway introspects remote " + brandCode("/graphql") + " endpoints and merges their schema definitions with the local schema.",
+                "List the endpoints advertised for development before starting introspection.",
+                sourceUsage("var result = ServiceRegistry.allGraphQLUrls(\"dev\");",
+                        "val result = ServiceRegistry.allGraphQLUrls(\"dev\")"),
+                "com.guicedee:graphql", "com.guicedee:service-registry"));
+        grid.add(cloudCard("Proxy Data Fetchers",
+                "The gateway uses " + brandCode("WebClient") + " to forward remote fields to the service that owns them.",
+                "Query the gateway from a terminal. Substitute a field exposed by your remote service.",
+                fixedUsage("curl --fail http://localhost:8080/graphql \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\":\"{ orders { id } }\"}'", "bash"),
+                "com.guicedee:graphql", "com.guicedee:service-registry"));
+        grid.add(cloudCard("Environment Filtering",
+                "Limit a schema to " + brandCode("dev") + " and " + brandCode("int") + " with " + brandCode("graphqlEnvironments") + ". Set " + brandCode("GRAPHQL_GATEWAY_ENVIRONMENT") + " on the aggregator.",
+                "Advertise this service only in development and integration.",
+                fixedUsage("@RegisteredService(name = \"inventory-service\",\n    graphqlPath = \"/graphql\", graphqlEnvironments = {\"dev\", \"int\"})\npackage com.example.gateway;", "package"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Health-Aware",
+                "A remote schema is eligible when " + brandCode("ServiceEntry.isHealthy()") + " reports " + brandCode("UP") + " or " + brandCode("DEGRADED") + ".",
+                "Check the service before using its advertised schema URL.",
+                sourceUsage("var result = ServiceRegistry.healthyUrl(\"inventory-service\");",
+                        "val result = ServiceRegistry.healthyUrl(\"inventory-service\")"),
+                "com.guicedee:service-registry"));
+        content.add(grid);
+        var flow = richText("""
+                1. **Discover schemas.** Query the `/graphql` endpoints advertised by the order and inventory services.
+                2. **Merge types.** Combine the remote definitions with the gateway’s local schema and expose one `/graphql` endpoint.
+                3. **Route a query.** The gateway resolves local fields itself and forwards remote fields to their owning service.
+                """, "m");
+        flow.addClass("cloud-flow");
+        content.add(flow);
+        return guideStep("graphql-gateway", "find-graphql-schema-stitching",
+                "Combine GraphQL schemas",
+                "Enable the gateway on the aggregator with `service-registry` and `vertx-web-client` available. Local schema providers take priority over remote definitions.", content);
+    }
+
+    private WaStack<?> buildHealth() {
+        var content = new WaStack<>();
+        content.add(codeBlockWithTitle("Configure health checks in package-info.java", """
                 @ServiceRegistryOptions(
                     healthCheckInterval = 30,     // seconds (0 = disabled)
                     healthPath = "/health/ready",  // default for services without their own
@@ -241,476 +442,98 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                 @RegisteredService(name = "legacy-app", healthPath = "/status")
                 @RegisteredService(name = "k8s-service", healthPath = "/healthz")
                 @RegisteredService(name = "standard-service")  // uses default /health/ready
-                """));
+                package com.myapp;""", "java"));
+        var grid = grid(3);
+        grid.add(cloudCard("Per-Service Health Paths",
+                "Set " + brandCode("healthPath") + " to override " + brandCode("/health/ready") + " for an individual peer. Use " + brandCode("healthUrl") + " for a separate listener.",
+                "Keep the normal service URL for requests and send probes to a dedicated management port.",
+                fixedUsage("@RegisteredService(name = \"orders\", url = \"https://orders.internal\",\n    healthUrl = \"https://orders.internal:9443/health/ready\")\npackage com.example.gateway;", "package"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Status States",
+                "Inspect " + brandCode("UP") + ", " + brandCode("DOWN") + ", " + brandCode("DEGRADED") + " or " + brandCode("UNKNOWN") + " alongside the last probe time in " + brandCode("lastChecked()") + ".",
+                "Read the current status and timestamp together from the same registry entry.",
+                sourceUsage("ServiceRegistry.get(\"orders\").ifPresent(entry ->\n    System.out.println(entry.status() + \" at \" + entry.lastChecked()));",
+                        "ServiceRegistry.get(\"orders\").ifPresent { entry ->\n    println(\"${entry.status()} at ${entry.lastChecked()}\")\n}"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Health-Aware Resolution",
+                "Use " + brandCode("ServiceRegistry.healthyUrl()") + " to skip missing peers and entries marked " + brandCode("DOWN") + " or " + brandCode("UNKNOWN") + ".",
+                "Resolve the payment endpoint only when it is healthy enough to accept calls.",
+                sourceUsage("var result = ServiceRegistry.healthyUrl(\"payment-service\");",
+                        "val result = ServiceRegistry.healthyUrl(\"payment-service\")"),
+                "com.guicedee:service-registry"));
+        content.add(grid);
+        return guideStep("health", "find-health-monitoring",
+                "Set health endpoints and timeouts",
+                "The registry checks each peer with an HTTP GET and skips local self entries. The interval uses seconds and the timeout uses milliseconds.", content);
+    }
 
-        var healthGrid = new WaGrid<>();
-        healthGrid.setMinColumnSize("14rem");
-        healthGrid.setGap(PageSize.Medium);
-        healthGrid.add(featureCard(
-                "Per-Service Health Paths",
-                "Each service can specify its own health endpoint. The global default is only a fallback.",
-                null));
-        healthGrid.add(featureCard(
-                "Status States",
-                "UP, DOWN, DEGRADED, UNKNOWN — tracked per service with last-checked timestamp.",
-                null));
-        healthGrid.add(featureCard(
-                "Health-Aware Resolution",
-                "ServiceRegistry.healthyUrl() returns empty if the service is DOWN — "
-                        + "enabling circuit-breaker patterns.",
-                null));
-        healthContent.add(healthGrid);
+    private WaStack<?> buildBackoff() {
+        var content = new WaStack<>();
+        content.add(codeBlockWithTitle("Probe delays for a 30-second base interval", """
+                # Consecutive failures → next probe delay
+                # 1 → 30 s      2 → 60 s      3 → 120 s
+                # 4 → 240 s     5 → 480 s     6 or more → 960 s""", "properties"));
+        var grid = grid(2);
+        grid.add(cloudCard("Reduced Load",
+                "Repeated failures reduce the polling rate for " + brandCode("DOWN") + " peers. Set the base interval with " + brandCode("healthCheckInterval") + ".",
+                "With a 15-second base, the first retry waits 15 seconds and the second waits 30 seconds.",
+                fixedUsage("@ServiceRegistryOptions(healthCheckInterval = 15)\npackage com.example.gateway;", "package"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Instant Recovery",
+                "The next successful probe clears backoff. Check " + brandCode("healthyUrl()") + " before resuming calls.",
+                "Route to the peer again when its health permits it.",
+                sourceUsage("ServiceRegistry.healthyUrl(\"orders\").ifPresent(this::resumeCalls);",
+                        "ServiceRegistry.healthyUrl(\"orders\").ifPresent { resumeCalls(it) }"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Bounded Maximum",
+                "The maximum delay is " + brandCode("32 × healthCheckInterval") + ". At the default interval this is " + brandCode("960") + " seconds.",
+                "Calculate the maximum delay in seconds for a 30-second base interval.",
+                sourceUsage("int baseSeconds = 30;\nint maxDelaySeconds = 32 * baseSeconds;",
+                        "val baseSeconds = 30\nval maxDelaySeconds = 32 * baseSeconds"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Per-Service Tracking",
+                "Each peer has its own retry counter. Compare " + brandCode("lastChecked()") + " timestamps to see when each service was probed.",
+                "Print the last probe time for each registered peer.",
+                sourceUsage("ServiceRegistry.all().forEach((name, entry) ->\n    System.out.println(name + \": \" + entry.lastChecked()));",
+                        "ServiceRegistry.all().forEach { (name, entry) ->\n    println(\"$name: ${entry.lastChecked()}\")\n}"),
+                "com.guicedee:service-registry"));
+        content.add(grid);
+        return guideStep("backoff", "find-exponential-backoff",
+                "Understand health check backoff",
+                "After the first failure, the next probe runs at the normal interval. Each further consecutive failure doubles the delay until it reaches 32 intervals.", content);
+    }
 
-        layout.add(section(
-                "Health",
-                "Health Monitoring",
-                "Periodic health checks run via Vert.x WebClient with configurable intervals, "
-                        + "timeouts, and per-service health endpoints.",
-                healthContent));
-
-        // ═══ Section: SPI & Extension Points ═══
-        var spiContent = new WaStack<>();
-        spiContent.setGap(PageSize.Medium);
-
-        spiContent.add(codeBlock("""
-                public class AzureCatalogProvider implements IServiceRegistryProvider<AzureCatalogProvider> {
-                    @Override
-                    public List<ServiceEntry> discover() {
-                        // Query Azure Management API for all container apps
-                        return List.of(new ServiceEntry("my-api", "https://my-api.azurecontainerapps.io",
-                            "/health/ready", ServiceStatus.UNKNOWN, Instant.now(), Map.of()));
-                    }
-
-                    @Override
-                    public String providerId() { return "azure-catalog"; }
-                }
-                """));
-
-        spiContent.add(codeBlock("""
-                // module-info.java
-                provides IServiceRegistryProvider with AzureCatalogProvider;
-                """));
-
-        layout.add(section(
-                "SPI",
-                "SPI & Extension Points",
-                "Plug in custom service catalogs — Consul, Azure API, Kubernetes API, "
-                        + "or any external registry — via the IServiceRegistryProvider SPI.",
-                spiContent));
-
-        // ═══ Section: Consul Integration ═══
-        var consulContent = new WaStack<>();
-        consulContent.setGap(PageSize.Medium);
-
-        consulContent.add(bodyText(
-                "Guiced ships a first-class Consul module for service registration, health checking, "
-                        + "and address resolution. Declare @ConsulOptions on your package-info to connect to "
-                        + "a Consul agent — services are registered automatically on startup and deregistered on shutdown.",
-                "m"));
-
-        consulContent.add(codeBlock("""
-                @ConsulOptions(
-                    host = "consul.internal",
-                    port = 8500,
-                    token = "${CONSUL_TOKEN}",
-                    registerService = true,
-                    serviceName = "my-api",
-                    servicePort = 8080,
-                    healthPath = "/health/ready",
-                    healthInterval = "10s",
-                    deregisterAfter = "1m"
-                )
-                package com.myapp;
-                """));
-
-        consulContent.add(codeBlock("""
-                // Consul Service Resolver — client-side load balancing via Consul
-                @ServiceResolverOptions(value = "my-resolver", type = "consul")
-                package com.myapp;
-
-                // module-info.java
-                module my.app {
-                    requires com.guicedee.consul;
-                    requires com.guicedee.consul.resolver;  // for address resolution
-                }
-                """));
-
-        var consulGrid = new WaGrid<>();
-        consulGrid.setMinColumnSize("14rem");
-        consulGrid.setGap(PageSize.Medium);
-        consulGrid.add(featureCard(
-                "Auto-Registration",
-                "Services are registered with Consul on startup with health check configuration. "
-                        + "Automatic deregistration on shutdown.",
-                null));
-        consulGrid.add(featureCard(
-                "ACL Token Support",
-                "Supports Consul ACL tokens via annotation or environment variable (CONSUL_TOKEN).",
-                null));
-        consulGrid.add(featureCard(
-                "Address Resolution",
-                "The consul-service-resolver module provides IServiceResolverProvider SPI — "
-                        + "queries Consul health API for healthy instances with client-side load balancing.",
-                null));
-        consulGrid.add(featureCard(
-                "Environment Override",
-                "All @ConsulOptions values can be overridden via CONSUL_{NAME}_{PROPERTY} or "
-                        + "CONSUL_{PROPERTY} environment variables.",
-                null));
-        consulContent.add(consulGrid);
-
-        layout.add(section(
-                "Consul",
-                "Consul Integration",
-                "First-class HashiCorp Consul support — service registration, health checks, "
-                        + "and Consul-based service resolution.",
-                consulContent));
-
-        // ═══ Section: Configuration Reference ═══
-        var configContent = new WaStack<>();
-        configContent.setGap(PageSize.Medium);
-
-        var optionsGrid = new WaGrid<>();
-        optionsGrid.setMinColumnSize("18rem");
-        optionsGrid.setGap(PageSize.Medium);
-        optionsGrid.add(featureCard(
-                "@ServiceRegistryOptions",
-                "healthCheckInterval (30s), healthPath (/health/ready), registerSelf (true), "
-                        + "healthCheckTimeout (5000ms), useHttps (true), defaultPort (0).",
-                "Global registry configuration"));
-        optionsGrid.add(featureCard(
-                "@RegisteredService",
-                "name (required), url, healthPath, aliases[], externalUrls[], externalUrl, kubernetesUrl, "
-                        + "openApiPath, openApiEnvironments[], graphqlPath, graphqlEnvironments[]. "
-                        + "All URL fields support ${ENV_VAR} placeholders.",
-                "Per-service declaration"));
-        optionsGrid.add(featureCard(
-                "Environment Variables",
-                "CONTAINER_APP_ENV_DNS_SUFFIX (Azure), SERVICE_REGISTRY_DNS_SUFFIX (fallback), "
-                        + "plus any custom ${VAR} in URL fields.",
-                "Runtime overrides"));
-        configContent.add(optionsGrid);
-
-        layout.add(section(
-                "Configuration",
-                "Configuration Reference",
-                "All configuration is annotation-driven with environment variable overrides.",
-                configContent));
-
-        // ═══ Section: Installation ═══
-        var installContent = new WaStack<>();
-        installContent.setGap(PageSize.Medium);
-
-        installContent.add(mavenGradleCodeBlock("Maven / Gradle", """
-                <dependency>
-                  <groupId>com.guicedee</groupId>
-                  <artifactId>service-registry</artifactId>
-                </dependency>
-                """, """
-                implementation("com.guicedee:service-registry:2.7.0")
-                """));
-
-        installContent.add(codeBlock("""
-                // module-info.java
-                module my.app {
-                    requires com.guicedee.service.registry;
-                    // Optional: for rest-client integration
-                    requires com.guicedee.rest.client;
-                }
-                """));
-
-        layout.add(section(
-                "Installation",
-                "Getting Started",
-                "Add the service-registry dependency and declare your services.",
-                installContent));
-
-        // ═══ Section: OpenAPI Merge ═══
-        var openApiMergeContent = new WaStack<>();
-        openApiMergeContent.setGap(PageSize.Medium);
-
-        openApiMergeContent.add(bodyText(
-                "Services can advertise their OpenAPI spec via @RegisteredService metadata. "
-                        + "A gateway service can then discover and merge all OpenAPI specs from healthy services, "
-                        + "filtered by environment — enabling a unified API documentation portal.",
-                "m"));
-
-        openApiMergeContent.add(codeBlock("""
-                @RegisteredService(name = "order-service",
-                    openApiPath = "/openapi.json",
-                    openApiEnvironments = {"dev", "int", "prod"})
-                @RegisteredService(name = "payment-service",
-                    openApiPath = "/openapi.json",
-                    openApiEnvironments = {"dev", "int"})
-                package com.myapp;
-                """));
-
-        openApiMergeContent.add(codeBlock("""
-                // Programmatic access to all OpenAPI endpoints for current environment
-                Map<String, String> specs = ServiceRegistry.allOpenApiUrls("dev");
-                // → {order-service=https://order-service.../openapi.json,
-                //    payment-service=https://payment-service.../openapi.json}
-                """));
-
-        layout.add(section(
-                "OpenAPI",
-                "OpenAPI Spec Merge",
-                "Discover and aggregate OpenAPI specs from all registered services, "
-                        + "filtered by environment (dev, int, prod).",
-                openApiMergeContent));
-
-        // ═══ Section: GraphQL Gateway ═══
-        var graphqlGatewayContent = new WaStack<>();
-        graphqlGatewayContent.setGap(PageSize.Medium);
-
-        graphqlGatewayContent.add(bodyText(
-                "The GraphQL module includes an optional gateway that stitches remote GraphQL schemas "
-                        + "from services registered in the service registry. When enabled, it introspects each "
-                        + "service's GraphQL endpoint, merges their schemas into a single unified graph, "
-                        + "and proxies queries to the originating service — all filtered by environment.",
-                "m"));
-
-        graphqlGatewayContent.add(codeBlock("""
-                // Declare a service with a GraphQL endpoint
-                @RegisteredService(name = "order-service",
-                    graphqlPath = "/graphql",
-                    graphqlEnvironments = {"dev", "int", "prod"})
-                @RegisteredService(name = "inventory-service",
-                    graphqlPath = "/graphql",
-                    graphqlEnvironments = {"dev", "int"})
-                package com.myapp;
-                """));
-
-        graphqlGatewayContent.add(codeBlock("""
-                # Enable the gateway on the aggregator service (env vars or config)
-                GRAPHQL_GATEWAY_ENABLED=true
-                GRAPHQL_GATEWAY_ENVIRONMENT=dev
-                GRAPHQL_GATEWAY_TIMEOUT_MS=10000
-                """));
-
-        var gatewayGrid = new WaGrid<>();
-        gatewayGrid.setMinColumnSize("14rem");
-        gatewayGrid.setGap(PageSize.Medium);
-        gatewayGrid.add(featureCard(
-                "Schema Stitching",
-                "Introspects remote services via standard GraphQL introspection, "
-                        + "converts to SDL, and merges into a unified schema.",
-                null));
-        gatewayGrid.add(featureCard(
-                "Proxy Data Fetchers",
-                "Queries for remote types are automatically proxied to the originating "
-                        + "service's GraphQL endpoint via Vert.x WebClient.",
-                null));
-        gatewayGrid.add(featureCard(
-                "Environment Filtering",
-                "Only merge schemas from services allowed in the current environment "
-                        + "(dev, int, prod) — controlled via graphqlEnvironments metadata.",
-                null));
-        gatewayGrid.add(featureCard(
-                "Health-Aware",
-                "Unhealthy services are automatically excluded from the merged schema. "
-                        + "The gateway only stitches schemas from UP or DEGRADED services.",
-                null));
-        graphqlGatewayContent.add(gatewayGrid);
-
-        graphqlGatewayContent.add(bodyText(
-                "The gateway is optional — it activates only when service-registry and vertx-web-client "
-                        + "are on the classpath and GRAPHQL_GATEWAY_ENABLED=true. Your local schema providers "
-                        + "always take priority over remote schemas.",
-                "m"));
-
-        graphqlGatewayContent.add(mermaidDiagram("""
-                flowchart LR
-                    A["Gateway Service"] -->|introspects| B["order-service /graphql"]
-                    A -->|introspects| C["inventory-service /graphql"]
-                    A -->|merges schemas| D["Unified GraphQL Endpoint /graphql"]
-                    E["Client"] -->|query| D
-                    D -->|proxy| B
-                    D -->|proxy| C
-                """));
-
-        layout.add(section(
-                "GraphQL Gateway",
-                "GraphQL Schema Stitching",
-                "Merge GraphQL schemas from multiple microservices into a unified endpoint, "
-                        + "with environment filtering and health-aware resolution.",
-                graphqlGatewayContent));
-
-        // ═══ Section: Status Change Events ═══
-        var statusEventsContent = new WaStack<>();
-        statusEventsContent.setGap(PageSize.Medium);
-
-        statusEventsContent.add(bodyText(
-                "The service registry fires events whenever a service's health status changes. "
-                        + "Implement IServiceStatusChangeListener to react to status transitions — "
-                        + "invalidate caches, trigger circuit-breakers, refresh schemas, or send alerts.",
-                "m"));
-
-        statusEventsContent.add(codeBlock("""
-                public class MyStatusListener implements IServiceStatusChangeListener<MyStatusListener> {
-                    @Override
-                    public void onStatusChange(String serviceName, ServiceStatus previousStatus,
-                                               ServiceStatus newStatus, ServiceEntry entry) {
-                        if (newStatus == ServiceStatus.DOWN) {
-                            log.warn("🚨 {} went DOWN!", serviceName);
-                            // Invalidate cached connections, trigger alerts, etc.
-                        }
-                        if (previousStatus == ServiceStatus.DOWN && newStatus == ServiceStatus.UP) {
-                            log.info("✅ {} recovered!", serviceName);
-                            // Refresh merged schemas, re-enable routing, etc.
-                        }
-                    }
-                }
-                """));
-
-        statusEventsContent.add(codeBlock("""
-                // Register via module-info.java (ServiceLoader discovery)
-                provides IServiceStatusChangeListener with MyStatusListener;
-
-                // Or register programmatically at runtime
-                ServiceRegistry.addStatusChangeListener(myListener);
-                ServiceRegistry.removeStatusChangeListener(myListener);
-                """));
-
-        var statusEventsGrid = new WaGrid<>();
-        statusEventsGrid.setMinColumnSize("14rem");
-        statusEventsGrid.setGap(PageSize.Medium);
-        statusEventsGrid.add(featureCard(
-                "Deduplication",
-                "Events only fire when status actually changes — same-status updates are suppressed.",
-                null));
-        statusEventsGrid.add(featureCard(
-                "Fault Isolation", "One failing listener never prevents other listeners from receiving events.", null));
-        statusEventsGrid.add(featureCard(
-                "Dual Registration",
-                "Register listeners via ServiceLoader (module-info) or programmatically at runtime.",
-                null));
-        statusEventsGrid.add(featureCard(
-                "Full Context",
-                "Listeners receive the service name, previous status, new status, and the full ServiceEntry.",
-                null));
-        statusEventsContent.add(statusEventsGrid);
-
-        layout.add(section(
-                "Status Events",
-                "Status Change Notifications",
-                "React to service health transitions in real-time with the IServiceStatusChangeListener SPI.",
-                statusEventsContent));
-
-        // ═══ Section: Graceful Shutdown ═══
-        var shutdownContent = new WaStack<>();
-        shutdownContent.setGap(PageSize.Medium);
-
-        shutdownContent.add(bodyText(
-                "During rolling deployments or application shutdown, the registry automatically marks "
-                        + "this instance as DOWN and fires status change events — ensuring other services "
-                        + "see the shutdown immediately rather than waiting for the next health poll to timeout.",
-                "m"));
-
-        shutdownContent.add(codeBlock("""
-                // Automatic — happens via IGuicePreDestroy during IGuiceContext.destroy()
-                // No code needed! The ServiceRegistryPreDestroy hook:
-                //   1. Marks all "self" services as DOWN
-                //   2. Fires IServiceStatusChangeListener events
-                //   3. Cancels the periodic health check timer
-                //   4. Closes the Vert.x WebClient
-                """));
-
-        shutdownContent.add(mermaidDiagram("""
-                sequenceDiagram
-                    participant App as Application
-                    participant Reg as ServiceRegistry
-                    participant Listeners as Status Listeners
-                    participant Timer as Health Timer
-
-                    App->>Reg: IGuiceContext.destroy()
-                    Reg->>Reg: Mark self as DOWN
-                    Reg->>Listeners: onStatusChange(self, UP→DOWN)
-                    Reg->>Timer: Cancel periodic timer
-                    Reg->>Reg: Close WebClient
-                """));
-
-        layout.add(section(
-                "Shutdown",
-                "Graceful Shutdown",
-                "Zero-config graceful shutdown — your service is marked DOWN immediately on shutdown, "
-                        + "not after the next health check cycle.",
-                shutdownContent));
-
-        // ═══ Section: Exponential Backoff ═══
-        var backoffContent = new WaStack<>();
-        backoffContent.setGap(PageSize.Medium);
-
-        backoffContent.add(bodyText(
-                "When a service goes DOWN, the registry doesn't hammer it with health checks every cycle. "
-                        + "Instead, it applies exponential backoff — progressively increasing the delay between "
-                        + "retries to reduce load on struggling services while still detecting recovery.",
-                "m"));
-
-        backoffContent.add(codeBlock("""
-                // Backoff behavior (base interval = 30s):
-                // Failure #1: check every 2 × 30s = 60s
-                // Failure #2: check every 4 × 30s = 120s
-                // Failure #3: check every 8 × 30s = 240s
-                // Failure #4: check every 16 × 30s = 480s
-                // Failure #5+: check every 32 × 30s = 960s (max)
-                //
-                // Recovers instantly: as soon as a check succeeds, backoff resets to 0.
-                """));
-
-        var backoffGrid = new WaGrid<>();
-        backoffGrid.setMinColumnSize("14rem");
-        backoffGrid.setGap(PageSize.Medium);
-        backoffGrid.add(featureCard(
-                "Reduced Load",
-                "DOWN services are checked less frequently, preventing resource waste on unreachable endpoints.",
-                null));
-        backoffGrid.add(featureCard(
-                "Instant Recovery",
-                "The moment a service responds successfully, backoff resets and normal polling resumes.",
-                null));
-        backoffGrid.add(featureCard(
-                "Bounded Maximum",
-                "Backoff caps at 32× the base interval — ensuring eventual re-check even for long outages.",
-                null));
-        backoffGrid.add(featureCard(
-                "Per-Service Tracking",
-                "Each service has independent backoff state — one flaky service doesn't affect others.",
-                null));
-        backoffContent.add(backoffGrid);
-
-        layout.add(section(
-                "Backoff",
-                "Exponential Backoff",
-                "Intelligent health check backoff reduces polling pressure on DOWN services "
-                        + "while maintaining fast recovery detection.",
-                backoffContent));
-
-        // ═══ Section: Downstream Health Aggregation ═══
-        var downstreamContent = new WaStack<>();
-        downstreamContent.setGap(PageSize.Medium);
-
-        downstreamContent.add(bodyText(
-                "The health module includes a built-in @Readiness check that aggregates health status "
-                        + "from all services in the registry. Your gateway's readiness endpoint automatically "
-                        + "reflects whether downstream services are reachable — perfect for Kubernetes "
-                        + "readiness probes and load balancer health checks.",
-                "m"));
-
-        downstreamContent.add(codeBlock("""
-                // Automatic when both modules are on the classpath:
-                //   requires com.guicedee.health;
-                //   requires com.guicedee.service.registry;
-                //
-                // The DownstreamHealthCheck is discovered and registered automatically.
-                // Control via environment variable:
-                //   HEALTH_DOWNSTREAM_ENABLED=true (default)
-                //   HEALTH_DOWNSTREAM_ENABLED=false (to disable)
-                """));
-
-        downstreamContent.add(codeBlock("""
-                // Health endpoint response when downstream check is active:
-                // GET /health/ready
+    private WaStack<?> buildDownstreamHealth() {
+        var content = new WaStack<>();
+        content.add(codeBlockWithTitle("Enable the downstream check", """
+                HEALTH_DOWNSTREAM_ENABLED=true""", "properties"));
+        var grid = grid(2);
+        grid.add(cloudCard("Readiness Only",
+                "Use " + brandCode("/health/ready") + " for traffic routing. Keep " + brandCode("/health/live") + " independent of downstream availability.",
+                "Compare readiness and liveness after a peer becomes unavailable.",
+                fixedUsage("curl -i http://localhost:8080/health/ready\ncurl -i http://localhost:8080/health/live", "bash"),
+                "com.guicedee:health", "com.guicedee:service-registry"));
+        grid.add(cloudCard("Optional Activation",
+                "The check defaults to enabled. Set " + brandCode("HEALTH_DOWNSTREAM_ENABLED=false") + " to disable downstream aggregation.",
+                "Disable the optional check in a deployment that manages peer health separately.",
+                fixedUsage("HEALTH_DOWNSTREAM_ENABLED=false", "properties"),
+                "com.guicedee:health", "com.guicedee:service-registry"));
+        grid.add(cloudCard("Per-Service Detail",
+                "The " + brandCode("downstream-services") + " check includes peer statuses and aggregate " + brandCode("total") + ", " + brandCode("up") + " and " + brandCode("down") + " counts.",
+                "Extract the downstream check from the JSON response using jq.",
+                fixedUsage("curl -sS http://localhost:8080/health/ready | \\\n  jq '.checks[] | select(.name == \"downstream-services\")'", "bash"),
+                "com.guicedee:health", "com.guicedee:service-registry"));
+        grid.add(cloudCard("DEGRADED = Healthy",
+                "The aggregate counts " + brandCode("DEGRADED") + " and " + brandCode("UP") + " as healthy. A peer marked " + brandCode("DOWN") + " or " + brandCode("UNKNOWN") + " fails readiness.",
+                "If an operation requires strictly UP, filter its registry entry explicitly.",
+                sourceUsage("var ready = ServiceRegistry.get(\"orders\")\n    .filter(entry -> entry.status() == ServiceStatus.UP);",
+                        "val ready = ServiceRegistry.get(\"orders\")\n    .filter { it.status() == ServiceStatus.UP }"),
+                "com.guicedee:service-registry"));
+        content.add(grid);
+        var response = pageDetails("Inspect a sample readiness response");
+        response.addClass("code-details");
+        response.setOpen(false);
+        response.add(codeBlock("""
                 {
                     "status": "UP",
                     "checks": [
@@ -727,42 +550,108 @@ public class CloudPage extends WebsitePage<CloudPage> implements INgComponent<Cl
                             }
                         }
                     ]
-                }
-                """));
+                }""", "json"));
+        content.add(response);
+        return guideStep("downstream-health", "find-downstream-health-aggregation",
+                "Include peers in readiness checks",
+                "With `com.guicedee:health` and `com.guicedee:service-registry` present, the readiness endpoint can report each downstream service. An empty registry reports success, so check separately for required peers.", content);
+    }
 
-        var downstreamGrid = new WaGrid<>();
-        downstreamGrid.setMinColumnSize("14rem");
-        downstreamGrid.setGap(PageSize.Medium);
-        downstreamGrid.add(featureCard(
-                "Readiness Only",
-                "Downstream health is a readiness concern — prevents traffic routing to a gateway "
-                        + "when backends are down. Never liveness (don't restart pods for downstream issues).",
-                null));
-        downstreamGrid.add(featureCard(
-                "Optional Activation",
-                "Uses requires static — only activates when service-registry is on the classpath. "
-                        + "No hard dependency required.",
-                null));
-        downstreamGrid.add(featureCard(
-                "Per-Service Detail",
-                "Reports each downstream service's status individually in the health response data, "
-                        + "plus aggregate counts.",
-                null));
-        downstreamGrid.add(featureCard(
-                "DEGRADED = Healthy",
-                "Services with DEGRADED status are counted as healthy — only fully DOWN services "
-                        + "trigger a failing readiness check.",
-                null));
-        downstreamContent.add(downstreamGrid);
+    private WaStack<?> buildStatusEvents() {
+        var content = new WaStack<>();
+        content.add(sourceExample("Handle a status transition", """
+                public class MyStatusListener implements IServiceStatusChangeListener<MyStatusListener> {
+                    @Override
+                    public void onStatusChange(String name, ServiceStatus before,
+                                               ServiceStatus after, ServiceEntry entry) {
+                        System.out.println(name + ": " + before + " → " + after);
+                    }
+                }""", """
+                class MyStatusListener : IServiceStatusChangeListener<MyStatusListener> {
+                    override fun onStatusChange(name: String, before: ServiceStatus,
+                                                after: ServiceStatus, entry: ServiceEntry) {
+                        println("$name: $before → $after")
+                    }
+                }"""));
+        content.add(sourceExample("Attach and remove a listener at runtime", """
+                var listener = new MyStatusListener();
+                ServiceRegistry.addStatusChangeListener(listener);
+                // When the component stops:
+                ServiceRegistry.removeStatusChangeListener(listener);""", """
+                val listener = MyStatusListener()
+                ServiceRegistry.addStatusChangeListener(listener)
+                // When the component stops:
+                ServiceRegistry.removeStatusChangeListener(listener)"""));
+        var grid = grid(2);
+        grid.add(cloudCard("Deduplication",
+                "Repeated " + brandCode("UP") + " results do not trigger duplicate " + brandCode("onStatusChange()") + " callbacks.",
+                "In a local test registry, update one peer twice. Only the transition from UNKNOWN to UP should notify listeners.",
+                sourceUsage("ServiceRegistry.register(\"demo\", \"http://localhost:8080\");\nServiceRegistry.updateStatus(\"demo\", ServiceStatus.UP);\nServiceRegistry.updateStatus(\"demo\", ServiceStatus.UP);",
+                        "ServiceRegistry.register(\"demo\", \"http://localhost:8080\")\nServiceRegistry.updateStatus(\"demo\", ServiceStatus.UP)\nServiceRegistry.updateStatus(\"demo\", ServiceStatus.UP)"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Fault Isolation",
+                "The registry invokes each " + brandCode("IServiceStatusChangeListener") + " independently. A failed callback leaves the other listeners available.",
+                "Register independent listeners for alerts and metrics.",
+                sourceUsage("ServiceRegistry.addStatusChangeListener(alerts);\nServiceRegistry.addStatusChangeListener(metrics);",
+                        "ServiceRegistry.addStatusChangeListener(alerts)\nServiceRegistry.addStatusChangeListener(metrics)"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Dual Registration",
+                "Choose " + brandCode("ServiceLoader") + " discovery in " + brandCode("module-info.java") + " or register a listener with " + brandCode("addStatusChangeListener()") + ".",
+                "Use this directive inside your module declaration for automatic listener discovery.",
+                fixedUsage("provides IServiceStatusChangeListener with MyStatusListener;", "jpms"),
+                "com.guicedee:service-registry"));
+        grid.add(cloudCard("Full Context",
+                "The callback includes the service name, old and new " + brandCode("ServiceStatus") + " values and the complete " + brandCode("ServiceEntry") + ".",
+                "Log the endpoint associated with a transition inside the callback.",
+                sourceUsage("System.out.println(entry.url() + \": \" + before + \" → \" + after);",
+                        "println(\"${entry.url()}: $before → $after\")"),
+                "com.guicedee:service-registry"));
+        content.add(grid);
+        return guideStep("status-events", "find-status-change-notifications",
+                "React to status changes",
+                "Implement `IServiceStatusChangeListener` to receive changes within this registry. Keep callbacks short and register each listener once.", content);
+    }
 
-        layout.add(section(
-                "Downstream Health",
-                "Downstream Health Aggregation",
-                "Automatically aggregate downstream service health into your readiness endpoint — "
-                        + "enabling intelligent traffic routing in Kubernetes and load balancers.",
-                downstreamContent));
+    private WaStack<?> buildShutdown() {
+        var content = new WaStack<>();
+        content.add(sourceExample("Shut down a standalone application context", """
+                IGuiceContext.instance().destroy();""", """
+                IGuiceContext.instance().destroy()"""));
+        var sequence = mermaidDiagram("""
+                sequenceDiagram
+                    participant App as Application
+                    participant Reg as ServiceRegistry
+                    participant Listeners as Status Listeners
+                    participant Timer as Health Timer
 
-        // ═══ CTA ═══
-        layout.add(buildCallToAction());
+                    App->>Reg: IGuiceContext.destroy()
+                    Reg->>Reg: Mark self as DOWN
+                    Reg->>Listeners: onStatusChange(self, UP→DOWN)
+                    Reg->>Timer: Cancel periodic timer
+                    Reg->>Reg: Close WebClient
+                """);
+        sequence.addAttribute("tabindex", "0");
+        sequence.addAttribute("role", "region");
+        sequence.addAttribute("aria-label", "Service registry shutdown sequence");
+        content.add(sequence);
+        return guideStep("shutdown", "find-graceful-shutdown",
+                "Close the registry cleanly",
+                "During shutdown, `ServiceRegistryPreDestroy` marks local self entries as `DOWN` and notifies local listeners. It stops the timer and closes the health client. Remote processes use their own probes or catalog updates.", content);
+    }
+
+    private WaStack<?> buildReadyToBuild() {
+        var content = new WaStack<>();
+        var actions = new WaCluster<>();
+        actions.setGap(PageSize.Small);
+        actions.add(buildCta("Get Started", "/getting-started", Variant.Brand, Appearance.Outlined));
+        actions.add(buildCta("Capabilities", "/capabilities", Variant.Neutral, Appearance.Outlined));
+        var github = new WaButton<>("View on GitHub", Variant.Neutral);
+        github.setAppearance(Appearance.Outlined);
+        github.setAsLink("https://github.com/GuicedEE/", "_blank", null);
+        actions.add(github);
+        content.add(actions);
+        return guideStep("ready-to-build", "find-ready-to-build",
+                "Build and test a service",
+                "Start a project, explore the supported capabilities or review the source on GitHub.", content);
     }
 }
