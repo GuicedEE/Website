@@ -479,7 +479,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
                         REST_CORS_ENABLED=true
                         REST_CORS_ALLOWED_ORIGINS=https://app.example.com
                         REST_CORS_ALLOWED_METHODS=GET,POST,PUT,DELETE
-                        REST_CORS_ALLOW_CREDENTIALS=true"""));
+                        REST_CORS_ALLOW_CREDENTIALS=true""", "properties"));
 
         return guideStep("cors", "find-annotation-or-env-var-driven",
                 "Allow browser requests",
@@ -629,12 +629,12 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
 
                         # Cloud: CLOUD=true → structured JSON
                         {"level":"INFO","loggerName":"c.e.OrderService",
-                         "message":"Order 42 placed","traceId":"abc123"}"""));
+                         "message":"Order 42 placed","traceId":"abc123"}""", "text"));
 
         content.add(codeBlockWithTitle("Logging environment variables", """
                         CLOUD=true              # JSON logging
                         LOG_LEVEL=INFO           # Root log level
-                        DEBUG=true               # Quick toggle"""));
+                        DEBUG=true               # Quick toggle""", "properties"));
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("14rem");
@@ -817,7 +817,7 @@ public class EndToEndGuidePage extends WebsitePage<EndToEndGuidePage> implements
 
                         # Database
                         DB_URL=jdbc:postgresql://db:5432/mydb
-                        DB_USER=postgres    DB_PASSWORD=secret"""));
+                        DB_USER=postgres    DB_PASSWORD=secret""", "properties"));
 
         var tiers = new WaGrid<>();
         tiers.setMinColumnSize("14rem");

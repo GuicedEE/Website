@@ -67,16 +67,19 @@ jobs:
           tar -xzf "$archive"
           echo "$RUNNER_TEMP/apache-maven-4.0.0-rc-7/bin" >> "$GITHUB_PATH"
 
-      # The published snapshot predates the plugin's JPMS module layer.
-      - name: Fetch the JPMS-aware Angular Maven plugin
+      # Published JWebMP snapshots can still import the retired guiced.net BOMs.
+      # Use one set of source revisions for the generator and the website.
+      - name: Fetch pinned JWebMP build dependencies
         run: |
-          plugin_commit=59def4a294644d287dea7365dd20db45bb102ea4
-          source_dir="$RUNNER_TEMP/website-angular-plugin"
-          git init --quiet "$source_dir"
-          git -C "$source_dir" fetch --quiet --depth=1 \
-            https://github.com/GuicedEE/DevelopmentSuite.git "$plugin_commit"
-          git -C "$source_dir" archive "$plugin_commit" JWebMP/plugins/angular-maven-plugin |
-            tar -x -C "$source_dir"
+          suite=cf1743d38b1989b7d13ffd0b2afe880c66f1262c
+          src="$RUNNER_TEMP/website-dependencies"
+          git init --quiet "$src"
+          git -C "$src" fetch --quiet --depth=1 \
+            https://github.com/GuicedEE/DevelopmentSuite.git "$suite"
+          git -C "$src" checkout --quiet "$suite" -- .gitmodules JWebMP
+          cp .github/jwebmp.xml "$src/pom.xml"
+          mapfile -t modules < <(sed -n 's|.*<subproject>\(.*\)</subproject>.*|\1|p' "$src/pom.xml")
+          git -C "$src" submodule update --init --depth=1 --jobs=4 -- "${modules[@]}"
 
       - name: Verify pinned example manifest
         run: |
@@ -91,8 +94,8 @@ jobs:
           : "${MAVEN_PACKAGES_USERNAME:?Set the MAVEN_PACKAGES_USERNAME repository variable}"
           : "${MAVEN_PACKAGES_TOKEN:?Set the MAVEN_PACKAGES_TOKEN production environment secret}"
           mvn -B -ntp --settings .github/maven-settings.xml \
-            -f "$RUNNER_TEMP/website-angular-plugin/JWebMP/plugins/angular-maven-plugin/pom.xml" \
-            -DskipTests install
+            -f "$RUNNER_TEMP/website-dependencies/pom.xml" \
+            -T 3 -Dmaven.test.skip=true -Dmaven.javadoc.skip=true install
           mvn -B -ntp -nsu --settings .github/maven-settings.xml \
             -Dwebsite.angular.build=false -Djwebmp.angular.docker=false install
 
@@ -120,11 +123,14 @@ jobs:
           container=$(docker run --rm --detach --publish 127.0.0.1::80 "$image_tag")
           trap 'docker stop "$container" >/dev/null' EXIT
           address=$(docker port "$container" 80/tcp)
-          for route in / /releases; do
+          for route in / /releases /platform/rest-orders; do
             page=$(curl -fsS --retry 5 --retry-connrefused --max-time 10 "http://$address$route")
             grep -F "src=\"$bundle\"" <<<"$page" >/dev/null
             grep -F 'src="https://kit.webawesome.com/6ea54e8336d3409b.js' <<<"$page" >/dev/null
             if grep -E '/webawesome/|/webawesome-icons' <<<"$page"; then exit 1; fi
+          done
+          for file in "$dist"/java-formatter/{worker.js,*/open-java-format.js,*/open-java-format.js.wasm}; do
+            curl -fsS --max-time 30 "http://$address/${file#"$dist"/}" | cmp - "$file"
           done
           served_sha256=$(curl -fsS --max-time 15 "http://$address/$bundle" | sha256sum | cut -d ' ' -f 1)
           test "$served_sha256" = "$bundle_sha256"
@@ -198,7 +204,8 @@ jobs:
         run: |
           curl -fsS --retry 6 --retry-all-errors --max-time 20 "$SITE_URL/" -o "$RUNNER_TEMP/home.html"
           curl -fsS --retry 6 --retry-all-errors --max-time 20 "$SITE_URL/releases" -o "$RUNNER_TEMP/releases.html"
-          for page in home releases; do
+          curl -fsS --retry 6 --retry-all-errors --max-time 20 "$SITE_URL/platform/rest-orders" -o "$RUNNER_TEMP/orders.html"
+          for page in home releases orders; do
             grep -F "src=\"$BUNDLE\"" "$RUNNER_TEMP/$page.html" >/dev/null
             grep -F 'src="https://kit.webawesome.com/6ea54e8336d3409b.js' "$RUNNER_TEMP/$page.html" >/dev/null
             if grep -E '/webawesome/|/webawesome-icons' "$RUNNER_TEMP/$page.html"; then exit 1; fi

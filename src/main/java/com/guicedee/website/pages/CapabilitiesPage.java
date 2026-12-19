@@ -1517,7 +1517,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         # Single instance using the same annotation:
                         # VERTX_CLUSTER_ENABLED=false
                         # HAZELCAST_CLIENT_ENABLED=false
-                        """));
+                        """, "properties"));
         content.add(bodyText(
                 "Membership ports and event-bus ports are separate. Use reachable bind and advertised addresses "
                         + "when nodes run on different hosts; these loopback values are for local examples. Add com.guicedee:hazelcast "
@@ -1564,7 +1564,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
 
                         Public group publish /toStomp/<group>
                           -> event-bus cluster -> intended subscribers on every node
-                        """));
+                        """, "text"));
         content.add(bodyText(
                 "Keep public group publish semantics. StompServerHandlerConfigurator composes subscribe, send, "
                         + "unsubscribe and close policies before protected ingress. Browser GUIDs are correlation, not user authority. "
@@ -2002,7 +2002,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         {"instant":{"epochSecond":1741270981,"nanoOfSecond":123000000},
                          "thread":"vert.x-eventloop-0","level":"INFO",
                          "loggerName":"com.example.myservice.OrderService",
-                         "message":"Order placed"}"""));
+                         "message":"Order placed"}""", "text"));
 
         return guideStep("logging", "find-production-ready-from-day-one",
                 "Configure application logging",

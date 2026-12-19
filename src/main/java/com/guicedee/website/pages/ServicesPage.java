@@ -93,7 +93,7 @@ public class ServicesPage extends WebsitePage<ServicesPage> implements INgCompon
                 "<!-- Just add the dependency — version comes from the BOM -->\n" + "<dependency>\n"
                         + "    <groupId>com.guicedee.services</groupId>\n"
                         + "    <artifactId>postgresql</artifactId>\n"
-                        + "</dependency>"));
+                        + "</dependency>", "xml"));
 
         usageContent.add(moduleExample(
                 "In your module-info.java",

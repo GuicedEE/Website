@@ -130,7 +130,7 @@ public class ConfigurationPage extends WebsitePage<ConfigurationPage> implements
                 @EnvironmentProperty(name = "APP_BIND_HOST", value = "${LOCAL_HOST:127.0.0.1}")
                 public class OrdersApp {
                     public static void main(String[] args) {
-                        GuiceApplication.run;
+                        GuiceApplication.run(OrdersApp.class);
                     }
                 }""", """
                 import com.guicedee.client.annotations.EnvironmentProperty
